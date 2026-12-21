@@ -1,12 +1,15 @@
 package io.github.hectorcruz7629beep.imperio;
 
 import com.mojang.logging.LogUtils;
+import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 /**
  * Main entry point for Imperio: Enchantment Mastery.
- * Gameplay systems will be registered in dedicated packages as they are implemented.
+ * Gameplay systems are registered in dedicated packages as they are implemented.
  */
 @Mod(ImperioEnchantmentMastery.MOD_ID)
 public final class ImperioEnchantmentMastery {
@@ -14,6 +17,12 @@ public final class ImperioEnchantmentMastery {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ImperioEnchantmentMastery() {
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                ImperioConfig.COMMON_SPEC,
+                "imperio-common.toml"
+        );
+
         LOGGER.info("Imperio: Enchantment Mastery initialized for Minecraft 1.20.1.");
     }
 }
