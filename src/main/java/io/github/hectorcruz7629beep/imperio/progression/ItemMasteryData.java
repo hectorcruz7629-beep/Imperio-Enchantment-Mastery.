@@ -72,15 +72,16 @@ public final class ItemMasteryData {
     }
 
     /**
-     * Adds base XP to this exact ItemStack. Server-side gameplay events decide
-     * when XP is earned; this method applies the multiplier and stores the result.
+     * Adds action-specific base XP to this exact ItemStack. The global XP
+     * multiplier is applied here; fractional results are retained between events.
      *
      * @return true if at least one mastery level was gained.
      */
-    public static boolean addExperience(ItemStack stack, long baseAmount) {
+    public static boolean addExperience(ItemStack stack, double baseAmount) {
         if (stack.isEmpty()
                 || stack.getCount() != 1
-                || baseAmount <= 0L
+                || !Double.isFinite(baseAmount)
+                || baseAmount <= 0.0D
                 || !ImperioConfig.COMMON.itemMasteryEnabled.get()
                 || !EquipmentTags.isMasteryEligible(stack)) {
             return false;
@@ -91,6 +92,9 @@ public final class ItemMasteryData {
 
         double multiplier = ImperioConfig.COMMON.itemXpMultiplier.get();
         double scaledAmount = baseAmount * multiplier + Math.max(0.0D, data.getDouble(XP_REMAINDER_KEY));
+        if (!Double.isFinite(scaledAmount)) {
+            scaledAmount = Long.MAX_VALUE;
+        }
 
         long amount = scaledAmount >= Long.MAX_VALUE
                 ? Long.MAX_VALUE
