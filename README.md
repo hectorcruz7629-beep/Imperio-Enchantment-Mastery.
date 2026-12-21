@@ -16,14 +16,14 @@ Mod propio para **Minecraft Java 1.20.1 + Forge 47.4.0**, diseñado para añadir
 
 | Capa | Para qué sirve |
 |---|---|
-| Configuración Forge | Reglas globales del servidor: activar dominio, nivel máximo y multiplicador de XP. |
-| Datapack | Añadir armas a categorías, definir árboles, nodos, costes y requisitos de jefes. |
+| Configuración Forge | Reglas globales: activar dominio, nivel máximo y multiplicador de XP. |
+| Datapack | Añadir objetos a categorías y, con el cargador futuro, definir árboles, nodos, costes y requisitos de jefes. |
 | Resource pack | Cambiar iconos, texturas de interfaz y traducciones. |
 | Adaptador opcional | Conectar mecánicas especiales de otros mods cuando sus APIs/eventos lo requieran. |
 
 ## Compatibilidad con equipo de otros mods
 
-Un datapack podrá añadir el ID exacto de un arma a un tag de Imperio, por ejemplo `imperio_enchantment_mastery:weapons/swords`. Eso permite que el objeto use el sistema genérico de dominio sin añadir una dependencia obligatoria al mod del arma.
+Un datapack puede añadir el ID exacto de un arma a un tag de Imperio, por ejemplo `imperio_enchantment_mastery:weapons/swords`. La API de tags y las etiquetas base ya están en el código. Cuando se conecte el sistema de eventos de juego, el equipo etiquetado podrá usar el dominio genérico sin añadir una dependencia obligatoria al mod que creó el arma.
 
 Las armas con combos, posturas, animaciones, ranuras o sistemas de daño propios pueden necesitar un adaptador opcional. Clasificar un objeto no garantiza por sí solo compatibilidad con todas sus mecánicas especiales.
 
@@ -35,7 +35,7 @@ Guía y ejemplos:
 
 ## Estado real del proyecto
 
-**Base de proyecto compilada en GitHub Actions.** Los sistemas de dominio, árboles, estación e integraciones todavía están en desarrollo. Los JSON de árboles de ejemplo documentan el formato previsto; aún no son cargados por el juego.
+**Primera base compilada en GitHub Actions.** El proyecto ya contiene configuración Forge, tags de equipo, una API de clasificación y almacenamiento de nivel/XP por ItemStack. El otorgamiento de XP mediante combate, el cargador de árboles/datapacks, los efectos de nodos, la estación y las integraciones de terceros todavía están en desarrollo. Los JSON de árboles son ejemplos de diseño y aún no son cargados por el juego.
 
 ## Entorno de desarrollo
 
