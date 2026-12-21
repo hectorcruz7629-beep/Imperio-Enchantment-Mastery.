@@ -1,0 +1,12 @@
+{
+  "screen.imperio_enchantment_mastery.title": "Enchantment Mastery",
+  "screen.imperio_enchantment_mastery.item_mastery": "Item Mastery",
+  "screen.imperio_enchantment_mastery.level": "Level",
+  "screen.imperio_enchantment_mastery.experience": "Experience",
+  "screen.imperio_enchantment_mastery.unlock": "Unlock",
+  "screen.imperio_enchantment_mastery.locked": "Locked",
+  "screen.imperio_enchantment_mastery.requirements": "Requirements",
+  "screen.imperio_enchantment_mastery.cost": "Cost",
+  "screen.imperio_enchantment_mastery.exclusive_choice": "Exclusive choice",
+  "screen.imperio_enchantment_mastery.not_enough_xp": "Not enough experience"
+}
