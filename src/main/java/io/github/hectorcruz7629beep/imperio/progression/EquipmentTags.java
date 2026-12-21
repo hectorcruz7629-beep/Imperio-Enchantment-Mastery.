@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class EquipmentTags {
     public static final TagKey<Item> SWORDS = create("weapons/swords");
+    public static final TagKey<Item> HEAVY_WEAPONS = create("weapons/heavy");
     public static final TagKey<Item> BOWS = create("weapons/bows");
     public static final TagKey<Item> CROSSBOWS = create("weapons/crossbows");
 
@@ -42,11 +43,12 @@ public final class EquipmentTags {
      * The tag-based switch is controlled by the common server configuration.
      */
     public static boolean isMasteryEligible(ItemStack stack) {
-        if (stack.isEmpty() || !ImperioConfig.COMMON.tagBasedModdedEquipmentEnabled.get()) {
+        if (stack.isEmpty() || !ImperioConfig.COMMON.tagBasedEquipmentEnabled.get()) {
             return false;
         }
 
         return stack.is(SWORDS)
+                || stack.is(HEAVY_WEAPONS)
                 || stack.is(BOWS)
                 || stack.is(CROSSBOWS)
                 || stack.is(HELMETS)
