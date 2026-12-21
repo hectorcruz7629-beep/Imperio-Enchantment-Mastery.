@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "imperio_addon:sword",
+  "category": "sword",
+  "title": "tree.imperio_addon.sword.title",
+  "description": "tree.imperio_addon.sword.description",
+  "nodes": [
+    {
+      "id": "imperio_addon:sword/root",
+      "kind": "normal",
+      "position": { "x": 0, "y": 0 },
+      "icon": "minecraft:textures/item/iron_sword.png",
+      "title": "node.imperio_addon.sword.root.title",
+      "description": "node.imperio_addon.sword.root.description",
+      "cost": { "mastery_xp": 0, "mastery_level": 0 },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_addon:sword/duelist",
+      "kind": "exclusive",
+      "choice_group": "imperio_addon:sword/specialization",
+      "position": { "x": -2, "y": 2 },
+      "icon": "minecraft:textures/item/iron_sword.png",
+      "title": "node.imperio_addon.sword.duelist.title",
+      "description": "node.imperio_addon.sword.duelist.description",
+      "cost": { "mastery_xp": 100, "mastery_level": 5 },
+      "requirements": [
+        { "type": "node_unlocked", "node": "imperio_addon:sword/root" }
+      ],
+      "effects": [
+        { "type": "attribute_modifier", "attribute": "minecraft:generic.attack_damage", "amount": 0.05, "operation": "multiply_base" }
+      ]
+    },
+    {
+      "id": "imperio_addon:sword/blood_knight",
+      "kind": "exclusive",
+      "choice_group": "imperio_addon:sword/specialization",
+      "position": { "x": 0, "y": 2 },
+      "icon": "minecraft:textures/item/iron_sword.png",
+      "title": "node.imperio_addon.sword.blood_knight.title",
+      "description": "node.imperio_addon.sword.blood_knight.description",
+      "cost": { "mastery_xp": 100, "mastery_level": 5 },
+      "requirements": [
+        { "type": "node_unlocked", "node": "imperio_addon:sword/root" }
+      ],
+      "effects": [
+        { "type": "unlock_enchantment", "enchantment": "minecraft:fire_aspect", "level": 1 }
+      ]
+    },
+    {
+      "id": "imperio_addon:sword/executioner",
+      "kind": "exclusive",
+      "choice_group": "imperio_addon:sword/specialization",
+      "position": { "x": 2, "y": 2 },
+      "icon": "minecraft:textures/item/iron_sword.png",
+      "title": "node.imperio_addon.sword.executioner.title",
+      "description": "node.imperio_addon.sword.executioner.description",
+      "cost": { "mastery_xp": 100, "mastery_level": 5 },
+      "requirements": [
+        { "type": "node_unlocked", "node": "imperio_addon:sword/root" }
+      ],
+      "effects": [
+        { "type": "attribute_modifier", "attribute": "minecraft:generic.attack_damage", "amount": 0.08, "operation": "multiply_base" }
+      ]
+    }
+  ],
+  "connections": [
+    { "from": "imperio_addon:sword/root", "to": "imperio_addon:sword/duelist" },
+    { "from": "imperio_addon:sword/root", "to": "imperio_addon:sword/blood_knight" },
+    { "from": "imperio_addon:sword/root", "to": "imperio_addon:sword/executioner" }
+  ]
+}
