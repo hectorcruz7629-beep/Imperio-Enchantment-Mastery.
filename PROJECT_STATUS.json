@@ -7,6 +7,8 @@
   "mod_id": "imperio_enchantment_mastery",
   "implemented": [
     "Forge mod bootstrap and common configuration",
+    "Configurable maximum level and global XP multiplier",
+    "Configurable base XP values for melee damage, ranged shots, block breaking and armor damage",
     "Equipment tag keys and built-in vanilla tags for weapons, armor and tools",
     "Tag-based equipment classification helpers",
     "Per-ItemStack NBT mastery level, XP, fractional XP and unique UUID identity",
@@ -27,10 +29,7 @@
   "validation": {
     "initial_scaffold_ci": "success",
     "item_mastery_storage_ci": "success",
-    "current_code_build_step": "success",
-    "tested_code_commit": "7917a181105ed9ee6215c4ed89b87eb3187252a4",
-    "jar_artifact": "imperio_enchantment_mastery-0.1.0.jar",
-    "workflow_run": "https://github.com/hectorcruz7629-beep/Imperio-Enchantment-Mastery./actions/runs/50908037852",
+    "latest_code_build": "pending",
     "minecraft_client_test": "not run"
   }
 }
