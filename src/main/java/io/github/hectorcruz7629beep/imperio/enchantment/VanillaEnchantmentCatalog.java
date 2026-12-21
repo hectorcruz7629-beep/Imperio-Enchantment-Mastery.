@@ -89,6 +89,49 @@ public final class VanillaEnchantmentCatalog {
         return true;
     }
 
+    /**
+     * Applies or upgrades an enchantment using Minecraft's native enchantment
+     * storage. Callers must verify the player's node unlock before invoking it.
+     */
+    public static ApplyResult applyToItem(ItemStack stack, Enchantment enchantment, int level) {
+        if (stack == null || stack.isEmpty() || stack.getCount() != 1) {
+            return ApplyResult.INVALID_ITEM_STACK;
+        }
+        if (enchantment == null || level < 1 || level > enchantment.getMaxLevel()) {
+            return ApplyResult.INVALID_LEVEL;
+        }
+        if (!canApplyTo(stack, enchantment)) {
+            return ApplyResult.NOT_ALLOWED_ON_ITEM;
+        }
+
+        Map<Enchantment, Integer> current = EnchantmentHelper.getEnchantments(stack);
+        int existingLevel = current.getOrDefault(enchantment, 0);
+        if (existingLevel >= level) {
+            return ApplyResult.ALREADY_AT_OR_ABOVE_LEVEL;
+        }
+
+        for (Enchantment existing : current.keySet()) {
+            if (existing != enchantment
+                    && (!enchantment.isCompatibleWith(existing)
+                    || !existing.isCompatibleWith(enchantment))) {
+                return ApplyResult.INCOMPATIBLE_WITH_EXISTING_ENCHANTMENT;
+            }
+        }
+
+        current.put(enchantment, level);
+        EnchantmentHelper.setEnchantments(current, stack);
+        return ApplyResult.APPLIED;
+    }
+
+    public enum ApplyResult {
+        APPLIED,
+        INVALID_ITEM_STACK,
+        INVALID_LEVEL,
+        NOT_ALLOWED_ON_ITEM,
+        ALREADY_AT_OR_ABOVE_LEVEL,
+        INCOMPATIBLE_WITH_EXISTING_ENCHANTMENT
+    }
+
     public record Entry(ResourceLocation id, Enchantment enchantment) {
         public int maxLevel() {
             return enchantment.getMaxLevel();
