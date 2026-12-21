@@ -16,7 +16,7 @@ Mod propio para **Minecraft Java 1.20.1 + Forge 47.4.0**, diseñado para añadir
 
 | Capa | Para qué sirve |
 |---|---|
-| Configuración Forge | Reglas globales: activar dominio, nivel máximo y multiplicador de XP. |
+| Configuración Forge | Activar dominio, nivel máximo, multiplicador global y XP por actividad. |
 | Datapack | Añadir objetos a categorías y definir árboles, nodos, costes y requisitos. |
 | Resource pack | Cambiar iconos, texturas de interfaz y traducciones. |
 | Adaptador opcional | Conectar mecánicas especiales de otros mods cuando sus APIs/eventos lo requieran. |
