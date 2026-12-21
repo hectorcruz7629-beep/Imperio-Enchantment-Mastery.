@@ -1,30 +1,46 @@
 # Política de compatibilidad
 
-El objetivo es funcionar en Forge 1.20.1 sin exigir que los mods opcionales estén instalados.
+Objetivo: permitir que Imperio funcione en un modpack Forge 1.20.1 con muchos mods sin depender obligatoriamente de ellos ni reemplazar sus mecánicas.
 
-## Estrategia
+## Niveles de compatibilidad
 
-- Enumerar objetos y encantamientos mediante los registros de Forge.
-- Usar etiquetas, atributos y reglas configurables para clasificar espadas, arcos, armaduras y herramientas.
-- No reemplazar ni sobrescribir las clases/efectos de otros mods.
-- Comprobar ModList antes de cargar cualquier adaptador opcional.
-- Mantener las integraciones específicas en paquetes separados.
-- Probar cliente y servidor dedicado; no cargar clases cliente desde código común.
+### Nivel 1 — Clasificación genérica (datapack)
+
+Un datapack añade el ID del objeto a uno de los tags de Imperio. El objeto puede usar las funciones generales que correspondan a su categoría: progresión, XP, árbol y habilidades que se apliquen mediante los hooks comunes de Imperio.
+
+No requiere compilar Java ni añadir una dependencia del mod que creó el arma.
+
+### Nivel 2 — Perfil de objeto (datapack)
+
+Para armas no estándar, un perfil podrá declarar categoría, árbol, reglas de XP, restricciones de aplicación y grupo de compatibilidad. Este formato se cargará mediante un lector de datapacks cuando se implemente.
+
+### Nivel 3 — Adaptador específico (Java opcional)
+
+Se necesita cuando otro mod controla su propio sistema de combate: combos, posturas, animaciones, daño, habilidades activas, ranuras especiales o eventos personalizados. El adaptador se separa del núcleo y solo se carga cuando la dependencia está presente.
+
+## Reglas
+
+- Nunca asumir que todos los objetos llamados “sword” usan el mismo sistema de ataque.
+- No sobrescribir atributos, NBT o datos de otros mods sin una estrategia explícita.
+- No aplicar un efecto de encantamiento externo si no conocemos sus hooks y reglas.
+- Mantener el estado de dominio en los datos de Imperio, sin apropiarse del NBT de otro mod.
+- Probar cada integración en cliente y servidor dedicado, con y sin el mod externo.
+- Mantener las integraciones opcionales separadas para evitar referencias a clases ausentes.
 
 ## Integraciones candidatas
 
-| Mod | Estrategia inicial | Estado |
+| Mod / familia | Estrategia | Estado |
 |---|---|---|
-| Apotheosis | Adaptador para encantamientos, atributos y mesa; verificar API de la versión exacta | Pendiente |
-| Epic Fight | Adaptador de eventos/categorías de combate; evitar duplicar su lógica | Pendiente |
-| Simply Swords | Clasificación por registro/etiquetas y pruebas de armas especiales | Pendiente |
-| Weapons of Miracles | Pruebas específicas para habilidades y armas personalizadas | Pendiente |
-| Curios | Integración opcional para objetos equipados en ranuras Curios | Pendiente |
-| Cataclysm | Seguimiento de entidades/jefes y validación de encuentros | Pendiente |
-| Mowzie's Mobs | Seguimiento de jefes y recompensas temáticas | Pendiente |
-| Bosses of Mass Destruction | Seguimiento de jefes y recompensas temáticas | Pendiente |
-| Born in Chaos | Identificación de jefes y drops; validar versión | Pendiente |
-| Bosses'Rise | Identificación de jefes y drops; validar versión | Pendiente |
-| Legendary Monsters | Identificación de jefes y drops; validar versión | Pendiente |
+| Apotheosis | Adaptador de reglas de encantamiento, atributos y mesa; verificar API de la versión instalada | Pendiente |
+| Epic Fight | Adaptador para combate no vanilla; evitar duplicar sus ataques y animaciones | Pendiente |
+| Simply Swords | Tags/perfiles para equipo genérico; adaptador solo si una habilidad lo requiere | Pendiente |
+| Weapons of Miracles | Probar habilidades y atributos propios; posible adaptador | Pendiente |
+| Fantasy Weapons / Samurai Dynasty | Tags/perfiles para equipo genérico | Pendiente |
+| Simply Bows | Tags/perfiles para arcos; comprobar comportamiento de proyectiles | Pendiente |
+| Curios / Relics / Artifacts | Adaptador si se progresa equipo en ranuras especiales | Pendiente |
+| Cataclysm | Seguimiento de jefes, encuentro y recompensas | Pendiente |
+| Mowzie's Mobs | Seguimiento de jefes y drops | Pendiente |
+| Bosses of Mass Destruction | Seguimiento de jefes y drops | Pendiente |
+| Born in Chaos / Bosses'Rise / Legendary Monsters | Validar entidades, drops y condiciones de encuentro | Pendiente |
 
-Pendiente significa que la integración aún no está implementada ni probada. La detección de un registro no garantiza compatibilidad completa con el comportamiento de un mod.
+**Importante:** “Pendiente” significa no implementado ni probado. Detectar el ID de un arma no garantiza compatibilidad con mecánicas especiales de su mod de origen.
