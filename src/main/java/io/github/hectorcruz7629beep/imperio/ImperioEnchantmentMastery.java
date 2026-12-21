@@ -1,0 +1,19 @@
+package io.github.hectorcruz7629beep.imperio;
+
+import com.mojang.logging.LogUtils;
+import net.minecraftforge.fml.common.Mod;
+import org.slf4j.Logger;
+
+/**
+ * Main entry point for Imperio: Enchantment Mastery.
+ * Gameplay systems will be registered in dedicated packages as they are implemented.
+ */
+@Mod(ImperioEnchantmentMastery.MOD_ID)
+public final class ImperioEnchantmentMastery {
+    public static final String MOD_ID = "imperio_enchantment_mastery";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public ImperioEnchantmentMastery() {
+        LOGGER.info("Imperio: Enchantment Mastery initialized for Minecraft 1.20.1.");
+    }
+}
