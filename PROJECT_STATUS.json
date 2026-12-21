@@ -7,22 +7,24 @@
   "mod_id": "imperio_enchantment_mastery",
   "implemented": [
     "Forge mod bootstrap",
-    "Common ForgeConfigSpec configuration",
-    "Built-in vanilla item tag JSON for swords, bows, crossbows, armor and tools",
-    "GitHub Actions build workflow",
-    "Datapack and resource pack examples/documentation"
+    "Forge common configuration with level cap and XP multiplier",
+    "Equipment tag keys for swords, heavy weapons, bows, crossbows, armor and tools",
+    "Built-in vanilla item tag JSON files",
+    "Per-ItemStack NBT mastery storage helper with level curve and configurable XP multiplier",
+    "Datapack and resource pack examples/documentation",
+    "GitHub Actions Forge build workflow"
   ],
   "planned_not_implemented": [
-    "Per-ItemStack mastery runtime",
-    "Datapack skill-tree loader",
-    "Generic tag-based equipment progression runtime",
+    "Gameplay events that award XP to held/equipped items",
+    "Datapack skill-tree and item-profile runtime loader",
+    "Node unlock and effect engine",
     "Custom enchanting workstation GUI",
     "Third-party mod compatibility adapters",
     "Boss progression loader"
   ],
   "validation": {
     "initial_scaffold_ci": "success",
-    "latest_commit_ci": "pending",
+    "latest_source_ci": "pending",
     "minecraft_client_test": "not run"
   }
 }
