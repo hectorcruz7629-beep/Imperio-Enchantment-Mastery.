@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
+import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -69,6 +70,22 @@ public final class ItemMasteryEvents {
         ItemStack bow = event.getBow();
         if (EquipmentTags.isRangedWeapon(bow)) {
             ItemMasteryData.addExperience(bow, ImperioConfig.COMMON.rangedXpPerShot.get());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onFishingCatch(ItemFishedEvent event) {
+        if (event.isCanceled()
+                || !(event.getHookEntity().getOwner() instanceof ServerPlayer player)) {
+            return;
+        }
+
+        ItemStack rod = player.getMainHandItem();
+        if (!EquipmentTags.isFishingRod(rod)) {
+            rod = player.getOffhandItem();
+        }
+        if (EquipmentTags.isFishingRod(rod)) {
+            ItemMasteryData.addExperience(rod, ImperioConfig.COMMON.fishingXpPerCatch.get());
         }
     }
 
