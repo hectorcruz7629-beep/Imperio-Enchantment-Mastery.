@@ -38,26 +38,31 @@ public final class EquipmentTags {
         );
     }
 
-    /**
-     * True when the stack belongs to an Imperio equipment category tag.
-     * The tag-based switch is controlled by the common server configuration.
-     */
-    public static boolean isMasteryEligible(ItemStack stack) {
-        if (stack.isEmpty() || !ImperioConfig.COMMON.tagBasedEquipmentEnabled.get()) {
-            return false;
-        }
+    private static boolean tagsEnabled() {
+        return ImperioConfig.COMMON.tagBasedEquipmentEnabled.get();
+    }
 
-        return stack.is(SWORDS)
-                || stack.is(HEAVY_WEAPONS)
-                || stack.is(BOWS)
-                || stack.is(CROSSBOWS)
-                || stack.is(HELMETS)
-                || stack.is(CHESTPLATES)
-                || stack.is(LEGGINGS)
-                || stack.is(BOOTS)
-                || stack.is(PICKAXES)
-                || stack.is(AXES)
-                || stack.is(SHOVELS)
-                || stack.is(HOES);
+    public static boolean isMeleeWeapon(ItemStack stack) {
+        return !stack.isEmpty() && tagsEnabled()
+                && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS) || stack.is(AXES));
+    }
+
+    public static boolean isRangedWeapon(ItemStack stack) {
+        return !stack.isEmpty() && tagsEnabled()
+                && (stack.is(BOWS) || stack.is(CROSSBOWS));
+    }
+
+    public static boolean isTool(ItemStack stack) {
+        return !stack.isEmpty() && tagsEnabled()
+                && (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS) || stack.is(HOES));
+    }
+
+    public static boolean isArmor(ItemStack stack) {
+        return !stack.isEmpty() && tagsEnabled()
+                && (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS) || stack.is(BOOTS));
+    }
+
+    public static boolean isMasteryEligible(ItemStack stack) {
+        return isMeleeWeapon(stack) || isRangedWeapon(stack) || isTool(stack) || isArmor(stack);
     }
 }
