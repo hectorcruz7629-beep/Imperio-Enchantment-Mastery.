@@ -1,34 +1,49 @@
-# Arquitectura prevista
+# Arquitectura
 
-El mod se diseña como un único JAR con módulos internos. Las integraciones opcionales no deben ser dependencias obligatorias.
+Imperio será un único mod Forge con módulos internos. Las integraciones opcionales no serán dependencias obligatorias.
 
-## Subsistemas
+## Separación de responsabilidades
 
-- Core: configuración, eventos comunes y servicios centrales.
-- Progression: nodos, ramas normales/exclusivas/especiales, requisitos, costes y decisiones del jugador.
-- Item mastery: dominio independiente almacenado en cada ItemStack elegible.
-- Player progression: datos individuales del jugador, separados del dominio de cada objeto.
-- World progression: desbloqueos compartidos del servidor, como jefes derrotados y reliquias obtenidas.
-- Enchantments: catálogo de encantamientos registrados y reglas de compatibilidad.
-- Workstation UI: bloque/menú/pantalla propios para consultar, desbloquear y aplicar habilidades.
-- Networking: el servidor valida todos los costes y elecciones; el cliente solo presenta la interfaz.
-- Compatibility: adaptadores separados para Apotheosis, Epic Fight, Curios, armas y mods de jefes.
+1. **Core:** inicialización, configuración, carga de datos y eventos comunes.
+2. **Equipment classification:** tags y perfiles para clasificar equipo vanilla y moddeado.
+3. **Item mastery:** XP, nivel, dominio, especialización y nodos guardados por ItemStack.
+4. **Player progression:** decisiones individuales y desbloqueos personales.
+5. **World progression:** desbloqueos compartidos por mundo/servidor, como jefes derrotados y reliquias.
+6. **Skill trees:** definición de árboles, nodos, enlaces, costes, requisitos y efectos permitidos.
+7. **Enchantments:** catálogo de encantamientos registrados y reglas de aplicación por categoría.
+8. **Workstation UI:** bloque/menú/pantalla propios.
+9. **Networking:** validación en servidor; el cliente solo solicita acciones y presenta datos.
+10. **Compatibility adapters:** integraciones aisladas para mods con mecánicas especiales.
 
-## Reglas técnicas
+## Tres niveles de extensión
 
-1. El servidor es la autoridad para experiencia, costes, desbloqueos y cambios de objetos.
-2. Los datos de dominio deben serializarse con el objeto y sobrevivir al guardado, descarte, intercambio y reinicio.
-3. Los objetos elegibles se detectarán mediante categorías/etiquetas y reglas configurables, no con una lista rígida de IDs vanilla.
-4. Un encantamiento de otro mod se puede detectar por su registro; no se debe asumir que podemos alterar la lógica interna de su efecto.
-5. Las integraciones se activan solo cuando el mod externo está instalado.
-6. Los jefes vinculados a estructuras requieren validar su encuentro original; no basta con contar cualquier entidad muerta del mismo tipo.
-7. Las decisiones sobre progresión A/B/C y armaduras se mantienen configurables hasta que queden confirmadas.
+### Configuración
+
+Forge genera `config/imperio-common.toml`. Sirve para reglas globales: activar dominio de objetos, nivel máximo, multiplicador de experiencia y habilitar árboles de datapacks o equipo registrado mediante tags.
+
+### Datapacks
+
+Los datapacks pueden ampliar tags de objetos y, cuando el cargador de contenido esté implementado, aportar árboles, nodos, costes, requisitos, enlaces, reglas de encantamiento y desbloqueos de jefes. Los datos se validarán al recargar; errores deben indicar el archivo y el campo incorrecto.
+
+### Resource packs
+
+Los resource packs proporcionan texturas de GUI, iconos de habilidad y traducciones. No pueden cambiar costes, desbloquear habilidades ni modificar progreso del servidor.
+
+## Reglas de seguridad y estabilidad
+
+- El servidor es la autoridad para XP, costes, desbloqueos y cambios de objetos.
+- Los datos por objeto viajan con el ItemStack y deben sobrevivir a guardar, soltar, intercambiar, reparar y reiniciar.
+- La clasificación usa tags y perfiles de datos, nunca una lista cerrada únicamente con armas vanilla.
+- Los efectos se ejecutan desde una lista permitida y validada; no se aceptan clases Java arbitrarias desde datapacks.
+- Las integraciones se cargan solo cuando el mod externo está presente.
+- No se deben cargar clases cliente desde código común ni acceder a clases opcionales de mods no instalados.
+- Los requisitos de jefes ligados a estructuras validan el encuentro original y no solo la muerte de una entidad del mismo tipo.
 
 ## Próximos hitos
 
-1. Implementar datos persistentes por ItemStack y pruebas de copia/serialización.
-2. Implementar un árbol de prueba mínimo para espada.
-3. Añadir el bloque, menú y pantalla de la estación de encantamientos.
-4. Añadir integración inicial con el registro de encantamientos y Apotheosis.
-5. Añadir adaptadores de combate (Epic Fight) y equipos.
-6. Añadir seguimiento de jefes y desbloqueos globales.
+1. Reglas reales de tags y perfiles de equipo.
+2. Serialización persistente de dominio por ItemStack y pruebas de copia.
+3. Árbol mínimo funcional de espada cargado desde datapack.
+4. Mesa, menú y GUI con iconos reemplazables.
+5. Adaptadores para Apotheosis, Epic Fight y armas de otros mods.
+6. Desbloqueos de jefes y ramas ocultas.
