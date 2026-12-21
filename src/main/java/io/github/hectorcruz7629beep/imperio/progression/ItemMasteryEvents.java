@@ -1,6 +1,7 @@
 package io.github.hectorcruz7629beep.imperio.progression;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
+import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,7 @@ import net.minecraftforge.fml.common.Mod;
  *
  * XP is awarded to the actual stack participating in the action. Each item's
  * NBT mastery record is independent from every other copy of the same item type.
+ * Action-specific base values are configured in imperio-common.toml.
  */
 @Mod.EventBusSubscriber(
         modid = ImperioEnchantmentMastery.MOD_ID,
@@ -31,22 +33,26 @@ public final class ItemMasteryEvents {
             return;
         }
 
-        long experience = Math.max(1L, (long) Math.ceil(event.getAmount()));
+        double finalDamage = event.getAmount();
 
         // Direct melee damage awards mastery to the weapon held at the time.
         if (event.getSource().getEntity() instanceof Player attacker
                 && event.getSource().getDirectEntity() == attacker) {
             ItemStack weapon = attacker.getMainHandItem();
             if (EquipmentTags.isMeleeWeapon(weapon)) {
-                ItemMasteryData.addExperience(weapon, experience);
+                ItemMasteryData.addExperience(
+                        weapon,
+                        finalDamage * ImperioConfig.COMMON.meleeXpPerDamage.get()
+                );
             }
         }
 
         // Each tagged armor piece gains mastery when its wearer takes damage.
         if (event.getEntity() instanceof Player wearer) {
+            double armorXp = finalDamage * ImperioConfig.COMMON.armorXpPerDamage.get();
             for (ItemStack armorPiece : wearer.getArmorSlots()) {
                 if (EquipmentTags.isArmor(armorPiece)) {
-                    ItemMasteryData.addExperience(armorPiece, experience);
+                    ItemMasteryData.addExperience(armorPiece, armorXp);
                 }
             }
         }
@@ -62,8 +68,7 @@ public final class ItemMasteryEvents {
 
         ItemStack bow = event.getBow();
         if (EquipmentTags.isRangedWeapon(bow)) {
-            // The Forge event covers the vanilla bow/crossbow release path.
-            ItemMasteryData.addExperience(bow, 1L);
+            ItemMasteryData.addExperience(bow, ImperioConfig.COMMON.rangedXpPerShot.get());
         }
     }
 
@@ -75,7 +80,7 @@ public final class ItemMasteryEvents {
 
         ItemStack tool = player.getMainHandItem();
         if (EquipmentTags.isTool(tool)) {
-            ItemMasteryData.addExperience(tool, 1L);
+            ItemMasteryData.addExperience(tool, ImperioConfig.COMMON.toolXpPerBlock.get());
         }
     }
 }
