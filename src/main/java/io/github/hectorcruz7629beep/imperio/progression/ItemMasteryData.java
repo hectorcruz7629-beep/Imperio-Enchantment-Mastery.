@@ -5,21 +5,44 @@ import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.UUID;
+
 /**
  * Storage helpers for per-item mastery data.
  *
- * Data is written into a namespaced compound on the ItemStack itself, so normal
- * stack copying, saving and item transfer preserve the item's own progression.
+ * Data is written into a namespaced compound on the ItemStack itself. A UUID
+ * distinguishes two otherwise identical pieces of equipment once progression
+ * begins, preventing them from merging into the same stack.
  */
 public final class ItemMasteryData {
     private static final String ROOT = ImperioEnchantmentMastery.MOD_ID;
     private static final String SCHEMA_KEY = "schema";
+    private static final String ITEM_ID_KEY = "item_id";
     private static final String LEVEL_KEY = "level";
     private static final String XP_KEY = "xp";
     private static final String XP_REMAINDER_KEY = "xp_remainder";
     private static final int CURRENT_SCHEMA = 1;
 
     private ItemMasteryData() {
+    }
+
+    /**
+     * Assigns a persistent unique identity to a progressed ItemStack.
+     * Copies of an ItemStack intentionally retain the same identity, as they
+     * represent a copied item record; independently progressed items get
+     * different identities.
+     */
+    public static UUID getOrCreateItemId(ItemStack stack) {
+        if (stack.isEmpty()) {
+            throw new IllegalArgumentException("Cannot assign mastery identity to an empty ItemStack.");
+        }
+
+        CompoundTag data = stack.getOrCreateTagElement(ROOT);
+        if (!data.hasUUID(ITEM_ID_KEY)) {
+            data.putUUID(ITEM_ID_KEY, UUID.randomUUID());
+        }
+        data.putInt(SCHEMA_KEY, CURRENT_SCHEMA);
+        return data.getUUID(ITEM_ID_KEY);
     }
 
     public static int getLevel(ItemStack stack) {
@@ -56,6 +79,7 @@ public final class ItemMasteryData {
      */
     public static boolean addExperience(ItemStack stack, long baseAmount) {
         if (stack.isEmpty()
+                || stack.getCount() != 1
                 || baseAmount <= 0L
                 || !ImperioConfig.COMMON.itemMasteryEnabled.get()
                 || !EquipmentTags.isMasteryEligible(stack)) {
@@ -63,6 +87,8 @@ public final class ItemMasteryData {
         }
 
         CompoundTag data = stack.getOrCreateTagElement(ROOT);
+        getOrCreateItemId(stack);
+
         double multiplier = ImperioConfig.COMMON.itemXpMultiplier.get();
         double scaledAmount = baseAmount * multiplier + Math.max(0.0D, data.getDouble(XP_REMAINDER_KEY));
 
