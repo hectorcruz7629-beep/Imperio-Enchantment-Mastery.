@@ -2,11 +2,13 @@
 
 Imperio is being designed so ordinary content can be extended without an add-on Java mod.
 
-> **Current implementation status:** Forge common configuration, the equipment tag API and per-ItemStack mastery storage helpers are implemented. The datapack skill-tree loader, runtime XP-award events, node effects, boss-unlock loader, profiles and resource-icon rendering are still planned. The example tree JSON documents the target format; it is not loaded by the game yet.
+> **Implemented in the current source:** Forge common configuration, equipment tag keys, vanilla item tag definitions, per-ItemStack NBT mastery storage, and a server-side datapack loader that validates skill-tree JSON. XP event hooks are implemented for melee damage, bow/crossbow release, block breaking and armor damage. The latest CI build is still being checked.
+>
+> **Not implemented yet:** the skill unlock/effect engine, the skill-tree GUI, custom resource-icon rendering, item-profile loader, boss-unlock loader and optional compatibility adapters. The datapack loader reads and validates trees, but it does not yet execute their node effects.
 
 ## 1. Add a modded weapon through an item tag
 
-Imperio uses standard Minecraft item tags to classify equipment. The tag keys are declared in Java and the base JSON tag files are included in the mod.
+Imperio uses standard Minecraft item tags to classify equipment. The tag keys are declared in Java and base JSON tag files for vanilla items are included in the mod.
 
 For a sword, create or extend:
 
@@ -21,7 +23,7 @@ For a sword, create or extend:
 }
 ```
 
-Replace `yourweaponmod:your_custom_sword` with the exact registry ID of the weapon from the installed mod. The `replace: false` field appends your entry to Imperio's built-in values.
+Replace `yourweaponmod:your_custom_sword` with the exact registry ID of the weapon from the installed mod. `replace: false` appends your entry to the built-in values.
 
 ### Equipment tag keys
 
@@ -40,27 +42,37 @@ Replace `yourweaponmod:your_custom_sword` with the exact registry ID of the weap
 | `imperio_enchantment_mastery:tools/shovels` | Shovels |
 | `imperio_enchantment_mastery:tools/hoes` | Hoes |
 
-An item may belong to more than one tag. The current Java helper can check whether a stack belongs to any of these categories. XP-award gameplay events and the full user-facing progression are not wired yet.
+An item may belong to multiple tags. Items that receive individual mastery XP must currently have stack size one; stackable weapons will be skipped until a safe split/instance policy is added.
+
+### Current XP sources
+
+- Direct melee damage: the active tagged melee weapon gains XP based on final damage.
+- Bow/crossbow release: the tagged ranged item gains 1 XP when released.
+- Block breaking: the active tagged tool gains 1 XP per block broken.
+- Damage received: each tagged armor piece worn by the player gains XP based on final damage.
+
+The configured XP multiplier is applied to these base values. These are initial balancing values and will become configurable/tunable as the progression system develops.
 
 ## 2. Skill-tree definitions
 
-Planned datapack directory:
+The server reload listener reads:
 
 `data/<namespace>/imperio/skill_trees/<tree_id>.json`
 
-Each tree will declare an identifier, equipment category, nodes, edges, costs, requirements, icons and allowlisted effect definitions. Nodes will support normal unlocks, exclusive choices and special two-way choices. The server validates every selection.
+For example, the sample file `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as the resource ID `imperio_addon:sword`. Its JSON `id` field must match that resource ID.
 
-The example at `examples/imperio-addon-datapack/data/imperio_addon/imperio/skill_trees/sword.json` documents the proposed version-1 schema. It is a design sample, not yet read by the game.
+Schema version 1 includes:
 
-### Design rules for datapack authors
+- Tree ID and category: `sword`, `armor`, `bow` or `tool`.
+- Nodes with unique IDs, kinds, screen positions, icons and translation keys.
+- Costs expressed as mastery XP and minimum item level.
+- Requirement arrays and allowlisted effect definitions.
+- Connections between existing node IDs.
+- Exclusive groups with at least two options; special choice groups with exactly two options.
 
-- Every tree and node needs a stable namespaced ID.
-- Nodes should have translated title and description keys; avoid hard-coded display text.
-- Costs and requirements must be visible before the player selects a node.
-- Exclusive choice groups must identify all mutually exclusive nodes.
-- Effects must use an allowlisted effect type. Arbitrary command execution or arbitrary Java class names will not be accepted.
-- Unknown fields, invalid IDs, missing icons and impossible graph references should produce clear reload errors, not crash the world.
-- The server is authoritative. A client-side resource pack cannot grant progression or change costs.
+On datapack reload, Imperio validates each tree. Invalid files are skipped and reported in the server log with the resource ID and reason. A bad tree does not crash the world or prevent valid trees from loading.
+
+**Current limit:** validated tree definitions are stored server-side for future menus and unlock logic. Node effects and player choices are not executed yet.
 
 ## 3. Resource packs
 
@@ -73,22 +85,24 @@ Planned paths:
 - `assets/imperio_enchantment_mastery/lang/es_mx.json` — Spanish (Mexico) translations.
 - `assets/imperio_enchantment_mastery/lang/en_us.json` — English translations.
 
-A node's datapack definition will refer to an icon using a resource location such as `imperio_enchantment_mastery:textures/gui/skill_icons/sword_mastery.png`. Resource packs can replace that image without changing gameplay rules.
+A node definition refers to an icon using a resource location such as `imperio_enchantment_mastery:textures/gui/skill_icons/sword_mastery.png`. The example resource pack includes the folder structure and translation samples. Runtime icon rendering will become active when the GUI is implemented.
+
+A resource pack can change appearance and text. It cannot grant progression, alter costs or unlock skills.
 
 ## 4. Configuration
 
-Forge creates `config/imperio-common.toml`. The current settings are:
+Forge creates `config/imperio-common.toml`.
 
 | Section / key | Default | Purpose |
 |---|---:|---|
 | `mastery.enabled` | `true` | Enable or disable per-item mastery. |
 | `mastery.maxItemLevel` | `100` | Maximum level for an individual item. |
-| `mastery.xpMultiplier` | `1.0` | Multiplier for mastery XP supplied by gameplay events. |
-| `content.datapackSkillTreesEnabled` | `true` | Master switch for datapack-provided skill trees once the loader is implemented. |
-| `content.tagBasedEquipmentEnabled` | `true` | Allow equipment in Imperio tags to be classified for mastery. |
+| `mastery.xpMultiplier` | `1.0` | Multiplier applied to base mastery XP. |
+| `content.datapackSkillTreesEnabled` | `true` | Enable the datapack skill-tree loader. |
+| `content.tagBasedEquipmentEnabled` | `true` | Allow equipment in Imperio tags to use generic mastery. |
 
-Configuration is for global rules. Datapacks are for content (trees, nodes, item groups and boss requirements). Resource packs are for appearance. Keeping those responsibilities separate makes packs easier to maintain.
+Configuration is for global rules. Datapacks are for content (trees, nodes and item groups). Resource packs are for appearance. Keeping those responsibilities separate makes packs easier to maintain.
 
 ## 5. Compatibility promise and limits
 
-A modded item placed in a valid Imperio tag can be classified without Imperio depending on the weapon mod. When the gameplay layer is complete, it will use the generic item mastery path. Specialized attacks, stances, animations, custom damage systems or unusual equipment slots may still need an optional compatibility adapter. A datapack can classify an item and describe data, but it cannot invent hooks that a different mod does not expose.
+A modded item placed in a valid Imperio tag can use the generic classification and applicable common XP event without Imperio depending on the weapon mod. Specialized attacks, stances, animations, custom damage systems or unusual equipment slots may still need an optional compatibility adapter. A datapack can classify an item and describe data, but it cannot invent hooks that a different mod does not expose.
