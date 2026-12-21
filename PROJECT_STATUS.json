@@ -27,7 +27,10 @@
   "validation": {
     "initial_scaffold_ci": "success",
     "item_mastery_storage_ci": "success",
-    "latest_datapack_loader_ci": "pending",
+    "current_code_build_step": "success",
+    "tested_code_commit": "7917a181105ed9ee6215c4ed89b87eb3187252a4",
+    "jar_artifact": "imperio_enchantment_mastery-0.1.0.jar",
+    "workflow_run": "https://github.com/hectorcruz7629-beep/Imperio-Enchantment-Mastery./actions/runs/50908037852",
     "minecraft_client_test": "not run"
   }
 }
