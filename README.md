@@ -17,27 +17,24 @@ Mod propio para **Minecraft Java 1.20.1 + Forge 47.4.0**, diseñado para añadir
 | Capa | Para qué sirve |
 |---|---|
 | Configuración Forge | Reglas globales: activar dominio, nivel máximo y multiplicador de XP. |
-| Datapack | Añadir objetos a categorías y, con el cargador futuro, definir árboles, nodos, costes y requisitos de jefes. |
+| Datapack | Añadir objetos a categorías y definir árboles, nodos, costes y requisitos. |
 | Resource pack | Cambiar iconos, texturas de interfaz y traducciones. |
 | Adaptador opcional | Conectar mecánicas especiales de otros mods cuando sus APIs/eventos lo requieran. |
 
-## Compatibilidad con equipo de otros mods
+## Estado real
 
-Un datapack puede añadir el ID exacto de un arma a un tag de Imperio, por ejemplo `imperio_enchantment_mastery:weapons/swords`. La API de tags y las etiquetas base ya están en el código. Cuando se conecte el sistema de eventos de juego, el equipo etiquetado podrá usar el dominio genérico sin añadir una dependencia obligatoria al mod que creó el arma.
+La base Forge compila en GitHub Actions. El código actual incluye configuración Forge, clasificación de equipo por tags, datos persistentes por ItemStack con UUID, fuentes iniciales de XP (combate, disparos, minería y armadura) y carga/validación de árboles desde datapacks.
 
-Las armas con combos, posturas, animaciones, ranuras o sistemas de daño propios pueden necesitar un adaptador opcional. Clasificar un objeto no garantiza por sí solo compatibilidad con todas sus mecánicas especiales.
+Todavía faltan la ejecución de efectos y desbloqueos, la interfaz de la mesa, el renderizado de iconos, los perfiles de objetos, las integraciones específicas con mods y la progresión de jefes. Las definiciones JSON cargan y validan datos, pero no aplican aún sus efectos.
 
-Guía y ejemplos:
+## Documentación y ejemplos
+
 - [Compatibilidad](docs/COMPATIBILITY.md)
 - [Datapacks y resource packs](docs/DATAPACKS_AND_RESOURCE_PACKS.md)
 - [Ejemplo de datapack](examples/imperio-addon-datapack/)
 - [Ejemplo de resource pack](examples/imperio-addon-resourcepack/)
 
-## Estado real del proyecto
-
-**Primera base compilada en GitHub Actions.** El proyecto ya contiene configuración Forge, tags de equipo, una API de clasificación y almacenamiento de nivel/XP por ItemStack. El otorgamiento de XP mediante combate, el cargador de árboles/datapacks, los efectos de nodos, la estación y las integraciones de terceros todavía están en desarrollo. Los JSON de árboles son ejemplos de diseño y aún no son cargados por el juego.
-
-## Entorno de desarrollo
+## Entorno
 
 - Java: 17 (64 bits)
 - Minecraft: 1.20.1
@@ -45,7 +42,7 @@ Guía y ejemplos:
 - Gradle: 8.8
 - ForgeGradle: 6.x
 
-En Windows, ejecuta `gradlew.bat build` para compilar y `gradlew.bat runClient` para abrir el cliente de desarrollo. El JAR se genera en `build/libs/`. GitHub Actions compila en cada push y pull request.
+En Windows, ejecuta `gradlew.bat build` para compilar y `gradlew.bat runClient` para abrir el cliente de desarrollo. El JAR se genera en `build/libs/`.
 
 ## Licencia
 
