@@ -1,48 +1,52 @@
 # Imperio: Enchantment Mastery
 
-Mod Forge para Minecraft 1.20.1 enfocado en progresión RPG de encantamientos, dominio individual de equipo, especializaciones y desbloqueos de jefes.
+Mod propio para **Minecraft Java 1.20.1 + Forge 47.4.0**, diseñado para añadir progresión RPG a armas, armaduras, arcos y herramientas sin exigir mods auxiliares como Waifing o KubeJS.
 
-> Estado: scaffold inicial. La clase principal y los metadatos están creados; los sistemas de juego aún no están implementados.
+## Objetivo
 
-## Objetivo técnico
+- Dominio persistente e independiente por objeto.
+- Árboles de espada, armadura, arco y herramienta, con ramas normales, exclusivas y especiales.
+- Desbloqueos globales de servidor y decisiones individuales de cada jugador.
+- Mesa/estación propia para consultar, desbloquear y aplicar habilidades.
+- Integración genérica con equipo de otros mods mediante tags y perfiles de datos.
+- Integraciones opcionales para sistemas especiales de combate o equipo.
+- Contenido ampliable mediante datapacks y presentación modificable mediante resource packs.
 
-- Un único mod propio, sin requerir Waifing ni KubeJS.
-- Árboles de espada, armadura, arco y herramienta.
-- Ramas normales, exclusivas y especiales.
-- Progresión individual por objeto, con datos persistentes.
-- Desbloqueos globales de mundo/servidor y decisiones individuales de jugador.
-- Estación de encantamiento con menú y pantalla propios.
-- Integraciones opcionales con otros mods.
+## Qué hace cada capa
 
-## Entorno
+| Capa | Para qué sirve |
+|---|---|
+| Configuración Forge | Reglas globales del servidor: activar dominio, nivel máximo y multiplicador de XP. |
+| Datapack | Añadir armas a categorías, definir árboles, nodos, costes y requisitos de jefes. |
+| Resource pack | Cambiar iconos, texturas de interfaz y traducciones. |
+| Adaptador opcional | Conectar mecánicas especiales de otros mods cuando sus APIs/eventos lo requieran. |
 
+## Compatibilidad con equipo de otros mods
+
+Un datapack podrá añadir el ID exacto de un arma a un tag de Imperio, por ejemplo `imperio_enchantment_mastery:weapons/swords`. Eso permite que el objeto use el sistema genérico de dominio sin añadir una dependencia obligatoria al mod del arma.
+
+Las armas con combos, posturas, animaciones, ranuras o sistemas de daño propios pueden necesitar un adaptador opcional. Clasificar un objeto no garantiza por sí solo compatibilidad con todas sus mecánicas especiales.
+
+Guía y ejemplos:
+- [Compatibilidad](docs/COMPATIBILITY.md)
+- [Datapacks y resource packs](docs/DATAPACKS_AND_RESOURCE_PACKS.md)
+- [Ejemplo de datapack](examples/imperio-addon-datapack/)
+- [Ejemplo de resource pack](examples/imperio-addon-resourcepack/)
+
+## Estado real del proyecto
+
+**Base de proyecto compilada en GitHub Actions.** Los sistemas de dominio, árboles, estación e integraciones todavía están en desarrollo. Los JSON de árboles de ejemplo documentan el formato previsto; aún no son cargados por el juego.
+
+## Entorno de desarrollo
+
+- Java: 17 (64 bits)
 - Minecraft: 1.20.1
 - Forge: 47.4.0
-- Java: 17
 - Gradle: 8.8
 - ForgeGradle: 6.x
 
-## Compilar en Windows
-
-1. Instala un JDK 17 de 64 bits.
-2. Abre el proyecto en IntelliJ IDEA como proyecto Gradle.
-3. Ejecuta `./gradlew.bat --no-daemon build`.
-
-El archivo JAR se genera en build/libs/. Para ejecutar el cliente de desarrollo usa `./gradlew.bat runClient`; para servidor, `./gradlew.bat runServer`.
-
-Los lanzadores incluidos descargan Gradle 8.8 en la caché local si no está disponible. La primera configuración descarga dependencias de Minecraft y Forge. GitHub Actions compila automáticamente en cada push y pull request.
-
-## Estructura
-
-- src/main/java: código Java del mod.
-- src/main/resources: metadatos y recursos.
-- docs: arquitectura y política de compatibilidad.
-- .github/workflows: compilación automática.
-
-## Compatibilidad
-
-Los adaptadores están previstos, pero todavía no están implementados ni probados. Consulta docs/COMPATIBILITY.md.
+En Windows, ejecuta `gradlew.bat build` para compilar y `gradlew.bat runClient` para abrir el cliente de desarrollo. El JAR se genera en `build/libs/`. GitHub Actions compila en cada push y pull request.
 
 ## Licencia
 
-All Rights Reserved. El hecho de que el repositorio sea público no concede permisos de redistribución o modificación.
+**All Rights Reserved.** El hecho de que el repositorio sea público no concede permiso de redistribución o modificación.
