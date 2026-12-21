@@ -6,25 +6,28 @@
   "gradle": "8.8",
   "mod_id": "imperio_enchantment_mastery",
   "implemented": [
-    "Forge mod bootstrap",
-    "Forge common configuration with level cap and XP multiplier",
-    "Equipment tag keys for swords, heavy weapons, bows, crossbows, armor and tools",
-    "Built-in vanilla item tag JSON files",
-    "Per-ItemStack NBT mastery storage helper with level curve and configurable XP multiplier",
+    "Forge mod bootstrap and common configuration",
+    "Equipment tag keys and built-in vanilla tags for weapons, armor and tools",
+    "Tag-based equipment classification helpers",
+    "Per-ItemStack NBT mastery level, XP, fractional XP and unique UUID identity",
+    "Initial server-side XP events for direct melee damage, bow/crossbow release, block breaking and armor damage",
+    "Server-side datapack skill-tree JSON loader with schema and graph validation",
     "Datapack and resource pack examples/documentation",
-    "GitHub Actions Forge build workflow"
+    "GitHub Actions build workflow"
   ],
   "planned_not_implemented": [
-    "Gameplay events that award XP to held/equipped items",
-    "Datapack skill-tree and item-profile runtime loader",
-    "Node unlock and effect engine",
-    "Custom enchanting workstation GUI",
+    "Node unlock and effect execution engine",
+    "Custom enchanting workstation block, menu and GUI",
+    "Runtime resource-pack icon rendering",
+    "Datapack item profiles",
+    "Boss progression and world unlock loader",
     "Third-party mod compatibility adapters",
-    "Boss progression loader"
+    "Dedicated test suite and in-game modpack compatibility tests"
   ],
   "validation": {
     "initial_scaffold_ci": "success",
-    "latest_source_ci": "pending",
+    "item_mastery_storage_ci": "success",
+    "latest_datapack_loader_ci": "pending",
     "minecraft_client_test": "not run"
   }
 }
