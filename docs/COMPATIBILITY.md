@@ -4,9 +4,11 @@ Objetivo: permitir que Imperio funcione en un modpack Forge 1.20.1 con muchos mo
 
 ## Niveles de compatibilidad
 
-### Nivel 1 — Clasificación genérica (datapack)
+### Nivel 1 — Clasificación genérica por tags
 
-Un datapack añade el ID del objeto a uno de los tags de Imperio. El objeto puede usar las funciones generales que correspondan a su categoría: progresión, XP, árbol y habilidades que se apliquen mediante los hooks comunes de Imperio.
+Un datapack puede añadir el ID exacto de un arma, armadura o herramienta a un tag de Imperio. Los tags base de objetos vanilla ya están incluidos en los recursos del mod.
+
+**Estado:** los archivos de tags están en el repositorio; el código que consulta esos tags para habilitar la progresión todavía está pendiente. Cuando se implemente, esta será la vía genérica para equipo de terceros.
 
 No requiere compilar Java ni añadir una dependencia del mod que creó el arma.
 
@@ -26,6 +28,7 @@ Se necesita cuando otro mod controla su propio sistema de combate: combos, postu
 - Mantener el estado de dominio en los datos de Imperio, sin apropiarse del NBT de otro mod.
 - Probar cada integración en cliente y servidor dedicado, con y sin el mod externo.
 - Mantener las integraciones opcionales separadas para evitar referencias a clases ausentes.
+- Si una arma está en un tag genérico, eso no implica que Imperio pueda interceptar sus ataques especiales.
 
 ## Integraciones candidatas
 
