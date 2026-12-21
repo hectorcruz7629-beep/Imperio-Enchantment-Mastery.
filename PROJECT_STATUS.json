@@ -5,6 +5,24 @@
   "java": 17,
   "gradle": "8.8",
   "mod_id": "imperio_enchantment_mastery",
-  "status": "scaffold; not yet compiled or tested in Minecraft",
-  "file_count": 23
+  "implemented": [
+    "Forge mod bootstrap",
+    "Common ForgeConfigSpec configuration",
+    "Built-in vanilla item tag JSON for swords, bows, crossbows, armor and tools",
+    "GitHub Actions build workflow",
+    "Datapack and resource pack examples/documentation"
+  ],
+  "planned_not_implemented": [
+    "Per-ItemStack mastery runtime",
+    "Datapack skill-tree loader",
+    "Generic tag-based equipment progression runtime",
+    "Custom enchanting workstation GUI",
+    "Third-party mod compatibility adapters",
+    "Boss progression loader"
+  ],
+  "validation": {
+    "initial_scaffold_ci": "success",
+    "latest_commit_ci": "pending",
+    "minecraft_client_test": "not run"
+  }
 }
