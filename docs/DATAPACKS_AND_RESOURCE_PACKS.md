@@ -2,7 +2,7 @@
 
 Imperio is being designed so ordinary content can be extended without an add-on Java mod.
 
-> **Implemented in the current source:** Forge common configuration, equipment tag keys, vanilla item tag definitions, per-ItemStack NBT mastery storage, server-side XP events, and a datapack loader that validates skill-tree JSON. GitHub Actions successfully compiled this code snapshot and uploaded a JAR artifact.
+> **Implemented in the current source:** Forge common configuration, equipment tag keys, vanilla item tag definitions, per-ItemStack NBT mastery storage, server-side XP events, and a datapack loader that validates skill-tree JSON.
 >
 > **Not implemented yet:** the skill unlock/effect engine, the skill-tree GUI, custom resource-icon rendering, item-profile loader, boss-unlock loader and optional compatibility adapters. The datapack loader reads and validates trees, but it does not yet execute their node effects.
 
@@ -47,11 +47,20 @@ An item may belong to multiple tags. Items that receive individual mastery XP mu
 ### Current XP sources
 
 - Direct melee damage: the active tagged melee weapon gains XP based on final damage.
-- Bow/crossbow release: the tagged ranged item gains 1 XP when released.
-- Block breaking: the active tagged tool gains 1 XP per block broken.
+- Bow/crossbow release: the tagged ranged item gains configurable XP when released with ammunition.
+- Block breaking: the active tagged tool gains configurable XP per block broken.
 - Damage received: each tagged armor piece worn by the player gains XP based on final damage.
 
-The configured XP multiplier is applied to these base values. These are initial balancing values and will be tuned as the progression system develops.
+All sources use the global multiplier, and action-specific base values are configurable:
+
+| Config key | Default | Meaning |
+|---|---:|---|
+| `experience.meleeXpPerDamage` | `1.0` | Base XP per point of final melee damage. |
+| `experience.rangedXpPerShot` | `1.0` | Base XP per successful bow/crossbow release. |
+| `experience.toolXpPerBlock` | `1.0` | Base XP per block broken with a tagged tool. |
+| `experience.armorXpPerDamage` | `1.0` | Base XP per point of final damage for each tagged armor piece. |
+
+These are initial balancing values and will be tuned as the progression system develops.
 
 ## 2. Skill-tree definitions
 
@@ -97,7 +106,11 @@ Forge creates `config/imperio-common.toml`.
 |---|---:|---|
 | `mastery.enabled` | `true` | Enable or disable per-item mastery. |
 | `mastery.maxItemLevel` | `100` | Maximum level for an individual item. |
-| `mastery.xpMultiplier` | `1.0` | Multiplier applied to base mastery XP. |
+| `mastery.xpMultiplier` | `1.0` | Global multiplier applied to all base XP sources. |
+| `experience.meleeXpPerDamage` | `1.0` | Base XP per point of direct melee damage. |
+| `experience.rangedXpPerShot` | `1.0` | Base XP per successful bow/crossbow release. |
+| `experience.toolXpPerBlock` | `1.0` | Base XP per block broken with a tagged tool. |
+| `experience.armorXpPerDamage` | `1.0` | Base XP per point of damage for each tagged armor piece. |
 | `content.datapackSkillTreesEnabled` | `true` | Enable the datapack skill-tree loader. |
 | `content.tagBasedEquipmentEnabled` | `true` | Allow equipment in Imperio tags to use generic mastery. |
 
