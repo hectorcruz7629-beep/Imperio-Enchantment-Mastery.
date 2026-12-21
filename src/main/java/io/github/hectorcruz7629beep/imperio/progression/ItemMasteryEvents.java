@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -51,22 +52,24 @@ public final class ItemMasteryEvents {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onArrowLoose(ArrowLooseEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer)) {
+        if (event.isCanceled()
+                || !event.hasAmmo()
+                || !(event.getEntity() instanceof ServerPlayer)) {
             return;
         }
 
         ItemStack bow = event.getBow();
         if (EquipmentTags.isRangedWeapon(bow)) {
-            // Award on a successful release; projectile-hit tracking can be refined per weapon adapter.
+            // The Forge event covers the vanilla bow/crossbow release path.
             ItemMasteryData.addExperience(bow, 1L);
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer player)) {
+        if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)) {
             return;
         }
 
