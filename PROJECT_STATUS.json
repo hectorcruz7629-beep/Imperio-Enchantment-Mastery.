@@ -1,0 +1,10 @@
+{
+  "project": "Imperio-Enchantment-Mastery",
+  "minecraft": "1.20.1",
+  "forge": "47.4.0",
+  "java": 17,
+  "gradle": "8.8",
+  "mod_id": "imperio_enchantment_mastery",
+  "status": "scaffold; not yet compiled or tested in Minecraft",
+  "file_count": 23
+}
