@@ -1,0 +1,12 @@
+{
+  "screen.imperio_enchantment_mastery.title": "Dominio de encantamientos",
+  "screen.imperio_enchantment_mastery.item_mastery": "Dominio del objeto",
+  "screen.imperio_enchantment_mastery.level": "Nivel",
+  "screen.imperio_enchantment_mastery.experience": "Experiencia",
+  "screen.imperio_enchantment_mastery.unlock": "Desbloquear",
+  "screen.imperio_enchantment_mastery.locked": "Bloqueado",
+  "screen.imperio_enchantment_mastery.requirements": "Requisitos",
+  "screen.imperio_enchantment_mastery.cost": "Coste",
+  "screen.imperio_enchantment_mastery.exclusive_choice": "Elección exclusiva",
+  "screen.imperio_enchantment_mastery.not_enough_xp": "Experiencia insuficiente"
+}
