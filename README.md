@@ -2,6 +2,17 @@
 
 Mod propio para **Minecraft Java 1.20.1 + Forge 47.4.0**, diseñado para añadir progresión RPG a armas, armaduras, arcos y herramientas sin exigir mods auxiliares como Waifing o KubeJS.
 
+## Orden de desarrollo
+
+Primero completaremos **los 39 encantamientos vanilla de Minecraft 1.20.1**, conservando su comportamiento nativo. Después añadiremos adaptadores para encantamientos de otros mods.
+
+- El catálogo lee el registro de encantamientos de Forge.
+- La aplicación valida los niveles máximos, aceptación del objeto e incompatibilidades.
+- Minecraft conserva la ejecución real de los efectos vanilla; Imperio administra desbloqueos, costes y progresión.
+- Las habilidades especiales propias de Imperio tendrán un motor de efectos separado.
+
+Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.md).
+
 ## Objetivo
 
 - Dominio persistente e independiente por objeto.
@@ -23,12 +34,13 @@ Mod propio para **Minecraft Java 1.20.1 + Forge 47.4.0**, diseñado para añadir
 
 ## Estado real
 
-La base Forge compila en GitHub Actions. El código actual incluye configuración Forge, clasificación de equipo por tags, datos persistentes por ItemStack con UUID, fuentes iniciales de XP (combate, disparos, minería y armadura) y carga/validación de árboles desde datapacks.
+La base Forge compila en GitHub Actions. El código incluye configuración, clasificación de equipo por tags, datos persistentes por ItemStack con UUID, fuentes iniciales de XP, carga/validación de árboles desde datapacks y una primera capa de catálogo/aplicación de encantamientos vanilla.
 
-Todavía faltan la ejecución de efectos y desbloqueos, la interfaz de la mesa, el renderizado de iconos, los perfiles de objetos, las integraciones específicas con mods y la progresión de jefes. Las definiciones JSON cargan y validan datos, pero no aplican aún sus efectos.
+Todavía faltan la ejecución de desbloqueos y efectos de nodos, la interfaz de la mesa, el renderizado de iconos, la progresión completa de todas las familias de objetos, los perfiles de equipo, las integraciones específicas con mods y la progresión de jefes. La capa de catálogo debe pasar su compilación y pruebas dentro del juego antes de considerarse terminada.
 
 ## Documentación y ejemplos
 
+- [Encantamientos vanilla 1.20.1](docs/VANILLA_ENCHANTMENT_SUPPORT.md)
 - [Compatibilidad](docs/COMPATIBILITY.md)
 - [Datapacks y resource packs](docs/DATAPACKS_AND_RESOURCE_PACKS.md)
 - [Ejemplo de datapack](examples/imperio-addon-datapack/)
