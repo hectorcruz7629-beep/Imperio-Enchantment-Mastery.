@@ -25,6 +25,10 @@ public final class ImperioConfig {
         public final ForgeConfigSpec.BooleanValue itemMasteryEnabled;
         public final ForgeConfigSpec.IntValue maxItemLevel;
         public final ForgeConfigSpec.DoubleValue itemXpMultiplier;
+        public final ForgeConfigSpec.DoubleValue meleeXpPerDamage;
+        public final ForgeConfigSpec.DoubleValue rangedXpPerShot;
+        public final ForgeConfigSpec.DoubleValue toolXpPerBlock;
+        public final ForgeConfigSpec.DoubleValue armorXpPerDamage;
         public final ForgeConfigSpec.BooleanValue datapackSkillTreesEnabled;
         public final ForgeConfigSpec.BooleanValue tagBasedEquipmentEnabled;
 
@@ -37,8 +41,23 @@ public final class ImperioConfig {
                     .comment("Maximum mastery level an individual item can reach.")
                     .defineInRange("maxItemLevel", 100, 1, 1000);
             itemXpMultiplier = builder
-                    .comment("Multiplier applied to mastery experience earned by eligible items.")
+                    .comment("Global multiplier applied after the action-specific mastery XP value.")
                     .defineInRange("xpMultiplier", 1.0D, 0.0D, 10.0D);
+            builder.pop();
+
+            builder.push("experience");
+            meleeXpPerDamage = builder
+                    .comment("Base mastery XP awarded per point of final direct melee damage.")
+                    .defineInRange("meleeXpPerDamage", 1.0D, 0.0D, 100.0D);
+            rangedXpPerShot = builder
+                    .comment("Base mastery XP awarded when a tagged bow or crossbow successfully fires.")
+                    .defineInRange("rangedXpPerShot", 1.0D, 0.0D, 10000.0D);
+            toolXpPerBlock = builder
+                    .comment("Base mastery XP awarded for each block broken with a tagged tool.")
+                    .defineInRange("toolXpPerBlock", 1.0D, 0.0D, 10000.0D);
+            armorXpPerDamage = builder
+                    .comment("Base mastery XP awarded per point of final damage to each tagged armor piece worn.")
+                    .defineInRange("armorXpPerDamage", 1.0D, 0.0D, 100.0D);
             builder.pop();
 
             builder.push("content");
