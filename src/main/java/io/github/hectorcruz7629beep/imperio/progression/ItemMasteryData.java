@@ -16,6 +16,7 @@ public final class ItemMasteryData {
     private static final String SCHEMA_KEY = "schema";
     private static final String LEVEL_KEY = "level";
     private static final String XP_KEY = "xp";
+    private static final String XP_REMAINDER_KEY = "xp_remainder";
     private static final int CURRENT_SCHEMA = 1;
 
     private ItemMasteryData() {
@@ -32,6 +33,12 @@ public final class ItemMasteryData {
         return data == null ? 0L : Math.max(0L, data.getLong(XP_KEY));
     }
 
+    /** Fractional XP retained so multipliers below 1.0 do not lose progress. */
+    public static double getFractionalExperience(ItemStack stack) {
+        CompoundTag data = getData(stack);
+        return data == null ? 0.0D : Math.max(0.0D, data.getDouble(XP_REMAINDER_KEY));
+    }
+
     public static long getExperienceRequiredForNextLevel(ItemStack stack) {
         return getExperienceRequiredForLevel(getLevel(stack));
     }
@@ -42,8 +49,8 @@ public final class ItemMasteryData {
     }
 
     /**
-     * Adds XP to this exact ItemStack. Server-side gameplay events decide when XP
-     * is earned; this method only applies the item-level storage and level curve.
+     * Adds base XP to this exact ItemStack. Server-side gameplay events decide
+     * when XP is earned; this method applies the multiplier and stores the result.
      *
      * @return true if at least one mastery level was gained.
      */
@@ -55,17 +62,15 @@ public final class ItemMasteryData {
             return false;
         }
 
+        CompoundTag data = stack.getOrCreateTagElement(ROOT);
         double multiplier = ImperioConfig.COMMON.itemXpMultiplier.get();
-        double scaledAmount = baseAmount * multiplier;
-        if (scaledAmount < 1.0D) {
-            return false;
-        }
+        double scaledAmount = baseAmount * multiplier + Math.max(0.0D, data.getDouble(XP_REMAINDER_KEY));
 
         long amount = scaledAmount >= Long.MAX_VALUE
                 ? Long.MAX_VALUE
                 : (long) Math.floor(scaledAmount);
+        double remainder = scaledAmount >= Long.MAX_VALUE ? 0.0D : scaledAmount - amount;
 
-        CompoundTag data = stack.getOrCreateTagElement(ROOT);
         int level = Math.max(1, data.contains(LEVEL_KEY) ? data.getInt(LEVEL_KEY) : 1);
         long xp = Math.max(0L, data.getLong(XP_KEY));
         xp += Math.min(amount, Long.MAX_VALUE - xp);
@@ -85,11 +90,13 @@ public final class ItemMasteryData {
 
         if (level >= maxLevel) {
             xp = 0L;
+            remainder = 0.0D;
         }
 
         data.putInt(SCHEMA_KEY, CURRENT_SCHEMA);
         data.putInt(LEVEL_KEY, level);
         data.putLong(XP_KEY, xp);
+        data.putDouble(XP_REMAINDER_KEY, remainder);
         return leveledUp;
     }
 
