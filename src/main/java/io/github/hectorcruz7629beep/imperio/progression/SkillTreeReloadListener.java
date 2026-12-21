@@ -10,6 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
@@ -244,9 +246,19 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
             }
 
             if (type.equals("unlock_enchantment")) {
-                requiredId(effect, "enchantment");
-                if (requiredInt(effect, "level") < 1) {
-                    throw new JsonParseException("Enchantment effect on node '" + nodeId + "' needs level >= 1.");
+                ResourceLocation enchantmentId = requiredId(effect, "enchantment");
+                Enchantment enchantment = ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+                if (enchantment == null) {
+                    throw new JsonParseException(
+                            "Node '" + nodeId + "' references unknown enchantment '" + enchantmentId + "'."
+                    );
+                }
+                int level = requiredInt(effect, "level");
+                if (level < 1 || level > enchantment.getMaxLevel()) {
+                    throw new JsonParseException(
+                            "Enchantment effect on node '" + nodeId + "' requests level " + level
+                                    + " but '" + enchantmentId + "' supports 1-" + enchantment.getMaxLevel() + "."
+                    );
                 }
             } else if (type.equals("attribute_modifier")) {
                 requiredId(effect, "attribute");
