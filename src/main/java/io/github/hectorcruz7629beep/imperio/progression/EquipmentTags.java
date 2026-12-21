@@ -60,6 +60,10 @@ public final class EquipmentTags {
                 && (stack.is(BOWS) || stack.is(CROSSBOWS));
     }
 
+    public static boolean isFishingRod(ItemStack stack) {
+        return !stack.isEmpty() && tagsEnabled() && stack.is(FISHING_RODS);
+    }
+
     public static boolean isTool(ItemStack stack) {
         return !stack.isEmpty() && tagsEnabled()
                 && (stack.is(PICKAXES)
