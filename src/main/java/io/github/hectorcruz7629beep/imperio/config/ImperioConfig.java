@@ -29,6 +29,7 @@ public final class ImperioConfig {
         public final ForgeConfigSpec.DoubleValue rangedXpPerShot;
         public final ForgeConfigSpec.DoubleValue toolXpPerBlock;
         public final ForgeConfigSpec.DoubleValue armorXpPerDamage;
+        public final ForgeConfigSpec.DoubleValue fishingXpPerCatch;
         public final ForgeConfigSpec.BooleanValue datapackSkillTreesEnabled;
         public final ForgeConfigSpec.BooleanValue tagBasedEquipmentEnabled;
 
@@ -58,6 +59,9 @@ public final class ImperioConfig {
             armorXpPerDamage = builder
                     .comment("Base mastery XP awarded per point of final damage to each tagged armor piece worn.")
                     .defineInRange("armorXpPerDamage", 1.0D, 0.0D, 100.0D);
+            fishingXpPerCatch = builder
+                    .comment("Base mastery XP awarded when a tagged fishing rod retrieves a catch.")
+                    .defineInRange("fishingXpPerCatch", 1.0D, 0.0D, 10000.0D);
             builder.pop();
 
             builder.push("content");
