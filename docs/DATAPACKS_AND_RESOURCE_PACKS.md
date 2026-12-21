@@ -2,7 +2,7 @@
 
 Imperio is being designed so ordinary content can be extended without an add-on Java mod.
 
-> **Implemented in the current source:** Forge common configuration, equipment tag keys, vanilla item tag definitions, per-ItemStack NBT mastery storage, and a server-side datapack loader that validates skill-tree JSON. XP event hooks are implemented for melee damage, bow/crossbow release, block breaking and armor damage. The latest CI build is still being checked.
+> **Implemented in the current source:** Forge common configuration, equipment tag keys, vanilla item tag definitions, per-ItemStack NBT mastery storage, server-side XP events, and a datapack loader that validates skill-tree JSON. GitHub Actions successfully compiled this code snapshot and uploaded a JAR artifact.
 >
 > **Not implemented yet:** the skill unlock/effect engine, the skill-tree GUI, custom resource-icon rendering, item-profile loader, boss-unlock loader and optional compatibility adapters. The datapack loader reads and validates trees, but it does not yet execute their node effects.
 
@@ -42,7 +42,7 @@ Replace `yourweaponmod:your_custom_sword` with the exact registry ID of the weap
 | `imperio_enchantment_mastery:tools/shovels` | Shovels |
 | `imperio_enchantment_mastery:tools/hoes` | Hoes |
 
-An item may belong to multiple tags. Items that receive individual mastery XP must currently have stack size one; stackable weapons will be skipped until a safe split/instance policy is added.
+An item may belong to multiple tags. Items that receive individual mastery XP must currently have stack size one; stackable weapons are skipped until a safe split/instance policy is added.
 
 ### Current XP sources
 
@@ -51,7 +51,7 @@ An item may belong to multiple tags. Items that receive individual mastery XP mu
 - Block breaking: the active tagged tool gains 1 XP per block broken.
 - Damage received: each tagged armor piece worn by the player gains XP based on final damage.
 
-The configured XP multiplier is applied to these base values. These are initial balancing values and will become configurable/tunable as the progression system develops.
+The configured XP multiplier is applied to these base values. These are initial balancing values and will be tuned as the progression system develops.
 
 ## 2. Skill-tree definitions
 
@@ -59,7 +59,7 @@ The server reload listener reads:
 
 `data/<namespace>/imperio/skill_trees/<tree_id>.json`
 
-For example, the sample file `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as the resource ID `imperio_addon:sword`. Its JSON `id` field must match that resource ID.
+For example, the sample file `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as resource ID `imperio_addon:sword`. Its JSON `id` field must match that resource ID.
 
 Schema version 1 includes:
 
@@ -105,4 +105,4 @@ Configuration is for global rules. Datapacks are for content (trees, nodes and i
 
 ## 5. Compatibility promise and limits
 
-A modded item placed in a valid Imperio tag can use the generic classification and applicable common XP event without Imperio depending on the weapon mod. Specialized attacks, stances, animations, custom damage systems or unusual equipment slots may still need an optional compatibility adapter. A datapack can classify an item and describe data, but it cannot invent hooks that a different mod does not expose.
+A modded item placed in a valid Imperio tag can use generic classification and applicable common XP events without Imperio depending on the weapon mod. Specialized attacks, stances, animations, custom damage systems or unusual equipment slots may still need an optional compatibility adapter. A datapack can classify an item and describe data, but it cannot invent hooks that a different mod does not expose.
