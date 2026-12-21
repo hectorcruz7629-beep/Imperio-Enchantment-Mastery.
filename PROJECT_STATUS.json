@@ -7,20 +7,21 @@
   "mod_id": "imperio_enchantment_mastery",
   "implemented": [
     "Forge mod bootstrap and common configuration",
-    "Configurable maximum level and global XP multiplier",
-    "Configurable base XP values for melee damage, ranged shots, block breaking and armor damage",
-    "Equipment tag keys and built-in vanilla tags for weapons, armor and tools",
+    "Configurable maximum level, global XP multiplier and activity XP values",
+    "Equipment tag keys and built-in vanilla tags for weapons, armor, tools, tridents, elytra, shields, shears and fishing rods",
     "Tag-based equipment classification helpers",
     "Per-ItemStack NBT mastery level, XP, fractional XP and unique UUID identity",
-    "Initial server-side XP events for direct melee damage, bow/crossbow release, block breaking and armor damage",
-    "Server-side datapack skill-tree JSON loader with schema and graph validation",
+    "Initial server-side XP events for direct melee damage, bow/crossbow release, block breaking, armor damage and successful fishing catches",
+    "Server-side datapack skill-tree JSON loader with schema, graph, enchantment ID and enchantment max-level validation",
+    "Vanilla enchantment registry catalog with native item validation, compatibility checks and native application helper",
     "Datapack and resource pack examples/documentation",
-    "GitHub Actions build workflow"
+    "GitHub Actions build and content validation workflow"
   ],
   "planned_not_implemented": [
     "Node unlock and effect execution engine",
     "Custom enchanting workstation block, menu and GUI",
     "Runtime resource-pack icon rendering",
+    "Full progression event coverage for thrown tridents, shield blocking, elytra use and all equipment types",
     "Datapack item profiles",
     "Boss progression and world unlock loader",
     "Third-party mod compatibility adapters",
@@ -28,8 +29,8 @@
   ],
   "validation": {
     "initial_scaffold_ci": "success",
-    "item_mastery_storage_ci": "success",
-    "latest_code_build": "pending",
+    "previous_gameplay_and_datapack_build": "success",
+    "current_vanilla_catalog_build": "pending",
     "minecraft_client_test": "not run"
   }
 }
