@@ -4,8 +4,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * Server/common settings for Imperio. These values are intentionally global
- * rules; content such as skill trees and item membership belongs in datapacks.
+ * Server/common settings for Imperio. These values are global rules;
+ * content such as skill trees and equipment membership belongs in datapacks.
  */
 public final class ImperioConfig {
     public static final Common COMMON;
@@ -26,7 +26,7 @@ public final class ImperioConfig {
         public final ForgeConfigSpec.IntValue maxItemLevel;
         public final ForgeConfigSpec.DoubleValue itemXpMultiplier;
         public final ForgeConfigSpec.BooleanValue datapackSkillTreesEnabled;
-        public final ForgeConfigSpec.BooleanValue tagBasedModdedEquipmentEnabled;
+        public final ForgeConfigSpec.BooleanValue tagBasedEquipmentEnabled;
 
         private Common(ForgeConfigSpec.Builder builder) {
             builder.push("mastery");
@@ -45,9 +45,9 @@ public final class ImperioConfig {
             datapackSkillTreesEnabled = builder
                     .comment("Allow datapacks to provide or replace Imperio skill-tree definitions.")
                     .define("datapackSkillTreesEnabled", true);
-            tagBasedModdedEquipmentEnabled = builder
-                    .comment("Allow items added to Imperio equipment tags by datapacks to gain generic mastery.")
-                    .define("tagBasedModdedEquipmentEnabled", true);
+            tagBasedEquipmentEnabled = builder
+                    .comment("Allow equipment in Imperio item tags to use generic item mastery.")
+                    .define("tagBasedEquipmentEnabled", true);
             builder.pop();
         }
     }
