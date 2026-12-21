@@ -26,9 +26,7 @@ public final class ItemMasteryData {
         return data == null ? 1 : Math.max(1, data.getInt(LEVEL_KEY));
     }
 
-    /**
-     * Experience stored toward the next level, not lifetime accumulated XP.
-     */
+    /** Experience stored toward the next level, not lifetime accumulated XP. */
     public static long getExperience(ItemStack stack) {
         CompoundTag data = getData(stack);
         return data == null ? 0L : Math.max(0L, data.getLong(XP_KEY));
@@ -44,24 +42,33 @@ public final class ItemMasteryData {
     }
 
     /**
-     * Adds mastery XP to this exact item. The caller decides when XP is earned;
-     * server-side gameplay events will be added in a later milestone.
+     * Adds XP to this exact ItemStack. Server-side gameplay events decide when XP
+     * is earned; this method only applies the item-level storage and level curve.
      *
      * @return true if at least one mastery level was gained.
      */
-    public static boolean addExperience(ItemStack stack, long amount) {
+    public static boolean addExperience(ItemStack stack, long baseAmount) {
         if (stack.isEmpty()
-                || amount <= 0L
+                || baseAmount <= 0L
                 || !ImperioConfig.COMMON.itemMasteryEnabled.get()
                 || !EquipmentTags.isMasteryEligible(stack)) {
             return false;
         }
 
+        double multiplier = ImperioConfig.COMMON.itemXpMultiplier.get();
+        double scaledAmount = baseAmount * multiplier;
+        if (scaledAmount < 1.0D) {
+            return false;
+        }
+
+        long amount = scaledAmount >= Long.MAX_VALUE
+                ? Long.MAX_VALUE
+                : (long) Math.floor(scaledAmount);
+
         CompoundTag data = stack.getOrCreateTagElement(ROOT);
         int level = Math.max(1, data.contains(LEVEL_KEY) ? data.getInt(LEVEL_KEY) : 1);
         long xp = Math.max(0L, data.getLong(XP_KEY));
-        long safeAmount = Math.min(amount, Long.MAX_VALUE - xp);
-        xp += safeAmount;
+        xp += Math.min(amount, Long.MAX_VALUE - xp);
 
         int maxLevel = ImperioConfig.COMMON.maxItemLevel.get();
         boolean leveledUp = false;
@@ -87,9 +94,6 @@ public final class ItemMasteryData {
     }
 
     private static CompoundTag getData(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return null;
-        }
-        return stack.getTagElement(ROOT);
+        return stack.isEmpty() ? null : stack.getTagElement(ROOT);
     }
 }
