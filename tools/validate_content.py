@@ -106,13 +106,50 @@ def validate_item_tag(path: Path, data: Any) -> None:
         seen.add(item_id)
 
 
+def validate_materials(path: Path, label: str, materials: Any) -> None:
+    if not isinstance(materials, list):
+        error(path, f"{label} must be an array")
+        return
+    for index, material in enumerate(materials):
+        prefix = f"{label}[{index}]"
+        if not isinstance(material, dict):
+            error(path, f"{prefix} must be an object")
+            continue
+        if not is_resource_id(material.get("item")):
+            error(path, f"{prefix}.item must be a resource ID")
+        if not is_int(material.get("count")) or material["count"] < 1:
+            error(path, f"{prefix}.count must be a positive integer")
+
+
+def validate_rank_costs(path: Path, prefix: str, node: dict[str, Any],
+                        key: str, minimum: int, maximum: int) -> None:
+    values = node.get(key, [])
+    if not isinstance(values, list):
+        error(path, f"{prefix}.{key} must be an array")
+        return
+    seen: set[int] = set()
+    for index, entry in enumerate(values):
+        label = f"{prefix}.{key}[{index}]"
+        if not isinstance(entry, dict):
+            error(path, f"{label} must be an object")
+            continue
+        level = entry.get("level")
+        if not is_int(level) or level < minimum or level > maximum or level in seen:
+            error(path, f"{label}.level is duplicate or outside {minimum}-{maximum}")
+        elif is_int(level):
+            seen.add(level)
+        validate_materials(path, f"{label}.materials", entry.get("materials"))
+
+
 def validate_tree(path: Path, data: Any) -> None:
     if not isinstance(data, dict):
         error(path, "tree root must be an object")
         return
 
-    if not is_int(data.get("schema_version")) or data["schema_version"] != 1:
-        error(path, "'schema_version' must be integer 1")
+    schema_version = data.get("schema_version")
+    if not is_int(schema_version) or schema_version not in {1, 2}:
+        error(path, "'schema_version' must be integer 1 or 2")
+        return
 
     parts = path.parts
     try:
@@ -162,10 +199,24 @@ def validate_tree(path: Path, data: Any) -> None:
         cost = node.get("cost")
         if not isinstance(cost, dict):
             error(path, f"{prefix}.cost must be an object")
-        else:
+        elif schema_version == 1:
             for key in ("mastery_xp", "mastery_level"):
                 if not is_int(cost.get(key)) or cost[key] < 0:
                     error(path, f"{prefix}.cost.{key} must be a non-negative integer")
+        else:
+            validate_materials(path, f"{prefix}.cost.materials", cost.get("materials"))
+            enchantment = node.get("enchantment")
+            if enchantment is not None:
+                if not is_resource_id(enchantment):
+                    error(path, f"{prefix}.enchantment must be a resource ID")
+                if not is_int(node.get("initial_level")) or node["initial_level"] < 1:
+                    error(path, f"{prefix}.initial_level must be a positive integer")
+                if not is_int(node.get("max_level")) or node["max_level"] < node.get("initial_level", 1):
+                    error(path, f"{prefix}.max_level must be at least initial_level")
+                validate_rank_costs(path, prefix, node, "upgrade_costs",
+                                    node.get("initial_level", 1) + 1, node.get("max_level", 0))
+                validate_rank_costs(path, prefix, node, "application_costs",
+                                    node.get("initial_level", 1), node.get("max_level", 0))
 
         kind = node.get("kind")
         if kind in {"exclusive", "special"}:
