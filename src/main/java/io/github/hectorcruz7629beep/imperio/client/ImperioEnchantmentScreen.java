@@ -355,6 +355,14 @@ public final class ImperioEnchantmentScreen extends Screen {
             y = drawMaterialCosts(graphics, materials, x, y, textWidth);
         }
 
+        JsonArray applicationMaterials = getNextBookApplicationCost(node);
+        if (!applicationMaterials.isEmpty() && y < panelY + panelHeight - 118) {
+            graphics.drawString(font,
+                    Component.translatable("screen.imperio_enchantment_mastery.book_cost"),
+                    x, y + 2, MUTED_TEXT, false);
+            y = drawMaterialCosts(graphics, applicationMaterials, x, y + 15, textWidth);
+        }
+
         if (unlocked && reason == null) {
             drawWrapped(graphics,
                     Component.translatable("screen.imperio_enchantment_mastery.node_unlocked"),
@@ -433,6 +441,35 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
         return MaterialCosts.defaultUpgradeCost(nextLevel);
+    }
+
+    private JsonArray getNextBookApplicationCost(JsonObject node) {
+        if (!node.has("enchantment")) {
+            return new JsonArray();
+        }
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        if (enchantment == null) {
+            return new JsonArray();
+        }
+        int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
+        int targetLevel = actualLevel <= 0 ? 1 : actualLevel + 1;
+        int maximum = ApotheosisSupport.getMaxLevel(enchantment);
+        if (targetLevel > maximum) {
+            return new JsonArray();
+        }
+        if (node.has("application_costs") && node.get("application_costs").isJsonArray()) {
+            for (JsonElement element : node.getAsJsonArray("application_costs")) {
+                if (element.isJsonObject()) {
+                    JsonObject entry = element.getAsJsonObject();
+                    if (entry.has("level") && entry.get("level").getAsInt() == targetLevel
+                            && entry.has("materials") && entry.get("materials").isJsonArray()) {
+                        return entry.getAsJsonArray("materials");
+                    }
+                }
+            }
+        }
+        return MaterialCosts.defaultUpgradeCost(targetLevel);
     }
 
     private void drawUnlockButton(GuiGraphics graphics, boolean available, boolean unlocked, JsonObject node) {
