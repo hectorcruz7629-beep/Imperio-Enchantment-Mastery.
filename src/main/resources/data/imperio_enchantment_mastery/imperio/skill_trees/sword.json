@@ -137,6 +137,11 @@
           "type": "unlock_enchantment",
           "enchantment": "minecraft:sweeping_edge",
           "level": 2
+        },
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:knockback",
+          "level": 1
         }
       ]
     },
@@ -166,6 +171,11 @@
           "type": "unlock_enchantment",
           "enchantment": "minecraft:sweeping_edge",
           "level": 3
+        },
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:knockback",
+          "level": 2
         }
       ]
     },
