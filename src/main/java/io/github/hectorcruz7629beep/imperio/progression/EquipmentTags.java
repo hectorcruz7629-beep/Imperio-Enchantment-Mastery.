@@ -5,12 +5,25 @@ import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShearsItem;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TridentItem;
 
 /**
  * Public item tags used to classify vanilla and modded equipment.
  * Datapacks can add external item IDs to these tags without a Java integration.
+ * Built-in Minecraft item classes are also recognized as a safe fallback.
  */
 public final class EquipmentTags {
     public static final TagKey<Item> SWORDS = create("weapons/swords");
@@ -48,59 +61,90 @@ public final class EquipmentTags {
     }
 
     public static boolean isMeleeWeapon(ItemStack stack) {
-        return !stack.isEmpty() && tagsEnabled()
-                && (stack.is(SWORDS)
-                || stack.is(HEAVY_WEAPONS)
-                || stack.is(TRIDENTS)
-                || stack.is(AXES));
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        return (tagsEnabled() && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS)
+                || stack.is(TRIDENTS) || stack.is(AXES)))
+                || stack.getItem() instanceof SwordItem
+                || stack.getItem() instanceof AxeItem
+                || stack.getItem() instanceof TridentItem;
     }
 
     public static boolean isRangedWeapon(ItemStack stack) {
-        return !stack.isEmpty() && tagsEnabled()
-                && (stack.is(BOWS) || stack.is(CROSSBOWS));
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        return (tagsEnabled() && (stack.is(BOWS) || stack.is(CROSSBOWS)))
+                || stack.getItem() instanceof BowItem
+                || stack.getItem() instanceof CrossbowItem;
     }
 
     public static boolean isFishingRod(ItemStack stack) {
-        return !stack.isEmpty() && tagsEnabled() && stack.is(FISHING_RODS);
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && stack.is(FISHING_RODS))
+                || stack.getItem() instanceof FishingRodItem);
     }
 
     public static boolean isTool(ItemStack stack) {
-        return !stack.isEmpty() && tagsEnabled()
-                && (stack.is(PICKAXES)
-                || stack.is(AXES)
-                || stack.is(SHOVELS)
-                || stack.is(HOES)
-                || stack.is(SHEARS)
-                || stack.is(FISHING_RODS));
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        return (tagsEnabled() && (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS)
+                || stack.is(HOES) || stack.is(SHEARS) || stack.is(FISHING_RODS)))
+                || stack.getItem() instanceof PickaxeItem
+                || stack.getItem() instanceof AxeItem
+                || stack.getItem() instanceof ShovelItem
+                || stack.getItem() instanceof HoeItem
+                || stack.getItem() instanceof ShearsItem
+                || stack.getItem() instanceof FishingRodItem;
     }
 
     public static boolean isArmor(ItemStack stack) {
-        return !stack.isEmpty() && tagsEnabled()
-                && (stack.is(HELMETS)
-                || stack.is(CHESTPLATES)
-                || stack.is(LEGGINGS)
-                || stack.is(BOOTS)
-                || stack.is(ELYTRA)
-                || stack.is(SHIELDS));
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        return (tagsEnabled() && (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS)
+                || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS)))
+                || stack.getItem() instanceof ArmorItem
+                || stack.getItem() instanceof ShieldItem;
     }
 
     /** Returns the built-in skill-tree family associated with an item. */
     public static String getTreeCategory(ItemStack stack) {
-        if (stack == null || stack.isEmpty() || !tagsEnabled()) {
+        if (stack == null || stack.isEmpty()) {
             return null;
         }
-        if (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS) || stack.is(TRIDENTS)) {
+
+        if (tagsEnabled() && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS) || stack.is(TRIDENTS))) {
             return "sword";
         }
-        if (stack.is(BOWS) || stack.is(CROSSBOWS)) {
+        if (stack.getItem() instanceof SwordItem || stack.getItem() instanceof TridentItem) {
+            return "sword";
+        }
+
+        if (tagsEnabled() && (stack.is(BOWS) || stack.is(CROSSBOWS))) {
             return "bow";
         }
-        if (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS)
-                || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS)) {
+        if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) {
+            return "bow";
+        }
+
+        if (tagsEnabled() && (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS)
+                || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS))) {
             return "armor";
         }
-        if (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS)
-                || stack.is(HOES) || stack.is(SHEARS) || stack.is(FISHING_RODS)) {
+        if (stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem) {
+            return "armor";
+        }
+
+        if (tagsEnabled() && (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS)
+                || stack.is(HOES) || stack.is(SHEARS) || stack.is(FISHING_RODS))) {
+            return "tool";
+        }
+        if (stack.getItem() instanceof PickaxeItem || stack.getItem() instanceof AxeItem
+                || stack.getItem() instanceof ShovelItem || stack.getItem() instanceof HoeItem
+                || stack.getItem() instanceof ShearsItem || stack.getItem() instanceof FishingRodItem) {
             return "tool";
         }
         return null;
