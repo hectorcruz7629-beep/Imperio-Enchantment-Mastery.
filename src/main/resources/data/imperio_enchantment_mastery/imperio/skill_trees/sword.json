@@ -1301,52 +1301,52 @@
   ],
   "connections": [
     {
-      "from": "ench_unbreaking",
-      "to": "ench_mending"
+      "from": "imperio_enchantment_mastery:sword/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:sword/ench_mending"
     },
     {
-      "from": "ench_mending",
-      "to": "ench_vanishing_curse"
+      "from": "imperio_enchantment_mastery:sword/ench_mending",
+      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
     },
     {
-      "from": "ench_sharpness",
-      "to": "ench_sweeping"
+      "from": "imperio_enchantment_mastery:sword/ench_sharpness",
+      "to": "imperio_enchantment_mastery:sword/ench_sweeping"
     },
     {
-      "from": "ench_sweeping",
-      "to": "ench_knockback"
+      "from": "imperio_enchantment_mastery:sword/ench_sweeping",
+      "to": "imperio_enchantment_mastery:sword/ench_knockback"
     },
     {
-      "from": "ench_smite",
-      "to": "ench_bane_of_arthropods"
+      "from": "imperio_enchantment_mastery:sword/ench_smite",
+      "to": "imperio_enchantment_mastery:sword/ench_bane_of_arthropods"
     },
     {
-      "from": "ench_fire_aspect",
-      "to": "ench_looting"
+      "from": "imperio_enchantment_mastery:sword/ench_fire_aspect",
+      "to": "imperio_enchantment_mastery:sword/ench_looting"
     },
     {
-      "from": "ench_knockback",
-      "to": "ascension"
+      "from": "imperio_enchantment_mastery:sword/ench_knockback",
+      "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "ench_bane_of_arthropods",
-      "to": "ascension"
+      "from": "imperio_enchantment_mastery:sword/ench_bane_of_arthropods",
+      "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "ench_looting",
-      "to": "ascension"
+      "from": "imperio_enchantment_mastery:sword/ench_looting",
+      "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "ench_vanishing_curse",
-      "to": "ascension"
+      "from": "imperio_enchantment_mastery:sword/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "ascension",
-      "to": "ench_imperio_enchantment_mastery_void_echo"
+      "from": "imperio_enchantment_mastery:sword/ascension",
+      "to": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_void_echo"
     },
     {
-      "from": "ascension",
-      "to": "ench_imperio_enchantment_mastery_executioners_mark"
+      "from": "imperio_enchantment_mastery:sword/ascension",
+      "to": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_executioners_mark"
     }
   ],
   "branches": [
