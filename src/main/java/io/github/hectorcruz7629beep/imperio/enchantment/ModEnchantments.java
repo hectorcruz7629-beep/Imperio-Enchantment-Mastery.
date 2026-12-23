@@ -48,12 +48,12 @@ public final class ModEnchantments {
 
         @Override
         public boolean isDiscoverable() {
-            return false;
+            return true;
         }
 
         @Override
         public boolean isTradeable() {
-            return false;
+            return true;
         }
     }
 }
