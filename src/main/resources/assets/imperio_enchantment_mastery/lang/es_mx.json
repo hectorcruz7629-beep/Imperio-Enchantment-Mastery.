@@ -79,6 +79,6 @@
   "node.imperio_enchantment_mastery.sword.executioners_mark.title": "Marca del Verdugo",
   "node.imperio_enchantment_mastery.sword.executioners_mark.description": "Inflige un 25% más de daño a enemigos por debajo del 25% de su salud máxima.",
   "screen.imperio_enchantment_mastery.unsupported_item": "Este objeto todavía no tiene una rama de dominio. Prueba con una espada vanilla o añade el objeto a la etiqueta de equipo de Imperio.",
-  "screen.imperio_enchantment_mastery.tree_missing": "El servidor no cargó el árbol de espadas. Revisa el datapack o los registros de Imperio.",
+  "screen.imperio_enchantment_mastery.tree_missing": "El servidor no encontró un árbol de dominio para este tipo de objeto. Comprueba que estás usando el equipo correcto y que el árbol correspondiente está instalado.",
   "screen.imperio_enchantment_mastery.tree_invalid": "El árbol llegó con datos inválidos. Revisa los registros del servidor."
 }
