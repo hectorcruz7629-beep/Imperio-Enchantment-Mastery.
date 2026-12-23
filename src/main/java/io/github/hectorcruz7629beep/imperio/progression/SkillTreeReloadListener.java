@@ -297,6 +297,48 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
         }
     }
 
+    private static void validateMaterialArray(JsonObject parent, String key, ResourceLocation nodeId) {
+        JsonArray materials = requiredArray(parent, key);
+        for (int index = 0; index < materials.size(); index++) {
+            if (!materials.get(index).isJsonObject()) {
+                throw new JsonParseException("Material cost '" + key + "' on node '" + nodeId + "' must contain objects.");
+            }
+            JsonObject material = materials.get(index).getAsJsonObject();
+            ResourceLocation itemId = requiredId(material, "item");
+            if (ForgeRegistries.ITEMS.getValue(itemId) == null) {
+                throw new JsonParseException("Node '" + nodeId + "' references unknown material item '" + itemId + "'.");
+            }
+            if (requiredInt(material, "count") < 1) {
+                throw new JsonParseException("Node '" + nodeId + "' has a material count below one.");
+            }
+        }
+    }
+
+    private static void validateRankCosts(
+            JsonObject node,
+            String key,
+            int minimumLevel,
+            int maximumLevel,
+            ResourceLocation nodeId
+    ) {
+        if (!node.has(key)) {
+            return;
+        }
+        JsonArray ranks = requiredArray(node, key);
+        Set<Integer> seen = new HashSet<>();
+        for (int index = 0; index < ranks.size(); index++) {
+            if (!ranks.get(index).isJsonObject()) {
+                throw new JsonParseException("Rank cost '" + key + "' on node '" + nodeId + "' must contain objects.");
+            }
+            JsonObject rank = ranks.get(index).getAsJsonObject();
+            int level = requiredInt(rank, "level");
+            if (level < minimumLevel || level > maximumLevel || !seen.add(level)) {
+                throw new JsonParseException("Node '" + nodeId + "' has a duplicate or out-of-range rank cost for level " + level + ".");
+            }
+            validateMaterialArray(rank, "materials", nodeId);
+        }
+    }
+
     private static void validateEffects(JsonObject node, ResourceLocation nodeId) {
         JsonArray effects = node.has("effects") ? requiredArray(node, "effects") : new JsonArray();
         for (int index = 0; index < effects.size(); index++) {
