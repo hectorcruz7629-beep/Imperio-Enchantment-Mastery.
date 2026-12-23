@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#imperio_enchantment_mastery:tools/pickaxes",
+    "#imperio_enchantment_mastery:tools/axes",
+    "#imperio_enchantment_mastery:tools/shovels",
+    "#imperio_enchantment_mastery:tools/hoes"
+  ]
+}

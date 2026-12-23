@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#imperio_enchantment_mastery:armor/helmets",
+    "#imperio_enchantment_mastery:armor/chestplates",
+    "#imperio_enchantment_mastery:armor/leggings",
+    "#imperio_enchantment_mastery:armor/boots"
+  ]
+}

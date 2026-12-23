@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#imperio_enchantment_mastery:weapons/bows",
+    "#imperio_enchantment_mastery:weapons/crossbows"
+  ]
+}
