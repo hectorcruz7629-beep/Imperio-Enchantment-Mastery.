@@ -322,7 +322,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                 int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
                 int allowedLevel = ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId);
                 int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-                int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+                int maximum = ApotheosisSupport.getMaxLevel(enchantment);
                 graphics.drawString(font,
                         Component.translatable("screen.imperio_enchantment_mastery.rank",
                                 Math.max(allowedLevel, actualLevel), maximum),
@@ -412,7 +412,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
         int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId));
         int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-        int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+        int maximum = ApotheosisSupport.getMaxLevel(enchantment);
         int nextLevel = currentLevel + 1;
         if (nextLevel > maximum) {
             return new JsonArray();
@@ -467,7 +467,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack);
             int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(stack, enchantmentId));
             int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-            int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+            int maximum = ApotheosisSupport.getMaxLevel(enchantment);
             if (currentLevel >= maximum) {
                 return "maxed";
             }
