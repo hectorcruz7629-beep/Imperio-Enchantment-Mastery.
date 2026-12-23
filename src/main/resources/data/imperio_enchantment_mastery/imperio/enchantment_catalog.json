@@ -1,0 +1,2157 @@
+{
+  "schema_version": 1,
+  "catalog_id": "imperio_enchantment_mastery:custom_enchantments",
+  "note": "Design catalogue. Entries marked needs_definition are reserved and are not registered yet.",
+  "entries": [
+    {
+      "group": "melee",
+      "id": "deuda_de_sangre",
+      "name": "Deuda de Sangre",
+      "max_level": 3,
+      "effect": "lifesteal",
+      "tradeoff": false,
+      "description": "Recupera parte del daño reciente al golpear.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "juramento_del_hueco",
+      "name": "Juramento del Hueco",
+      "max_level": 3,
+      "effect": "low_health_damage",
+      "tradeoff": false,
+      "description": "Inflige más daño cuando tu vida es baja.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "quiebraposturas",
+      "name": "Quiebraposturas",
+      "max_level": 4,
+      "effect": "consecutive_stun",
+      "tradeoff": false,
+      "description": "Los golpes consecutivos acumulan aturdimiento.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "eco_del_verdugo",
+      "name": "Eco del Verdugo",
+      "max_level": 3,
+      "effect": "third_hit_echo",
+      "tradeoff": false,
+      "description": "El tercer golpe repite parte del daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "hambre_del_arma",
+      "name": "Hambre del Arma",
+      "max_level": 5,
+      "effect": "kill_stacks",
+      "tradeoff": true,
+      "description": "Crece con cada muerte y se reinicia si mueres.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "campana_funebre",
+      "name": "Campana Fúnebre",
+      "max_level": 1,
+      "effect": "boss_mark",
+      "tradeoff": false,
+      "description": "Diez golpes marcan al jefe y aumentan su agresividad.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "filo_paciente",
+      "name": "Filo Paciente",
+      "max_level": 3,
+      "effect": "charged_first_hit",
+      "tradeoff": false,
+      "description": "El primer golpe tras esperar inflige más daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "danza_de_cuervos",
+      "name": "Danza de Cuervos",
+      "max_level": 3,
+      "effect": "combo_attack_speed",
+      "tradeoff": false,
+      "description": "Cada golpe seguido acelera tus ataques.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "sentencia",
+      "name": "Sentencia",
+      "max_level": 3,
+      "effect": "execute_low_health",
+      "tradeoff": false,
+      "description": "Puede rematar enemigos con muy poca vida.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "brasa_latente",
+      "name": "Brasa Latente",
+      "max_level": 3,
+      "effect": "fifth_hit_burst",
+      "tradeoff": false,
+      "description": "Acumula calor y estalla al quinto golpe.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "escarcha_del_sepulcro",
+      "name": "Escarcha del Sepulcro",
+      "max_level": 3,
+      "effect": "stacking_slow",
+      "tradeoff": false,
+      "description": "Ralentiza al objetivo hasta congelarlo brevemente.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "veneno_de_cripta",
+      "name": "Veneno de Cripta",
+      "max_level": 3,
+      "effect": "stacking_poison",
+      "tradeoff": false,
+      "description": "El veneno se acumula con cada golpe.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "hemorragia_carmesi",
+      "name": "Hemorragia Carmesí",
+      "max_level": 4,
+      "effect": "bleed_threshold",
+      "tradeoff": false,
+      "description": "Al llenar la hemorragia inflige daño porcentual.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "cazador_de_titanes",
+      "name": "Cazador de Titanes",
+      "max_level": 5,
+      "effect": "high_max_health_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño a enemigos con mucha vida máxima.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "verdugo_solitario",
+      "name": "Verdugo Solitario",
+      "max_level": 3,
+      "effect": "isolated_target_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño si solo hay un enemigo cerca.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "segador_de_hordas",
+      "name": "Segador de Hordas",
+      "max_level": 3,
+      "effect": "surrounded_target_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño por cada enemigo cercano.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "luz_del_penitente",
+      "name": "Luz del Penitente",
+      "max_level": 3,
+      "effect": "undead_bonus",
+      "tradeoff": false,
+      "description": "Inflige daño sagrado adicional a no muertos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "umbral_sombrio",
+      "name": "Umbral Sombrío",
+      "max_level": 3,
+      "effect": "darkness_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño en la oscuridad.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "puñalada_del_olvido",
+      "name": "Puñalada del Olvido",
+      "max_level": 3,
+      "effect": "backstab",
+      "tradeoff": false,
+      "description": "Potencia los golpes críticos por la espalda.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "peso_del_gigante",
+      "name": "Peso del Gigante",
+      "max_level": 3,
+      "effect": "heavy_impact",
+      "tradeoff": true,
+      "description": "Aumenta mucho el impacto, pero ralentiza el ataque.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "filo_de_cristal",
+      "name": "Filo de Cristal",
+      "max_level": 3,
+      "effect": "glass_edge",
+      "tradeoff": true,
+      "description": "Aumenta el daño, pero triplica el desgaste.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "ofrenda_vital",
+      "name": "Ofrenda Vital",
+      "max_level": 3,
+      "effect": "health_sacrifice_damage",
+      "tradeoff": true,
+      "description": "Consume vida al golpear para infligir más daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "cosecha_de_almas",
+      "name": "Cosecha de Almas",
+      "max_level": 3,
+      "effect": "bonus_kill_experience",
+      "tradeoff": false,
+      "description": "Las muertes otorgan experiencia adicional.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "aliento_del_guerrero",
+      "name": "Aliento del Guerrero",
+      "max_level": 3,
+      "effect": "stamina_on_kill",
+      "tradeoff": false,
+      "description": "Matar recupera estamina.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "contrafilo",
+      "name": "Contrafilo",
+      "max_level": 3,
+      "effect": "post_block_damage",
+      "tradeoff": false,
+      "description": "Aumenta el daño justo después de bloquear.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "paso_del_duelista",
+      "name": "Paso del Duelista",
+      "max_level": 3,
+      "effect": "post_dodge_damage",
+      "tradeoff": false,
+      "description": "Aumenta el daño justo después de esquivar.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "marca_del_cazador",
+      "name": "Marca del Cazador",
+      "max_level": 2,
+      "effect": "hunter_mark",
+      "tradeoff": false,
+      "description": "Marca al objetivo y aumenta el daño que recibe de ti.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "rompecorazas",
+      "name": "Rompecorazas",
+      "max_level": 4,
+      "effect": "armor_pierce",
+      "tradeoff": false,
+      "description": "Ignora parte de la armadura del objetivo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "onda_sismica",
+      "name": "Onda Sísmica",
+      "max_level": 3,
+      "effect": "falling_aoe",
+      "tradeoff": false,
+      "description": "Un golpe en caída daña a los enemigos cercanos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "melee",
+      "id": "ultimo_juramento",
+      "name": "Último Juramento",
+      "max_level": 1,
+      "effect": "last_heart_strike",
+      "tradeoff": false,
+      "description": "Con un corazón, tu siguiente golpe es devastador.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "piel_de_ceniza",
+      "name": "Piel de Ceniza",
+      "max_level": 4,
+      "effect": "recent_hit_resistance",
+      "tradeoff": false,
+      "description": "Reduce el daño recibido después de sufrir un golpe.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "voluntad_de_hierro",
+      "name": "Voluntad de Hierro",
+      "max_level": 3,
+      "effect": "attack_knockback_resistance",
+      "tradeoff": false,
+      "description": "Resiste empujones mientras atacas.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "ultimo_aliento",
+      "name": "Último Aliento",
+      "max_level": 1,
+      "effect": "lethal_hit_save",
+      "tradeoff": false,
+      "description": "Sobrevive a un golpe letal con un enfriamiento largo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "corazon_de_hoguera",
+      "name": "Corazón de Hoguera",
+      "max_level": 3,
+      "effect": "regeneration_near_fire",
+      "tradeoff": false,
+      "description": "Regenera salud cerca del fuego.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "manto_del_errante",
+      "name": "Manto del Errante",
+      "max_level": 3,
+      "effect": "stealth_detection",
+      "tradeoff": false,
+      "description": "Los enemigos tardan más en detectarte.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "espinas_de_sangre",
+      "name": "Espinas de Sangre",
+      "max_level": 3,
+      "effect": "bleeding_thorns",
+      "tradeoff": true,
+      "description": "Devuelve sangrado al atacante, pero recibes más daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "pulmon_del_caballero",
+      "name": "Pulmón del Caballero",
+      "max_level": 4,
+      "effect": "stamina_max",
+      "tradeoff": false,
+      "description": "Aumenta la estamina máxima.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "segundo_viento",
+      "name": "Segundo Viento",
+      "max_level": 3,
+      "effect": "stamina_regeneration",
+      "tradeoff": false,
+      "description": "La estamina se recupera más rápido al agotarse.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "baluarte",
+      "name": "Baluarte",
+      "max_level": 3,
+      "effect": "stationary_defense",
+      "tradeoff": false,
+      "description": "Reduce el daño recibido si permaneces quieto.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "paso_fantasma",
+      "name": "Paso Fantasma",
+      "max_level": 3,
+      "effect": "dodge_distance",
+      "tradeoff": false,
+      "description": "Aumenta la distancia de esquiva.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "peregrino",
+      "name": "Peregrino",
+      "max_level": 3,
+      "effect": "out_of_combat_speed",
+      "tradeoff": false,
+      "description": "Aumenta la velocidad fuera del combate.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "raices_firmes",
+      "name": "Raíces Firmes",
+      "max_level": 2,
+      "effect": "knockback_resistance",
+      "tradeoff": false,
+      "description": "Reduce el desplazamiento por caídas y explosiones.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "sello_contra_hechizos",
+      "name": "Sello contra Hechizos",
+      "max_level": 4,
+      "effect": "magic_resistance",
+      "tradeoff": false,
+      "description": "Reduce el daño mágico recibido.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "sangre_fria",
+      "name": "Sangre Fría",
+      "max_level": 3,
+      "effect": "freeze_resistance",
+      "tradeoff": false,
+      "description": "Resiste congelación y ralentización.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "antidoto_vivo",
+      "name": "Antídoto Vivo",
+      "max_level": 3,
+      "effect": "poison_resistance",
+      "tradeoff": false,
+      "description": "Reduce la duración del veneno.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "carne_cauterizada",
+      "name": "Carne Cauterizada",
+      "max_level": 3,
+      "effect": "bleed_fire_resistance",
+      "tradeoff": false,
+      "description": "Reduce la duración del sangrado y del fuego.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "mente_serena",
+      "name": "Mente Serena",
+      "max_level": 3,
+      "effect": "negative_effect_resistance",
+      "tradeoff": false,
+      "description": "Reduce la duración de efectos negativos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "guardian_del_umbral",
+      "name": "Guardián del Umbral",
+      "max_level": 3,
+      "effect": "boss_damage_reduction",
+      "tradeoff": false,
+      "description": "Reduce el daño recibido de jefes.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "multitud_vana",
+      "name": "Multitud Vana",
+      "max_level": 3,
+      "effect": "surrounded_defense",
+      "tradeoff": false,
+      "description": "Aumenta la defensa cuando te rodean enemigos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "ira_contenida",
+      "name": "Ira Contenida",
+      "max_level": 3,
+      "effect": "damage_charge_attack",
+      "tradeoff": false,
+      "description": "Recibir golpes carga tu siguiente ataque.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "aura_de_penitencia",
+      "name": "Aura de Penitencia",
+      "max_level": 3,
+      "effect": "undead_aura",
+      "tradeoff": false,
+      "description": "Daña levemente a los no muertos cercanos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "escudo_de_almas",
+      "name": "Escudo de Almas",
+      "max_level": 3,
+      "effect": "soul_absorption",
+      "tradeoff": false,
+      "description": "Las muertes cercanas otorgan corazones de absorción.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "rodilla_inquebrantable",
+      "name": "Rodilla Inquebrantable",
+      "max_level": 3,
+      "effect": "stun_resistance",
+      "tradeoff": false,
+      "description": "Reduce la duración de los aturdimientos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "ojo_del_vigia",
+      "name": "Ojo del Vigía",
+      "max_level": 1,
+      "effect": "attacker_highlight",
+      "tradeoff": false,
+      "description": "El yelmo resalta a los atacantes cercanos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "vision_de_cripta",
+      "name": "Visión de Cripta",
+      "max_level": 1,
+      "effect": "low_health_night_vision",
+      "tradeoff": false,
+      "description": "Mejora la visión nocturna cuando tienes poca vida.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "botas_del_acechador",
+      "name": "Botas del Acechador",
+      "max_level": 3,
+      "effect": "sneak_speed_silence",
+      "tradeoff": false,
+      "description": "Agachado haces menos ruido y te mueves más rápido.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "caida_del_meteoro",
+      "name": "Caída del Meteoro",
+      "max_level": 3,
+      "effect": "falling_aoe",
+      "tradeoff": false,
+      "description": "Caer desde gran altura daña a los enemigos cercanos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "caliz_rebosante",
+      "name": "Cáliz Rebosante",
+      "max_level": 3,
+      "effect": "healing_received_bonus",
+      "tradeoff": false,
+      "description": "Aumenta la eficacia de las curaciones.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "carga_del_martir",
+      "name": "Carga del Mártir",
+      "max_level": 3,
+      "effect": "ally_damage_redirect",
+      "tradeoff": true,
+      "description": "Protege aliados absorbiendo parte del daño que reciben.",
+      "status": "catalogued"
+    },
+    {
+      "group": "armor",
+      "id": "armadura_hambrienta",
+      "name": "Armadura Hambrienta",
+      "max_level": 3,
+      "effect": "hunger_defense_tradeoff",
+      "tradeoff": true,
+      "description": "Aumenta mucho la defensa, pero acelera el hambre.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "tiro_del_vigia",
+      "name": "Tiro del Vigía",
+      "max_level": 5,
+      "effect": "range_damage",
+      "tradeoff": false,
+      "description": "Inflige más daño cuanto mayor sea la distancia.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "aliento_contenido",
+      "name": "Aliento Contenido",
+      "max_level": 3,
+      "effect": "crouch_projectile_stability",
+      "tradeoff": false,
+      "description": "Agachado, la flecha vuela con mayor estabilidad.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "flecha_ancla",
+      "name": "Flecha Ancla",
+      "max_level": 3,
+      "effect": "projectile_slow",
+      "tradeoff": false,
+      "description": "Frena al objetivo alcanzado.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "lluvia_de_juicio",
+      "name": "Lluvia de Juicio",
+      "max_level": 3,
+      "effect": "charged_arrow_barrage",
+      "tradeoff": false,
+      "description": "Una flecha cargada provoca una lluvia de proyectiles.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "ojo_de_halcon",
+      "name": "Ojo de Halcón",
+      "max_level": 2,
+      "effect": "hunter_mark",
+      "tradeoff": false,
+      "description": "Marca al objetivo alcanzado.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "cuerda_ligera",
+      "name": "Cuerda Ligera",
+      "max_level": 3,
+      "effect": "bow_draw_speed",
+      "tradeoff": false,
+      "description": "Reduce el tiempo necesario para tensar el arco.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "cazador_de_alas",
+      "name": "Cazador de Alas",
+      "max_level": 4,
+      "effect": "flying_target_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño a enemigos voladores.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "derribo",
+      "name": "Derribo",
+      "max_level": 3,
+      "effect": "airborne_knockdown",
+      "tradeoff": false,
+      "description": "Derriba a enemigos que estén en el aire.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "flecha_sangrienta",
+      "name": "Flecha Sangrienta",
+      "max_level": 3,
+      "effect": "bleeding_projectile",
+      "tradeoff": false,
+      "description": "Aplica sangrado al objetivo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "punta_de_ascua",
+      "name": "Punta de Ascua",
+      "max_level": 3,
+      "effect": "fire_projectile",
+      "tradeoff": false,
+      "description": "Deja fuego en el lugar del impacto.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "punta_invernal",
+      "name": "Punta Invernal",
+      "max_level": 3,
+      "effect": "frost_projectile",
+      "tradeoff": false,
+      "description": "Crea una zona que ralentiza.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "punta_putrida",
+      "name": "Punta Pútrida",
+      "max_level": 3,
+      "effect": "poison_cloud_projectile",
+      "tradeoff": false,
+      "description": "Deja una nube de veneno.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "flecha_del_alba",
+      "name": "Flecha del Alba",
+      "max_level": 3,
+      "effect": "undead_projectile_bonus",
+      "tradeoff": false,
+      "description": "Inflige daño sagrado adicional a no muertos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "sombra_gemela",
+      "name": "Sombra Gemela",
+      "max_level": 2,
+      "effect": "spectral_repeat_shot",
+      "tradeoff": false,
+      "description": "Una flecha espectral repite parte del disparo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "racha_del_arquero",
+      "name": "Racha del Arquero",
+      "max_level": 5,
+      "effect": "consecutive_ranged_hits",
+      "tradeoff": false,
+      "description": "Cada acierto seguido aumenta el daño; fallar reinicia la racha.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "disparo_a_la_cabeza",
+      "name": "Disparo a la Cabeza",
+      "max_level": 3,
+      "effect": "headshot_bonus",
+      "tradeoff": false,
+      "description": "Aumenta el daño al acertar en la cabeza.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "retirada",
+      "name": "Retirada",
+      "max_level": 3,
+      "effect": "close_range_recoil",
+      "tradeoff": false,
+      "description": "Disparar de cerca te impulsa hacia atrás.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "cuerda_del_trueno",
+      "name": "Cuerda del Trueno",
+      "max_level": 3,
+      "effect": "lightning_projectile",
+      "tradeoff": false,
+      "description": "Un tiro completamente tensado invoca un pequeño rayo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "flecha_rebote",
+      "name": "Flecha Rebote",
+      "max_level": 3,
+      "effect": "chain_projectile",
+      "tradeoff": false,
+      "description": "El proyectil salta hacia un enemigo cercano.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "enredadera",
+      "name": "Enredadera",
+      "max_level": 2,
+      "effect": "root_projectile",
+      "tradeoff": false,
+      "description": "Clava al objetivo al suelo durante un instante.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "ladron_de_aliento",
+      "name": "Ladrón de Aliento",
+      "max_level": 3,
+      "effect": "stamina_on_ranged_hit",
+      "tradeoff": false,
+      "description": "Acertar recupera estamina.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "sanguijuela",
+      "name": "Sanguijuela",
+      "max_level": 3,
+      "effect": "ranged_lifesteal",
+      "tradeoff": false,
+      "description": "Acertar desde lejos cura una pequeña cantidad.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "senuelo",
+      "name": "Señuelo",
+      "max_level": 2,
+      "effect": "projectile_taunt",
+      "tradeoff": false,
+      "description": "La flecha clavada atrae enemigos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "farol",
+      "name": "Farol",
+      "max_level": 1,
+      "effect": "impact_light",
+      "tradeoff": false,
+      "description": "La flecha ilumina el lugar donde cae.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "carcaj_fiel",
+      "name": "Carcaj Fiel",
+      "max_level": 3,
+      "effect": "arrow_recovery",
+      "tradeoff": false,
+      "description": "Tiene probabilidad de recuperar la flecha.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "romposturas_lejano",
+      "name": "Romposturas Lejano",
+      "max_level": 3,
+      "effect": "ranged_stun",
+      "tradeoff": false,
+      "description": "Aumenta el aturdimiento de los impactos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "paciencia_mortal",
+      "name": "Paciencia Mortal",
+      "max_level": 3,
+      "effect": "draw_charge_damage",
+      "tradeoff": false,
+      "description": "Mantener el arco tensado aumenta el daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "flecha_pesada",
+      "name": "Flecha Pesada",
+      "max_level": 3,
+      "effect": "heavy_projectile",
+      "tradeoff": true,
+      "description": "Aumenta el daño, pero reduce el alcance.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "flecha_de_vida",
+      "name": "Flecha de Vida",
+      "max_level": 3,
+      "effect": "health_sacrifice_projectile",
+      "tradeoff": true,
+      "description": "Consume vida para realizar un disparo muy potente.",
+      "status": "catalogued"
+    },
+    {
+      "group": "bow",
+      "id": "ojo_maldito",
+      "name": "Ojo Maldito",
+      "max_level": 3,
+      "effect": "range_only_damage",
+      "tradeoff": true,
+      "description": "Inflige gran daño a distancia y casi ninguno de cerca.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "virote_perforacorazas",
+      "name": "Virote Perforacorazas",
+      "max_level": 4,
+      "effect": "armor_pierce_projectile",
+      "tradeoff": false,
+      "description": "Ignora parte de la armadura.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "virote_explosivo",
+      "name": "Virote Explosivo",
+      "max_level": 3,
+      "effect": "explosive_projectile",
+      "tradeoff": false,
+      "description": "Estalla al impactar sin romper bloques.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "arpon_de_cadena",
+      "name": "Arpón de Cadena",
+      "max_level": 3,
+      "effect": "pull_target",
+      "tradeoff": false,
+      "description": "Jala al enemigo hacia ti.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "gancho_del_escalador",
+      "name": "Gancho del Escalador",
+      "max_level": 2,
+      "effect": "pull_shooter_to_wall",
+      "tradeoff": false,
+      "description": "Te impulsa hacia la pared alcanzada.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "clavo_de_estaca",
+      "name": "Clavo de Estaca",
+      "max_level": 2,
+      "effect": "pin_target",
+      "tradeoff": false,
+      "description": "Empala al objetivo contra un muro.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "metralla",
+      "name": "Metralla",
+      "max_level": 3,
+      "effect": "close_range_shrapnel",
+      "tradeoff": false,
+      "description": "De cerca libera fragmentos adicionales.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "rafaga_de_tres",
+      "name": "Ráfaga de Tres",
+      "max_level": 3,
+      "effect": "triple_bolt",
+      "tradeoff": false,
+      "description": "Dispara tres virotes seguidos con menos daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "recarga_tactica",
+      "name": "Recarga Táctica",
+      "max_level": 3,
+      "effect": "dodge_reload",
+      "tradeoff": false,
+      "description": "Esquivar recarga parcialmente la ballesta.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "recarga_del_verdugo",
+      "name": "Recarga del Verdugo",
+      "max_level": 3,
+      "effect": "kill_reload",
+      "tradeoff": false,
+      "description": "Matar recarga la ballesta al instante.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "primer_virote",
+      "name": "Primer Virote",
+      "max_level": 3,
+      "effect": "full_health_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño a enemigos con la vida completa.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "virote_final",
+      "name": "Virote Final",
+      "max_level": 3,
+      "effect": "wounded_target_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño a enemigos heridos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "cazajefes",
+      "name": "Cazajefes",
+      "max_level": 4,
+      "effect": "boss_consecutive_hits",
+      "tradeoff": false,
+      "description": "Cada acierto al mismo jefe aumenta el daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "boca_de_fuego",
+      "name": "Boca de Fuego",
+      "max_level": 3,
+      "effect": "fire_cone",
+      "tradeoff": false,
+      "description": "Libera un cono de fuego al disparar.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "carga_galvanica",
+      "name": "Carga Galvánica",
+      "max_level": 3,
+      "effect": "chain_lightning",
+      "tradeoff": false,
+      "description": "El rayo salta entre enemigos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "virote_runico",
+      "name": "Virote Rúnico",
+      "max_level": 3,
+      "effect": "delayed_explosion",
+      "tradeoff": false,
+      "description": "Marca al objetivo y explota tras tres segundos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "silencio",
+      "name": "Silencio",
+      "max_level": 2,
+      "effect": "teleport_suppression",
+      "tradeoff": false,
+      "description": "Impide teletransportes durante un instante.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "grillete",
+      "name": "Grillete",
+      "max_level": 3,
+      "effect": "jump_suppression",
+      "tradeoff": false,
+      "description": "Ralentiza y debilita el salto del objetivo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "corrosion",
+      "name": "Corrosión",
+      "max_level": 3,
+      "effect": "armor_shred",
+      "tradeoff": false,
+      "description": "Reduce temporalmente la armadura del objetivo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "somnifero",
+      "name": "Somnífero",
+      "max_level": 2,
+      "effect": "attack_weakness",
+      "tradeoff": false,
+      "description": "Debilita temporalmente los ataques del objetivo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "estandarte",
+      "name": "Estandarte",
+      "max_level": 2,
+      "effect": "ally_mark_bonus",
+      "tradeoff": false,
+      "description": "Tus aliados infligen más daño al objetivo marcado.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "culatazo",
+      "name": "Culatazo",
+      "max_level": 3,
+      "effect": "crossbow_bash_stun",
+      "tradeoff": false,
+      "description": "El golpe con la ballesta aturde.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "parapeto",
+      "name": "Parapeto",
+      "max_level": 3,
+      "effect": "charged_front_defense",
+      "tradeoff": false,
+      "description": "Mientras está cargada, reduce el daño frontal.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "mira_del_asedio",
+      "name": "Mira del Asedio",
+      "max_level": 3,
+      "effect": "crouch_ranged_accuracy",
+      "tradeoff": false,
+      "description": "Agachado ganas precisión y daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "retroceso_brutal",
+      "name": "Retroceso Brutal",
+      "max_level": 3,
+      "effect": "recoil_damage",
+      "tradeoff": true,
+      "description": "Inflige mucho daño, pero te empuja hacia atrás.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "sobrecarga",
+      "name": "Sobrecarga",
+      "max_level": 3,
+      "effect": "slow_reload_big_shot",
+      "tradeoff": true,
+      "description": "Recarga lentamente para realizar un disparo devastador.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "virote_de_sangre",
+      "name": "Virote de Sangre",
+      "max_level": 3,
+      "effect": "health_cost_reload",
+      "tradeoff": true,
+      "description": "Permite recargar al instante a cambio de vida.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "ruleta_del_condenado",
+      "name": "Ruleta del Condenado",
+      "max_level": 1,
+      "effect": "double_or_nothing",
+      "tradeoff": true,
+      "description": "El disparo inflige daño doble o no inflige daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "eco_de_impacto",
+      "name": "Eco de Impacto",
+      "max_level": 3,
+      "effect": "delayed_damage_echo",
+      "tradeoff": false,
+      "description": "El daño del impacto se repite tras un instante.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "ahorro_del_armero",
+      "name": "Ahorro del Armero",
+      "max_level": 3,
+      "effect": "bolt_conservation",
+      "tradeoff": false,
+      "description": "Tiene probabilidad de no consumir el virote.",
+      "status": "catalogued"
+    },
+    {
+      "group": "crossbow",
+      "id": "juicio_vertical",
+      "name": "Juicio Vertical",
+      "max_level": 3,
+      "effect": "height_damage_bonus",
+      "tradeoff": false,
+      "description": "Disparar desde arriba aumenta el daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "marea_negra",
+      "name": "Marea Negra",
+      "max_level": 3,
+      "effect": "slow_pool",
+      "tradeoff": false,
+      "description": "Deja un charco que ralentiza.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "remolino_abisal",
+      "name": "Remolino Abisal",
+      "max_level": 3,
+      "effect": "group_pull",
+      "tradeoff": false,
+      "description": "Agrupa enemigos en el punto de impacto.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "lanza_del_ahogado",
+      "name": "Lanza del Ahogado",
+      "max_level": 3,
+      "effect": "wet_target_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño a enemigos mojados.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "cadena_salina",
+      "name": "Cadena Salina",
+      "max_level": 3,
+      "effect": "shared_damage",
+      "tradeoff": false,
+      "description": "Une a dos enemigos para que compartan daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "geiser",
+      "name": "Géiser",
+      "max_level": 3,
+      "effect": "launch_target",
+      "tradeoff": false,
+      "description": "Lanza al objetivo hacia arriba.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "perla_de_regreso",
+      "name": "Perla de Regreso",
+      "max_level": 2,
+      "effect": "teleport_to_trident",
+      "tradeoff": false,
+      "description": "Te teletransporta al lugar donde clavaste el tridente.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "retorno_cortante",
+      "name": "Retorno Cortante",
+      "max_level": 3,
+      "effect": "returning_projectile_damage",
+      "tradeoff": false,
+      "description": "El tridente daña a lo que atraviesa al regresar.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "ancla_del_capitan",
+      "name": "Ancla del Capitán",
+      "max_level": 3,
+      "effect": "holding_knockback_resistance",
+      "tradeoff": false,
+      "description": "No te empujan mientras sostienes el tridente.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "embestida_del_leviatan",
+      "name": "Embestida del Leviatán",
+      "max_level": 3,
+      "effect": "water_dash",
+      "tradeoff": false,
+      "description": "Carga hacia delante bajo lluvia o dentro del agua.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "lanza_danzante",
+      "name": "Lanza Danzante",
+      "max_level": 3,
+      "effect": "water_attack_speed",
+      "tradeoff": false,
+      "description": "Acelera tus combos en el agua.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "branquias_de_guerra",
+      "name": "Branquias de Guerra",
+      "max_level": 3,
+      "effect": "water_air_on_hit",
+      "tradeoff": false,
+      "description": "Golpear recupera aire bajo el agua.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "bendicion_del_naufragio",
+      "name": "Bendición del Naufragio",
+      "max_level": 3,
+      "effect": "water_kill_heal",
+      "tradeoff": false,
+      "description": "Matar en el agua te cura.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "ojo_de_la_tormenta",
+      "name": "Ojo de la Tormenta",
+      "max_level": 3,
+      "effect": "storm_damage",
+      "tradeoff": false,
+      "description": "Inflige más daño durante tormentas.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "pararrayos",
+      "name": "Pararrayos",
+      "max_level": 2,
+      "effect": "attract_lightning",
+      "tradeoff": false,
+      "description": "Atrae rayos al clavarse.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "niebla_del_puerto",
+      "name": "Niebla del Puerto",
+      "max_level": 2,
+      "effect": "confusion_mist",
+      "tradeoff": false,
+      "description": "Deja una niebla que confunde enemigos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "coral_cortante",
+      "name": "Coral Cortante",
+      "max_level": 3,
+      "effect": "bleeding_projectile",
+      "tradeoff": false,
+      "description": "Aplica sangrado al objetivo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "aguijon_de_medusa",
+      "name": "Aguijón de Medusa",
+      "max_level": 3,
+      "effect": "poison_paralysis",
+      "tradeoff": false,
+      "description": "Aplica veneno y una parálisis breve.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "frio_de_la_fosa",
+      "name": "Frío de la Fosa",
+      "max_level": 3,
+      "effect": "wet_freeze",
+      "tradeoff": false,
+      "description": "Congela brevemente a enemigos mojados.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "presion_profunda",
+      "name": "Presión Profunda",
+      "max_level": 4,
+      "effect": "depth_damage",
+      "tradeoff": false,
+      "description": "Inflige más daño a mayor profundidad.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "cazador_de_monstruos_marinos",
+      "name": "Cazador de Monstruos Marinos",
+      "max_level": 5,
+      "effect": "aquatic_boss_bonus",
+      "tradeoff": false,
+      "description": "Inflige más daño a jefes y criaturas acuáticas.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "arponero",
+      "name": "Arponero",
+      "max_level": 3,
+      "effect": "pull_small_target",
+      "tradeoff": false,
+      "description": "Arrastra presas pequeñas hacia ti.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "muro_de_agua",
+      "name": "Muro de Agua",
+      "max_level": 2,
+      "effect": "water_block_repel",
+      "tradeoff": false,
+      "description": "Bloquear dentro del agua repele enemigos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "lanzamiento_cargado",
+      "name": "Lanzamiento Cargado",
+      "max_level": 3,
+      "effect": "charged_throw_damage",
+      "tradeoff": false,
+      "description": "Cargar más el lanzamiento aumenta el daño.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "salto_del_delfin",
+      "name": "Salto del Delfín",
+      "max_level": 2,
+      "effect": "water_exit_boost",
+      "tradeoff": false,
+      "description": "Obtienes un impulso al salir del agua.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "falange",
+      "name": "Falange",
+      "max_level": 3,
+      "effect": "melee_reach",
+      "tradeoff": false,
+      "description": "Aumenta el alcance cuerpo a cuerpo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "barrido_de_marea",
+      "name": "Barrido de Marea",
+      "max_level": 3,
+      "effect": "wide_sweep",
+      "tradeoff": false,
+      "description": "Realiza un ataque en un arco amplio.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "voto_del_ahogado",
+      "name": "Voto del Ahogado",
+      "max_level": 3,
+      "effect": "water_power_dry_weakness",
+      "tradeoff": true,
+      "description": "Es muy potente en el agua, pero débil en seco.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "sed_salada",
+      "name": "Sed Salada",
+      "max_level": 3,
+      "effect": "hunger_cost_damage",
+      "tradeoff": true,
+      "description": "Aumenta mucho el daño, pero consume hambre.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "canto_de_sirena",
+      "name": "Canto de Sirena",
+      "max_level": 2,
+      "effect": "taunt_defense_shred",
+      "tradeoff": false,
+      "description": "Atrae enemigos y reduce su defensa.",
+      "status": "catalogued"
+    },
+    {
+      "group": "trident",
+      "id": "heredero_del_abismo",
+      "name": "Heredero del Abismo",
+      "max_level": 1,
+      "effect": "water_breathing_fire_weakness",
+      "tradeoff": true,
+      "description": "Permite respirar bajo el agua, pero aumenta el daño de fuego recibido.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "alas_del_cuervo",
+      "name": "Alas del Cuervo",
+      "max_level": 3,
+      "effect": "elytra_durability",
+      "tradeoff": false,
+      "description": "Reduce el desgaste de los élitros.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "corriente_ascendente",
+      "name": "Corriente Ascendente",
+      "max_level": 3,
+      "effect": "updraft",
+      "tradeoff": false,
+      "description": "Permite ganar altura sobre fuego y lava.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "impulso_de_ceniza",
+      "name": "Impulso de Ceniza",
+      "max_level": 3,
+      "effect": "elytra_dash",
+      "tradeoff": false,
+      "description": "Obtienes un impulso consumiendo estamina.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "esquiva_aerea",
+      "name": "Esquiva Aérea",
+      "max_level": 3,
+      "effect": "air_dash",
+      "tradeoff": false,
+      "description": "Permite realizar un desplazamiento lateral en vuelo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "picada_del_halcon",
+      "name": "Picada del Halcón",
+      "max_level": 4,
+      "effect": "dive_attack_bonus",
+      "tradeoff": false,
+      "description": "Aumenta el daño de tus ataques en picada.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "impacto_caido",
+      "name": "Impacto Caído",
+      "max_level": 3,
+      "effect": "landing_aoe",
+      "tradeoff": false,
+      "description": "Aterrizar rápidamente daña a los enemigos cercanos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "plumas_de_plomo",
+      "name": "Plumas de Plomo",
+      "max_level": 3,
+      "effect": "collision_resistance",
+      "tradeoff": false,
+      "description": "Reduce el daño por colisiones.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "aterrizaje_suave",
+      "name": "Aterrizaje Suave",
+      "max_level": 3,
+      "effect": "fall_damage_reduction",
+      "tradeoff": false,
+      "description": "Reduce el daño por caída.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "vuelo_silencioso",
+      "name": "Vuelo Silencioso",
+      "max_level": 2,
+      "effect": "air_stealth",
+      "tradeoff": false,
+      "description": "Los enemigos te detectan menos desde abajo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "manto_plegado",
+      "name": "Manto Plegado",
+      "max_level": 3,
+      "effect": "folded_wing_defense",
+      "tradeoff": false,
+      "description": "Con las alas cerradas obtienes defensa.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "escudo_de_viento",
+      "name": "Escudo de Viento",
+      "max_level": 3,
+      "effect": "projectile_deflection",
+      "tradeoff": false,
+      "description": "Desvía proyectiles mientras vuelas.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "estela_ardiente",
+      "name": "Estela Ardiente",
+      "max_level": 3,
+      "effect": "fire_trail",
+      "tradeoff": false,
+      "description": "Dejas un rastro de fuego al volar.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "estela_helada",
+      "name": "Estela Helada",
+      "max_level": 3,
+      "effect": "frost_trail",
+      "tradeoff": false,
+      "description": "Dejas un rastro que ralentiza.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "estela_toxica",
+      "name": "Estela Tóxica",
+      "max_level": 3,
+      "effect": "poison_trail",
+      "tradeoff": false,
+      "description": "Dejas un rastro venenoso.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "cola_de_tormenta",
+      "name": "Cola de Tormenta",
+      "max_level": 3,
+      "effect": "rain_flight_speed",
+      "tradeoff": false,
+      "description": "Aumenta la velocidad de vuelo bajo la lluvia.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "hijo_de_la_noche",
+      "name": "Hijo de la Noche",
+      "max_level": 3,
+      "effect": "night_flight_speed",
+      "tradeoff": false,
+      "description": "Aumenta la velocidad de vuelo durante la noche.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "angel_del_alba",
+      "name": "Ángel del Alba",
+      "max_level": 3,
+      "effect": "day_flight_regeneration",
+      "tradeoff": false,
+      "description": "Regenera salud al volar de día.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "planeo_eterno",
+      "name": "Planeo Eterno",
+      "max_level": 3,
+      "effect": "glide_efficiency",
+      "tradeoff": false,
+      "description": "Reduce la pérdida de altura durante el planeo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "giro_cerrado",
+      "name": "Giro Cerrado",
+      "max_level": 3,
+      "effect": "flight_maneuverability",
+      "tradeoff": false,
+      "description": "Mejora la precisión de las maniobras.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "ojo_del_aguila",
+      "name": "Ojo del Águila",
+      "max_level": 2,
+      "effect": "air_enemy_highlight",
+      "tradeoff": false,
+      "description": "Resalta enemigos desde el aire.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "garra_del_buitre",
+      "name": "Garra del Buitre",
+      "max_level": 2,
+      "effect": "lift_small_creature",
+      "tradeoff": false,
+      "description": "Permite levantar criaturas pequeñas.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "arquero_del_cielo",
+      "name": "Arquero del Cielo",
+      "max_level": 3,
+      "effect": "air_ranged_bonus",
+      "tradeoff": false,
+      "description": "Aumenta el daño a distancia durante el vuelo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "segundo_salto",
+      "name": "Segundo Salto",
+      "max_level": 1,
+      "effect": "double_jump",
+      "tradeoff": false,
+      "description": "Permite realizar un salto adicional antes de abrir las alas.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "refugio_de_plumas",
+      "name": "Refugio de Plumas",
+      "max_level": 1,
+      "effect": "automatic_elytra_deploy",
+      "tradeoff": false,
+      "description": "Abre las alas antes de una caída letal.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "huida_del_moribundo",
+      "name": "Huida del Moribundo",
+      "max_level": 3,
+      "effect": "low_health_free_dash",
+      "tradeoff": false,
+      "description": "Otorga un impulso gratuito con poca vida.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "alas_de_guerra",
+      "name": "Alas de Guerra",
+      "max_level": 3,
+      "effect": "flight_damage_stability",
+      "tradeoff": false,
+      "description": "Reduce la penalización al recibir daño en vuelo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "icaro",
+      "name": "Ícaro",
+      "max_level": 3,
+      "effect": "high_altitude_speed_burn",
+      "tradeoff": true,
+      "description": "Aumenta mucho la velocidad, pero te quema a gran altura.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "alas_de_hueso",
+      "name": "Alas de Hueso",
+      "max_level": 3,
+      "effect": "unbreakable_slow_elytra",
+      "tradeoff": true,
+      "description": "Los élitros no se rompen, pero vuelas más lento.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "pacto_de_la_gargola",
+      "name": "Pacto de la Gárgola",
+      "max_level": 2,
+      "effect": "ground_defense_heavy_flight",
+      "tradeoff": true,
+      "description": "Aumenta la defensa en tierra, pero vuelve pesado el vuelo.",
+      "status": "catalogued"
+    },
+    {
+      "group": "elytra",
+      "id": "vuelo_de_sangre",
+      "name": "Vuelo de Sangre",
+      "max_level": 3,
+      "effect": "health_cost_dash",
+      "tradeoff": true,
+      "description": "Permite impulsos a cambio de vida.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "veta_del_minero",
+      "name": "Veta del Minero",
+      "max_level": 3,
+      "effect": "vein_mining",
+      "tradeoff": false,
+      "description": "El pico rompe los minerales conectados.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "excavador_de_criptas",
+      "name": "Excavador de Criptas",
+      "max_level": 3,
+      "effect": "area_mining",
+      "tradeoff": false,
+      "description": "El pico y la pala pueden minar un área de 3×3.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "fragua_interior",
+      "name": "Fragua Interior",
+      "max_level": 1,
+      "effect": "auto_smelt",
+      "tradeoff": false,
+      "description": "El pico funde automáticamente lo que mina.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "oido_de_piedra",
+      "name": "Oído de Piedra",
+      "max_level": 3,
+      "effect": "ore_detection",
+      "tradeoff": false,
+      "description": "El pico resalta minerales cercanos al agacharte.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "romperroca_abisal",
+      "name": "Romperroca Abisal",
+      "max_level": 3,
+      "effect": "deepslate_mining_speed",
+      "tradeoff": false,
+      "description": "El pico mina pizarra profunda más rápido.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "pulso_de_la_mina",
+      "name": "Pulso de la Mina",
+      "max_level": 3,
+      "effect": "consecutive_mining_speed",
+      "tradeoff": false,
+      "description": "Cada bloque minado seguido acelera la minería.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "aviso_del_abismo",
+      "name": "Aviso del Abismo",
+      "max_level": 2,
+      "effect": "lava_warning",
+      "tradeoff": false,
+      "description": "El pico avisa si hay lava detrás de un bloque.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "tala_ancestral",
+      "name": "Tala Ancestral",
+      "max_level": 3,
+      "effect": "tree_felling",
+      "tradeoff": false,
+      "description": "El hacha derriba árboles completos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "savia_vital",
+      "name": "Savia Vital",
+      "max_level": 3,
+      "effect": "wood_hunger_restore",
+      "tradeoff": false,
+      "description": "Talar recupera parte del hambre.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "retono_fiel",
+      "name": "Retoño Fiel",
+      "max_level": 1,
+      "effect": "tree_replant",
+      "tradeoff": false,
+      "description": "El hacha replanta el árbol talado.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "lenador_de_guerra",
+      "name": "Leñador de Guerra",
+      "max_level": 3,
+      "effect": "wood_absorption",
+      "tradeoff": false,
+      "description": "Descortezar otorga absorción temporal.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "carpintero_errante",
+      "name": "Carpintero Errante",
+      "max_level": 3,
+      "effect": "extra_wood",
+      "tradeoff": false,
+      "description": "Aumenta la probabilidad de obtener madera adicional.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "sepulturero",
+      "name": "Sepulturero",
+      "max_level": 3,
+      "effect": "buried_relics",
+      "tradeoff": false,
+      "description": "La pala puede encontrar reliquias en tierra.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "senda_del_peregrino",
+      "name": "Senda del Peregrino",
+      "max_level": 2,
+      "effect": "wide_path",
+      "tradeoff": false,
+      "description": "La pala crea caminos más anchos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "tamiz_de_ceniza",
+      "name": "Tamiz de Ceniza",
+      "max_level": 3,
+      "effect": "sifting_drops",
+      "tradeoff": false,
+      "description": "La pala obtiene pepitas de grava y arena.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "sin_derrumbe",
+      "name": "Sin Derrumbe",
+      "max_level": 1,
+      "effect": "gravity_column_break",
+      "tradeoff": false,
+      "description": "La pala retira columnas de arena o grava.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "segador_del_campo",
+      "name": "Segador del Campo",
+      "max_level": 3,
+      "effect": "area_harvest",
+      "tradeoff": false,
+      "description": "La azada cosecha cultivos en área.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "siembra_eterna",
+      "name": "Siembra Eterna",
+      "max_level": 1,
+      "effect": "auto_replant",
+      "tradeoff": false,
+      "description": "La azada replanta al cosechar.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "tierra_bendita",
+      "name": "Tierra Bendita",
+      "max_level": 3,
+      "effect": "crop_growth_aura",
+      "tradeoff": false,
+      "description": "Acelera los cultivos cercanos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "diezmo_de_la_cosecha",
+      "name": "Diezmo de la Cosecha",
+      "max_level": 3,
+      "effect": "extra_seeds_fruits",
+      "tradeoff": false,
+      "description": "Aumenta la cantidad de semillas y frutos.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "pescador_del_vacio",
+      "name": "Pescador del Vacío",
+      "max_level": 3,
+      "effect": "rare_fishing_loot",
+      "tradeoff": false,
+      "description": "La caña aumenta la probabilidad de botín raro.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "anzuelo_cazador",
+      "name": "Anzuelo Cazador",
+      "max_level": 2,
+      "effect": "fishing_hook_pull",
+      "tradeoff": false,
+      "description": "La caña puede jalar enemigos pequeños.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "paciencia_del_ahogado",
+      "name": "Paciencia del Ahogado",
+      "max_level": 3,
+      "effect": "faster_fishing_bite",
+      "tradeoff": false,
+      "description": "Los peces pican antes.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "trasquila_generosa",
+      "name": "Trasquila Generosa",
+      "max_level": 3,
+      "effect": "extra_wool",
+      "tradeoff": false,
+      "description": "Las tijeras obtienen más lana.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "mano_del_herbolario",
+      "name": "Mano del Herbolario",
+      "max_level": 3,
+      "effect": "extra_herbs",
+      "tradeoff": false,
+      "description": "Las tijeras obtienen hierbas adicionales.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "acero_agradecido",
+      "name": "Acero Agradecido",
+      "max_level": 3,
+      "effect": "xp_durability_repair",
+      "tradeoff": false,
+      "description": "La experiencia repara la herramienta.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "temple_de_hoguera",
+      "name": "Temple de Hoguera",
+      "max_level": 3,
+      "effect": "fire_durability_preservation",
+      "tradeoff": false,
+      "description": "Cerca del fuego la herramienta tiene probabilidad de no desgastarse.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "bolsillo_del_alma",
+      "name": "Bolsillo del Alma",
+      "max_level": 2,
+      "effect": "auto_inventory",
+      "tradeoff": false,
+      "description": "Lo minado se recoge directamente en tu inventario.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "avaricia_maldita",
+      "name": "Avaricia Maldita",
+      "max_level": 3,
+      "effect": "loot_durability_tradeoff",
+      "tradeoff": true,
+      "description": "Aumenta el botín, pero triplica el desgaste.",
+      "status": "catalogued"
+    },
+    {
+      "group": "tool",
+      "id": "pico_del_condenado",
+      "name": "Pico del Condenado",
+      "max_level": 3,
+      "effect": "fast_mining_health_cost",
+      "tradeoff": true,
+      "description": "Mina muy rápido, pero consume vida poco a poco.",
+      "status": "catalogued"
+    },
+    {
+      "group": "special",
+      "id": "rastreador_eco_del_vacio",
+      "name": "Rastreador Eco del Vacío",
+      "max_level": 0,
+      "effect": "needs_definition",
+      "tradeoff": false,
+      "description": "Entrada reservada: falta confirmar categoría, nivel máximo y efecto.",
+      "status": "needs_definition"
+    },
+    {
+      "group": "special",
+      "id": "ascension_a_cero",
+      "name": "Ascensión a Cero",
+      "max_level": 0,
+      "effect": "needs_definition",
+      "tradeoff": false,
+      "description": "Entrada reservada: falta confirmar categoría, nivel máximo y efecto.",
+      "status": "needs_definition"
+    },
+    {
+      "group": "special",
+      "id": "marca_de_verdugo",
+      "name": "Marca de Verdugo",
+      "max_level": 0,
+      "effect": "needs_definition",
+      "tradeoff": false,
+      "description": "Entrada reservada: falta confirmar categoría, nivel máximo y efecto.",
+      "status": "needs_definition"
+    },
+    {
+      "group": "special",
+      "id": "castigo",
+      "name": "Castigo",
+      "max_level": 0,
+      "effect": "needs_definition",
+      "tradeoff": false,
+      "description": "Entrada reservada: falta confirmar categoría, nivel máximo y efecto.",
+      "status": "needs_definition"
+    },
+    {
+      "group": "special",
+      "id": "vibracion_de_atropos",
+      "name": "Vibración de Átropos",
+      "max_level": 0,
+      "effect": "needs_definition",
+      "tradeoff": false,
+      "description": "Entrada reservada: falta confirmar categoría, nivel máximo y efecto.",
+      "status": "needs_definition"
+    }
+  ]
+}
