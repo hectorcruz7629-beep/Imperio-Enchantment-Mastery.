@@ -19,6 +19,7 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 - Un nodo por encantamiento; el mismo nodo se mejora para aumentar su rango permitido.
 - La mesa de encantamientos abre directamente la interfaz de Imperio, sin tecla de acceso rápido.
 - Los libros encantados reales se aplican en el yunque y requieren tanto el rango desbloqueado como materiales adicionales.
+- Interfaz gráfica compatible con el paquete externo Imperio UI Resource Pack v3, con marcos cuadrados y conectores de ramas.
 - Desbloqueos y decisiones de ruta individuales por objeto.
 - Integración genérica con equipo de otros mods mediante tags y perfiles de datos.
 - Integraciones opcionales para sistemas especiales de combate o equipo.
