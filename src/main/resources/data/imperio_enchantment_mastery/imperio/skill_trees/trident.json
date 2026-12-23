@@ -695,24 +695,24 @@
   ],
   "connections": [
     {
-      "from": "ench_impaling",
-      "to": "ench_loyalty"
+      "from": "imperio_enchantment_mastery:trident/ench_impaling",
+      "to": "imperio_enchantment_mastery:trident/ench_loyalty"
     },
     {
-      "from": "ench_loyalty",
-      "to": "ench_channeling"
+      "from": "imperio_enchantment_mastery:trident/ench_loyalty",
+      "to": "imperio_enchantment_mastery:trident/ench_channeling"
     },
     {
-      "from": "ench_impaling",
-      "to": "ench_riptide"
+      "from": "imperio_enchantment_mastery:trident/ench_impaling",
+      "to": "imperio_enchantment_mastery:trident/ench_riptide"
     },
     {
-      "from": "ench_unbreaking",
-      "to": "ench_mending"
+      "from": "imperio_enchantment_mastery:trident/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:trident/ench_mending"
     },
     {
-      "from": "ench_mending",
-      "to": "ench_vanishing_curse"
+      "from": "imperio_enchantment_mastery:trident/ench_mending",
+      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
     }
   ],
   "branches": [
