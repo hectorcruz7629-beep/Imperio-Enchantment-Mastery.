@@ -1,12 +1,25 @@
-# Add-ons with datapacks and resource packs
+# Datapacks, materials and resource packs
 
-Imperio is being designed so ordinary content can be extended without an add-on Java mod.
+Imperio separates game progression from presentation:
 
-> **Implemented in source:** Forge common configuration, equipment tag keys and vanilla tag files, per-ItemStack NBT mastery storage, initial server-side XP events, a datapack tree loader with schema/graph checks and enchantment-registry validation, and a vanilla enchantment catalog/application helper.
->
-> **Not implemented yet:** the skill unlock/effect engine, the skill-tree GUI, custom resource-icon rendering, item-profile loader, boss-unlock loader and third-party compatibility adapters. The datapack loader validates definitions; it does not execute their node effects yet.
+- **Forge code** connects the enchanting table, tree UI, anvil and registered enchantments.
+- **Datapacks** define equipment categories, enchantment nodes, progression ranks, requirements and material costs.
+- **Resource packs** customize GUI art, icons and localization without changing progression rules.
 
-## 1. Add equipment from another mod
+## 1. Player flow
+
+1. Interact with an enchanting table. Imperio replaces the vanilla enchanting screen with its skill-tree interface.
+2. Select an enchantment node and spend its unlock materials.
+3. Use the same node again to improve its permitted enchantment rank. Each improvement costs additional exploration materials.
+4. Find a real enchanted book for the required enchantment and rank.
+5. Combine the book and the target item in an anvil. Imperio checks the item's unlocked rank and charges the book-application materials.
+6. The enchantment itself is still stored by Minecraft in its normal enchantment data. Imperio does not make an item enchanted simply because a tree node was unlocked.
+
+Enchanted books remain vanilla items. A book obtained from a librarian, structure chest, mob drop, fishing or another mod cannot bypass the anvil material check. Normal librarian enchanted-book trades are restricted to master level in the built-in setup; other sources are still subject to anvil requirements.
+
+Weapon-use experience is no longer a requirement for node unlocks or upgrades. Per-item domain data may still be recorded as secondary information, but exploration materials control the progression loop.
+
+## 2. Add equipment from another mod
 
 Imperio uses standard Minecraft item tags to classify equipment. A datapack can add a third-party item to a tag without editing Java.
 
@@ -47,17 +60,9 @@ Replace the example ID with the exact registry ID of the external item. `replace
 | `imperio_enchantment_mastery:tools/shears` | Shears |
 | `imperio_enchantment_mastery:tools/fishing_rods` | Fishing rods |
 
-### Current XP sources
+Guns, staffs, wands and other custom weapon families should be assigned with explicit tags or item profiles. Generic detection cannot infer every mod's custom firing or spell-casting behavior without an adapter.
 
-- Direct melee damage: tagged melee weapon gains XP based on final damage.
-- Bow/crossbow release: tagged ranged weapon gains configurable XP when released with ammunition.
-- Block breaking: tagged tool gains configurable XP per block broken.
-- Damage received: each tagged wearable armor piece gains XP based on final damage.
-- Successful fishing catch: tagged fishing rod gains configurable XP.
-
-Thrown trident damage and shield-block XP require dedicated event integration; tag classification alone does not complete those interactions. Objects with stack size greater than one do not yet receive individual item XP.
-
-## 2. Skill-tree definitions
+## 3. Skill-tree schema version 2
 
 The server reload listener reads:
 
@@ -65,28 +70,88 @@ The server reload listener reads:
 
 For example, `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as resource ID `imperio_addon:sword`; its JSON `id` must match.
 
-Schema version 1 includes:
-- Tree ID and category: `sword`, `armor`, `bow` or `tool`.
-- Nodes with unique IDs, kinds, positions, icons and translation keys.
-- Mastery XP and level costs.
-- Requirement arrays, allowlisted effects and connections.
-- Exclusive groups with at least two options; special groups with exactly two.
+Schema version 2 supports one node per enchantment. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
 
-Enchantment unlock effects are checked against Forge's enchantment registry. Unknown IDs and levels above the registered enchantment's maximum are rejected during datapack reload. Invalid trees are skipped with an identifiable server log message.
+```json
+{
+  "schema_version": 2,
+  "id": "imperio_addon:sword",
+  "category": "sword",
+  "nodes": [
+    {
+      "id": "imperio_addon:sword/sharpness",
+      "kind": "normal",
+      "rarity": "common",
+      "position": { "x": 0, "y": -3 },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_addon.sword.sharpness.title",
+      "description": "node.imperio_addon.sword.sharpness.description",
+      "enchantment": "minecraft:sharpness",
+      "initial_level": 1,
+      "max_level": 5,
+      "cost": {
+        "materials": [
+          { "item": "minecraft:lapis_lazuli", "count": 4 },
+          { "item": "minecraft:amethyst_shard", "count": 2 }
+        ]
+      },
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            { "item": "minecraft:lapis_lazuli", "count": 6 },
+            { "item": "minecraft:blaze_powder", "count": 2 }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            { "item": "minecraft:lapis_lazuli", "count": 2 },
+            { "item": "minecraft:amethyst_shard", "count": 1 }
+          ]
+        }
+      ],
+      "requirements": []
+    }
+  ],
+  "connections": []
+}
+```
 
-**Current limit:** validated tree definitions are stored server-side, but node effects and player choices are not executed yet.
+Fields:
 
-## 3. Vanilla enchantments first
+- `enchantment`: registered enchantment ID.
+- `initial_level`: first permitted enchantment rank after unlocking the node.
+- `max_level`: configured rank ceiling for this tree. Optional Apotheosis support can raise the effective ceiling when Apotheosis is installed and configured.
+- `cost.materials`: items consumed to unlock the node.
+- `upgrade_costs`: cost to raise the permitted rank to the listed level.
+- `application_costs`: cost charged when a matching enchanted book is applied in an anvil.
+- `requirements`: prerequisite nodes, item tags, exact items or player-level checks.
 
-The first complete enchantment milestone covers all 39 native Minecraft 1.20.1 enchantments. Imperio queries the registry, reads each enchantment's actual properties, validates item acceptance and compatibility, then applies it through native Minecraft enchantment storage. The game continues to execute the original enchantment effect.
+Each material entry contains a registered item ID and a positive count. If an Apotheosis-configured rank has no explicit datapack cost, Imperio uses its fallback exploration-material cost. Datapacks should define explicit costs when an add-on needs a different economy.
 
-See [the full vanilla list and implementation plan](VANILLA_ENCHANTMENT_SUPPORT.md).
+The legacy schema version 1 remains readable for existing add-on datapacks, but its old mastery XP/level costs do not define new material progression. New trees should use version 2.
 
-## 4. Resource packs
+## 4. Material economy
+
+The built-in trees use exploration resources such as lapis lazuli, amethyst shards, blaze powder, ender pearls and echo shards. Costs rise with rarity and rank. The exact item IDs and counts live in datapack JSON, so a modpack can replace these examples with materials from its own dimensions, biomes, bosses and structures.
+
+The item-specific domain statistic does not block these unlocks. A player does not need to grind hundreds of kills with every weapon.
+
+## 5. Optional Apotheosis support
+
+When Apotheosis is present, Imperio reads its effective maximum enchantment rank through an optional reflective bridge. Without Apotheosis, the registered enchantment maximum is used. There is no Enchantment Library level or shelf-tier requirement in Imperio's progression.
+
+Apotheosis remains optional; the base mod does not require Apotheosis classes at startup.
+
+## 6. Resource packs
 
 Resource packs control presentation only: textures, skill icons, GUI art, fonts and translations.
 
-Planned paths:
+Recommended paths:
+
 - `assets/imperio_enchantment_mastery/textures/gui/` — interface panels and frames.
 - `assets/imperio_enchantment_mastery/textures/gui/skill_icons/` — node icons.
 - `assets/imperio_enchantment_mastery/lang/es_mx.json` — Spanish (Mexico).
@@ -94,10 +159,12 @@ Planned paths:
 
 A resource pack can change appearance and text. It cannot grant progression, alter costs or unlock skills.
 
-## 5. Configuration
+## 7. Compatibility boundaries
 
-Forge creates `config/imperio-common.toml`. It controls item mastery, maximum level, global XP multiplier and base XP per supported action. Configuration is for global rules; datapacks are for content; resource packs are for appearance.
+Imperio reads enchantments registered by Forge and uses native enchantment storage. This preserves vanilla enchantment effects and supports registered enchantments when an item's category and applicability are defined.
 
-## 6. Future modded enchantments
+A datapack can describe costs, rank ceilings, requirements and presentation. It cannot invent a new registered enchantment or a new weapon behavior in Minecraft 1.20.1. New enchantment implementations and special item mechanics still require Java code or an optional adapter.
 
-After the vanilla milestone is complete, datapacks can describe progression for enchantments registered by other mods. A generic registered enchantment can use the native catalog path when its hooks are sufficient. Special effects may require an optional Java adapter. A datapack cannot invent a behavior hook inside another mod.
+## 8. Validation
+
+Run `python tools/validate_content.py` before distributing a datapack. The validator checks both legacy schema version 1 and material-based schema version 2, resource IDs, rank costs, item costs, node references and choice groups.
