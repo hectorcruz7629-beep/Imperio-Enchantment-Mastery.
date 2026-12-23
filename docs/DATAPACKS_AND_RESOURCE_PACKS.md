@@ -70,7 +70,7 @@ The server reload listener reads:
 
 For example, `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as resource ID `imperio_addon:sword`; its JSON `id` must match.
 
-Schema version 2 supports one node per enchantment. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
+Schema version 2 supports one node per enchantment, named branches and explicit connections. Built-in categories are `sword`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and `tool`. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
 
 ```json
 {
