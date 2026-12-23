@@ -120,9 +120,17 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         JsonObject tree = getTreeDocument();
         if (tree == null) {
+            ResourceLocation treeId = getTreeId();
+            String status = SkillTreeClientCache.getStatus(treeId);
+            String messageKey = switch (status) {
+                case "unsupported_item" -> "screen.imperio_enchantment_mastery.unsupported_item";
+                case "tree_missing" -> "screen.imperio_enchantment_mastery.tree_missing";
+                case "invalid_data" -> "screen.imperio_enchantment_mastery.tree_invalid";
+                default -> "screen.imperio_enchantment_mastery.tree_loading";
+            };
             graphics.drawCenteredString(
                     font,
-                    Component.translatable("screen.imperio_enchantment_mastery.tree_loading"),
+                    Component.translatable(messageKey),
                     graphCenterX,
                     graphCenterY,
                     MUTED_TEXT
