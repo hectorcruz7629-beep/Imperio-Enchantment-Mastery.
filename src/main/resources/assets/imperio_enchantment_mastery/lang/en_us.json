@@ -30,7 +30,7 @@
   "screen.imperio_enchantment_mastery.block.choice_locked": "You already chose an incompatible path in this group.",
   "screen.imperio_enchantment_mastery.block.requirement": "Unlock the previous nodes first.",
   "screen.imperio_enchantment_mastery.block.player_level": "Your player level is too low.",
-  "message.imperio_enchantment_mastery.unlock.success": "Node unlocked. Your item has learned a new power.",
+  "message.imperio_enchantment_mastery.unlock.success": "Node unlocked. You can now apply the first rank with an enchanted book and the required anvil materials.",
   "message.imperio_enchantment_mastery.unlock.failed": "That node could not be unlocked.",
   "message.imperio_enchantment_mastery.unlock.invalid_item": "Hold one compatible item in your main hand.",
   "message.imperio_enchantment_mastery.unlock.wrong_tree": "That tree does not match the held item.",
@@ -401,5 +401,7 @@
   "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.description": "Unlock Luck of the Sea for this item. Higher ranks require materials and an enchanted book at an anvil.",
   "node.imperio_enchantment_mastery.tool.ench_lure.title": "Lure",
   "node.imperio_enchantment_mastery.tool.ench_lure.description": "Unlock Lure for this item. Higher ranks require materials and an enchanted book at an anvil.",
-  "screen.imperio_enchantment_mastery.domain": "Domain %s"
+  "screen.imperio_enchantment_mastery.domain": "Domain %s",
+  "screen.imperio_enchantment_mastery.book_cost": "Materials for applying a book at an anvil",
+  "message.imperio_enchantment_mastery.book.materials_detail": "You lack the materials required to apply this book: %s"
 }
