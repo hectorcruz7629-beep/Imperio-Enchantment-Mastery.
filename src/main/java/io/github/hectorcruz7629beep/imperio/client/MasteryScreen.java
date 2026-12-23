@@ -195,9 +195,6 @@ public final class MasteryScreen extends Screen {
                     labelWidth, index == selectedNode);
         }
 
-        Component hint = Component.translatable("screen.imperio_enchantment_mastery.preview_hint");
-        graphics.drawString(font, hint, layout.treeX() + 14, layout.panelY() + layout.panelHeight() - 18,
-                COLOR_MUTED, false);
     }
 
     private void drawNode(
@@ -289,7 +286,7 @@ public final class MasteryScreen extends Screen {
         contentY = drawInfoRow(graphics, x + 14, contentY, width - 28,
                 "Coste", "Por definir");
         contentY = drawInfoRow(graphics, x + 14, contentY, width - 28,
-                "Requisitos", requirementFor(selectedNode, category));
+                "Requisitos", requirementFor(selectedNode));
 
         int noteY = Math.max(contentY + 8, y + layout.panelHeight() - 95);
         graphics.fill(x + 10, noteY, x + width - 10, y + layout.panelHeight() - 12, 0xFF241D2E);
@@ -391,11 +388,7 @@ public final class MasteryScreen extends Screen {
         }
     }
 
-    private int drawInfoRowUnused() {
-        return 0;
-    }
-
-    private String requirementFor(int nodeIndex, Category category) {
+    private String requirementFor(int nodeIndex) {
         return switch (nodeIndex) {
             case 0 -> "Inicio de la rama";
             case 1 -> "Cimiento";
@@ -447,7 +440,7 @@ public final class MasteryScreen extends Screen {
 
     private static List<Category> createCategories() {
         return List.of(
-                new Category("sword", "Armas cuerpo a cuerpo", "Melee", new ItemStack(Items.IRON_SWORD),
+                new Category("sword", "Armas cuerpo a cuerpo", "Cuerpo", new ItemStack(Items.IRON_SWORD),
                         "Inicio", "Punto de partida para el dominio de armas cuerpo a cuerpo.",
                         "Técnica", "Desarrolla el ritmo, el alcance y el control de tus golpes.",
                         "Precisión", "Una ruta enfocada en el control y la oportunidad de cada golpe.",
