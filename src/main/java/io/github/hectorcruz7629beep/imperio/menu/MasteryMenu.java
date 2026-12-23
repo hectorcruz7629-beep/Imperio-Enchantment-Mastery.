@@ -53,6 +53,11 @@ public final class MasteryMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public ItemStack quickMoveStack(Player player, int slotIndex) {
+        return ItemStack.EMPTY;
+    }
+
+    @Override
     public boolean stillValid(Player player) {
         return player.level().getBlockState(tablePosition).is(Blocks.ENCHANTING_TABLE)
                 && player.distanceToSqr(
