@@ -1,3 +1,12 @@
 {
-  "itemGroup.imperio_enchantment_mastery": "Imperio: Dominio de encantamientos"
+  "itemGroup.imperio_enchantment_mastery": "Imperio: Dominio de encantamientos",
+  "key.categories.imperio_enchantment_mastery": "Imperio",
+  "key.imperio_enchantment_mastery.open_mastery": "Abrir Maestría de Imperio",
+  "screen.imperio_enchantment_mastery.title": "Imperio — Maestría",
+  "screen.imperio_enchantment_mastery.subtitle": "Elige una rama, domina sus nodos y mejora tu equipo.",
+  "screen.imperio_enchantment_mastery.details": "DETALLES DEL NODO",
+  "screen.imperio_enchantment_mastery.progression": "PROGRESIÓN",
+  "screen.imperio_enchantment_mastery.preview_hint": "VISTA PREVIA · ESTADOS ILUSTRATIVOS",
+  "screen.imperio_enchantment_mastery.footer": "Selecciona una categoría o un nodo · ESC para salir",
+  "gui.imperio_enchantment_mastery.close": "Cerrar"
 }
