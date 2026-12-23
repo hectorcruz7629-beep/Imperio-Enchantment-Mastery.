@@ -592,10 +592,135 @@
         }
       ],
       "enchantment": "minecraft:sharpness",
-      "initial_level": 5,
+      "initial_level": 1,
       "max_level": 5,
-      "upgrade_costs": [],
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
       "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
         {
           "level": 5,
           "materials": [
@@ -650,10 +775,135 @@
         }
       ],
       "enchantment": "minecraft:smite",
-      "initial_level": 5,
+      "initial_level": 1,
       "max_level": 5,
-      "upgrade_costs": [],
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
       "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
         {
           "level": 5,
           "materials": [
@@ -708,10 +958,135 @@
         }
       ],
       "enchantment": "minecraft:bane_of_arthropods",
-      "initial_level": 5,
+      "initial_level": 1,
       "max_level": 5,
-      "upgrade_costs": [],
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
       "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
         {
           "level": 5,
           "materials": [
@@ -766,10 +1141,67 @@
         }
       ],
       "enchantment": "minecraft:luck_of_the_sea",
-      "initial_level": 3,
+      "initial_level": 1,
       "max_level": 3,
-      "upgrade_costs": [],
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
       "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
           "level": 3,
           "materials": [
@@ -823,10 +1255,67 @@
         }
       ],
       "enchantment": "minecraft:lure",
-      "initial_level": 3,
+      "initial_level": 1,
       "max_level": 3,
-      "upgrade_costs": [],
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
       "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
           "level": 3,
           "materials": [
