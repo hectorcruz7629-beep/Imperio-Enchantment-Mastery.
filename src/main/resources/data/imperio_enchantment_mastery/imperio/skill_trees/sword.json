@@ -1352,19 +1352,23 @@
   "branches": [
     {
       "id": "sword_branch_1",
-      "root": "imperio_enchantment_mastery:sword/ench_unbreaking"
+      "root": "imperio_enchantment_mastery:sword/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.sword.endurance"
     },
     {
       "id": "sword_branch_2",
-      "root": "imperio_enchantment_mastery:sword/ench_sharpness"
+      "root": "imperio_enchantment_mastery:sword/ench_sharpness",
+      "title": "branch.imperio_enchantment_mastery.sword.assault"
     },
     {
       "id": "sword_branch_3",
-      "root": "imperio_enchantment_mastery:sword/ench_smite"
+      "root": "imperio_enchantment_mastery:sword/ench_smite",
+      "title": "branch.imperio_enchantment_mastery.sword.slayer"
     },
     {
       "id": "sword_branch_4",
-      "root": "imperio_enchantment_mastery:sword/ench_fire_aspect"
+      "root": "imperio_enchantment_mastery:sword/ench_fire_aspect",
+      "title": "branch.imperio_enchantment_mastery.sword.ignition"
     }
   ]
 }
