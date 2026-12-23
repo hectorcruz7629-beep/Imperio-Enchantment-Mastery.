@@ -1,13 +1,17 @@
 package io.github.hectorcruz7629beep.imperio.network;
 
+import com.google.gson.JsonParser;
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
+import io.github.hectorcruz7629beep.imperio.progression.SkillTreeDefinition;
 import io.github.hectorcruz7629beep.imperio.progression.SkillTreeReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.io.Reader;
 import java.util.function.Supplier;
 
 /** Client asks for the server-authoritative tree matching the held item. */
@@ -42,10 +46,37 @@ public final class RequestTreeDataPacket {
             }
 
             ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
-            var tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
+            SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
+
+            // Fallback: read the built-in JSON straight from the server resource manager
+            // if the normal reload listener has not populated its cache.
+            if (tree == null) {
+                ResourceLocation resourceId = new ResourceLocation(
+                        ImperioEnchantmentMastery.MOD_ID,
+                        "imperio/skill_trees/" + category + ".json"
+                );
+                try {
+                    var resource = player.getServer().getResourceManager().getResource(resourceId);
+                    if (resource.isPresent()) {
+                        try (Reader reader = resource.get().openAsReader()) {
+                            tree = SkillTreeReloadListener.parseTree(
+                                    treeId,
+                                    JsonParser.parseReader(reader).getAsJsonObject()
+                            );
+                        }
+                    }
+                } catch (Exception exception) {
+                    ImperioEnchantmentMastery.LOGGER.error(
+                            "[Imperio] Failed to read built-in tree '{}' directly: {}",
+                            resourceId,
+                            exception.getMessage()
+                    );
+                }
+            }
+
             if (tree == null) {
                 ImperioEnchantmentMastery.LOGGER.error(
-                        "[Imperio] Tree '{}' was requested but is not loaded. Loaded trees: {}",
+                        "[Imperio] Tree '{}' was requested but could not be loaded. Loaded trees: {}",
                         treeId,
                         SkillTreeReloadListener.getLoadedTrees().keySet()
                 );
