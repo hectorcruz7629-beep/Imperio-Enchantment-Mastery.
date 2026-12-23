@@ -1,12 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "imperio_enchantment_mastery:bow",
   "category": "bow",
-  "title": "tree.imperio_enchantment_mastery.bow.title",
-  "description": "tree.imperio_enchantment_mastery.bow.description",
   "nodes": [
     {
-      "id": "imperio_enchantment_mastery:bow/unbreaking_i",
+      "id": "imperio_enchantment_mastery:bow/ench_unbreaking",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -14,11 +12,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.unbreaking_i.title",
-      "description": "node.imperio_enchantment_mastery.bow.unbreaking_i.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_unbreaking.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_unbreaking.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -26,82 +32,89 @@
           "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:unbreaking",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/unbreaking_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -6,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.unbreaking_ii.title",
-      "description": "node.imperio_enchantment_mastery.bow.unbreaking_ii.description",
-      "cost": {
-        "mastery_xp": 30,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/unbreaking_i"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/unbreaking_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -5,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.unbreaking_iii.title",
-      "description": "node.imperio_enchantment_mastery.bow.unbreaking_iii.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/unbreaking_ii"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 3
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:bow/vanishing_curse",
+      "id": "imperio_enchantment_mastery:bow/ench_vanishing_curse",
       "kind": "normal",
       "rarity": "epic",
       "position": {
@@ -109,11 +122,23 @@
         "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.vanishing_curse.title",
-      "description": "node.imperio_enchantment_mastery.bow.vanishing_curse.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_vanishing_curse.description",
       "cost": {
-        "mastery_xp": 105,
-        "mastery_level": 7
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -121,16 +146,28 @@
           "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:vanishing_curse",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:vanishing_curse",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:bow/power_i",
+      "id": "imperio_enchantment_mastery:bow/ench_power",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -138,11 +175,19 @@
         "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.power_i.title",
-      "description": "node.imperio_enchantment_mastery.bow.power_i.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_power.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_power.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -150,148 +195,157 @@
           "tag": "imperio_enchantment_mastery:weapons/bows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:power",
+      "initial_level": 1,
+      "max_level": 5,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:power",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/power_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -4,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.power_ii.title",
-      "description": "node.imperio_enchantment_mastery.bow.power_ii.description",
-      "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/power_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:power",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/power_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -5,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.power_iii.title",
-      "description": "node.imperio_enchantment_mastery.bow.power_iii.description",
-      "cost": {
-        "mastery_xp": 50,
-        "mastery_level": 4
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/power_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:power",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/power_iv",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -6,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.power_iv.title",
-      "description": "node.imperio_enchantment_mastery.bow.power_iv.description",
-      "cost": {
-        "mastery_xp": 75,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/power_iii"
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:power",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/power_v",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": -6,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.power_v.title",
-      "description": "node.imperio_enchantment_mastery.bow.power_v.description",
-      "cost": {
-        "mastery_xp": 100,
-        "mastery_level": 8
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/power_iv"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:power",
-          "level": 5
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:bow/punch_i",
+      "id": "imperio_enchantment_mastery:bow/ench_punch",
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
@@ -299,11 +353,19 @@
         "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.punch_i.title",
-      "description": "node.imperio_enchantment_mastery.bow.punch_i.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_punch.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_punch.description",
       "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -311,49 +373,55 @@
           "tag": "imperio_enchantment_mastery:weapons/bows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:punch",
+      "initial_level": 1,
+      "max_level": 2,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:punch",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/punch_ii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 2,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.punch_ii.title",
-      "description": "node.imperio_enchantment_mastery.bow.punch_ii.description",
-      "cost": {
-        "mastery_xp": 55,
-        "mastery_level": 4
-      },
-      "requirements": [
+      ],
+      "application_costs": [
         {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/punch_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:punch",
-          "level": 2
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:bow/flame",
+      "id": "imperio_enchantment_mastery:bow/ench_flame",
       "kind": "normal",
       "rarity": "rare",
       "position": {
@@ -361,11 +429,23 @@
         "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.flame.title",
-      "description": "node.imperio_enchantment_mastery.bow.flame.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_flame.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_flame.description",
       "cost": {
-        "mastery_xp": 55,
-        "mastery_level": 4
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -373,16 +453,28 @@
           "tag": "imperio_enchantment_mastery:weapons/bows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:flame",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:flame",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:bow/infinity",
+      "id": "imperio_enchantment_mastery:bow/ench_infinity",
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
@@ -390,11 +482,23 @@
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.infinity.title",
-      "description": "node.imperio_enchantment_mastery.bow.infinity.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_infinity.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_infinity.description",
       "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 6
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -402,17 +506,29 @@
           "tag": "imperio_enchantment_mastery:weapons/bows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:infinity",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:infinity",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:bow/bow_infinity_mending"
     },
     {
-      "id": "imperio_enchantment_mastery:bow/bow_mending",
+      "id": "imperio_enchantment_mastery:bow/ench_mending",
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
@@ -420,11 +536,23 @@
         "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.bow_mending.title",
-      "description": "node.imperio_enchantment_mastery.bow.bow_mending.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_mending.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_mending.description",
       "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 6
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -432,17 +560,29 @@
           "tag": "imperio_enchantment_mastery:weapons/bows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:mending",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:mending",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:bow/bow_infinity_mending"
     },
     {
-      "id": "imperio_enchantment_mastery:bow/quick_charge_i",
+      "id": "imperio_enchantment_mastery:bow/ench_quick_charge",
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
@@ -450,11 +590,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.quick_charge_i.title",
-      "description": "node.imperio_enchantment_mastery.bow.quick_charge_i.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_quick_charge.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_quick_charge.description",
       "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -462,82 +610,89 @@
           "tag": "imperio_enchantment_mastery:weapons/crossbows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:quick_charge",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:quick_charge",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/quick_charge_ii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 5,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.quick_charge_ii.title",
-      "description": "node.imperio_enchantment_mastery.bow.quick_charge_ii.description",
-      "cost": {
-        "mastery_xp": 55,
-        "mastery_level": 4
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/quick_charge_i"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:quick_charge",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/quick_charge_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 6,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.quick_charge_iii.title",
-      "description": "node.imperio_enchantment_mastery.bow.quick_charge_iii.description",
-      "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/quick_charge_ii"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:quick_charge",
-          "level": 3
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:bow/piercing_i",
+      "id": "imperio_enchantment_mastery:bow/ench_piercing",
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
@@ -545,11 +700,19 @@
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.piercing_i.title",
-      "description": "node.imperio_enchantment_mastery.bow.piercing_i.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_piercing.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_piercing.description",
       "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -557,17 +720,124 @@
           "tag": "imperio_enchantment_mastery:weapons/crossbows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:piercing",
+      "initial_level": 1,
+      "max_level": 4,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:piercing",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:bow/crossbow_bolt_style"
     },
     {
-      "id": "imperio_enchantment_mastery:bow/multishot",
+      "id": "imperio_enchantment_mastery:bow/ench_multishot",
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
@@ -575,11 +845,19 @@
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.multishot.title",
-      "description": "node.imperio_enchantment_mastery.bow.multishot.description",
+      "title": "node.imperio_enchantment_mastery.bow.ench_multishot.title",
+      "description": "node.imperio_enchantment_mastery.bow.ench_multishot.description",
       "cost": {
-        "mastery_xp": 45,
-        "mastery_level": 3
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -587,192 +865,27 @@
           "tag": "imperio_enchantment_mastery:weapons/crossbows"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:multishot",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:multishot",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:bow/crossbow_bolt_style"
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/piercing_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -2,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.piercing_ii.title",
-      "description": "node.imperio_enchantment_mastery.bow.piercing_ii.description",
-      "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/piercing_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:piercing",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/piercing_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -3,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.piercing_iii.title",
-      "description": "node.imperio_enchantment_mastery.bow.piercing_iii.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/piercing_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:piercing",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/piercing_iv",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": -4,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.piercing_iv.title",
-      "description": "node.imperio_enchantment_mastery.bow.piercing_iv.description",
-      "cost": {
-        "mastery_xp": 95,
-        "mastery_level": 7
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/piercing_iii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:piercing",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/crossbow_mending",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 6,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.crossbow_mending.title",
-      "description": "node.imperio_enchantment_mastery.bow.crossbow_mending.description",
-      "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:mending",
-          "level": 1
-        }
-      ]
     }
   ],
-  "connections": [
-    {
-      "from": "imperio_enchantment_mastery:bow/unbreaking_i",
-      "to": "imperio_enchantment_mastery:bow/unbreaking_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/unbreaking_ii",
-      "to": "imperio_enchantment_mastery:bow/unbreaking_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/power_i",
-      "to": "imperio_enchantment_mastery:bow/power_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/power_ii",
-      "to": "imperio_enchantment_mastery:bow/power_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/power_iii",
-      "to": "imperio_enchantment_mastery:bow/power_iv"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/power_iv",
-      "to": "imperio_enchantment_mastery:bow/power_v"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/punch_i",
-      "to": "imperio_enchantment_mastery:bow/punch_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/quick_charge_i",
-      "to": "imperio_enchantment_mastery:bow/quick_charge_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/quick_charge_ii",
-      "to": "imperio_enchantment_mastery:bow/quick_charge_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/piercing_i",
-      "to": "imperio_enchantment_mastery:bow/piercing_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/piercing_ii",
-      "to": "imperio_enchantment_mastery:bow/piercing_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/piercing_iii",
-      "to": "imperio_enchantment_mastery:bow/piercing_iv"
-    }
-  ]
+  "connections": []
 }
