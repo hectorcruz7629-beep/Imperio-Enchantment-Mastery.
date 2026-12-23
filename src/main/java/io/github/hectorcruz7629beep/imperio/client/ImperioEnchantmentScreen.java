@@ -6,6 +6,8 @@ import com.google.gson.JsonObject;
 import io.github.hectorcruz7629beep.imperio.network.ImperioNetwork;
 import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import io.github.hectorcruz7629beep.imperio.progression.ItemMasteryData;
+import io.github.hectorcruz7629beep.imperio.progression.MaterialCosts;
+import io.github.hectorcruz7629beep.imperio.enchantment.ApotheosisSupport;
 import io.github.hectorcruz7629beep.imperio.progression.SkillTreeClientCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,6 +16,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -297,46 +303,136 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         Component titleText = Component.translatable(node.get("title").getAsString());
         Component description = Component.translatable(node.get("description").getAsString());
-        y = drawWrapped(graphics, titleText, x, y, textWidth, MAIN_TEXT) + 7;
-        y = drawWrapped(graphics, description, x, y, textWidth, MUTED_TEXT) + 10;
+        y = drawWrapped(graphics, titleText, x, y, textWidth, MAIN_TEXT) + 5;
+        y = drawWrapped(graphics, description, x, y, textWidth, MUTED_TEXT) + 8;
 
-        String kind = node.get("kind").getAsString();
-        String rarity = node.has("rarity") ? node.get("rarity").getAsString() : kind;
+        String rarity = node.has("rarity") ? node.get("rarity").getAsString() : node.get("kind").getAsString();
         graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.rarity"),
                 x, y, MUTED_TEXT, false);
-        y += 12;
-        graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.rarity." + rarity),
-                x, y, rarityColor(node), false);
-        y += 20;
+        graphics.drawString(font,
+                Component.translatable("screen.imperio_enchantment_mastery.rarity." + rarity),
+                x + 44, y, rarityColor(node), false);
+        y += 16;
 
-        JsonObject cost = node.getAsJsonObject("cost");
-        int requiredLevel = cost.get("mastery_level").getAsInt();
-        long requiredXp = cost.get("mastery_xp").getAsLong();
-        graphics.drawString(font,
-                Component.translatable("screen.imperio_enchantment_mastery.cost_level", requiredLevel),
-                x, y, MAIN_TEXT, false);
-        y += 12;
-        graphics.drawString(font,
-                Component.translatable("screen.imperio_enchantment_mastery.cost_xp", requiredXp),
-                x, y, MAIN_TEXT, false);
-        y += 18;
+        boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
+        if (node.has("enchantment")) {
+            ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+            Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+            if (enchantment != null) {
+                int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
+                int allowedLevel = ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId);
+                int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+                int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+                graphics.drawString(font,
+                        Component.translatable("screen.imperio_enchantment_mastery.rank",
+                                Math.max(allowedLevel, actualLevel), maximum),
+                        x, y, MAIN_TEXT, false);
+                y += 13;
+                graphics.drawString(font,
+                        Component.translatable("screen.imperio_enchantment_mastery.applied_rank", actualLevel),
+                        x, y, MUTED_TEXT, false);
+                y += 17;
+            }
+        } else if (unlocked) {
+            graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.milestone_complete"),
+                    x, y, 0xFF9BC7A5, false);
+            y += 17;
+        }
 
         String reason = getUnlockBlockReason(node);
-        boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
-        if (unlocked) {
-            drawWrapped(graphics, Component.translatable("screen.imperio_enchantment_mastery.node_unlocked"),
-                    x, y, textWidth, 0xFF9BC7A5);
-        } else if (reason != null) {
-            drawWrapped(graphics, Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
-                    x, y, textWidth, 0xFFD58E83);
-        } else {
-            drawWrapped(graphics, Component.translatable("screen.imperio_enchantment_mastery.node_available"),
-                    x, y, textWidth, 0xFF9BC7A5);
+        JsonArray materials = getCurrentMaterialCost(node);
+        boolean hasMaterials = reason == null || !"materials".equals(reason);
+        if (!materials.isEmpty()) {
+            graphics.drawString(font,
+                    Component.translatable(unlocked
+                            ? "screen.imperio_enchantment_mastery.next_upgrade_cost"
+                            : "screen.imperio_enchantment_mastery.unlock_cost"),
+                    x, y, MUTED_TEXT, false);
+            y += 13;
+            y = drawMaterialCosts(graphics, materials, x, y, textWidth);
         }
-        drawUnlockButton(graphics, reason == null && !unlocked, unlocked);
+
+        if (unlocked && reason == null) {
+            drawWrapped(graphics,
+                    Component.translatable("screen.imperio_enchantment_mastery.node_unlocked"),
+                    x, y + 2, textWidth, 0xFF9BC7A5);
+        } else if (reason != null) {
+            drawWrapped(graphics,
+                    Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
+                    x, y + 2, textWidth, 0xFFD58E83);
+        } else {
+            drawWrapped(graphics,
+                    Component.translatable("screen.imperio_enchantment_mastery.node_available"),
+                    x, y + 2, textWidth, 0xFF9BC7A5);
+        }
+        drawUnlockButton(graphics, reason == null, unlocked, node);
     }
 
-    private void drawUnlockButton(GuiGraphics graphics, boolean available, boolean unlocked) {
+    private int drawMaterialCosts(GuiGraphics graphics, JsonArray materials, int x, int y, int textWidth) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null) {
+            return y;
+        }
+        for (MaterialCosts.Requirement requirement : MaterialCosts.read(materials)) {
+            if (y > panelY + panelHeight - 94) {
+                break;
+            }
+            ItemStack icon = new ItemStack(requirement.item());
+            int available = minecraft.player.getInventory().countItem(requirement.item());
+            int color = available >= requirement.count() ? MAIN_TEXT : 0xFFD58E83;
+            graphics.renderItem(icon, x, y - 2);
+            String label = icon.getHoverName().getString();
+            String text = label + " " + available + "/" + requirement.count();
+            if (font.width(text) > textWidth - 24) {
+                text = font.plainSubstrByWidth(text, Math.max(30, textWidth - 24));
+            }
+            graphics.drawString(font, text, x + 22, y + 3, color, false);
+            y += 18;
+        }
+        return y;
+    }
+
+    private JsonArray getCurrentMaterialCost(JsonObject node) {
+        boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
+        if (!unlocked) {
+            JsonObject cost = node.has("cost") && node.get("cost").isJsonObject()
+                    ? node.getAsJsonObject("cost") : new JsonObject();
+            return cost.has("materials") && cost.get("materials").isJsonArray()
+                    ? cost.getAsJsonArray("materials") : new JsonArray();
+        }
+
+        if (!node.has("enchantment")) {
+            return new JsonArray();
+        }
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        if (enchantment == null) {
+            return new JsonArray();
+        }
+        int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
+        int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId));
+        int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+        int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+        int nextLevel = currentLevel + 1;
+        if (nextLevel > maximum) {
+            return new JsonArray();
+        }
+
+        if (node.has("upgrade_costs") && node.get("upgrade_costs").isJsonArray()) {
+            for (JsonElement element : node.getAsJsonArray("upgrade_costs")) {
+                if (element.isJsonObject()) {
+                    JsonObject entry = element.getAsJsonObject();
+                    if (entry.has("level") && entry.get("level").getAsInt() == nextLevel
+                            && entry.has("materials") && entry.get("materials").isJsonArray()) {
+                        return entry.getAsJsonArray("materials");
+                    }
+                }
+            }
+        }
+        return MaterialCosts.defaultUpgradeCost(nextLevel);
+    }
+
+    private void drawUnlockButton(GuiGraphics graphics, boolean available, boolean unlocked, JsonObject node) {
         int x = infoX + 10;
         int y = panelY + panelHeight - 58;
         int w = infoWidth - 30;
@@ -344,9 +440,12 @@ public final class ImperioEnchantmentScreen extends Screen {
         int background = unlocked ? 0xFF354139 : (available ? 0xFF554832 : 0xFF302D28);
         graphics.fill(x, y, x + w, y + h, background);
         drawBorder(graphics, x, y, w, h, available ? 0xFFB8A477 : BORDER);
-        Component label = unlocked
-                ? Component.translatable("screen.imperio_enchantment_mastery.node_unlocked")
-                : Component.translatable("screen.imperio_enchantment_mastery.unlock");
+        boolean milestoneComplete = unlocked && !node.has("enchantment");
+        Component label = milestoneComplete
+                ? Component.translatable("screen.imperio_enchantment_mastery.milestone_complete")
+                : Component.translatable(unlocked
+                    ? "screen.imperio_enchantment_mastery.upgrade"
+                    : "screen.imperio_enchantment_mastery.unlock");
         graphics.drawCenteredString(font, label, x + w / 2, y + 7,
                 available ? MAIN_TEXT : MUTED_TEXT);
     }
@@ -354,20 +453,26 @@ public final class ImperioEnchantmentScreen extends Screen {
     private String getUnlockBlockReason(JsonObject node) {
         ResourceLocation id = nodeId(node);
         ItemStack stack = getHeldItem();
-        if (id != null && ItemMasteryData.hasUnlockedNode(stack, id)) {
-            return "already";
-        }
+        boolean unlocked = id != null && ItemMasteryData.hasUnlockedNode(stack, id);
 
-        JsonObject cost = node.getAsJsonObject("cost");
-        if (ItemMasteryData.getLevel(stack) < cost.get("mastery_level").getAsInt()) {
-            return "level";
-        }
-        if (ItemMasteryData.getExperience(stack) < cost.get("mastery_xp").getAsLong()) {
-            return "xp";
-        }
-
-        String kind = node.get("kind").getAsString();
-        if ("exclusive".equals(kind) || "special".equals(kind)) {
+        if (unlocked) {
+            if (!node.has("enchantment")) {
+                return "maxed";
+            }
+            ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+            Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+            if (enchantment == null) {
+                return "maxed";
+            }
+            int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack);
+            int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(stack, enchantmentId));
+            int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+            int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+            if (currentLevel >= maximum) {
+                return "maxed";
+            }
+        } else if ("exclusive".equals(node.get("kind").getAsString())
+                || "special".equals(node.get("kind").getAsString())) {
             ResourceLocation group = ResourceLocation.tryParse(node.get("choice_group").getAsString());
             String chosen = ItemMasteryData.getChosenChoice(stack, group);
             if (chosen != null && !chosen.equals(id.toString())) {
@@ -375,27 +480,34 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
 
-        JsonArray requirements = node.has("requirements") ? node.getAsJsonArray("requirements") : new JsonArray();
-        for (JsonElement requirementElement : requirements) {
-            if (!requirementElement.isJsonObject()) {
-                return "requirement";
-            }
-            JsonObject requirement = requirementElement.getAsJsonObject();
-            String type = requirement.get("type").getAsString();
-            if ("node_unlocked".equals(type)) {
-                ResourceLocation required = ResourceLocation.tryParse(requirement.get("node").getAsString());
-                if (required == null || !ItemMasteryData.hasUnlockedNode(stack, required)) {
+        if (!unlocked) {
+            JsonArray requirements = node.has("requirements") ? node.getAsJsonArray("requirements") : new JsonArray();
+            for (JsonElement requirementElement : requirements) {
+                if (!requirementElement.isJsonObject()) {
                     return "requirement";
                 }
-            } else if ("player_level".equals(type)) {
-                Minecraft minecraft = Minecraft.getInstance();
-                int requiredLevel = requirement.has("level") ? requirement.get("level").getAsInt() : 0;
-                if (minecraft.player == null || minecraft.player.experienceLevel < requiredLevel) {
-                    return "player_level";
+                JsonObject requirement = requirementElement.getAsJsonObject();
+                String type = requirement.get("type").getAsString();
+                if ("node_unlocked".equals(type)) {
+                    ResourceLocation required = ResourceLocation.tryParse(requirement.get("node").getAsString());
+                    if (required == null || !ItemMasteryData.hasUnlockedNode(stack, required)) {
+                        return "requirement";
+                    }
+                } else if ("player_level".equals(type)) {
+                    Minecraft minecraft = Minecraft.getInstance();
+                    int requiredLevel = requirement.has("level") ? requirement.get("level").getAsInt() : 0;
+                    if (minecraft.player == null || minecraft.player.experienceLevel < requiredLevel) {
+                        return "player_level";
+                    }
+                } else {
+                    return "requirement";
                 }
-            } else {
-                return "requirement";
             }
+        }
+
+        JsonArray cost = getCurrentMaterialCost(node);
+        if (!MaterialCosts.hasMaterials(Minecraft.getInstance().player, cost)) {
+            return "materials";
         }
         return null;
     }
@@ -512,6 +624,16 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void onClose() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player != null
+                && minecraft.player.containerMenu instanceof net.minecraft.world.inventory.EnchantmentMenu) {
+            minecraft.player.closeContainer();
+        }
+        super.onClose();
     }
 
     @Override
