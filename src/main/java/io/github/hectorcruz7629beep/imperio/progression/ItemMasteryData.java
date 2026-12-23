@@ -27,7 +27,7 @@ public final class ItemMasteryData {
     private static final String LEVEL_KEY = "level";
     private static final String XP_KEY = "xp";
     private static final String XP_REMAINDER_KEY = "xp_remainder";
-    private static final int CURRENT_SCHEMA = 1;
+    private static final int CURRENT_SCHEMA = 2;
 
     private ItemMasteryData() {
     }
