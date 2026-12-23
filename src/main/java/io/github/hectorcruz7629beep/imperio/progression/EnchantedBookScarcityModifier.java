@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantedBookItem;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.loot.LootModifier;
@@ -15,11 +15,11 @@ import net.minecraftforge.common.loot.LootModifier;
  */
 public final class EnchantedBookScarcityModifier extends LootModifier {
     public static final Codec<EnchantedBookScarcityModifier> CODEC = RecordCodecBuilder.create(instance ->
-            LootModifier.codecStart(instance).and(instance.group(
+            LootModifier.codecStart(instance).and(
                     Codec.floatRange(0.0F, 1.0F)
                             .fieldOf("remove_chance")
                             .forGetter(modifier -> modifier.removeChance)
-            )).apply(instance, EnchantedBookScarcityModifier::new)
+            ).apply(instance, EnchantedBookScarcityModifier::new)
     );
 
     private final float removeChance;
