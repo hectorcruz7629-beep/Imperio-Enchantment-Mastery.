@@ -8,7 +8,7 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -3,
+        "x": 3,
         "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -118,7 +118,7 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -4,
+        "x": 3,
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -175,8 +175,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": -3,
-        "y": 4
+        "x": 4,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.trident.ench_vanishing_curse.title",
@@ -695,6 +695,14 @@
   ],
   "connections": [
     {
+      "from": "imperio_enchantment_mastery:trident/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:trident/ench_mending"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/ench_mending",
+      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
+    },
+    {
       "from": "imperio_enchantment_mastery:trident/ench_impaling",
       "to": "imperio_enchantment_mastery:trident/ench_loyalty"
     },
@@ -705,14 +713,6 @@
     {
       "from": "imperio_enchantment_mastery:trident/ench_impaling",
       "to": "imperio_enchantment_mastery:trident/ench_riptide"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:trident/ench_mending"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/ench_mending",
-      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
     }
   ],
   "branches": [
