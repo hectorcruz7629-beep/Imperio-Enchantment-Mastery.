@@ -2,7 +2,9 @@ package io.github.hectorcruz7629beep.imperio;
 
 import com.mojang.logging.LogUtils;
 import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
+import io.github.hectorcruz7629beep.imperio.enchantment.ImperioCustomEnchantments;
 import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import org.slf4j.Logger;
@@ -23,6 +25,11 @@ public final class ImperioEnchantmentMastery {
                 "imperio-common.toml"
         );
 
-        LOGGER.info("Imperio: Enchantment Mastery initialized for Minecraft 1.20.1.");
+        ImperioCustomEnchantments.register(FMLJavaModLoadingContext.get().getModEventBus());
+
+        LOGGER.info(
+                "Imperio: Enchantment Mastery initialized with {} custom enchantment definitions.",
+                ImperioCustomEnchantments.definitions().size()
+        );
     }
 }
