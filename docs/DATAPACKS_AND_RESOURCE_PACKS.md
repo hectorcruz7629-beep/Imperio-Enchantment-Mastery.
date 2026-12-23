@@ -15,7 +15,7 @@ Imperio separates game progression from presentation:
 5. Combine the book and the target item in an anvil. Imperio checks the item's unlocked rank and charges the book-application materials.
 6. The enchantment itself is still stored by Minecraft in its normal enchantment data. Imperio does not make an item enchanted simply because a tree node was unlocked.
 
-Enchanted books remain vanilla items. A book obtained from a librarian, structure chest, mob drop, fishing or another mod cannot bypass the anvil material check. Normal librarian enchanted-book trades are restricted to master level in the built-in setup; other sources are still subject to anvil requirements.
+Enchanted books remain vanilla items. A book obtained from a librarian, structure chest, mob drop, fishing or another mod cannot bypass the anvil material check. Normal librarian enchanted-book trades are restricted to master level in the built-in setup. A Forge global loot modifier removes 70% of enchanted-book stacks rolled from loot tables by default, affecting chest and entity loot without replacing each mod's individual loot tables. Its `remove_chance` is configurable in `data/imperio_enchantment_mastery/loot_modifiers/enchanted_book_scarcity.json` or by a datapack override.
 
 Weapon-use experience is no longer a requirement for node unlocks or upgrades. Per-item domain data may still be recorded as secondary information, but exploration materials control the progression loop.
 
@@ -140,13 +140,17 @@ The built-in trees use exploration resources such as lapis lazuli, amethyst shar
 
 The item-specific domain statistic does not block these unlocks. A player does not need to grind hundreds of kills with every weapon.
 
-## 5. Optional Apotheosis support
+## 5. Enchanted-book loot rarity
+
+The default global loot modifier is registered in `data/forge/loot_modifiers/global_loot_modifiers.json`. Its implementation uses Forge's Global Loot Modifier system so it can affect vanilla and modded loot tables together. The default 0.70 removal chance keeps 30% of enchanted-book stacks that a loot table generated; set `remove_chance` to a value from 0 to 1 in a datapack to tune the rarity. Librarian trades are separate from loot tables and are kept only at master level by the built-in trade rule. Other mods may add their own villager trades after this event, but every book applied to a supported Imperio item still goes through the anvil material check.
+
+## 6. Optional Apotheosis support
 
 When Apotheosis is present, Imperio reads its effective maximum enchantment rank through an optional reflective bridge. Without Apotheosis, the registered enchantment maximum is used. There is no Enchantment Library level or shelf-tier requirement in Imperio's progression.
 
 Apotheosis remains optional; the base mod does not require Apotheosis classes at startup.
 
-## 6. Resource packs
+## 7. Resource packs
 
 Resource packs control presentation only: textures, skill icons, GUI art, fonts and translations.
 
@@ -159,12 +163,12 @@ Recommended paths:
 
 A resource pack can change appearance and text. It cannot grant progression, alter costs or unlock skills.
 
-## 7. Compatibility boundaries
+## 8. Compatibility boundaries
 
 Imperio reads enchantments registered by Forge and uses native enchantment storage. This preserves vanilla enchantment effects and supports registered enchantments when an item's category and applicability are defined.
 
 A datapack can describe costs, rank ceilings, requirements and presentation. It cannot invent a new registered enchantment or a new weapon behavior in Minecraft 1.20.1. New enchantment implementations and special item mechanics still require Java code or an optional adapter.
 
-## 8. Validation
+## 9. Validation
 
 Run `python tools/validate_content.py` before distributing a datapack. The validator checks both legacy schema version 1 and material-based schema version 2, resource IDs, rank costs, item costs, node references and choice groups.
