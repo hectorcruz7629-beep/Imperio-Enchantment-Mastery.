@@ -79,5 +79,8 @@
   "node.imperio_enchantment_mastery.sword.void_echo.title": "Void Echo",
   "node.imperio_enchantment_mastery.sword.void_echo.description": "Every third consecutive hit on the same target resonates, increasing that strike's damage by 25%.",
   "node.imperio_enchantment_mastery.sword.executioners_mark.title": "Executioner's Mark",
-  "node.imperio_enchantment_mastery.sword.executioners_mark.description": "Deal 25% more damage to enemies below 25% of their maximum health."
+  "node.imperio_enchantment_mastery.sword.executioners_mark.description": "Deal 25% more damage to enemies below 25% of their maximum health.",
+  "screen.imperio_enchantment_mastery.unsupported_item": "This item has no mastery family yet. Try a vanilla sword or add the item to an Imperio equipment tag.",
+  "screen.imperio_enchantment_mastery.tree_missing": "The server did not load the sword tree. Check the datapack and Imperio server log.",
+  "screen.imperio_enchantment_mastery.tree_invalid": "The tree arrived with invalid data. Check the server log."
 }
