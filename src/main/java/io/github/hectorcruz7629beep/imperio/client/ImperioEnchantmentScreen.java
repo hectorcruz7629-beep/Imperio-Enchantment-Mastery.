@@ -34,7 +34,23 @@ public final class ImperioEnchantmentScreen extends Screen {
     private static final int BORDER = 0xFF756B5B;
     private static final int MUTED_TEXT = 0xFFB7AC99;
     private static final int MAIN_TEXT = 0xFFE9E1D3;
-    private static final int NODE_SIZE = 36;
+    private static final int NODE_SIZE = 44;
+    private static final ResourceLocation GUI_PANEL = new ResourceLocation("imperio", "textures/gui/enchantment_tree/tree_panel.png");
+    private static final ResourceLocation GUI_MAP = new ResourceLocation("imperio", "textures/gui/enchantment_tree/map_background.png");
+    private static final ResourceLocation GUI_HEADER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/header.png");
+    private static final ResourceLocation GUI_DETAILS = new ResourceLocation("imperio", "textures/gui/enchantment_tree/details_panel.png");
+    private static final ResourceLocation GUI_FOOTER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/footer.png");
+    private static final ResourceLocation GUI_HUB_SHADOW = new ResourceLocation("imperio", "textures/gui/enchantment_tree/hub/hub_shadow.png");
+    private static final ResourceLocation GUI_HUB_RING = new ResourceLocation("imperio", "textures/gui/enchantment_tree/hub/hub_rune_ring.png");
+    private static final ResourceLocation GUI_HUB_SOCKET = new ResourceLocation("imperio", "textures/gui/enchantment_tree/hub/hub_object_socket.png");
+    private static final ResourceLocation GUI_CONNECTOR_ELBOW = new ResourceLocation("imperio", "textures/gui/enchantment_tree/connector_elbow.png");
+    private static final ResourceLocation GUI_CONNECTOR_ACTIVE_ELBOW = new ResourceLocation("imperio", "textures/gui/enchantment_tree/connector_active_elbow.png");
+    private static final ResourceLocation CHAIN_COPPER_H = new ResourceLocation("imperio", "textures/gui/enchantment_tree/chains/line_copper_h.png");
+    private static final ResourceLocation CHAIN_LOCKED_H = new ResourceLocation("imperio", "textures/gui/enchantment_tree/chains/line_locked_h.png");
+    private static final ResourceLocation CHAIN_ACTIVE_H = new ResourceLocation("imperio", "textures/gui/enchantment_tree/chains/line_active_h.png");
+    private static final ResourceLocation CHAIN_COPPER_V = new ResourceLocation("imperio", "textures/gui/enchantment_tree/chains/line_copper_v.png");
+    private static final ResourceLocation CHAIN_LOCKED_V = new ResourceLocation("imperio", "textures/gui/enchantment_tree/chains/line_locked_v.png");
+    private static final ResourceLocation CHAIN_ACTIVE_V = new ResourceLocation("imperio", "textures/gui/enchantment_tree/chains/line_active_v.png");
 
     private final ItemStack fallbackItem;
     private ResourceLocation selectedNodeId;
@@ -114,8 +130,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         calculateLayout();
 
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, PANEL_BACKGROUND);
+        blitTexture(graphics, GUI_PANEL, panelX, panelY, panelWidth, panelHeight, 256, 256);
         drawBorder(graphics, panelX, panelY, panelWidth, panelHeight, BORDER);
-        graphics.fill(panelX + 2, panelY + 2, panelX + panelWidth - 2, panelY + 30, PANEL_HEADER);
+        blitTexture(graphics, GUI_HEADER, panelX + 2, panelY + 2, panelWidth - 4, 28, 256, 28);
         graphics.drawString(font, title, panelX + 12, panelY + 10, MAIN_TEXT, false);
         drawDomainIndicator(graphics);
         graphics.drawString(
@@ -166,14 +183,14 @@ public final class ImperioEnchantmentScreen extends Screen {
         panelX = (width - panelWidth) / 2;
         panelY = (height - panelHeight) / 2;
 
-        infoWidth = Math.min(204, Math.max(150, panelWidth / 3));
+        infoWidth = Math.min(216, Math.max(154, panelWidth / 3));
         infoX = panelX + panelWidth - infoWidth - 10;
         int graphWidth = infoX - panelX - 20;
-        int graphHeight = panelHeight - 100;
+        int graphHeight = panelHeight - 104;
         graphCenterX = panelX + 10 + graphWidth / 2;
-        graphCenterY = panelY + 58 + graphHeight / 2;
-        scaleX = Math.max(22, Math.min(37, graphWidth / 13));
-        scaleY = Math.max(20, Math.min(38, graphHeight / 9));
+        graphCenterY = panelY + 59 + graphHeight / 2;
+        scaleX = Math.max(38, Math.min(54, graphWidth / 9));
+        scaleY = Math.max(34, Math.min(48, graphHeight / 8));
     }
 
     private Map<ResourceLocation, int[]> buildPositions(JsonArray nodes) {
@@ -210,12 +227,19 @@ public final class ImperioEnchantmentScreen extends Screen {
             ResourceLocation to = ResourceLocation.tryParse(connection.get("to").getAsString());
             int[] start = positions.get(from);
             int[] end = positions.get(to);
-            if (start != null && end != null) {
-                drawLine(graphics, start[0], start[1], end[0], end[1], 0xFF756B5B);
+            JsonObject fromNode = findNode(nodes, from);
+            JsonObject toNode = findNode(nodes, to);
+            if (start == null || end == null || fromNode == null || toNode == null) {
+                continue;
             }
+
+            boolean fromUnlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), from);
+            boolean toUnlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), to);
+            drawBranchConnection(graphics, start[0], start[1], end[0], end[1],
+                    fromUnlocked && toUnlocked ? "active" : (fromUnlocked ? "copper" : "locked"));
         }
 
-        // First-tier nodes branch directly from the item in the center.
+        // Unparented nodes are the visible roots of each branch and connect to the item socket.
         for (JsonElement element : nodes) {
             if (!element.isJsonObject()) {
                 continue;
@@ -225,6 +249,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             boolean hasNodeParent = false;
             for (JsonElement requirement : requirements) {
                 if (requirement.isJsonObject()
+                        && requirement.getAsJsonObject().has("type")
                         && "node_unlocked".equals(requirement.getAsJsonObject().get("type").getAsString())) {
                     hasNodeParent = true;
                     break;
@@ -233,9 +258,66 @@ public final class ImperioEnchantmentScreen extends Screen {
             ResourceLocation id = nodeId(node);
             int[] point = positions.get(id);
             if (!hasNodeParent && point != null) {
-                drawLine(graphics, graphCenterX, graphCenterY, point[0], point[1], 0xFF756B5B);
+                boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
+                drawBranchConnection(graphics, graphCenterX, graphCenterY, point[0], point[1],
+                        unlocked ? "active" : "copper");
             }
         }
+    }
+
+    private void drawBranchConnection(
+            GuiGraphics graphics,
+            int x0,
+            int y0,
+            int x1,
+            int y1,
+            String state
+    ) {
+        int halfNode = NODE_SIZE / 2;
+        if (Math.abs(x1 - x0) <= 8) {
+            int direction = y1 >= y0 ? 1 : -1;
+            int startY = y0 + direction * halfNode;
+            int endY = y1 - direction * halfNode;
+            drawChainVertical(graphics, x0, startY, endY, state);
+            return;
+        }
+        if (Math.abs(y1 - y0) <= 8) {
+            int direction = x1 >= x0 ? 1 : -1;
+            int startX = x0 + direction * halfNode;
+            int endX = x1 - direction * halfNode;
+            drawChainHorizontal(graphics, startX, endX, y0, state);
+            return;
+        }
+
+        // Route every diagonal graph edge through a right-angle junction.
+        int verticalDirection = y1 >= y0 ? 1 : -1;
+        int startY = y0 + verticalDirection * halfNode;
+        int endY = y1 - verticalDirection * halfNode;
+        int midY = startY + (endY - startY) / 2;
+        drawChainVertical(graphics, x0, startY, midY, state);
+        drawChainHorizontal(graphics, x0, x1, midY, state);
+        drawChainVertical(graphics, x1, midY, endY, state);
+        ResourceLocation elbow = "active".equals(state) ? GUI_CONNECTOR_ACTIVE_ELBOW : GUI_CONNECTOR_ELBOW;
+        blitTexture(graphics, elbow, x0 - 8, midY - 8, 16, 16, 16, 16);
+        blitTexture(graphics, elbow, x1 - 8, midY - 8, 16, 16, 16, 16);
+    }
+
+    private void drawChainHorizontal(GuiGraphics graphics, int x0, int x1, int y, String state) {
+        int left = Math.min(x0, x1);
+        int width = Math.abs(x1 - x0);
+        if (width <= 0) return;
+        ResourceLocation texture = "active".equals(state) ? CHAIN_ACTIVE_H
+                : ("locked".equals(state) ? CHAIN_LOCKED_H : CHAIN_COPPER_H);
+        blitTexture(graphics, texture, left, y - 5, width, 10, 12, 10);
+    }
+
+    private void drawChainVertical(GuiGraphics graphics, int x, int y0, int y1, String state) {
+        int top = Math.min(y0, y1);
+        int height = Math.abs(y1 - y0);
+        if (height <= 0) return;
+        ResourceLocation texture = "active".equals(state) ? CHAIN_ACTIVE_V
+                : ("locked".equals(state) ? CHAIN_LOCKED_V : CHAIN_COPPER_V);
+        blitTexture(graphics, texture, x - 5, top, 10, height, 10, 12);
     }
 
     private void drawNodes(GuiGraphics graphics, JsonArray nodes, int mouseX, int mouseY) {
@@ -253,33 +335,48 @@ public final class ImperioEnchantmentScreen extends Screen {
 
             boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
             String reason = getUnlockBlockReason(node);
-            boolean unavailableChoice = "choice_locked".equals(reason);
-            int rarity = rarityColor(node);
-            int fill = unlocked ? 0xFF34413B : (unavailableChoice ? 0xFF382A29 : 0xFF292622);
-            int border = id.equals(selectedNodeId) ? 0xFFE7D1A2 : (unlocked ? 0xFF8FB49A : rarity);
+            boolean selected = id.equals(selectedNodeId);
+            boolean hovered = Math.abs(mouseX - point[0]) <= NODE_SIZE / 2
+                    && Math.abs(mouseY - point[1]) <= NODE_SIZE / 2;
+            String rarity = getNodeFrameRarity(node);
+            String state = selected ? "selected" : (unlocked ? "unlocked"
+                    : ("materials".equals(reason) || "requirement".equals(reason)
+                    || "choice_locked".equals(reason) || "player_level".equals(reason) ? "locked" : "locked"));
+            ResourceLocation frame = new ResourceLocation("imperio",
+                    "textures/gui/enchantment_tree/nodes/node_" + rarity + "_" + state + "_44.png");
+            blitTexture(graphics, frame, point[0] - NODE_SIZE / 2, point[1] - NODE_SIZE / 2,
+                    NODE_SIZE, NODE_SIZE, 44, 44);
 
-            graphics.fill(point[0] - NODE_SIZE / 2, point[1] - NODE_SIZE / 2,
-                    point[0] + NODE_SIZE / 2, point[1] + NODE_SIZE / 2, fill);
-            drawBorder(graphics, point[0] - NODE_SIZE / 2, point[1] - NODE_SIZE / 2,
-                    NODE_SIZE, NODE_SIZE, border);
+            // A real item icon sits inside each square frame.
             graphics.renderItem(new ItemStack(unlocked ? Items.ENCHANTED_BOOK : Items.BOOK),
                     point[0] - 8, point[1] - 8);
 
-            boolean hovered = Math.abs(mouseX - point[0]) <= NODE_SIZE / 2
-                    && Math.abs(mouseY - point[1]) <= NODE_SIZE / 2;
-            if (hovered || id.equals(selectedNodeId)) {
+            if (hovered || selected) {
                 Component label = Component.translatable(node.get("title").getAsString());
-                graphics.drawCenteredString(font, label, point[0], point[1] + NODE_SIZE / 2 + 3, MAIN_TEXT);
+                graphics.drawCenteredString(font, label, point[0], point[1] + NODE_SIZE / 2 + 3,
+                        selected ? MAIN_TEXT : MUTED_TEXT);
             }
         }
     }
 
+    private String getNodeFrameRarity(JsonObject node) {
+        String rarity = node.has("rarity") ? node.get("rarity").getAsString()
+                : (node.has("kind") ? node.get("kind").getAsString() : "common");
+        return switch (rarity) {
+            case "rare" -> "rare";
+            case "epic" -> "epic";
+            case "legendary", "special" -> "legendary";
+            default -> "normal";
+        };
+    }
+
     private void drawCentralItem(GuiGraphics graphics) {
-        int size = 50;
+        int size = 64;
         int x = graphCenterX - size / 2;
         int y = graphCenterY - size / 2;
-        graphics.fill(x, y, x + size, y + size, 0xFF302B24);
-        drawBorder(graphics, x, y, size, size, 0xFF9A8B70);
+        blitTexture(graphics, GUI_HUB_SHADOW, x - 4, y - 4, 72, 72, 96, 96);
+        blitTexture(graphics, GUI_HUB_RING, x - 8, y - 8, 80, 80, 128, 128);
+        blitTexture(graphics, GUI_HUB_SOCKET, x, y, size, size, 64, 64);
 
         ItemStack display = getHeldItem().isEmpty() ? new ItemStack(Items.BOOK) : getHeldItem();
         graphics.renderItem(display, graphCenterX - 8, graphCenterY - 8);
@@ -287,8 +384,8 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void drawInfoPanel(GuiGraphics graphics, JsonArray nodes) {
-        graphics.fill(infoX, panelY + 32, panelX + panelWidth - 9, panelY + panelHeight - 30, PANEL_INNER);
-        graphics.fill(infoX, panelY + 32, infoX + 1, panelY + panelHeight - 30, BORDER);
+        int detailHeight = panelHeight - 62;
+        blitTexture(graphics, GUI_DETAILS, infoX, panelY + 32, infoWidth, detailHeight, 128, 256);
 
         int x = infoX + 10;
         int y = panelY + 44;
@@ -610,6 +707,8 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     private void drawFooter(GuiGraphics graphics) {
         int y = panelY + panelHeight - 18;
+        blitTexture(graphics, GUI_FOOTER, panelX + 2, panelY + panelHeight - 28,
+                panelWidth - 4, 26, 256, 26);
         graphics.drawString(font,
                 Component.translatable("screen.imperio_enchantment_mastery.footer"),
                 panelX + 11, y, MUTED_TEXT, false);
@@ -620,6 +719,20 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.drawCenteredString(font,
                 Component.translatable("screen.imperio_enchantment_mastery.close"),
                 buttonX + 27, y + 1, MAIN_TEXT);
+    }
+
+    private void blitTexture(
+            GuiGraphics graphics,
+            ResourceLocation texture,
+            int x,
+            int y,
+            int width,
+            int height,
+            int textureWidth,
+            int textureHeight
+    ) {
+        graphics.blit(texture, x, y, width, height,
+                0.0F, 0.0F, textureWidth, textureHeight, textureWidth, textureHeight);
     }
 
     private void drawBorder(GuiGraphics graphics, int x, int y, int w, int h, int color) {
