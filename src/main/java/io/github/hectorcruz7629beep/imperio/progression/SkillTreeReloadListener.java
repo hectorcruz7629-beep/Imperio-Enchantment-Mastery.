@@ -125,8 +125,8 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
 
     public static SkillTreeDefinition parseTree(ResourceLocation fileId, JsonObject root) {
         int schemaVersion = requiredInt(root, "schema_version");
-        if (schemaVersion != 1) {
-            throw new JsonParseException("Unsupported schema_version " + schemaVersion + "; expected 1.");
+        if (schemaVersion != 1 && schemaVersion != 2) {
+            throw new JsonParseException("Unsupported schema_version " + schemaVersion + "; expected 1 or 2.");
         }
 
         ResourceLocation treeId = requiredId(root, "id");
@@ -171,12 +171,31 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
             requiredId(node, "icon");
 
             JsonObject cost = requiredObject(node, "cost");
-            if (requiredInt(cost, "mastery_xp") < 0 || requiredInt(cost, "mastery_level") < 0) {
-                throw new JsonParseException("Node '" + nodeId + "' has a negative cost.");
+            if (schemaVersion == 1) {
+                if (requiredInt(cost, "mastery_xp") < 0 || requiredInt(cost, "mastery_level") < 0) {
+                    throw new JsonParseException("Node '" + nodeId + "' has a negative cost.");
+                }
+            } else {
+                validateMaterialArray(cost, "materials", nodeId);
+                if (node.has("enchantment")) {
+                    ResourceLocation enchantmentId = requiredId(node, "enchantment");
+                    if (ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId) == null) {
+                        throw new JsonParseException("Node '" + nodeId + "' references unknown enchantment '" + enchantmentId + "'.");
+                    }
+                    int initialLevel = requiredInt(node, "initial_level");
+                    int maximumLevel = requiredInt(node, "max_level");
+                    if (initialLevel < 1 || maximumLevel < initialLevel) {
+                        throw new JsonParseException("Node '" + nodeId + "' has an invalid enchantment rank range.");
+                    }
+                    validateRankCosts(node, "upgrade_costs", initialLevel + 1, maximumLevel, nodeId);
+                    validateRankCosts(node, "application_costs", initialLevel, maximumLevel, nodeId);
+                }
             }
 
             validateTypedArray(node, "requirements", REQUIREMENT_TYPES, nodeId);
-            validateEffects(node, nodeId);
+            if (schemaVersion == 1) {
+                validateEffects(node, nodeId);
+            }
 
             if (kind.equals("exclusive") || kind.equals("special")) {
                 ResourceLocation group = requiredId(node, "choice_group");
