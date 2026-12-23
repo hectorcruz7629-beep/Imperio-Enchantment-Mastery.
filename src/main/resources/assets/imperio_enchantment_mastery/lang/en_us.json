@@ -79,6 +79,6 @@
   "node.imperio_enchantment_mastery.sword.executioners_mark.title": "Executioner's Mark",
   "node.imperio_enchantment_mastery.sword.executioners_mark.description": "Deal 25% more damage to enemies below 25% of their maximum health.",
   "screen.imperio_enchantment_mastery.unsupported_item": "This item has no mastery family yet. Try a vanilla sword or add the item to an Imperio equipment tag.",
-  "screen.imperio_enchantment_mastery.tree_missing": "The server did not load the sword tree. Check the datapack and Imperio server log.",
+  "screen.imperio_enchantment_mastery.tree_missing": "The server could not find a mastery tree for this item type. Check that you are holding the intended equipment and that its matching tree is installed.",
   "screen.imperio_enchantment_mastery.tree_invalid": "The tree arrived with invalid data. Check the server log."
 }
