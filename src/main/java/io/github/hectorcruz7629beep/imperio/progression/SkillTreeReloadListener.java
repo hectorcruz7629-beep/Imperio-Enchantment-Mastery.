@@ -29,7 +29,7 @@ import java.util.Set;
 public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
-    private static final Set<String> CATEGORIES = Set.of("sword", "trident", "armor", "bow", "tool");
+    private static final Set<String> CATEGORIES = Set.of("sword", "trident", "armor", "bow", "crossbow", "elytra", "tool");
     private static final Set<String> NODE_KINDS = Set.of("normal", "exclusive", "special");
     private static final Set<String> REQUIREMENT_TYPES = Set.of(
             "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
