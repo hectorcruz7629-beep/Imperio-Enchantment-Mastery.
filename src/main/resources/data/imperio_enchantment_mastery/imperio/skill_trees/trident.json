@@ -1,12 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "imperio_enchantment_mastery:trident",
   "category": "trident",
-  "title": "tree.imperio_enchantment_mastery.trident.title",
-  "description": "tree.imperio_enchantment_mastery.trident.description",
   "nodes": [
     {
-      "id": "imperio_enchantment_mastery:trident/unbreaking_i",
+      "id": "imperio_enchantment_mastery:trident/ench_unbreaking",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -14,11 +12,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.unbreaking_i.title",
-      "description": "node.imperio_enchantment_mastery.trident.unbreaking_i.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_unbreaking.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_unbreaking.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -26,82 +32,89 @@
           "tag": "imperio_enchantment_mastery:weapons/tridents"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:unbreaking",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/unbreaking_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -6,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.unbreaking_ii.title",
-      "description": "node.imperio_enchantment_mastery.trident.unbreaking_ii.description",
-      "cost": {
-        "mastery_xp": 30,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/unbreaking_i"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/unbreaking_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -5,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.unbreaking_iii.title",
-      "description": "node.imperio_enchantment_mastery.trident.unbreaking_iii.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/unbreaking_ii"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 3
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:trident/mending",
+      "id": "imperio_enchantment_mastery:trident/ench_mending",
       "kind": "normal",
       "rarity": "rare",
       "position": {
@@ -109,11 +122,23 @@
         "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.mending.title",
-      "description": "node.imperio_enchantment_mastery.trident.mending.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_mending.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_mending.description",
       "cost": {
-        "mastery_xp": 80,
-        "mastery_level": 5
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -121,16 +146,28 @@
           "tag": "imperio_enchantment_mastery:weapons/tridents"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:mending",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:mending",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:trident/vanishing_curse",
+      "id": "imperio_enchantment_mastery:trident/ench_vanishing_curse",
       "kind": "normal",
       "rarity": "epic",
       "position": {
@@ -138,11 +175,23 @@
         "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.vanishing_curse.title",
-      "description": "node.imperio_enchantment_mastery.trident.vanishing_curse.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_vanishing_curse.description",
       "cost": {
-        "mastery_xp": 110,
-        "mastery_level": 7
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -150,16 +199,28 @@
           "tag": "imperio_enchantment_mastery:weapons/tridents"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:vanishing_curse",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:vanishing_curse",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:trident/impaling_i",
+      "id": "imperio_enchantment_mastery:trident/ench_impaling",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -167,11 +228,19 @@
         "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.impaling_i.title",
-      "description": "node.imperio_enchantment_mastery.trident.impaling_i.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_impaling.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_impaling.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -179,148 +248,157 @@
           "tag": "imperio_enchantment_mastery:weapons/tridents"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:impaling",
+      "initial_level": 1,
+      "max_level": 5,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:impaling",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/impaling_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -3,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.impaling_ii.title",
-      "description": "node.imperio_enchantment_mastery.trident.impaling_ii.description",
-      "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/impaling_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:impaling",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/impaling_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -4,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.impaling_iii.title",
-      "description": "node.imperio_enchantment_mastery.trident.impaling_iii.description",
-      "cost": {
-        "mastery_xp": 50,
-        "mastery_level": 4
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/impaling_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:impaling",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/impaling_iv",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -4,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.impaling_iv.title",
-      "description": "node.imperio_enchantment_mastery.trident.impaling_iv.description",
-      "cost": {
-        "mastery_xp": 75,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/impaling_iii"
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:impaling",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/impaling_v",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": -3,
-        "y": -1
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.impaling_v.title",
-      "description": "node.imperio_enchantment_mastery.trident.impaling_v.description",
-      "cost": {
-        "mastery_xp": 100,
-        "mastery_level": 8
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/impaling_iv"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:impaling",
-          "level": 5
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:trident/loyalty_i",
+      "id": "imperio_enchantment_mastery:trident/ench_loyalty",
       "kind": "exclusive",
       "rarity": "common",
       "position": {
@@ -328,11 +406,19 @@
         "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.loyalty_i.title",
-      "description": "node.imperio_enchantment_mastery.trident.loyalty_i.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_loyalty.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_loyalty.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -340,83 +426,90 @@
           "tag": "imperio_enchantment_mastery:weapons/tridents"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:loyalty",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:loyalty",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:trident/trident_current"
     },
     {
-      "id": "imperio_enchantment_mastery:trident/loyalty_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": 3,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.loyalty_ii.title",
-      "description": "node.imperio_enchantment_mastery.trident.loyalty_ii.description",
-      "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/loyalty_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:loyalty",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/loyalty_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 4,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.loyalty_iii.title",
-      "description": "node.imperio_enchantment_mastery.trident.loyalty_iii.description",
-      "cost": {
-        "mastery_xp": 70,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/loyalty_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:loyalty",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/riptide_i",
+      "id": "imperio_enchantment_mastery:trident/ench_riptide",
       "kind": "exclusive",
       "rarity": "common",
       "position": {
@@ -424,11 +517,19 @@
         "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.riptide_i.title",
-      "description": "node.imperio_enchantment_mastery.trident.riptide_i.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_riptide.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_riptide.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -436,83 +537,90 @@
           "tag": "imperio_enchantment_mastery:weapons/tridents"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:riptide",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:riptide",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:trident/trident_current"
     },
     {
-      "id": "imperio_enchantment_mastery:trident/riptide_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": 5,
-        "y": 1
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.riptide_ii.title",
-      "description": "node.imperio_enchantment_mastery.trident.riptide_ii.description",
-      "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/riptide_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:riptide",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/riptide_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 5,
-        "y": 2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.riptide_iii.title",
-      "description": "node.imperio_enchantment_mastery.trident.riptide_iii.description",
-      "cost": {
-        "mastery_xp": 70,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/riptide_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:riptide",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/channeling",
+      "id": "imperio_enchantment_mastery:trident/ench_channeling",
       "kind": "normal",
       "rarity": "epic",
       "position": {
@@ -520,11 +628,23 @@
         "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.channeling.title",
-      "description": "node.imperio_enchantment_mastery.trident.channeling.description",
+      "title": "node.imperio_enchantment_mastery.trident.ench_channeling.title",
+      "description": "node.imperio_enchantment_mastery.trident.ench_channeling.description",
       "cost": {
-        "mastery_xp": 100,
-        "mastery_level": 7
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -533,62 +653,34 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/loyalty_iii"
+          "node": "imperio_enchantment_mastery:trident/ench_loyalty"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:channeling",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:channeling",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     }
   ],
   "connections": [
     {
-      "from": "imperio_enchantment_mastery:trident/unbreaking_i",
-      "to": "imperio_enchantment_mastery:trident/unbreaking_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/unbreaking_ii",
-      "to": "imperio_enchantment_mastery:trident/unbreaking_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/impaling_i",
-      "to": "imperio_enchantment_mastery:trident/impaling_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/impaling_ii",
-      "to": "imperio_enchantment_mastery:trident/impaling_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/impaling_iii",
-      "to": "imperio_enchantment_mastery:trident/impaling_iv"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/impaling_iv",
-      "to": "imperio_enchantment_mastery:trident/impaling_v"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/loyalty_i",
-      "to": "imperio_enchantment_mastery:trident/loyalty_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/loyalty_ii",
-      "to": "imperio_enchantment_mastery:trident/loyalty_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/riptide_i",
-      "to": "imperio_enchantment_mastery:trident/riptide_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/riptide_ii",
-      "to": "imperio_enchantment_mastery:trident/riptide_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/loyalty_iii",
-      "to": "imperio_enchantment_mastery:trident/channeling"
+      "from": "imperio_enchantment_mastery:trident/ench_loyalty",
+      "to": "imperio_enchantment_mastery:trident/ench_channeling"
     }
   ]
 }
