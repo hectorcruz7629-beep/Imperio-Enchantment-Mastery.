@@ -1,3 +1,21 @@
 {
-  "itemGroup.imperio_enchantment_mastery": "Imperio: Dominio de encantamientos"
+  "itemGroup.imperio_enchantment_mastery": "Imperio: Dominio de encantamientos",
+  "key.categories.imperio_enchantment_mastery": "Imperio",
+  "key.imperio_enchantment_mastery.open_screen": "Abrir árbol de dominio",
+  "screen.imperio_enchantment_mastery.title": "IMPERIO — DOMINIO",
+  "screen.imperio_enchantment_mastery.subtitle": "Árbol de progresión del objeto",
+  "screen.imperio_enchantment_mastery.details": "DETALLES",
+  "screen.imperio_enchantment_mastery.no_item": "Sostén un objeto en la mano principal para mostrar su árbol.",
+  "screen.imperio_enchantment_mastery.empty_hand": "Sin objeto",
+  "screen.imperio_enchantment_mastery.no_enchantments": "Este objeto no tiene encantamientos compatibles registrados.",
+  "screen.imperio_enchantment_mastery.no_nodes": "No hay nodos para mostrar",
+  "screen.imperio_enchantment_mastery.rarity": "Rareza",
+  "screen.imperio_enchantment_mastery.max_level": "Nivel máximo: %s",
+  "screen.imperio_enchantment_mastery.preview_only": "Vista previa. Los desbloqueos aún no están activos.",
+  "screen.imperio_enchantment_mastery.footer": "K: abrir  |  ESC: cerrar",
+  "screen.imperio_enchantment_mastery.close": "Cerrar",
+  "screen.imperio_enchantment_mastery.rarity.common": "Normal",
+  "screen.imperio_enchantment_mastery.rarity.uncommon": "Poco común",
+  "screen.imperio_enchantment_mastery.rarity.rare": "Raro",
+  "screen.imperio_enchantment_mastery.rarity.very_rare": "Muy raro"
 }

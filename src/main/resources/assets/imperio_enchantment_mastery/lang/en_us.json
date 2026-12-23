@@ -1,3 +1,21 @@
 {
-  "itemGroup.imperio_enchantment_mastery": "Imperio: Enchantment Mastery"
+  "itemGroup.imperio_enchantment_mastery": "Imperio: Enchantment Mastery",
+  "key.categories.imperio_enchantment_mastery": "Imperio",
+  "key.imperio_enchantment_mastery.open_screen": "Open mastery tree",
+  "screen.imperio_enchantment_mastery.title": "IMPERIO — MASTERY",
+  "screen.imperio_enchantment_mastery.subtitle": "Item progression tree",
+  "screen.imperio_enchantment_mastery.details": "DETAILS",
+  "screen.imperio_enchantment_mastery.no_item": "Hold an item in your main hand to show its tree.",
+  "screen.imperio_enchantment_mastery.empty_hand": "No item",
+  "screen.imperio_enchantment_mastery.no_enchantments": "No compatible registered enchantments for this item.",
+  "screen.imperio_enchantment_mastery.no_nodes": "There are no nodes to display",
+  "screen.imperio_enchantment_mastery.rarity": "Rarity",
+  "screen.imperio_enchantment_mastery.max_level": "Maximum level: %s",
+  "screen.imperio_enchantment_mastery.preview_only": "Preview only. Unlocking is not active yet.",
+  "screen.imperio_enchantment_mastery.footer": "K: open  |  ESC: close",
+  "screen.imperio_enchantment_mastery.close": "Close",
+  "screen.imperio_enchantment_mastery.rarity.common": "Common",
+  "screen.imperio_enchantment_mastery.rarity.uncommon": "Uncommon",
+  "screen.imperio_enchantment_mastery.rarity.rare": "Rare",
+  "screen.imperio_enchantment_mastery.rarity.very_rare": "Very rare"
 }
