@@ -1362,28 +1362,28 @@
   ],
   "connections": [
     {
-      "from": "ench_unbreaking",
-      "to": "ench_mending"
+      "from": "imperio_enchantment_mastery:tool/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:tool/ench_mending"
     },
     {
-      "from": "ench_efficiency",
-      "to": "ench_fortune"
+      "from": "imperio_enchantment_mastery:tool/ench_efficiency",
+      "to": "imperio_enchantment_mastery:tool/ench_fortune"
     },
     {
-      "from": "ench_efficiency",
-      "to": "ench_silk_touch"
+      "from": "imperio_enchantment_mastery:tool/ench_efficiency",
+      "to": "imperio_enchantment_mastery:tool/ench_silk_touch"
     },
     {
-      "from": "ench_sharpness",
-      "to": "ench_smite"
+      "from": "imperio_enchantment_mastery:tool/ench_sharpness",
+      "to": "imperio_enchantment_mastery:tool/ench_smite"
     },
     {
-      "from": "ench_sharpness",
-      "to": "ench_bane_of_arthropods"
+      "from": "imperio_enchantment_mastery:tool/ench_sharpness",
+      "to": "imperio_enchantment_mastery:tool/ench_bane_of_arthropods"
     },
     {
-      "from": "ench_luck_of_the_sea",
-      "to": "ench_lure"
+      "from": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea",
+      "to": "imperio_enchantment_mastery:tool/ench_lure"
     }
   ],
   "branches": [
