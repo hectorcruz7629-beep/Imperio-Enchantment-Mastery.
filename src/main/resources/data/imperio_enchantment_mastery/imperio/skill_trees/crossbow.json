@@ -330,11 +330,13 @@
   "branches": [
     {
       "id": "crossbow_loading",
-      "root": "imperio_enchantment_mastery:crossbow/ench_quick_charge"
+      "root": "imperio_enchantment_mastery:crossbow/ench_quick_charge",
+      "title": "branch.imperio_enchantment_mastery.crossbow.reload_mastery"
     },
     {
       "id": "crossbow_bolts",
-      "root": "imperio_enchantment_mastery:crossbow/ench_quick_charge"
+      "root": "imperio_enchantment_mastery:crossbow/ench_quick_charge",
+      "title": "branch.imperio_enchantment_mastery.crossbow.reload_mastery"
     }
   ]
 }
