@@ -1,12 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "imperio_enchantment_mastery:tool",
   "category": "tool",
-  "title": "tree.imperio_enchantment_mastery.tool.title",
-  "description": "tree.imperio_enchantment_mastery.tool.description",
   "nodes": [
     {
-      "id": "imperio_enchantment_mastery:tool/unbreaking_i",
+      "id": "imperio_enchantment_mastery:tool/ench_unbreaking",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -14,11 +12,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.unbreaking_i.title",
-      "description": "node.imperio_enchantment_mastery.tool.unbreaking_i.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_unbreaking.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_unbreaking.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -26,82 +32,89 @@
           "tag": "imperio_enchantment_mastery:tools/mastery_tools"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:unbreaking",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/unbreaking_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -6,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.unbreaking_ii.title",
-      "description": "node.imperio_enchantment_mastery.tool.unbreaking_ii.description",
-      "cost": {
-        "mastery_xp": 30,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/unbreaking_i"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/unbreaking_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -5,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.unbreaking_iii.title",
-      "description": "node.imperio_enchantment_mastery.tool.unbreaking_iii.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/unbreaking_ii"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 3
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:tool/mending",
+      "id": "imperio_enchantment_mastery:tool/ench_mending",
       "kind": "normal",
       "rarity": "rare",
       "position": {
@@ -109,11 +122,23 @@
         "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.mending.title",
-      "description": "node.imperio_enchantment_mastery.tool.mending.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_mending.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_mending.description",
       "cost": {
-        "mastery_xp": 80,
-        "mastery_level": 5
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -121,16 +146,28 @@
           "tag": "imperio_enchantment_mastery:tools/mastery_tools"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:mending",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:mending",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:tool/vanishing_curse",
+      "id": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
       "kind": "normal",
       "rarity": "epic",
       "position": {
@@ -138,11 +175,23 @@
         "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.vanishing_curse.title",
-      "description": "node.imperio_enchantment_mastery.tool.vanishing_curse.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_vanishing_curse.description",
       "cost": {
-        "mastery_xp": 110,
-        "mastery_level": 7
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -150,16 +199,28 @@
           "tag": "imperio_enchantment_mastery:tools/mastery_tools"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:vanishing_curse",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:vanishing_curse",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:tool/efficiency_i",
+      "id": "imperio_enchantment_mastery:tool/ench_efficiency",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -167,11 +228,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.efficiency_i.title",
-      "description": "node.imperio_enchantment_mastery.tool.efficiency_i.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_efficiency.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_efficiency.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -179,148 +248,157 @@
           "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:efficiency",
+      "initial_level": 1,
+      "max_level": 5,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:efficiency",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/efficiency_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -2,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.efficiency_ii.title",
-      "description": "node.imperio_enchantment_mastery.tool.efficiency_ii.description",
-      "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/efficiency_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:efficiency",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/efficiency_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -3,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.efficiency_iii.title",
-      "description": "node.imperio_enchantment_mastery.tool.efficiency_iii.description",
-      "cost": {
-        "mastery_xp": 50,
-        "mastery_level": 4
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/efficiency_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:efficiency",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/efficiency_iv",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -4,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.efficiency_iv.title",
-      "description": "node.imperio_enchantment_mastery.tool.efficiency_iv.description",
-      "cost": {
-        "mastery_xp": 75,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/efficiency_iii"
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:efficiency",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/efficiency_v",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": -5,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.efficiency_v.title",
-      "description": "node.imperio_enchantment_mastery.tool.efficiency_v.description",
-      "cost": {
-        "mastery_xp": 100,
-        "mastery_level": 8
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/efficiency_iv"
-        }
-      ],
-      "effects": [
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:efficiency",
-          "level": 5
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:tool/fortune_path",
+      "id": "imperio_enchantment_mastery:tool/ench_fortune",
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
@@ -328,11 +406,19 @@
         "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.fortune_path.title",
-      "description": "node.imperio_enchantment_mastery.tool.fortune_path.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_fortune.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_fortune.description",
       "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -340,17 +426,90 @@
           "tag": "imperio_enchantment_mastery:tools/digger_tools"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:fortune",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:fortune",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:tool/digging_drop_style"
     },
     {
-      "id": "imperio_enchantment_mastery:tool/silk_touch",
+      "id": "imperio_enchantment_mastery:tool/ench_silk_touch",
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
@@ -358,11 +517,19 @@
         "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.silk_touch.title",
-      "description": "node.imperio_enchantment_mastery.tool.silk_touch.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_silk_touch.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_silk_touch.description",
       "cost": {
-        "mastery_xp": 45,
-        "mastery_level": 3
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -370,83 +537,29 @@
           "tag": "imperio_enchantment_mastery:tools/digger_tools"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:silk_touch",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:silk_touch",
-          "level": 1
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:tool/digging_drop_style"
     },
     {
-      "id": "imperio_enchantment_mastery:tool/fortune_ii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 3,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.fortune_ii.title",
-      "description": "node.imperio_enchantment_mastery.tool.fortune_ii.description",
-      "cost": {
-        "mastery_xp": 50,
-        "mastery_level": 4
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/digger_tools"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/fortune_path"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:fortune",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/fortune_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 4,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.fortune_iii.title",
-      "description": "node.imperio_enchantment_mastery.tool.fortune_iii.description",
-      "cost": {
-        "mastery_xp": 80,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/digger_tools"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/fortune_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:fortune",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:tool/axe_sharpness",
+      "id": "imperio_enchantment_mastery:tool/ench_sharpness",
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
@@ -454,11 +567,23 @@
         "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.axe_sharpness.title",
-      "description": "node.imperio_enchantment_mastery.tool.axe_sharpness.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_sharpness.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_sharpness.description",
       "cost": {
-        "mastery_xp": 70,
-        "mastery_level": 5
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -466,17 +591,33 @@
           "tag": "imperio_enchantment_mastery:tools/axes"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:sharpness",
+      "initial_level": 5,
+      "max_level": 5,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sharpness",
-          "level": 5
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:tool/axe_combat_style"
     },
     {
-      "id": "imperio_enchantment_mastery:tool/axe_smite",
+      "id": "imperio_enchantment_mastery:tool/ench_smite",
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
@@ -484,11 +625,23 @@
         "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.axe_smite.title",
-      "description": "node.imperio_enchantment_mastery.tool.axe_smite.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_smite.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_smite.description",
       "cost": {
-        "mastery_xp": 70,
-        "mastery_level": 5
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -496,17 +649,33 @@
           "tag": "imperio_enchantment_mastery:tools/axes"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:smite",
+      "initial_level": 5,
+      "max_level": 5,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:smite",
-          "level": 5
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:tool/axe_combat_style"
     },
     {
-      "id": "imperio_enchantment_mastery:tool/axe_bane",
+      "id": "imperio_enchantment_mastery:tool/ench_bane_of_arthropods",
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
@@ -514,11 +683,23 @@
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.axe_bane.title",
-      "description": "node.imperio_enchantment_mastery.tool.axe_bane.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_bane_of_arthropods.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_bane_of_arthropods.description",
       "cost": {
-        "mastery_xp": 70,
-        "mastery_level": 5
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -526,17 +707,33 @@
           "tag": "imperio_enchantment_mastery:tools/axes"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:bane_of_arthropods",
+      "initial_level": 5,
+      "max_level": 5,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:bane_of_arthropods",
-          "level": 5
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:tool/axe_combat_style"
     },
     {
-      "id": "imperio_enchantment_mastery:tool/luck_of_the_sea",
+      "id": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea",
       "kind": "normal",
       "rarity": "rare",
       "position": {
@@ -544,11 +741,23 @@
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.luck_of_the_sea.title",
-      "description": "node.imperio_enchantment_mastery.tool.luck_of_the_sea.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.description",
       "cost": {
-        "mastery_xp": 55,
-        "mastery_level": 4
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -556,16 +765,32 @@
           "tag": "imperio_enchantment_mastery:tools/fishing_rods"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:luck_of_the_sea",
+      "initial_level": 3,
+      "max_level": 3,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:luck_of_the_sea",
-          "level": 3
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:tool/lure",
+      "id": "imperio_enchantment_mastery:tool/ench_lure",
       "kind": "normal",
       "rarity": "rare",
       "position": {
@@ -573,11 +798,23 @@
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.tool.lure.title",
-      "description": "node.imperio_enchantment_mastery.tool.lure.description",
+      "title": "node.imperio_enchantment_mastery.tool.ench_lure.title",
+      "description": "node.imperio_enchantment_mastery.tool.ench_lure.description",
       "cost": {
-        "mastery_xp": 55,
-        "mastery_level": 4
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -585,47 +822,30 @@
           "tag": "imperio_enchantment_mastery:tools/fishing_rods"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:lure",
+      "initial_level": 3,
+      "max_level": 3,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:lure",
-          "level": 3
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     }
   ],
-  "connections": [
-    {
-      "from": "imperio_enchantment_mastery:tool/unbreaking_i",
-      "to": "imperio_enchantment_mastery:tool/unbreaking_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/unbreaking_ii",
-      "to": "imperio_enchantment_mastery:tool/unbreaking_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/efficiency_i",
-      "to": "imperio_enchantment_mastery:tool/efficiency_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/efficiency_ii",
-      "to": "imperio_enchantment_mastery:tool/efficiency_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/efficiency_iii",
-      "to": "imperio_enchantment_mastery:tool/efficiency_iv"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/efficiency_iv",
-      "to": "imperio_enchantment_mastery:tool/efficiency_v"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/fortune_path",
-      "to": "imperio_enchantment_mastery:tool/fortune_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:tool/fortune_ii",
-      "to": "imperio_enchantment_mastery:tool/fortune_iii"
-    }
-  ]
+  "connections": []
 }
