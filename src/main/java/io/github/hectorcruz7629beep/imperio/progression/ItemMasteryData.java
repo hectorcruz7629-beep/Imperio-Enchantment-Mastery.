@@ -3,6 +3,12 @@ package io.github.hectorcruz7629beep.imperio.progression;
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.UUID;
@@ -128,6 +134,98 @@ public final class ItemMasteryData {
         data.putLong(XP_KEY, xp);
         data.putDouble(XP_REMAINDER_KEY, remainder);
         return leveledUp;
+    }
+
+    /** Current unspent mastery XP carried by this item. */
+    public static boolean spendExperience(ItemStack stack, long amount) {
+        if (stack.isEmpty() || amount < 0L) {
+            return false;
+        }
+        CompoundTag data = stack.getTagElement(ROOT);
+        if (data == null) {
+            return amount == 0L;
+        }
+        long current = Math.max(0L, data.getLong(XP_KEY));
+        if (current < amount) {
+            return false;
+        }
+        data.putLong(XP_KEY, current - amount);
+        return true;
+    }
+
+    public static boolean hasUnlockedNode(ItemStack stack, ResourceLocation nodeId) {
+        if (stack.isEmpty() || nodeId == null) {
+            return false;
+        }
+        CompoundTag data = stack.getTagElement(ROOT);
+        if (data == null) {
+            return false;
+        }
+        ListTag nodes = data.getList("unlocked_nodes", Tag.TAG_STRING);
+        for (int index = 0; index < nodes.size(); index++) {
+            if (nodeId.toString().equals(nodes.getString(index))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static Set<String> getUnlockedNodes(ItemStack stack) {
+        Set<String> unlocked = new HashSet<>();
+        if (stack.isEmpty()) {
+            return unlocked;
+        }
+        CompoundTag data = stack.getTagElement(ROOT);
+        if (data == null) {
+            return unlocked;
+        }
+        ListTag nodes = data.getList("unlocked_nodes", Tag.TAG_STRING);
+        for (int index = 0; index < nodes.size(); index++) {
+            unlocked.add(nodes.getString(index));
+        }
+        return Set.copyOf(unlocked);
+    }
+
+    public static void unlockNode(ItemStack stack, ResourceLocation nodeId) {
+        if (stack.isEmpty() || nodeId == null) {
+            return;
+        }
+        CompoundTag data = stack.getOrCreateTagElement(ROOT);
+        ListTag nodes = data.getList("unlocked_nodes", Tag.TAG_STRING);
+        String id = nodeId.toString();
+        for (int index = 0; index < nodes.size(); index++) {
+            if (id.equals(nodes.getString(index))) {
+                return;
+            }
+        }
+        nodes.add(StringTag.valueOf(id));
+        data.put("unlocked_nodes", nodes);
+        getOrCreateItemId(stack);
+    }
+
+    public static String getChosenChoice(ItemStack stack, ResourceLocation groupId) {
+        if (stack.isEmpty() || groupId == null) {
+            return null;
+        }
+        CompoundTag data = stack.getTagElement(ROOT);
+        if (data == null || !data.contains("choice_groups", Tag.TAG_COMPOUND)) {
+            return null;
+        }
+        CompoundTag choices = data.getCompound("choice_groups");
+        return choices.contains(groupId.toString(), Tag.TAG_STRING)
+                ? choices.getString(groupId.toString())
+                : null;
+    }
+
+    public static void recordChoice(ItemStack stack, ResourceLocation groupId, ResourceLocation nodeId) {
+        if (stack.isEmpty() || groupId == null || nodeId == null) {
+            return;
+        }
+        CompoundTag data = stack.getOrCreateTagElement(ROOT);
+        CompoundTag choices = data.getCompound("choice_groups");
+        choices.putString(groupId.toString(), nodeId.toString());
+        data.put("choice_groups", choices);
+        getOrCreateItemId(stack);
     }
 
     private static CompoundTag getData(ItemStack stack) {
