@@ -241,7 +241,8 @@
   "branches": [
     {
       "id": "elytra_durability",
-      "root": "imperio_enchantment_mastery:elytra/ench_unbreaking"
+      "root": "imperio_enchantment_mastery:elytra/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.elytra.wing_integrity"
     }
   ]
 }
