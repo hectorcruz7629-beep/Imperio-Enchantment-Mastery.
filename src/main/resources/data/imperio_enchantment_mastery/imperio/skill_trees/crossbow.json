@@ -315,6 +315,230 @@
         }
       ],
       "choice_group": "imperio_enchantment_mastery:crossbow/crossbow_bolt_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -3,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.crossbow.ench_unbreaking.title",
+      "description": "node.imperio_enchantment_mastery.crossbow.ench_unbreaking.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        }
+      ],
+      "enchantment": "minecraft:unbreaking",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:crossbow/ench_mending",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.crossbow.ench_mending.title",
+      "description": "node.imperio_enchantment_mastery.crossbow.ench_mending.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:crossbow/ench_unbreaking"
+        }
+      ],
+      "enchantment": "minecraft:mending",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -2,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.crossbow.ench_vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.crossbow.ench_vanishing_curse.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:crossbow/ench_mending"
+        }
+      ],
+      "enchantment": "minecraft:vanishing_curse",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
     }
   ],
   "connections": [
@@ -325,18 +549,26 @@
     {
       "from": "imperio_enchantment_mastery:crossbow/ench_quick_charge",
       "to": "imperio_enchantment_mastery:crossbow/ench_multishot"
+    },
+    {
+      "from": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:crossbow/ench_mending"
+    },
+    {
+      "from": "imperio_enchantment_mastery:crossbow/ench_mending",
+      "to": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
     }
   ],
   "branches": [
     {
-      "id": "crossbow_loading",
+      "id": "crossbow_branch_1",
       "root": "imperio_enchantment_mastery:crossbow/ench_quick_charge",
       "title": "branch.imperio_enchantment_mastery.crossbow.reload_mastery"
     },
     {
-      "id": "crossbow_bolts",
-      "root": "imperio_enchantment_mastery:crossbow/ench_quick_charge",
-      "title": "branch.imperio_enchantment_mastery.crossbow.reload_mastery"
+      "id": "crossbow_branch_2",
+      "root": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.crossbow.maintenance"
     }
   ]
 }
