@@ -10,6 +10,7 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -107,7 +108,8 @@ public final class EquipmentTags {
         return (tagsEnabled() && (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS)
                 || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS)))
                 || stack.getItem() instanceof ArmorItem
-                || stack.getItem() instanceof ShieldItem;
+                || stack.getItem() instanceof ShieldItem
+                || stack.getItem() instanceof ElytraItem;
     }
 
     /** Returns the built-in skill-tree family associated with an item. */
@@ -116,10 +118,14 @@ public final class EquipmentTags {
             return null;
         }
 
-        if (tagsEnabled() && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS) || stack.is(TRIDENTS))) {
+        if ((tagsEnabled() && stack.is(TRIDENTS)) || stack.getItem() instanceof TridentItem) {
+            return "trident";
+        }
+
+        if (tagsEnabled() && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS))) {
             return "sword";
         }
-        if (stack.getItem() instanceof SwordItem || stack.getItem() instanceof TridentItem) {
+        if (stack.getItem() instanceof SwordItem) {
             return "sword";
         }
 
@@ -134,7 +140,8 @@ public final class EquipmentTags {
                 || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS))) {
             return "armor";
         }
-        if (stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem) {
+        if (stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem
+                || stack.getItem() instanceof ElytraItem) {
             return "armor";
         }
 

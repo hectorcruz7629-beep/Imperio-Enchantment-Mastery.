@@ -12,13 +12,54 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9/._-]+$")
-ALLOWED_CATEGORIES = {"sword", "armor", "bow", "tool"}
+ALLOWED_CATEGORIES = {"sword", "trident", "armor", "bow", "tool"}
 ALLOWED_NODE_KINDS = {"normal", "exclusive", "special"}
 ALLOWED_REQUIREMENTS = {
     "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
 }
 ALLOWED_EFFECTS = {
     "unlock_enchantment", "attribute_modifier", "unlock_tree", "ability", "damage_modifier"
+}
+VANILLA_ENCHANTMENT_MAX = {
+    "minecraft:aqua_affinity": 1,
+    "minecraft:bane_of_arthropods": 5,
+    "minecraft:blast_protection": 4,
+    "minecraft:channeling": 1,
+    "minecraft:binding_curse": 1,
+    "minecraft:vanishing_curse": 1,
+    "minecraft:depth_strider": 3,
+    "minecraft:efficiency": 5,
+    "minecraft:feather_falling": 4,
+    "minecraft:fire_aspect": 2,
+    "minecraft:fire_protection": 4,
+    "minecraft:flame": 1,
+    "minecraft:fortune": 3,
+    "minecraft:frost_walker": 2,
+    "minecraft:impaling": 5,
+    "minecraft:infinity": 1,
+    "minecraft:knockback": 2,
+    "minecraft:looting": 3,
+    "minecraft:loyalty": 3,
+    "minecraft:luck_of_the_sea": 3,
+    "minecraft:lure": 3,
+    "minecraft:mending": 1,
+    "minecraft:multishot": 1,
+    "minecraft:piercing": 4,
+    "minecraft:power": 5,
+    "minecraft:projectile_protection": 4,
+    "minecraft:protection": 4,
+    "minecraft:punch": 2,
+    "minecraft:quick_charge": 3,
+    "minecraft:respiration": 3,
+    "minecraft:riptide": 3,
+    "minecraft:sharpness": 5,
+    "minecraft:silk_touch": 1,
+    "minecraft:smite": 5,
+    "minecraft:soul_speed": 3,
+    "minecraft:sweeping": 3,
+    "minecraft:swift_sneak": 3,
+    "minecraft:thorns": 3,
+    "minecraft:unbreaking": 3
 }
 ERRORS: list[str] = []
 
@@ -57,8 +98,9 @@ def validate_item_tag(path: Path, data: Any) -> None:
             error(path, f"values[{index}] must be a resource ID string or tag entry object")
             continue
 
-        if not is_resource_id(item_id):
-            error(path, f"values[{index}] has invalid resource ID '{item_id}'")
+        is_tag_reference = isinstance(item_id, str) and item_id.startswith("#") and is_resource_id(item_id[1:])
+        if not is_resource_id(item_id) and not is_tag_reference:
+            error(path, f"values[{index}] has invalid item/tag ID '{item_id}'")
         if item_id in seen:
             error(path, f"duplicate tag entry '{item_id}'")
         seen.add(item_id)
@@ -143,6 +185,8 @@ def validate_tree(path: Path, data: Any) -> None:
                     continue
                 if req.get("type") not in ALLOWED_REQUIREMENTS:
                     error(path, f"{prefix}.requirements[{req_index}] has unsupported type")
+                elif req.get("type") == "item_tag" and not is_resource_id(req.get("tag")):
+                    error(path, f"{prefix}.requirements[{req_index}].tag must be a resource ID")
 
         effects = node.get("effects", [])
         if not isinstance(effects, list):
@@ -161,6 +205,12 @@ def validate_tree(path: Path, data: Any) -> None:
                         error(path, f"{effect_prefix}.enchantment must be a resource location")
                     if not is_int(effect.get("level")) or effect["level"] < 1:
                         error(path, f"{effect_prefix}.level must be a positive integer")
+                    elif isinstance(effect.get("enchantment"), str) and effect["enchantment"].startswith("minecraft:"):
+                        maximum = VANILLA_ENCHANTMENT_MAX.get(effect["enchantment"])
+                        if maximum is None:
+                            error(path, f"{effect_prefix} references unknown Minecraft 1.20.1 enchantment '{effect['enchantment']}'")
+                        elif effect["level"] > maximum:
+                            error(path, f"{effect_prefix} requests level {effect['level']} but '{effect['enchantment']}' supports 1-{maximum}")
                 elif effect_type == "attribute_modifier":
                     if not is_resource_id(effect.get("attribute")):
                         error(path, f"{effect_prefix}.attribute must be a resource location")
