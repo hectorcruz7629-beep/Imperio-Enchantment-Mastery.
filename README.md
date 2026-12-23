@@ -15,10 +15,11 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 
 ## Objetivo
 
-- Dominio persistente e independiente por objeto.
-- Árboles de espada, armadura, arco y herramienta, con ramas normales, exclusivas y especiales.
-- Desbloqueos globales de servidor y decisiones individuales de cada jugador.
-- Mesa/estación propia para consultar, desbloquear y aplicar habilidades.
+- Progresión individual por objeto, controlada principalmente por materiales de exploración.
+- Un nodo por encantamiento; el mismo nodo se mejora para aumentar su rango permitido.
+- La mesa de encantamientos abre directamente la interfaz de Imperio, sin tecla de acceso rápido.
+- Los libros encantados reales se aplican en el yunque y requieren tanto el rango desbloqueado como materiales adicionales.
+- Desbloqueos y decisiones de ruta individuales por objeto.
 - Integración genérica con equipo de otros mods mediante tags y perfiles de datos.
 - Integraciones opcionales para sistemas especiales de combate o equipo.
 - Contenido ampliable mediante datapacks y presentación modificable mediante resource packs.
@@ -27,17 +28,19 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 
 | Capa | Para qué sirve |
 |---|---|
-| Configuración Forge | Activar dominio, nivel máximo, multiplicador global y XP por actividad. |
+| Configuración Forge | Activar datos de dominio e XP de actividad opcionales; no son requisito para mejorar nodos. |
 | Datapack | Añadir objetos a categorías y definir árboles, nodos, costes y requisitos. |
 | Resource pack | Cambiar iconos, texturas de interfaz y traducciones. |
 | Adaptador opcional | Conectar mecánicas especiales de otros mods cuando sus APIs/eventos lo requieran. |
 
-## Estado real
+## Estado de implementación
 
-La base Forge compila en GitHub Actions. Además de configuración, clasificación por tags y dominio persistente por ItemStack, ya existe una interfaz de árbol con selección de nodos, sincronización servidor-cliente y desbloqueo validado en servidor. Las elecciones excluyentes se guardan en el propio objeto, por lo que cada arma conserva su ruta.
+La rama de trabajo incorpora el esquema de árboles versión 2, nodos únicos por encantamiento, costes de exploración para desbloquear y mejorar rangos, y una comprobación de materiales al usar libros encantados en el yunque. La pantalla de la mesa de encantamientos se sustituye por la interfaz de Imperio y se ha retirado la tecla K.
 
-El primer árbol de espada contiene cuatro ramas paralelas (Filo, Duelista, Llamas y Cazador), una convergencia que exige completar las cuatro y una bifurcación legendaria con dos opciones mutuamente excluyentes. Se añadieron dos encantamientos originales: Eco del Vacío (potencia cada tercer golpe consecutivo al mismo objetivo) y Marca del Verdugo (más daño contra objetivos con poca salud). La compilación de Forge y la validación de contenido pasan en GitHub Actions; todavía falta probar estas nuevas mecánicas dentro de un cliente y servidor reales de Minecraft.
+Los libros siguen siendo libros encantados vanilla: el árbol no aplica el encantamiento automáticamente. Los intercambios vanilla de libros encantados del bibliotecario se reservan al nivel maestro. Apotheosis es opcional y puede ampliar el límite efectivo de los rangos.
 
+La compilación de esta revisión y las pruebas dentro de un cliente/servidor real deben verificarse por separado; una ejecución exitosa de GitHub Actions no sustituye la prueba dentro del juego.
+ 
 ## Documentación y ejemplos
 
 - [Encantamientos vanilla 1.20.1](docs/VANILLA_ENCHANTMENT_SUPPORT.md)
