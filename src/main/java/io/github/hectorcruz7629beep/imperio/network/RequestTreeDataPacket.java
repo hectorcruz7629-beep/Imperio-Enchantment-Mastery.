@@ -10,7 +10,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/** Client asks for the tree matching the item currently held in its main hand. */
+/** Client asks for the server-authoritative tree matching the held item. */
 public final class RequestTreeDataPacket {
     public static void encode(RequestTreeDataPacket message, FriendlyByteBuf buffer) {
     }
@@ -29,14 +29,37 @@ public final class RequestTreeDataPacket {
 
             String category = EquipmentTags.getTreeCategory(player.getMainHandItem());
             if (category == null) {
+                ImperioEnchantmentMastery.LOGGER.warn(
+                        "[Imperio] Tree request rejected: unsupported held item '{}'.",
+                        player.getMainHandItem()
+                );
+                ImperioNetwork.sendTreeStatus(
+                        player,
+                        new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, "unknown"),
+                        "unsupported_item"
+                );
                 return;
             }
 
             ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
             var tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
-            if (tree != null) {
-                ImperioNetwork.sendTree(player, treeId, tree.document().toString());
+            if (tree == null) {
+                ImperioEnchantmentMastery.LOGGER.error(
+                        "[Imperio] Tree '{}' was requested but is not loaded. Loaded trees: {}",
+                        treeId,
+                        SkillTreeReloadListener.getLoadedTrees().keySet()
+                );
+                ImperioNetwork.sendTreeStatus(player, treeId, "tree_missing");
+                return;
             }
+
+            ImperioNetwork.sendTree(player, treeId, tree.document().toString());
+            ImperioEnchantmentMastery.LOGGER.debug(
+                    "[Imperio] Sent tree '{}' ({} nodes) to {}.",
+                    treeId,
+                    tree.nodes().size(),
+                    player.getGameProfile().getName()
+            );
         });
         context.setPacketHandled(true);
     }
