@@ -83,7 +83,7 @@ public final class CustomEnchantmentEffects {
                 amount *= 1.0F + 0.04F * level;
             }
 
-            level = level(weapon, "puñalada_del_olvido");
+            level = level(weapon, "punalada_del_olvido");
             if (level > 0 && isBackstab(attacker, target)) {
                 amount *= 1.0F + 0.15F * level;
             }
