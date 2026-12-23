@@ -3,21 +3,24 @@ package io.github.hectorcruz7629beep.imperio.progression;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import io.github.hectorcruz7629beep.imperio.enchantment.VanillaEnchantmentCatalog;
+import io.github.hectorcruz7629beep.imperio.enchantment.ApotheosisSupport;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** Server-authoritative validation and purchase logic for skill-tree nodes. */
+/** Server-authoritative, material-based skill-tree unlock and enchantment-rank progression. */
 public final class SkillTreeProgression {
     private SkillTreeProgression() {
     }
 
+    /**
+     * The same node is used for both operations: the first click unlocks the enchantment;
+     * later clicks improve its permitted rank. Neither operation applies an enchantment.
+     */
     public static String unlockNode(ServerPlayer player, ResourceLocation treeId, ResourceLocation nodeId) {
         if (player == null) {
             return "message.imperio_enchantment_mastery.unlock.failed";
@@ -39,59 +42,92 @@ public final class SkillTreeProgression {
         }
 
         JsonObject node = tree.nodes().get(nodeId);
-        if (node == null) {
+        if (node == null || !node.has("enchantment")) {
             return "message.imperio_enchantment_mastery.unlock.node_missing";
         }
 
-        if (ItemMasteryData.hasUnlockedNode(stack, nodeId)) {
-            return "message.imperio_enchantment_mastery.unlock.already";
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        if (enchantment == null) {
+            return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
         }
 
-        int requiredLevel = node.getAsJsonObject("cost").get("mastery_level").getAsInt();
-        long requiredXp = node.getAsJsonObject("cost").get("mastery_xp").getAsLong();
-        if (ItemMasteryData.getLevel(stack) < requiredLevel) {
-            return "message.imperio_enchantment_mastery.unlock.level";
-        }
-        if (ItemMasteryData.getExperience(stack) < requiredXp) {
-            return "message.imperio_enchantment_mastery.unlock.xp";
-        }
-
+        boolean unlocked = ItemMasteryData.hasUnlockedNode(stack, nodeId);
         String requirementFailure = checkRequirements(player, stack, node);
         if (requirementFailure != null) {
             return requirementFailure;
         }
 
-        String kind = node.get("kind").getAsString();
-        if ("exclusive".equals(kind) || "special".equals(kind)) {
-            ResourceLocation group = ResourceLocation.tryParse(node.get("choice_group").getAsString());
-            if (group == null) {
-                return "message.imperio_enchantment_mastery.unlock.failed";
+        if (!unlocked) {
+            String kind = node.get("kind").getAsString();
+            if ("exclusive".equals(kind) || "special".equals(kind)) {
+                ResourceLocation group = ResourceLocation.tryParse(node.get("choice_group").getAsString());
+                if (group == null) {
+                    return "message.imperio_enchantment_mastery.unlock.failed";
+                }
+                String chosen = ItemMasteryData.getChosenChoice(stack, group);
+                if (chosen != null && !chosen.equals(nodeId.toString())) {
+                    return "message.imperio_enchantment_mastery.unlock.choice_locked";
+                }
             }
-            String chosen = ItemMasteryData.getChosenChoice(stack, group);
-            if (chosen != null && !chosen.equals(nodeId.toString())) {
-                return "message.imperio_enchantment_mastery.unlock.choice_locked";
+
+            int initialLevel = Math.max(1, node.get("initial_level").getAsInt());
+            JsonArray cost = node.getAsJsonObject("cost").getAsJsonArray("materials");
+            if (!MaterialCosts.hasMaterials(player, cost)) {
+                return "message.imperio_enchantment_mastery.unlock.materials";
+            }
+            if (!MaterialCosts.consumeMaterials(player, cost)) {
+                return "message.imperio_enchantment_mastery.unlock.materials";
+            }
+
+            ItemMasteryData.unlockNode(stack, nodeId);
+            ItemMasteryData.setEnchantmentCap(stack, enchantmentId, initialLevel);
+            if ("exclusive".equals(kind) || "special".equals(kind)) {
+                ItemMasteryData.recordChoice(stack, ResourceLocation.tryParse(node.get("choice_group").getAsString()), nodeId);
+            }
+            return "message.imperio_enchantment_mastery.unlock.success";
+        }
+
+        int currentRank = Math.max(
+                ItemMasteryData.getEnchantmentCap(stack, enchantmentId),
+                net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack)
+        );
+        int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+        int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+        int nextRank = currentRank + 1;
+        if (nextRank > maximum) {
+            return "message.imperio_enchantment_mastery.unlock.maxed";
+        }
+
+        JsonArray upgradeCost = getUpgradeCost(node, nextRank);
+        if (upgradeCost == null || upgradeCost.isEmpty()) {
+            upgradeCost = MaterialCosts.defaultUpgradeCost(nextRank);
+        }
+        if (!MaterialCosts.hasMaterials(player, upgradeCost)) {
+            return "message.imperio_enchantment_mastery.unlock.materials";
+        }
+        if (!MaterialCosts.consumeMaterials(player, upgradeCost)) {
+            return "message.imperio_enchantment_mastery.unlock.materials";
+        }
+
+        ItemMasteryData.setEnchantmentCap(stack, enchantmentId, nextRank);
+        return "message.imperio_enchantment_mastery.upgrade.success";
+    }
+
+    public static JsonArray getUpgradeCost(JsonObject node, int targetLevel) {
+        if (!node.has("upgrade_costs") || !node.get("upgrade_costs").isJsonArray()) {
+            return null;
+        }
+        for (JsonElement element : node.getAsJsonArray("upgrade_costs")) {
+            if (element.isJsonObject()) {
+                JsonObject entry = element.getAsJsonObject();
+                if (entry.has("level") && entry.get("level").getAsInt() == targetLevel
+                        && entry.has("materials") && entry.get("materials").isJsonArray()) {
+                    return entry.getAsJsonArray("materials");
+                }
             }
         }
-
-        String effectFailure = applyNodeEffects(stack, node);
-        if (effectFailure != null) {
-            return effectFailure;
-        }
-
-        if (!ItemMasteryData.spendExperience(stack, requiredXp)) {
-            return "message.imperio_enchantment_mastery.unlock.xp";
-        }
-
-        ItemMasteryData.unlockNode(stack, nodeId);
-        if ("exclusive".equals(kind) || "special".equals(kind)) {
-            ItemMasteryData.recordChoice(
-                    stack,
-                    ResourceLocation.tryParse(node.get("choice_group").getAsString()),
-                    nodeId
-            );
-        }
-
-        return "message.imperio_enchantment_mastery.unlock.success";
+        return null;
     }
 
     private static String checkRequirements(ServerPlayer player, ItemStack stack, JsonObject node) {
@@ -129,37 +165,9 @@ public final class SkillTreeProgression {
                     }
                 }
                 default -> {
-                    // Boss/world progression is deliberately locked until its dedicated data system exists.
+                    // Boss/world progression stays locked until its dedicated data system is implemented.
                     return "message.imperio_enchantment_mastery.unlock.requirement";
                 }
-            }
-        }
-        return null;
-    }
-
-    private static String applyNodeEffects(ItemStack stack, JsonObject node) {
-        JsonArray effects = node.has("effects") ? node.getAsJsonArray("effects") : new JsonArray();
-        for (JsonElement element : effects) {
-            if (!element.isJsonObject()) {
-                return "message.imperio_enchantment_mastery.unlock.effect_unavailable";
-            }
-
-            JsonObject effect = element.getAsJsonObject();
-            if (!"unlock_enchantment".equals(effect.get("type").getAsString())) {
-                return "message.imperio_enchantment_mastery.unlock.effect_unavailable";
-            }
-
-            ResourceLocation enchantmentId = ResourceLocation.tryParse(effect.get("enchantment").getAsString());
-            Enchantment enchantment = enchantmentId == null
-                    ? null
-                    : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
-            int level = effect.get("level").getAsInt();
-
-            VanillaEnchantmentCatalog.ApplyResult result =
-                    VanillaEnchantmentCatalog.applyToItem(stack, enchantment, level);
-            if (result != VanillaEnchantmentCatalog.ApplyResult.APPLIED
-                    && result != VanillaEnchantmentCatalog.ApplyResult.ALREADY_AT_OR_ABOVE_LEVEL) {
-                return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
             }
         }
         return null;
