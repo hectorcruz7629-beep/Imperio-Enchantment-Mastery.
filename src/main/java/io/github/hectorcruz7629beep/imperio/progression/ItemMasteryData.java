@@ -228,6 +228,35 @@ public final class ItemMasteryData {
         getOrCreateItemId(stack);
     }
 
+    /** Highest enchantment rank this item has earned through its mastery tree. */
+    public static int getEnchantmentCap(ItemStack stack, ResourceLocation enchantmentId) {
+        if (stack.isEmpty() || enchantmentId == null) {
+            return 0;
+        }
+        CompoundTag data = stack.getTagElement(ROOT);
+        if (data == null || !data.contains("enchantment_caps", Tag.TAG_COMPOUND)) {
+            return 0;
+        }
+        CompoundTag caps = data.getCompound("enchantment_caps");
+        return Math.max(0, caps.getInt(enchantmentId.toString()));
+    }
+
+    /** Stores the item's earned rank; this never applies the real enchantment. */
+    public static void setEnchantmentCap(ItemStack stack, ResourceLocation enchantmentId, int level) {
+        if (stack.isEmpty() || enchantmentId == null || level < 0) {
+            return;
+        }
+        CompoundTag data = stack.getOrCreateTagElement(ROOT);
+        CompoundTag caps = data.getCompound("enchantment_caps");
+        if (level == 0) {
+            caps.remove(enchantmentId.toString());
+        } else {
+            caps.putInt(enchantmentId.toString(), level);
+        }
+        data.put("enchantment_caps", caps);
+        getOrCreateItemId(stack);
+    }
+
     private static CompoundTag getData(ItemStack stack) {
         return stack.isEmpty() ? null : stack.getTagElement(ROOT);
     }
