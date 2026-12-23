@@ -718,11 +718,13 @@
   "branches": [
     {
       "id": "trident_branch_1",
-      "root": "imperio_enchantment_mastery:trident/ench_unbreaking"
+      "root": "imperio_enchantment_mastery:trident/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.trident.deep_resilience"
     },
     {
       "id": "trident_branch_2",
-      "root": "imperio_enchantment_mastery:trident/ench_impaling"
+      "root": "imperio_enchantment_mastery:trident/ench_impaling",
+      "title": "branch.imperio_enchantment_mastery.trident.abyss_hunter"
     }
   ]
 }
