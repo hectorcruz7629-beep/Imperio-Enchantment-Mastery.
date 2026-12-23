@@ -9,11 +9,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.fml.ModList;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.function.Supplier;
 
 /** Client asks for the server-authoritative tree matching the held item. */
@@ -110,12 +113,59 @@ public final class RequestTreeDataPacket {
             ImperioEnchantmentMastery.LOGGER.warn(
                     "[Imperio] ResourceManager fallback failed for '{}': {}. Trying the bundled JAR copy.",
                     resourceId,
-                    exception.toString()
+                    exception
             );
         }
 
-        // Some Forge pack stacks do not expose the mod's bundled data file through
-        // getResource() at this point. Read the exact same file from this mod's JAR.
+        // Resolve the resource through Forge's own mod-file abstraction. This is
+        // more reliable than relying on a class-relative resource lookup in SecureJar.
+        try {
+            var modFileInfo = ModList.get().getModFileById(ImperioEnchantmentMastery.MOD_ID);
+            if (modFileInfo != null) {
+                Path bundledPath = modFileInfo.getFile().findResource(
+                        "data",
+                        ImperioEnchantmentMastery.MOD_ID,
+                        "imperio",
+                        "skill_trees",
+                        category + ".json"
+                );
+
+                if (Files.isRegularFile(bundledPath)) {
+                    try (Reader reader = Files.newBufferedReader(bundledPath, StandardCharsets.UTF_8)) {
+                        SkillTreeDefinition tree = SkillTreeReloadListener.parseTree(
+                                treeId,
+                                JsonParser.parseReader(reader).getAsJsonObject()
+                        );
+                        ImperioEnchantmentMastery.LOGGER.info(
+                                "[Imperio] Loaded tree '{}' from Forge ModFile resource '{}' ({} nodes).",
+                                treeId,
+                                bundledPath,
+                                tree.nodes().size()
+                        );
+                        return tree;
+                    }
+                }
+
+                ImperioEnchantmentMastery.LOGGER.warn(
+                        "[Imperio] Forge ModFile could not locate bundled tree at '{}'.",
+                        bundledPath
+                );
+            } else {
+                ImperioEnchantmentMastery.LOGGER.error(
+                        "[Imperio] Forge ModList has no ModFile entry for mod ID '{}'.",
+                        ImperioEnchantmentMastery.MOD_ID
+                );
+            }
+        } catch (Exception exception) {
+            ImperioEnchantmentMastery.LOGGER.error(
+                    "[Imperio] Forge ModFile lookup failed for tree '{}'.",
+                    treeId,
+                    exception
+            );
+        }
+
+        // Final class-loader fallback. Keep it separate so its failure is visible
+        // after the more explicit Forge ModFile lookup above.
         String classpathPath = "/data/" + ImperioEnchantmentMastery.MOD_ID
                 + "/imperio/skill_trees/" + category + ".json";
         try (InputStream stream = ImperioEnchantmentMastery.class.getResourceAsStream(classpathPath)) {
@@ -143,7 +193,7 @@ public final class RequestTreeDataPacket {
             ImperioEnchantmentMastery.LOGGER.error(
                     "[Imperio] Bundled JAR fallback failed for '{}': {}",
                     classpathPath,
-                    exception.toString()
+                    exception
             );
             return null;
         }
