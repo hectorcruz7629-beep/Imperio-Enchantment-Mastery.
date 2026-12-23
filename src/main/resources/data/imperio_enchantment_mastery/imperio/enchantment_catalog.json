@@ -185,7 +185,7 @@
     },
     {
       "group": "melee",
-      "id": "puñalada_del_olvido",
+      "id": "punalada_del_olvido",
       "name": "Puñalada del Olvido",
       "max_level": 3,
       "effect": "backstab",
