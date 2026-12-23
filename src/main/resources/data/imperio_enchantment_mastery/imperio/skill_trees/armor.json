@@ -1775,31 +1775,38 @@
   "branches": [
     {
       "id": "armor_branch_1",
-      "root": "imperio_enchantment_mastery:armor/ench_unbreaking"
+      "root": "imperio_enchantment_mastery:armor/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.armor.durability"
     },
     {
       "id": "armor_branch_2",
-      "root": "imperio_enchantment_mastery:armor/ench_protection"
+      "root": "imperio_enchantment_mastery:armor/ench_protection",
+      "title": "branch.imperio_enchantment_mastery.armor.resistance"
     },
     {
       "id": "armor_branch_3",
-      "root": "imperio_enchantment_mastery:armor/ench_respiration"
+      "root": "imperio_enchantment_mastery:armor/ench_respiration",
+      "title": "branch.imperio_enchantment_mastery.armor.adaptation"
     },
     {
       "id": "armor_branch_4",
-      "root": "imperio_enchantment_mastery:armor/ench_feather_falling"
+      "root": "imperio_enchantment_mastery:armor/ench_feather_falling",
+      "title": "branch.imperio_enchantment_mastery.armor.mobility"
     },
     {
       "id": "armor_branch_5",
-      "root": "imperio_enchantment_mastery:armor/ench_swift_sneak"
+      "root": "imperio_enchantment_mastery:armor/ench_swift_sneak",
+      "title": "branch.imperio_enchantment_mastery.armor.stealth"
     },
     {
       "id": "armor_branch_6",
-      "root": "imperio_enchantment_mastery:armor/ench_thorns"
+      "root": "imperio_enchantment_mastery:armor/ench_thorns",
+      "title": "branch.imperio_enchantment_mastery.armor.retaliation"
     },
     {
       "id": "armor_branch_7",
-      "root": "imperio_enchantment_mastery:armor/ench_binding_curse"
+      "root": "imperio_enchantment_mastery:armor/ench_binding_curse",
+      "title": "branch.imperio_enchantment_mastery.armor.curses"
     }
   ]
 }
