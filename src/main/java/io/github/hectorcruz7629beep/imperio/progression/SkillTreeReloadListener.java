@@ -56,6 +56,18 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
     ) {
         Map<ResourceLocation, SkillTreeDefinition> parsedTrees = new HashMap<>();
 
+        if (resources.isEmpty()) {
+            LOGGER.warn(
+                    "[Imperio] Skill-tree reload found no resources under data/*/imperio/skill_trees/*.json."
+            );
+        } else {
+            LOGGER.info(
+                    "[Imperio] Skill-tree reload found {} candidate resource(s): {}",
+                    resources.size(),
+                    resources.keySet()
+            );
+        }
+
         for (Map.Entry<ResourceLocation, JsonElement> entry : resources.entrySet()) {
             ResourceLocation fileId = entry.getKey();
             try {
@@ -77,7 +89,38 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
         }
 
         loadedTrees = Map.copyOf(parsedTrees);
+        for (SkillTreeDefinition tree : loadedTrees.values()) {
+            LOGGER.info(
+                    "[Imperio] Registered skill tree '{}' (category={}, nodes={}, connections={}).",
+                    tree.id(),
+                    tree.category(),
+                    tree.nodes().size(),
+                    tree.connections().size()
+            );
+        }
         LOGGER.info("[Imperio] Loaded {} skill tree definition(s).", loadedTrees.size());
+    }
+
+    private static void validateNodeRequirementReferences(Map<ResourceLocation, JsonObject> nodes) {
+        for (Map.Entry<ResourceLocation, JsonObject> entry : nodes.entrySet()) {
+            JsonArray requirements = entry.getValue().has("requirements")
+                    ? requiredArray(entry.getValue(), "requirements")
+                    : new JsonArray();
+
+            for (int index = 0; index < requirements.size(); index++) {
+                JsonObject requirement = requirements.get(index).getAsJsonObject();
+                if (!"node_unlocked".equals(requiredString(requirement, "type"))) {
+                    continue;
+                }
+
+                ResourceLocation requiredNode = requiredId(requirement, "node");
+                if (!nodes.containsKey(requiredNode)) {
+                    throw new JsonParseException(
+                            "Node '" + entry.getKey() + "' requires missing node '" + requiredNode + "'."
+                    );
+                }
+            }
+        }
     }
 
     public static SkillTreeDefinition parseTree(ResourceLocation fileId, JsonObject root) {
@@ -145,6 +188,8 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
                 throw new JsonParseException("Duplicate node ID '" + nodeId + "'.");
             }
         }
+
+        validateNodeRequirementReferences(nodes);
 
         for (Map.Entry<String, Integer> group : exclusiveGroups.entrySet()) {
             if (group.getValue() < 2) {
