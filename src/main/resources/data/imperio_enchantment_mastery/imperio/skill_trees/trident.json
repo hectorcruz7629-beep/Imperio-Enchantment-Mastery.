@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:trident",
+  "category": "trident",
+  "title": "tree.imperio.trident.title",
+  "description": "tree.imperio.trident.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:trident/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/trident.png",
+      "title": "node.imperio.trident.root.title",
+      "description": "node.imperio.trident.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/impaling",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.trident.impaling.title",
+      "description": "node.imperio.trident.impaling.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:impaling",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/loyalty",
+      "kind": "exclusive",
+      "position": {
+        "x": -2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.trident.loyalty.title",
+      "description": "node.imperio.trident.loyalty.description",
+      "cost": {
+        "mastery_xp": 180,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:loyalty",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:trident/throw_mode"
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/riptide",
+      "kind": "exclusive",
+      "position": {
+        "x": 0,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.trident.riptide.title",
+      "description": "node.imperio.trident.riptide.description",
+      "cost": {
+        "mastery_xp": 180,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:riptide",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:trident/throw_mode"
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/channeling",
+      "kind": "normal",
+      "position": {
+        "x": 2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.trident.channeling.title",
+      "description": "node.imperio.trident.channeling.description",
+      "cost": {
+        "mastery_xp": 200,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:channeling",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:trident/root",
+      "to": "imperio_enchantment_mastery:trident/impaling"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling",
+      "to": "imperio_enchantment_mastery:trident/loyalty"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling",
+      "to": "imperio_enchantment_mastery:trident/riptide"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling",
+      "to": "imperio_enchantment_mastery:trident/channeling"
+    }
+  ]
+}
