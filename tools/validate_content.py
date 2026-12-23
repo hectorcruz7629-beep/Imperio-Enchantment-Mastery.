@@ -170,6 +170,17 @@ def validate_tree(path: Path, data: Any) -> None:
                     if effect.get("operation") not in {"add", "multiply_base", "multiply_total"}:
                         error(path, f"{effect_prefix}.operation is unsupported")
 
+    for node_id, node in node_by_id.items():
+        for req_index, requirement in enumerate(node.get("requirements", [])):
+            if not isinstance(requirement, dict) or requirement.get("type") != "node_unlocked":
+                continue
+            required_node = requirement.get("node")
+            if not is_resource_id(required_node) or required_node not in node_by_id:
+                error(
+                    path,
+                    f"node '{node_id}' requirement[{req_index}] references missing node '{required_node}'",
+                )
+
     for group, counts in choice_kinds.items():
         if counts["exclusive"] and counts["special"]:
             error(path, f"choice group '{group}' mixes exclusive and special node kinds")
