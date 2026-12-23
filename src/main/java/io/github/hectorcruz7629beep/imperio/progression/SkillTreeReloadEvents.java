@@ -17,8 +17,16 @@ public final class SkillTreeReloadEvents {
 
     @SubscribeEvent
     public static void onAddReloadListener(AddReloadListenerEvent event) {
-        if (ImperioConfig.COMMON.datapackSkillTreesEnabled.get()) {
-            event.addListener(new SkillTreeReloadListener());
+        if (!ImperioConfig.COMMON.datapackSkillTreesEnabled.get()) {
+            ImperioEnchantmentMastery.LOGGER.warn(
+                    "[Imperio] Datapack skill-tree listener is disabled by imperio-common.toml."
+            );
+            return;
         }
+
+        ImperioEnchantmentMastery.LOGGER.info(
+                "[Imperio] Registering server datapack listener for data/*/imperio/skill_trees/*.json."
+        );
+        event.addListener(new SkillTreeReloadListener());
     }
 }
