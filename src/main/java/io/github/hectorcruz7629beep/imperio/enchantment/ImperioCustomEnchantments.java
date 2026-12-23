@@ -144,7 +144,7 @@ public final class ImperioCustomEnchantments {
         add(definitions, "segador_de_hordas", Group.MELEE, 3, "surrounded_target_bonus", false);
         add(definitions, "luz_del_penitente", Group.MELEE, 3, "undead_bonus", false);
         add(definitions, "umbral_sombrio", Group.MELEE, 3, "darkness_bonus", false);
-        add(definitions, "puñalada_del_olvido", Group.MELEE, 3, "backstab", false);
+        add(definitions, "punalada_del_olvido", Group.MELEE, 3, "backstab", false);
         add(definitions, "peso_del_gigante", Group.MELEE, 3, "heavy_impact", true);
         add(definitions, "filo_de_cristal", Group.MELEE, 3, "glass_edge", true);
         add(definitions, "ofrenda_vital", Group.MELEE, 3, "health_sacrifice_damage", true);
