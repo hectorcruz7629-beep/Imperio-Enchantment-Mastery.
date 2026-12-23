@@ -30,7 +30,7 @@
   "screen.imperio_enchantment_mastery.block.choice_locked": "Ya elegiste una ruta incompatible de este grupo.",
   "screen.imperio_enchantment_mastery.block.requirement": "Primero debes completar los nodos anteriores.",
   "screen.imperio_enchantment_mastery.block.player_level": "Necesitas un nivel de jugador superior.",
-  "message.imperio_enchantment_mastery.unlock.success": "Nodo desbloqueado. Tu objeto ha aprendido un nuevo poder.",
+  "message.imperio_enchantment_mastery.unlock.success": "Nodo desbloqueado. Ya puedes aplicar el primer rango con un libro encantado y los materiales del yunque.",
   "message.imperio_enchantment_mastery.unlock.failed": "No se pudo desbloquear ese nodo.",
   "message.imperio_enchantment_mastery.unlock.invalid_item": "Sostén un objeto individual compatible en la mano principal.",
   "message.imperio_enchantment_mastery.unlock.wrong_tree": "Ese árbol no corresponde al objeto que sostienes.",
@@ -401,5 +401,7 @@
   "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.description": "Desbloquea Suerte marina para este objeto. Los rangos superiores requieren materiales y un libro encantado en el yunque.",
   "node.imperio_enchantment_mastery.tool.ench_lure.title": "Atracción",
   "node.imperio_enchantment_mastery.tool.ench_lure.description": "Desbloquea Atracción para este objeto. Los rangos superiores requieren materiales y un libro encantado en el yunque.",
-  "screen.imperio_enchantment_mastery.domain": "Dominio %s"
+  "screen.imperio_enchantment_mastery.domain": "Dominio %s",
+  "screen.imperio_enchantment_mastery.book_cost": "Materiales al aplicar el libro en el yunque",
+  "message.imperio_enchantment_mastery.book.materials_detail": "No tienes los materiales necesarios para aplicar este libro: %s"
 }
