@@ -41,7 +41,7 @@
       "title": "node.imperio_enchantment_mastery.sword.edge_ii.title",
       "description": "node.imperio_enchantment_mastery.sword.edge_ii.description",
       "cost": {
-        "mastery_xp": 40,
+        "mastery_xp": 35,
         "mastery_level": 2
       },
       "requirements": [
@@ -70,7 +70,7 @@
       "title": "node.imperio_enchantment_mastery.sword.edge_iii.title",
       "description": "node.imperio_enchantment_mastery.sword.edge_iii.description",
       "cost": {
-        "mastery_xp": 100,
+        "mastery_xp": 85,
         "mastery_level": 5
       },
       "requirements": [
@@ -123,7 +123,7 @@
       "title": "node.imperio_enchantment_mastery.sword.duelist_ii.title",
       "description": "node.imperio_enchantment_mastery.sword.duelist_ii.description",
       "cost": {
-        "mastery_xp": 40,
+        "mastery_xp": 35,
         "mastery_level": 2
       },
       "requirements": [
@@ -152,7 +152,7 @@
       "title": "node.imperio_enchantment_mastery.sword.duelist_iii.title",
       "description": "node.imperio_enchantment_mastery.sword.duelist_iii.description",
       "cost": {
-        "mastery_xp": 100,
+        "mastery_xp": 85,
         "mastery_level": 5
       },
       "requirements": [
@@ -164,8 +164,8 @@
       "effects": [
         {
           "type": "unlock_enchantment",
-          "enchantment": "minecraft:knockback",
-          "level": 2
+          "enchantment": "minecraft:sweeping_edge",
+          "level": 3
         }
       ]
     },
@@ -196,7 +196,7 @@
     {
       "id": "imperio_enchantment_mastery:sword/flame_ii",
       "kind": "normal",
-      "rarity": "uncommon",
+      "rarity": "rare",
       "position": {
         "x": -3,
         "y": 2
@@ -205,8 +205,8 @@
       "title": "node.imperio_enchantment_mastery.sword.flame_ii.title",
       "description": "node.imperio_enchantment_mastery.sword.flame_ii.description",
       "cost": {
-        "mastery_xp": 40,
-        "mastery_level": 2
+        "mastery_xp": 55,
+        "mastery_level": 4
       },
       "requirements": [
         {
@@ -219,35 +219,6 @@
           "type": "unlock_enchantment",
           "enchantment": "minecraft:fire_aspect",
           "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/flame_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -4,
-        "y": 3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.flame_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.flame_iii.description",
-      "cost": {
-        "mastery_xp": 100,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/flame_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 3
         }
       ]
     },
@@ -287,7 +258,7 @@
       "title": "node.imperio_enchantment_mastery.sword.hunter_ii.title",
       "description": "node.imperio_enchantment_mastery.sword.hunter_ii.description",
       "cost": {
-        "mastery_xp": 40,
+        "mastery_xp": 35,
         "mastery_level": 2
       },
       "requirements": [
@@ -316,7 +287,7 @@
       "title": "node.imperio_enchantment_mastery.sword.hunter_iii.title",
       "description": "node.imperio_enchantment_mastery.sword.hunter_iii.description",
       "cost": {
-        "mastery_xp": 100,
+        "mastery_xp": 85,
         "mastery_level": 5
       },
       "requirements": [
@@ -341,11 +312,11 @@
         "x": 0,
         "y": 4
       },
-      "icon": "minecraft:textures/item/nether_star.png",
+      "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ascension.title",
       "description": "node.imperio_enchantment_mastery.sword.ascension.description",
       "cost": {
-        "mastery_xp": 250,
+        "mastery_xp": 220,
         "mastery_level": 10
       },
       "requirements": [
@@ -359,7 +330,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/flame_iii"
+          "node": "imperio_enchantment_mastery:sword/flame_ii"
         },
         {
           "type": "node_unlocked",
@@ -372,16 +343,15 @@
       "id": "imperio_enchantment_mastery:sword/void_echo",
       "kind": "special",
       "rarity": "legendary",
-      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath",
       "position": {
         "x": -2,
         "y": 5
       },
-      "icon": "minecraft:textures/item/ender_eye.png",
+      "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.void_echo.title",
       "description": "node.imperio_enchantment_mastery.sword.void_echo.description",
       "cost": {
-        "mastery_xp": 400,
+        "mastery_xp": 350,
         "mastery_level": 15
       },
       "requirements": [
@@ -396,22 +366,22 @@
           "enchantment": "imperio_enchantment_mastery:void_echo",
           "level": 1
         }
-      ]
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
     },
     {
       "id": "imperio_enchantment_mastery:sword/executioners_mark",
       "kind": "special",
       "rarity": "legendary",
-      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath",
       "position": {
         "x": 2,
         "y": 5
       },
-      "icon": "minecraft:textures/item/diamond_sword.png",
+      "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.executioners_mark.title",
       "description": "node.imperio_enchantment_mastery.sword.executioners_mark.description",
       "cost": {
-        "mastery_xp": 400,
+        "mastery_xp": 350,
         "mastery_level": 15
       },
       "requirements": [
@@ -426,7 +396,8 @@
           "enchantment": "imperio_enchantment_mastery:executioners_mark",
           "level": 1
         }
-      ]
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
     }
   ],
   "connections": [
@@ -460,10 +431,6 @@
     },
     {
       "from": "imperio_enchantment_mastery:sword/flame_ii",
-      "to": "imperio_enchantment_mastery:sword/flame_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/flame_iii",
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
