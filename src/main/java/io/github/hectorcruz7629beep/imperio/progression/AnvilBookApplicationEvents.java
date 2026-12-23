@@ -50,8 +50,11 @@ public final class AnvilBookApplicationEvents {
         if (!MaterialCosts.hasMaterials(event.getPlayer(), check.materials())) {
             event.setCanceled(true);
             event.getPlayer().displayClientMessage(
-                    Component.translatable("message.imperio_enchantment_mastery.book.materials"),
-                    true
+                    Component.translatable(
+                            "message.imperio_enchantment_mastery.book.materials_detail",
+                            formatMaterials(check.materials())
+                    ),
+                    false
             );
         }
         // Do not set an output here. Vanilla or Apotheosis still calculates the
@@ -71,8 +74,11 @@ public final class AnvilBookApplicationEvents {
             // The preview check normally prevents this. The warning protects against
             // inventory changes between preview and taking the output.
             event.getEntity().displayClientMessage(
-                    Component.translatable("message.imperio_enchantment_mastery.book.materials"),
-                    true
+                    Component.translatable(
+                            "message.imperio_enchantment_mastery.book.materials_detail",
+                            formatMaterials(check.materials())
+                    ),
+                    false
             );
         }
     }
@@ -134,6 +140,19 @@ public final class AnvilBookApplicationEvents {
             }
         }
         return null;
+    }
+
+    private static String formatMaterials(JsonArray materials) {
+        StringBuilder text = new StringBuilder();
+        for (MaterialCosts.Requirement requirement : MaterialCosts.read(materials)) {
+            if (!text.isEmpty()) {
+                text.append(", ");
+            }
+            text.append(requirement.count())
+                    .append(" × ")
+                    .append(new ItemStack(requirement.item()).getHoverName().getString());
+        }
+        return text.isEmpty() ? "—" : text.toString();
     }
 
     private static JsonArray getApplicationCost(JsonObject node, int level) {
