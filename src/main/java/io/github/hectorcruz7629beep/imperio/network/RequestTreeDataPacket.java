@@ -8,6 +8,7 @@ import io.github.hectorcruz7629beep.imperio.progression.SkillTreeReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.fml.ModList;
 
@@ -51,6 +52,15 @@ public final class RequestTreeDataPacket {
             }
 
             ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
+            ResourceLocation heldItemId = ForgeRegistries.ITEMS.getKey(player.getMainHandItem().getItem());
+            ImperioEnchantmentMastery.LOGGER.info(
+                    "[Imperio] Tree request from {}: heldItem={}, category={}, treeId={}, cachedTrees={}.",
+                    player.getGameProfile().getName(),
+                    heldItemId,
+                    category,
+                    treeId,
+                    SkillTreeReloadListener.getLoadedTrees().keySet()
+            );
             SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
             if (tree != null) {
                 sendLoadedTree(player, treeId, tree, "reload listener cache");
