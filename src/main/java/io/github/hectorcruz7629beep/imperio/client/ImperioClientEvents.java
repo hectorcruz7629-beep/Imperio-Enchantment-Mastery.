@@ -2,6 +2,9 @@ package io.github.hectorcruz7629beep.imperio.client;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.network.ImperioNetwork;
+import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
+import io.github.hectorcruz7629beep.imperio.progression.SkillTreeClientCache;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -30,6 +33,12 @@ public final class ImperioClientEvents {
                 && minecraft.player != null
                 && minecraft.screen == null) {
             ItemStack heldItem = minecraft.player.getMainHandItem().copy();
+            String category = EquipmentTags.getTreeCategory(heldItem);
+            if (category != null) {
+                SkillTreeClientCache.markPending(
+                        new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category)
+                );
+            }
             ImperioNetwork.requestTreeData();
             minecraft.setScreen(new ImperioEnchantmentScreen(heldItem));
         }
