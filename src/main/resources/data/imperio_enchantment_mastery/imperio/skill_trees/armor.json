@@ -8,8 +8,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -5,
-        "y": -1
+        "x": -3,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_unbreaking.title",
@@ -144,6 +144,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:mending",
@@ -171,8 +175,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": -3,
-        "y": -4
+        "x": -5,
+        "y": -5
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_vanishing_curse.title",
@@ -197,6 +201,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -224,7 +232,7 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": -2,
+        "x": 0,
         "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -369,7 +377,7 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": -1,
+        "x": -2,
         "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -391,6 +399,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_protection"
         }
       ],
       "enchantment": "minecraft:fire_protection",
@@ -514,8 +526,8 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": 1,
-        "y": -4
+        "x": 0,
+        "y": -5
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_blast_protection.title",
@@ -536,6 +548,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_protection"
         }
       ],
       "enchantment": "minecraft:blast_protection",
@@ -660,7 +676,7 @@
       "rarity": "uncommon",
       "position": {
         "x": 2,
-        "y": -3
+        "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_projectile_protection.title",
@@ -681,6 +697,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_protection"
         }
       ],
       "enchantment": "minecraft:projectile_protection",
@@ -804,8 +824,8 @@
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
-        "x": -5,
-        "y": 2
+        "x": -3,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_respiration.title",
@@ -914,8 +934,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -6,
-        "y": 3
+        "x": -4,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_aqua_affinity.title",
@@ -971,8 +991,8 @@
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
-        "x": 5,
-        "y": 2
+        "x": 3,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_feather_falling.title",
@@ -1115,8 +1135,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 4,
-        "y": 1
+        "x": 2,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_depth_strider.title",
@@ -1141,6 +1161,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/boots"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_feather_falling"
         }
       ],
       "enchantment": "minecraft:depth_strider",
@@ -1230,8 +1254,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 6,
-        "y": 1
+        "x": 4,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_frost_walker.title",
@@ -1256,6 +1280,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/boots"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_feather_falling"
         }
       ],
       "enchantment": "minecraft:frost_walker",
@@ -1311,7 +1339,7 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": 5,
+        "x": 3,
         "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -1337,6 +1365,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/boots"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_feather_falling"
         }
       ],
       "enchantment": "minecraft:soul_speed",
@@ -1425,8 +1457,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -3,
-        "y": 4
+        "x": -1,
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_swift_sneak.title",
@@ -1539,8 +1571,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": 3,
-        "y": 4
+        "x": 1,
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_thorns.title",
@@ -1654,7 +1686,7 @@
       "rarity": "epic",
       "position": {
         "x": 0,
-        "y": -4
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_binding_curse.title",
@@ -1704,8 +1736,70 @@
   ],
   "connections": [
     {
-      "from": "imperio_enchantment_mastery:armor/ench_respiration",
-      "to": "imperio_enchantment_mastery:armor/ench_aqua_affinity"
+      "from": "ench_unbreaking",
+      "to": "ench_mending"
+    },
+    {
+      "from": "ench_mending",
+      "to": "ench_vanishing_curse"
+    },
+    {
+      "from": "ench_protection",
+      "to": "ench_fire_protection"
+    },
+    {
+      "from": "ench_protection",
+      "to": "ench_blast_protection"
+    },
+    {
+      "from": "ench_protection",
+      "to": "ench_projectile_protection"
+    },
+    {
+      "from": "ench_respiration",
+      "to": "ench_aqua_affinity"
+    },
+    {
+      "from": "ench_feather_falling",
+      "to": "ench_depth_strider"
+    },
+    {
+      "from": "ench_feather_falling",
+      "to": "ench_frost_walker"
+    },
+    {
+      "from": "ench_feather_falling",
+      "to": "ench_soul_speed"
+    }
+  ],
+  "branches": [
+    {
+      "id": "armor_branch_1",
+      "root": "imperio_enchantment_mastery:armor/ench_unbreaking"
+    },
+    {
+      "id": "armor_branch_2",
+      "root": "imperio_enchantment_mastery:armor/ench_protection"
+    },
+    {
+      "id": "armor_branch_3",
+      "root": "imperio_enchantment_mastery:armor/ench_respiration"
+    },
+    {
+      "id": "armor_branch_4",
+      "root": "imperio_enchantment_mastery:armor/ench_feather_falling"
+    },
+    {
+      "id": "armor_branch_5",
+      "root": "imperio_enchantment_mastery:armor/ench_swift_sneak"
+    },
+    {
+      "id": "armor_branch_6",
+      "root": "imperio_enchantment_mastery:armor/ench_thorns"
+    },
+    {
+      "id": "armor_branch_7",
+      "root": "imperio_enchantment_mastery:armor/ench_binding_curse"
     }
   ]
 }
