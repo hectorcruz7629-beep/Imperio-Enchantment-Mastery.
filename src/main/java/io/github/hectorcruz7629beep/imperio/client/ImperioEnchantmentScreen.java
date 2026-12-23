@@ -316,7 +316,11 @@ public final class ImperioEnchantmentScreen extends Screen {
         if (width <= 0) return;
         ResourceLocation texture = "active".equals(state) ? CHAIN_ACTIVE_H
                 : ("locked".equals(state) ? CHAIN_LOCKED_H : CHAIN_COPPER_H);
-        blitTexture(graphics, texture, left, y - 5, width, 10, 12, 10);
+        for (int cursor = left; cursor < left + width; cursor += 12) {
+            int segmentWidth = Math.min(12, left + width - cursor);
+            graphics.blit(texture, cursor, y - 5, segmentWidth, 10,
+                    0.0F, 0.0F, segmentWidth, 10, 12, 10);
+        }
     }
 
     private void drawChainVertical(GuiGraphics graphics, int x, int y0, int y1, String state) {
@@ -325,7 +329,11 @@ public final class ImperioEnchantmentScreen extends Screen {
         if (height <= 0) return;
         ResourceLocation texture = "active".equals(state) ? CHAIN_ACTIVE_V
                 : ("locked".equals(state) ? CHAIN_LOCKED_V : CHAIN_COPPER_V);
-        blitTexture(graphics, texture, x - 5, top, 10, height, 10, 12);
+        for (int cursor = top; cursor < top + height; cursor += 12) {
+            int segmentHeight = Math.min(12, top + height - cursor);
+            graphics.blit(texture, x - 5, cursor, 10, segmentHeight,
+                    0.0F, 0.0F, 10, segmentHeight, 10, 12);
+        }
     }
 
     private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
