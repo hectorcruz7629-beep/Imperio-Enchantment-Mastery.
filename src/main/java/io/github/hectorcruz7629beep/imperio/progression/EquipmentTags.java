@@ -84,6 +84,28 @@ public final class EquipmentTags {
                 || stack.is(SHIELDS));
     }
 
+    /** Returns the built-in skill-tree family associated with an item. */
+    public static String getTreeCategory(ItemStack stack) {
+        if (stack == null || stack.isEmpty() || !tagsEnabled()) {
+            return null;
+        }
+        if (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS) || stack.is(TRIDENTS)) {
+            return "sword";
+        }
+        if (stack.is(BOWS) || stack.is(CROSSBOWS)) {
+            return "bow";
+        }
+        if (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS)
+                || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS)) {
+            return "armor";
+        }
+        if (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS)
+                || stack.is(HOES) || stack.is(SHEARS) || stack.is(FISHING_RODS)) {
+            return "tool";
+        }
+        return null;
+    }
+
     public static boolean isMasteryEligible(ItemStack stack) {
         return isMeleeWeapon(stack) || isRangedWeapon(stack) || isTool(stack) || isArmor(stack);
     }
