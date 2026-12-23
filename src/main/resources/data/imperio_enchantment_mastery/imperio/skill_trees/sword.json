@@ -106,7 +106,7 @@
       "effects": [
         {
           "type": "unlock_enchantment",
-          "enchantment": "minecraft:sweeping_edge",
+          "enchantment": "minecraft:sweeping",
           "level": 1
         }
       ]
@@ -135,7 +135,7 @@
       "effects": [
         {
           "type": "unlock_enchantment",
-          "enchantment": "minecraft:sweeping_edge",
+          "enchantment": "minecraft:sweeping",
           "level": 2
         },
         {
@@ -169,7 +169,7 @@
       "effects": [
         {
           "type": "unlock_enchantment",
-          "enchantment": "minecraft:sweeping_edge",
+          "enchantment": "minecraft:sweeping",
           "level": 3
         },
         {
