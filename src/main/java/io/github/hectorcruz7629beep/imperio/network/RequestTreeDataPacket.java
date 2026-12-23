@@ -7,11 +7,13 @@ import io.github.hectorcruz7629beep.imperio.progression.SkillTreeDefinition;
 import io.github.hectorcruz7629beep.imperio.progression.SkillTreeReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.function.Supplier;
 
 /** Client asks for the server-authoritative tree matching the held item. */
@@ -47,51 +49,119 @@ public final class RequestTreeDataPacket {
 
             ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
             SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
-
-            // Fallback: read the built-in JSON straight from the server resource manager
-            // if the normal reload listener has not populated its cache.
-            if (tree == null) {
-                ResourceLocation resourceId = new ResourceLocation(
-                        ImperioEnchantmentMastery.MOD_ID,
-                        "imperio/skill_trees/" + category + ".json"
-                );
-                try {
-                    var resource = player.getServer().getResourceManager().getResource(resourceId);
-                    if (resource.isPresent()) {
-                        try (Reader reader = resource.get().openAsReader()) {
-                            tree = SkillTreeReloadListener.parseTree(
-                                    treeId,
-                                    JsonParser.parseReader(reader).getAsJsonObject()
-                            );
-                        }
-                    }
-                } catch (Exception exception) {
-                    ImperioEnchantmentMastery.LOGGER.error(
-                            "[Imperio] Failed to read built-in tree '{}' directly: {}",
-                            resourceId,
-                            exception.getMessage()
-                    );
-                }
+            if (tree != null) {
+                sendLoadedTree(player, treeId, tree, "reload listener cache");
+                return;
             }
 
+            ImperioEnchantmentMastery.LOGGER.warn(
+                    "[Imperio] Tree '{}' is not in the reload cache. Cached tree IDs: {}. Trying built-in resources.",
+                    treeId,
+                    SkillTreeReloadListener.getLoadedTrees().keySet()
+            );
+
+            tree = loadFallbackTree(player, treeId, category);
             if (tree == null) {
                 ImperioEnchantmentMastery.LOGGER.error(
-                        "[Imperio] Tree '{}' was requested but could not be loaded. Loaded trees: {}",
-                        treeId,
-                        SkillTreeReloadListener.getLoadedTrees().keySet()
+                        "[Imperio] Tree '{}' could not be loaded from the reload cache, server ResourceManager, or mod JAR.",
+                        treeId
                 );
                 ImperioNetwork.sendTreeStatus(player, treeId, "tree_missing");
                 return;
             }
 
-            ImperioNetwork.sendTree(player, treeId, tree.document().toString());
-            ImperioEnchantmentMastery.LOGGER.debug(
-                    "[Imperio] Sent tree '{}' ({} nodes) to {}.",
-                    treeId,
-                    tree.nodes().size(),
-                    player.getGameProfile().getName()
-            );
+            sendLoadedTree(player, treeId, tree, "built-in fallback");
         });
         context.setPacketHandled(true);
+    }
+
+    private static SkillTreeDefinition loadFallbackTree(
+            ServerPlayer player,
+            ResourceLocation treeId,
+            String category
+    ) {
+        ResourceLocation resourceId = new ResourceLocation(
+                ImperioEnchantmentMastery.MOD_ID,
+                "imperio/skill_trees/" + category + ".json"
+        );
+
+        // First respect the active server data-pack stack, including user overrides.
+        try {
+            var resource = player.getServer().getResourceManager().getResource(resourceId);
+            if (resource.isPresent()) {
+                try (Reader reader = resource.get().openAsReader()) {
+                    SkillTreeDefinition tree = SkillTreeReloadListener.parseTree(
+                            treeId,
+                            JsonParser.parseReader(reader).getAsJsonObject()
+                    );
+                    ImperioEnchantmentMastery.LOGGER.info(
+                            "[Imperio] Loaded tree '{}' from server ResourceManager fallback ({} nodes).",
+                            treeId,
+                            tree.nodes().size()
+                    );
+                    return tree;
+                }
+            }
+            ImperioEnchantmentMastery.LOGGER.debug(
+                    "[Imperio] ResourceManager does not expose built-in tree resource '{}'.",
+                    resourceId
+            );
+        } catch (Exception exception) {
+            ImperioEnchantmentMastery.LOGGER.warn(
+                    "[Imperio] ResourceManager fallback failed for '{}': {}. Trying the bundled JAR copy.",
+                    resourceId,
+                    exception.toString()
+            );
+        }
+
+        // Some Forge pack stacks do not expose the mod's bundled data file through
+        // getResource() at this point. Read the exact same file from this mod's JAR.
+        String classpathPath = "/data/" + ImperioEnchantmentMastery.MOD_ID
+                + "/imperio/skill_trees/" + category + ".json";
+        try (InputStream stream = ImperioEnchantmentMastery.class.getResourceAsStream(classpathPath)) {
+            if (stream == null) {
+                ImperioEnchantmentMastery.LOGGER.error(
+                        "[Imperio] Bundled tree resource '{}' is missing from the mod JAR.",
+                        classpathPath
+                );
+                return null;
+            }
+
+            try (Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                SkillTreeDefinition tree = SkillTreeReloadListener.parseTree(
+                        treeId,
+                        JsonParser.parseReader(reader).getAsJsonObject()
+                );
+                ImperioEnchantmentMastery.LOGGER.info(
+                        "[Imperio] Loaded tree '{}' directly from the mod JAR fallback ({} nodes).",
+                        treeId,
+                        tree.nodes().size()
+                );
+                return tree;
+            }
+        } catch (Exception exception) {
+            ImperioEnchantmentMastery.LOGGER.error(
+                    "[Imperio] Bundled JAR fallback failed for '{}': {}",
+                    classpathPath,
+                    exception.toString()
+            );
+            return null;
+        }
+    }
+
+    private static void sendLoadedTree(
+            ServerPlayer player,
+            ResourceLocation treeId,
+            SkillTreeDefinition tree,
+            String source
+    ) {
+        ImperioNetwork.sendTree(player, treeId, tree.document().toString());
+        ImperioEnchantmentMastery.LOGGER.info(
+                "[Imperio] Sent tree '{}' ({} nodes) to {} from {}.",
+                treeId,
+                tree.nodes().size(),
+                player.getGameProfile().getName(),
+                source
+        );
     }
 }
