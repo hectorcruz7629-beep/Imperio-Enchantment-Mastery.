@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:armor",
+  "category": "armor",
+  "title": "tree.imperio.armor.title",
+  "description": "tree.imperio.armor.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:armor/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/iron_chestplate.png",
+      "title": "node.imperio.armor.root.title",
+      "description": "node.imperio.armor.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/protection",
+      "kind": "exclusive",
+      "position": {
+        "x": -3,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.armor.protection.title",
+      "description": "node.imperio.armor.protection.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:protection",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/fire",
+      "kind": "exclusive",
+      "position": {
+        "x": -1,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.armor.fire.title",
+      "description": "node.imperio.armor.fire.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fire_protection",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/blast",
+      "kind": "exclusive",
+      "position": {
+        "x": 1,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.armor.blast.title",
+      "description": "node.imperio.armor.blast.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:blast_protection",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/projectile",
+      "kind": "exclusive",
+      "position": {
+        "x": 3,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.armor.projectile.title",
+      "description": "node.imperio.armor.projectile.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:projectile_protection",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/thorns",
+      "kind": "normal",
+      "position": {
+        "x": -1,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.armor.thorns.title",
+      "description": "node.imperio.armor.thorns.description",
+      "cost": {
+        "mastery_xp": 180,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:thorns",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/feather",
+      "kind": "normal",
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.armor.feather.title",
+      "description": "node.imperio.armor.feather.description",
+      "cost": {
+        "mastery_xp": 160,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:feather_falling",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:armor/root",
+      "to": "imperio_enchantment_mastery:armor/protection"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/root",
+      "to": "imperio_enchantment_mastery:armor/fire"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/root",
+      "to": "imperio_enchantment_mastery:armor/blast"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/root",
+      "to": "imperio_enchantment_mastery:armor/projectile"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/protection",
+      "to": "imperio_enchantment_mastery:armor/thorns"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/protection",
+      "to": "imperio_enchantment_mastery:armor/feather"
+    }
+  ]
+}
