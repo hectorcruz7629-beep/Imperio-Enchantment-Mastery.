@@ -400,5 +400,6 @@
   "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.title": "Luck of the Sea",
   "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.description": "Unlock Luck of the Sea for this item. Higher ranks require materials and an enchanted book at an anvil.",
   "node.imperio_enchantment_mastery.tool.ench_lure.title": "Lure",
-  "node.imperio_enchantment_mastery.tool.ench_lure.description": "Unlock Lure for this item. Higher ranks require materials and an enchanted book at an anvil."
+  "node.imperio_enchantment_mastery.tool.ench_lure.description": "Unlock Lure for this item. Higher ranks require materials and an enchanted book at an anvil.",
+  "screen.imperio_enchantment_mastery.domain": "Domain %s"
 }
