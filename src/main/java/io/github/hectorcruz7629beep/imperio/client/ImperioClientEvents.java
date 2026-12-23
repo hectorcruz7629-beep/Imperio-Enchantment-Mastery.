@@ -1,6 +1,7 @@
 package io.github.hectorcruz7629beep.imperio.client;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
+import io.github.hectorcruz7629beep.imperio.network.ImperioNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -29,6 +30,7 @@ public final class ImperioClientEvents {
                 && minecraft.player != null
                 && minecraft.screen == null) {
             ItemStack heldItem = minecraft.player.getMainHandItem().copy();
+            ImperioNetwork.requestTreeData();
             minecraft.setScreen(new ImperioEnchantmentScreen(heldItem));
         }
     }
