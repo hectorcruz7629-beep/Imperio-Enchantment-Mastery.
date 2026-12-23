@@ -40,6 +40,8 @@ public final class ImperioEnchantmentScreen extends Screen {
     private static final ResourceLocation GUI_HEADER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/header.png");
     private static final ResourceLocation GUI_DETAILS = new ResourceLocation("imperio", "textures/gui/enchantment_tree/details_panel.png");
     private static final ResourceLocation GUI_FOOTER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/footer.png");
+    private static final ResourceLocation GUI_BUTTON_NORMAL = new ResourceLocation("imperio", "textures/gui/enchantment_tree/button_normal.png");
+    private static final ResourceLocation GUI_BUTTON_DISABLED = new ResourceLocation("imperio", "textures/gui/enchantment_tree/button_disabled.png");
     private static final ResourceLocation GUI_HUB_SHADOW = new ResourceLocation("imperio", "textures/gui/enchantment_tree/hub/hub_shadow.png");
     private static final ResourceLocation GUI_HUB_RING = new ResourceLocation("imperio", "textures/gui/enchantment_tree/hub/hub_rune_ring.png");
     private static final ResourceLocation GUI_HUB_SOCKET = new ResourceLocation("imperio", "textures/gui/enchantment_tree/hub/hub_object_socket.png");
@@ -169,8 +171,14 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         JsonArray nodes = getNodes(tree);
         ensureSelectedNode(nodes);
+        int graphX = panelX + 8;
+        int graphY = panelY + 48;
+        int graphW = infoX - panelX - 18;
+        int graphH = panelHeight - 80;
+        blitTexture(graphics, GUI_MAP, graphX, graphY, graphW, graphH, 256, 256);
         drawInfoPanel(graphics, nodes);
         drawConnections(graphics, tree, nodes);
+        drawBranchLabels(graphics, tree, nodes);
         drawCentralItem(graphics);
         drawNodes(graphics, nodes, mouseX, mouseY);
         drawFooter(graphics);
@@ -320,6 +328,23 @@ public final class ImperioEnchantmentScreen extends Screen {
         blitTexture(graphics, texture, x - 5, top, 10, height, 10, 12);
     }
 
+    private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
+        if (!tree.has("branches") || !tree.get("branches").isJsonArray()) {
+            return;
+        }
+        Map<ResourceLocation, int[]> positions = buildPositions(nodes);
+        for (JsonElement element : tree.getAsJsonArray("branches")) {
+            if (!element.isJsonObject()) continue;
+            JsonObject branch = element.getAsJsonObject();
+            if (!branch.has("root") || !branch.has("title")) continue;
+            ResourceLocation root = ResourceLocation.tryParse(branch.get("root").getAsString());
+            int[] point = positions.get(root);
+            if (point == null) continue;
+            Component label = Component.translatable(branch.get("title").getAsString());
+            graphics.drawCenteredString(font, label, point[0], point[1] - NODE_SIZE / 2 - 12, 0xFFD5C5A5);
+        }
+    }
+
     private void drawNodes(GuiGraphics graphics, JsonArray nodes, int mouseX, int mouseY) {
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
         for (JsonElement element : nodes) {
@@ -339,9 +364,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             boolean hovered = Math.abs(mouseX - point[0]) <= NODE_SIZE / 2
                     && Math.abs(mouseY - point[1]) <= NODE_SIZE / 2;
             String rarity = getNodeFrameRarity(node);
-            String state = selected ? "selected" : (unlocked ? "unlocked"
-                    : ("materials".equals(reason) || "requirement".equals(reason)
-                    || "choice_locked".equals(reason) || "player_level".equals(reason) ? "locked" : "locked"));
+            String state = (selected || hovered) ? "selected" : (unlocked ? "unlocked" : "locked");
             ResourceLocation frame = new ResourceLocation("imperio",
                     "textures/gui/enchantment_tree/nodes/node_" + rarity + "_" + state + "_44.png");
             blitTexture(graphics, frame, point[0] - NODE_SIZE / 2, point[1] - NODE_SIZE / 2,
@@ -575,7 +598,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         int w = infoWidth - 30;
         int h = 22;
         int background = unlocked ? 0xFF354139 : (available ? 0xFF554832 : 0xFF302D28);
-        graphics.fill(x, y, x + w, y + h, background);
+        blitTexture(graphics, available ? GUI_BUTTON_NORMAL : GUI_BUTTON_DISABLED,
+                x, y, w, h, 256, 32);
+        graphics.fill(x + 2, y + 2, x + w - 2, y + h - 2, background & 0x99FFFFFF);
         drawBorder(graphics, x, y, w, h, available ? 0xFFB8A477 : BORDER);
         boolean milestoneComplete = unlocked && !node.has("enchantment");
         Component label = milestoneComplete
