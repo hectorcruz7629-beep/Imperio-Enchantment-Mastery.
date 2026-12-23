@@ -12,7 +12,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9/._-]+$")
-ALLOWED_CATEGORIES = {"sword", "trident", "armor", "bow", "tool"}
+ALLOWED_CATEGORIES = {"sword", "trident", "armor", "bow", "crossbow", "elytra", "tool"}
 ALLOWED_NODE_KINDS = {"normal", "exclusive", "special"}
 ALLOWED_REQUIREMENTS = {
     "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
