@@ -23,6 +23,18 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 - Integraciones opcionales para sistemas especiales de combate o equipo.
 - Contenido ampliable mediante datapacks y presentación modificable mediante resource packs.
 
+## Interfaz de maestría
+
+La primera pantalla de **IMPERIO — MAESTRÍA** ya está implementada como prototipo visual interactivo. En un mundo de desarrollo, pulsa **K** para abrirla.
+
+- Siete categorías visuales: armas cuerpo a cuerpo, armaduras, arcos, ballestas, tridente, élitros y herramientas.
+- Árbol con conexiones legibles, nodos separados y cinco etapas estructurales por categoría.
+- Estados ilustrativos diferenciados: completado, disponible y bloqueado.
+- Panel lateral de detalles y cierre con ESC o el botón Cerrar.
+- Fondo de piedra oscuro con cuadrícula discreta; no se dibujan partículas encima de textos ni controles.
+
+**Esta pantalla es todavía una vista previa:** los estados y costes son ilustrativos. No consume materiales ni desbloquea habilidades. El motor de desbloqueos, la persistencia de decisiones y la estación de encantamiento se conectarán en una fase posterior. Consulta [la guía de la pantalla](docs/MASTERY_SCREEN_PREVIEW.md).
+
 ## Qué hace cada capa
 
 | Capa | Para qué sirve |
@@ -36,11 +48,12 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 
 La base Forge compila en GitHub Actions. El código incluye configuración, clasificación de equipo por tags, datos persistentes por ItemStack con UUID, fuentes iniciales de XP, carga/validación de árboles desde datapacks y una primera capa de catálogo/aplicación de encantamientos vanilla.
 
-Todavía faltan la ejecución de desbloqueos y efectos de nodos, la interfaz de la mesa, el renderizado de iconos, la progresión completa de todas las familias de objetos, los perfiles de equipo, las integraciones específicas con mods y la progresión de jefes. La capa de catálogo debe pasar su compilación y pruebas dentro del juego antes de considerarse terminada.
+La pantalla de maestría ya tiene navegación por categorías, selección de nodos y presentación de estados de ejemplo. Todavía faltan la ejecución real de desbloqueos y efectos de nodos, la estación/bloque de encantamiento, el renderizado de iconos personalizados, la progresión completa de todas las familias de objetos, los perfiles de equipo, las integraciones específicas con mods y la progresión de jefes. La capa de catálogo debe pasar su compilación y pruebas dentro del juego antes de considerarse terminada.
 
 ## Documentación y ejemplos
 
 - [Encantamientos vanilla 1.20.1](docs/VANILLA_ENCHANTMENT_SUPPORT.md)
+- [Interfaz de maestría](docs/MASTERY_SCREEN_PREVIEW.md)
 - [Compatibilidad](docs/COMPATIBILITY.md)
 - [Datapacks y resource packs](docs/DATAPACKS_AND_RESOURCE_PACKS.md)
 - [Ejemplo de datapack](examples/imperio-addon-datapack/)

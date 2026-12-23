@@ -1,3 +1,12 @@
 {
-  "itemGroup.imperio_enchantment_mastery": "Imperio: Enchantment Mastery"
+  "itemGroup.imperio_enchantment_mastery": "Imperio: Enchantment Mastery",
+  "key.categories.imperio_enchantment_mastery": "Imperio",
+  "key.imperio_enchantment_mastery.open_mastery": "Open Imperio Mastery",
+  "screen.imperio_enchantment_mastery.title": "Imperio — Mastery",
+  "screen.imperio_enchantment_mastery.subtitle": "Choose a path, master its nodes and improve your equipment.",
+  "screen.imperio_enchantment_mastery.details": "NODE DETAILS",
+  "screen.imperio_enchantment_mastery.progression": "PROGRESSION",
+  "screen.imperio_enchantment_mastery.preview_hint": "PREVIEW · ILLUSTRATIVE STATES",
+  "screen.imperio_enchantment_mastery.footer": "Select a category or node · ESC to close",
+  "gui.imperio_enchantment_mastery.close": "Close"
 }

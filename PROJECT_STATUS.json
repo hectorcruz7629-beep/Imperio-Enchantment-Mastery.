@@ -14,12 +14,15 @@
     "Initial server-side XP events for direct melee damage, bow/crossbow release, block breaking, armor damage and successful fishing catches",
     "Server-side datapack skill-tree JSON loader with schema, graph, enchantment ID and enchantment max-level validation",
     "Vanilla enchantment registry catalog with native item validation, compatibility checks and native application helper",
+    "Client-only mastery UI prototype with seven equipment categories, selectable nodes, progression links, preview states and K keybinding",
+    "Spanish and English localization for the mastery UI",
     "Datapack and resource pack examples/documentation",
     "GitHub Actions build and content validation workflow"
   ],
   "planned_not_implemented": [
-    "Node unlock and effect execution engine",
-    "Custom enchanting workstation block, menu and GUI",
+    "Server-authoritative node unlock and effect execution engine",
+    "Custom enchanting workstation block, menu and actual unlock GUI flow",
+    "Persistent player choices, unlock state and resource costs",
     "Runtime resource-pack icon rendering",
     "Full progression event coverage for thrown tridents, shield blocking, elytra use and all equipment types",
     "Datapack item profiles",
@@ -30,7 +33,8 @@
   "validation": {
     "initial_scaffold_ci": "success",
     "previous_gameplay_and_datapack_build": "success",
-    "current_vanilla_catalog_build": "pending",
+    "current_vanilla_catalog_build": "success (GitHub Actions)",
+    "mastery_screen_ui_build": "success (GitHub Actions run 51463867655)",
     "minecraft_client_test": "not run"
   }
 }
