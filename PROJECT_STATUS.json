@@ -33,8 +33,8 @@
   "validation": {
     "initial_scaffold_ci": "success",
     "previous_gameplay_and_datapack_build": "success",
-    "current_vanilla_catalog_build": "pending",
-    "mastery_screen_ui_build": "pending CI",
+    "current_vanilla_catalog_build": "success (GitHub Actions)",
+    "mastery_screen_ui_build": "success (GitHub Actions run 51463867655)",
     "minecraft_client_test": "not run"
   }
 }
