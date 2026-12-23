@@ -42,13 +42,15 @@ public final class SkillTreeProgression {
         }
 
         JsonObject node = tree.nodes().get(nodeId);
-        if (node == null || !node.has("enchantment")) {
+        if (node == null) {
             return "message.imperio_enchantment_mastery.unlock.node_missing";
         }
 
-        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        ResourceLocation enchantmentId = node.has("enchantment")
+                ? ResourceLocation.tryParse(node.get("enchantment").getAsString())
+                : null;
         Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
-        if (enchantment == null) {
+        if (node.has("enchantment") && enchantment == null) {
             return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
         }
 
@@ -71,7 +73,7 @@ public final class SkillTreeProgression {
                 }
             }
 
-            int initialLevel = Math.max(1, node.get("initial_level").getAsInt());
+            int initialLevel = node.has("initial_level") ? Math.max(1, node.get("initial_level").getAsInt()) : 0;
             JsonArray cost = node.getAsJsonObject("cost").getAsJsonArray("materials");
             if (!MaterialCosts.hasMaterials(player, cost)) {
                 return "message.imperio_enchantment_mastery.unlock.materials";
@@ -81,13 +83,18 @@ public final class SkillTreeProgression {
             }
 
             ItemMasteryData.unlockNode(stack, nodeId);
-            ItemMasteryData.setEnchantmentCap(stack, enchantmentId, initialLevel);
+            if (enchantmentId != null) {
+                ItemMasteryData.setEnchantmentCap(stack, enchantmentId, initialLevel);
+            }
             if ("exclusive".equals(kind) || "special".equals(kind)) {
                 ItemMasteryData.recordChoice(stack, ResourceLocation.tryParse(node.get("choice_group").getAsString()), nodeId);
             }
             return "message.imperio_enchantment_mastery.unlock.success";
         }
 
+        if (enchantmentId == null || enchantment == null) {
+            return "message.imperio_enchantment_mastery.unlock.maxed";
+        }
         int currentRank = Math.max(
                 ItemMasteryData.getEnchantmentCap(stack, enchantmentId),
                 net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack)
