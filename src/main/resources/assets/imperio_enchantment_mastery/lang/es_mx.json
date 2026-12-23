@@ -79,5 +79,8 @@
   "node.imperio_enchantment_mastery.sword.void_echo.title": "Eco del Vacío",
   "node.imperio_enchantment_mastery.sword.void_echo.description": "Cada tercer golpe consecutivo al mismo objetivo resuena y aumenta el daño de ese impacto un 25%.",
   "node.imperio_enchantment_mastery.sword.executioners_mark.title": "Marca del Verdugo",
-  "node.imperio_enchantment_mastery.sword.executioners_mark.description": "Inflige un 25% más de daño a enemigos que estén por debajo del 25% de su salud máxima."
+  "node.imperio_enchantment_mastery.sword.executioners_mark.description": "Inflige un 25% más de daño a enemigos que estén por debajo del 25% de su salud máxima.",
+  "screen.imperio_enchantment_mastery.unsupported_item": "Este objeto todavía no tiene una rama de dominio. Prueba con una espada vanilla o añade el objeto a la etiqueta de equipo de Imperio.",
+  "screen.imperio_enchantment_mastery.tree_missing": "El servidor no cargó el árbol de espadas. Revisa el datapack o los registros de Imperio.",
+  "screen.imperio_enchantment_mastery.tree_invalid": "El árbol llegó con datos inválidos. Revisa los registros del servidor."
 }
