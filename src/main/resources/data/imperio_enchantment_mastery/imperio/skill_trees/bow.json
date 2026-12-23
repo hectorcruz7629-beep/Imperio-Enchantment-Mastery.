@@ -9,7 +9,7 @@
       "rarity": "common",
       "position": {
         "x": -3,
-        "y": -2
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_unbreaking.title",
@@ -119,7 +119,7 @@
       "rarity": "epic",
       "position": {
         "x": -3,
-        "y": 2
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_vanishing_curse.title",
@@ -490,7 +490,7 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 2,
+        "x": 3,
         "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -545,7 +545,7 @@
       "rarity": "rare",
       "position": {
         "x": -4,
-        "y": 0
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_mending.title",
@@ -600,20 +600,20 @@
   ],
   "connections": [
     {
-      "from": "imperio_enchantment_mastery:bow/ench_power",
-      "to": "imperio_enchantment_mastery:bow/ench_punch"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/ench_punch",
-      "to": "imperio_enchantment_mastery:bow/ench_flame"
-    },
-    {
       "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
       "to": "imperio_enchantment_mastery:bow/ench_mending"
     },
     {
       "from": "imperio_enchantment_mastery:bow/ench_mending",
       "to": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/ench_power",
+      "to": "imperio_enchantment_mastery:bow/ench_punch"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/ench_punch",
+      "to": "imperio_enchantment_mastery:bow/ench_flame"
     }
   ],
   "branches": [
