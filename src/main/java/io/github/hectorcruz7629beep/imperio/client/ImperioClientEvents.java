@@ -36,13 +36,13 @@ public final class ImperioClientEvents {
 
         ItemStack heldItem = minecraft.player.getMainHandItem().copy();
         String category = EquipmentTags.getTreeCategory(heldItem);
-        if (category == null) {
-            return;
+        if (category != null) {
+            ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
+            SkillTreeClientCache.markPending(treeId);
+            ImperioNetwork.requestTreeData();
         }
-
-        ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
-        SkillTreeClientCache.markPending(treeId);
-        ImperioNetwork.requestTreeData();
+        // Even unsupported items use Imperio's screen so the vanilla enchanting
+        // interface is fully replaced; the screen explains why no tree is available.
         event.setNewScreen(new ImperioEnchantmentScreen(heldItem));
     }
 }
