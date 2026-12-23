@@ -100,7 +100,7 @@ public final class SkillTreeProgression {
                 net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack)
         );
         int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-        int maximum = ApotheosisSupport.getMaxLevel(enchantment, configuredMaximum);
+        int maximum = ApotheosisSupport.getMaxLevel(enchantment);
         int nextRank = currentRank + 1;
         if (nextRank > maximum) {
             return "message.imperio_enchantment_mastery.unlock.maxed";
