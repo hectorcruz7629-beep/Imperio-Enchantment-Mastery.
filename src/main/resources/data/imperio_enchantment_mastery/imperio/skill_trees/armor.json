@@ -1736,40 +1736,40 @@
   ],
   "connections": [
     {
-      "from": "ench_unbreaking",
-      "to": "ench_mending"
+      "from": "imperio_enchantment_mastery:armor/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:armor/ench_mending"
     },
     {
-      "from": "ench_mending",
-      "to": "ench_vanishing_curse"
+      "from": "imperio_enchantment_mastery:armor/ench_mending",
+      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
     },
     {
-      "from": "ench_protection",
-      "to": "ench_fire_protection"
+      "from": "imperio_enchantment_mastery:armor/ench_protection",
+      "to": "imperio_enchantment_mastery:armor/ench_fire_protection"
     },
     {
-      "from": "ench_protection",
-      "to": "ench_blast_protection"
+      "from": "imperio_enchantment_mastery:armor/ench_protection",
+      "to": "imperio_enchantment_mastery:armor/ench_blast_protection"
     },
     {
-      "from": "ench_protection",
-      "to": "ench_projectile_protection"
+      "from": "imperio_enchantment_mastery:armor/ench_protection",
+      "to": "imperio_enchantment_mastery:armor/ench_projectile_protection"
     },
     {
-      "from": "ench_respiration",
-      "to": "ench_aqua_affinity"
+      "from": "imperio_enchantment_mastery:armor/ench_respiration",
+      "to": "imperio_enchantment_mastery:armor/ench_aqua_affinity"
     },
     {
-      "from": "ench_feather_falling",
-      "to": "ench_depth_strider"
+      "from": "imperio_enchantment_mastery:armor/ench_feather_falling",
+      "to": "imperio_enchantment_mastery:armor/ench_depth_strider"
     },
     {
-      "from": "ench_feather_falling",
-      "to": "ench_frost_walker"
+      "from": "imperio_enchantment_mastery:armor/ench_feather_falling",
+      "to": "imperio_enchantment_mastery:armor/ench_frost_walker"
     },
     {
-      "from": "ench_feather_falling",
-      "to": "ench_soul_speed"
+      "from": "imperio_enchantment_mastery:armor/ench_feather_falling",
+      "to": "imperio_enchantment_mastery:armor/ench_soul_speed"
     }
   ],
   "branches": [
