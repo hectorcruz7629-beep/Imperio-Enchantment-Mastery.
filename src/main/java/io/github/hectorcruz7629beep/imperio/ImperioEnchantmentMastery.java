@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.hectorcruz7629beep.imperio.config.ImperioConfig;
 import io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments;
 import io.github.hectorcruz7629beep.imperio.network.ImperioNetwork;
+import io.github.hectorcruz7629beep.imperio.registry.ModLootModifiers;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -24,6 +25,7 @@ public final class ImperioEnchantmentMastery {
         );
 
         ModEnchantments.register(FMLJavaModLoadingContext.get().getModEventBus());
+        ModLootModifiers.register(FMLJavaModLoadingContext.get().getModEventBus());
         ImperioNetwork.register();
 
         LOGGER.info("Imperio: Enchantment Mastery initialized for Minecraft 1.20.1.");
