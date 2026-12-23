@@ -12,6 +12,8 @@ import io.github.hectorcruz7629beep.imperio.progression.SkillTreeClientCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -500,7 +502,18 @@ public final class ImperioEnchantmentScreen extends Screen {
                     if (minecraft.player == null || minecraft.player.experienceLevel < requiredLevel) {
                         return "player_level";
                     }
+                } else if ("item".equals(type)) {
+                    ResourceLocation itemId = ResourceLocation.tryParse(requirement.get("item").getAsString());
+                    if (itemId == null || !itemId.equals(ForgeRegistries.ITEMS.getKey(stack.getItem()))) {
+                        return "requirement";
+                    }
+                } else if ("item_tag".equals(type)) {
+                    ResourceLocation tagId = ResourceLocation.tryParse(requirement.get("tag").getAsString());
+                    if (tagId == null || !stack.is(TagKey.create(Registries.ITEM, tagId))) {
+                        return "requirement";
+                    }
                 } else {
+                    // Boss and world-flag gates are intentionally server-managed.
                     return "requirement";
                 }
             }
