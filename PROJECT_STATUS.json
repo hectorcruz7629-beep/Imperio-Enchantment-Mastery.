@@ -17,7 +17,10 @@
     "Client-only mastery UI prototype with seven equipment categories, selectable nodes, progression links, preview states and K keybinding",
     "Spanish and English localization for the mastery UI",
     "Datapack and resource pack examples/documentation",
-    "GitHub Actions build and content validation workflow"
+    "GitHub Actions build and content validation workflow",
+    "Registry of 210 custom enchantment definitions across seven equipment families, with bilingual names/descriptions and max levels",
+    "Initial custom combat and defense effect handlers for conditional damage, lifesteal, poison, slow, fire, protection, lethal-hit save and kill rewards",
+    "Custom enchantment catalogue validation for unique IDs, category counts, max levels and localization coverage"
   ],
   "planned_not_implemented": [
     "Server-authoritative node unlock and effect execution engine",
@@ -28,13 +31,17 @@
     "Datapack item profiles",
     "Boss progression and world unlock loader",
     "Third-party mod compatibility adapters",
-    "Dedicated test suite and in-game modpack compatibility tests"
+    "Dedicated test suite and in-game modpack compatibility tests",
+    "Remaining custom enchantment mechanics requiring stamina, dodge, advanced projectiles, flight, area mining/harvesting or mod-specific APIs",
+    "Five reserved special enchantment names awaiting category, level and effect definitions"
   ],
   "validation": {
     "initial_scaffold_ci": "success",
     "previous_gameplay_and_datapack_build": "success",
     "current_vanilla_catalog_build": "success (GitHub Actions)",
     "mastery_screen_ui_build": "success (GitHub Actions run 51463867655)",
-    "minecraft_client_test": "not run"
+    "minecraft_client_test": "not run",
+    "custom_enchantment_catalogue": "pending CI",
+    "custom_enchantment_effects": "pending CI and in-game testing"
   }
 }
