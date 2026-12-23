@@ -2,7 +2,7 @@ package io.github.hectorcruz7629beep.imperio.registry;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.progression.EnchantedBookScarcityModifier;
-import net.minecraft.world.level.storage.loot.IGlobalLootModifier;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
