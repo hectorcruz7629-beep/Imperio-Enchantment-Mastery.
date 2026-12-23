@@ -15,22 +15,30 @@
     "Server-side datapack skill-tree JSON loader with schema, graph, enchantment ID and enchantment max-level validation",
     "Vanilla enchantment registry catalog with native item validation, compatibility checks and native application helper",
     "Datapack and resource pack examples/documentation",
-    "GitHub Actions build and content validation workflow"
+    "GitHub Actions build and content validation workflow",
+    "Client-side data-driven skill-tree screen with node selection and server-to-client tree synchronization",
+    "Server-authoritative node unlock validation using mastery level, item XP and prerequisite nodes",
+    "Per-ItemStack unlocked-node persistence and permanent mutually-exclusive choice groups",
+    "Four parallel sword mastery branches converging into one of two mutually-exclusive legendary specializations",
+    "Original legendary sword enchantments: Void Echo and Executioner's Mark"
   ],
   "planned_not_implemented": [
-    "Node unlock and effect execution engine",
-    "Custom enchanting workstation block, menu and GUI",
     "Runtime resource-pack icon rendering",
     "Full progression event coverage for thrown tridents, shield blocking, elytra use and all equipment types",
     "Datapack item profiles",
     "Boss progression and world unlock loader",
     "Third-party mod compatibility adapters",
-    "Dedicated test suite and in-game modpack compatibility tests"
+    "Dedicated test suite and in-game modpack compatibility tests",
+    "Built-in branching trees for armor, bows and tools",
+    "Execution support for attribute modifiers, unlock_tree and other non-enchantment node effects",
+    "Boss/world-flag progression requirements",
+    "In-game multiplayer, balance and modpack compatibility tests"
   ],
   "validation": {
     "initial_scaffold_ci": "success",
     "previous_gameplay_and_datapack_build": "success",
-    "current_vanilla_catalog_build": "pending",
-    "minecraft_client_test": "not run"
+    "current_vanilla_catalog_build": "success",
+    "minecraft_client_test": "not run for branching build",
+    "branching_sword_tree_build": "success"
   }
 }

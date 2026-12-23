@@ -34,9 +34,9 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 
 ## Estado real
 
-La base Forge compila en GitHub Actions. El código incluye configuración, clasificación de equipo por tags, datos persistentes por ItemStack con UUID, fuentes iniciales de XP, carga/validación de árboles desde datapacks y una primera capa de catálogo/aplicación de encantamientos vanilla.
+La base Forge compila en GitHub Actions. Además de configuración, clasificación por tags y dominio persistente por ItemStack, ya existe una interfaz de árbol con selección de nodos, sincronización servidor-cliente y desbloqueo validado en servidor. Las elecciones excluyentes se guardan en el propio objeto, por lo que cada arma conserva su ruta.
 
-Todavía faltan la ejecución de desbloqueos y efectos de nodos, la interfaz de la mesa, el renderizado de iconos, la progresión completa de todas las familias de objetos, los perfiles de equipo, las integraciones específicas con mods y la progresión de jefes. La capa de catálogo debe pasar su compilación y pruebas dentro del juego antes de considerarse terminada.
+El primer árbol de espada contiene cuatro ramas paralelas (Filo, Duelista, Llamas y Cazador), una convergencia que exige completar las cuatro y una bifurcación legendaria con dos opciones mutuamente excluyentes. Se añadieron dos encantamientos originales: Eco del Vacío (potencia cada tercer golpe consecutivo al mismo objetivo) y Marca del Verdugo (más daño contra objetivos con poca salud). La compilación de Forge y la validación de contenido pasan en GitHub Actions; todavía falta probar estas nuevas mecánicas dentro de un cliente y servidor reales de Minecraft.
 
 ## Documentación y ejemplos
 
