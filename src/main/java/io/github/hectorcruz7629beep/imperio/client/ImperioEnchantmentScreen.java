@@ -115,6 +115,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         drawBorder(graphics, panelX, panelY, panelWidth, panelHeight, BORDER);
         graphics.fill(panelX + 2, panelY + 2, panelX + panelWidth - 2, panelY + 30, PANEL_HEADER);
         graphics.drawString(font, title, panelX + 12, panelY + 10, MAIN_TEXT, false);
+        drawDomainIndicator(graphics);
         graphics.drawString(
                 font,
                 Component.translatable("screen.imperio_enchantment_mastery.subtitle"),
@@ -533,6 +534,28 @@ public final class ImperioEnchantmentScreen extends Screen {
             y += 10;
         }
         return y;
+    }
+
+    /** Small informational indicator only; domain never gates material progression. */
+    private void drawDomainIndicator(GuiGraphics graphics) {
+        ItemStack stack = getHeldItem();
+        int level = ItemMasteryData.getLevel(stack);
+        long experience = ItemMasteryData.getExperience(stack);
+        long required = Math.max(1L, ItemMasteryData.getExperienceRequiredForNextLevel(stack));
+        float progress = Math.max(0.0F, Math.min(1.0F, experience / (float) required));
+
+        int x = panelX + panelWidth - 158;
+        int y = panelY + 8;
+        graphics.drawString(font,
+                Component.translatable("screen.imperio_enchantment_mastery.domain", level),
+                x, y + 2, MUTED_TEXT, false);
+        int barX = x + 68;
+        int barWidth = 78;
+        graphics.fill(barX, y + 4, barX + barWidth, y + 11, 0xFF171614);
+        if (progress > 0.0F) {
+            graphics.fill(barX, y + 4, barX + Math.max(1, Math.round(barWidth * progress)),
+                    y + 11, 0xFFB58A50);
+        }
     }
 
     private void drawFooter(GuiGraphics graphics) {
