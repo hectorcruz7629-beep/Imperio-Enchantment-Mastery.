@@ -8,8 +8,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -5,
-        "y": -1
+        "x": -3,
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_unbreaking.title",
@@ -118,8 +118,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": -4,
-        "y": -4
+        "x": -3,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_vanishing_curse.title",
@@ -144,6 +144,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -171,8 +175,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -3,
-        "y": -2
+        "x": 0,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_power.title",
@@ -349,8 +353,8 @@
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
-        "x": 1,
-        "y": -4
+        "x": -1,
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_punch.title",
@@ -371,6 +375,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_power"
         }
       ],
       "enchantment": "minecraft:punch",
@@ -425,8 +433,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": 4,
-        "y": -3
+        "x": -2,
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_flame.title",
@@ -451,6 +459,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_punch"
         }
       ],
       "enchantment": "minecraft:flame",
@@ -478,8 +490,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 3,
-        "y": 3
+        "x": 2,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_infinity.title",
@@ -532,8 +544,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 5,
-        "y": 4
+        "x": -4,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_mending.title",
@@ -558,6 +570,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:mending",
@@ -887,5 +903,36 @@
       "choice_group": "imperio_enchantment_mastery:bow/crossbow_bolt_style"
     }
   ],
-  "connections": []
+  "connections": [
+    {
+      "from": "ench_power",
+      "to": "ench_punch"
+    },
+    {
+      "from": "ench_punch",
+      "to": "ench_flame"
+    },
+    {
+      "from": "ench_unbreaking",
+      "to": "ench_mending"
+    },
+    {
+      "from": "ench_mending",
+      "to": "ench_vanishing_curse"
+    }
+  ],
+  "branches": [
+    {
+      "id": "bow_branch_1",
+      "root": "imperio_enchantment_mastery:bow/ench_unbreaking"
+    },
+    {
+      "id": "bow_branch_2",
+      "root": "imperio_enchantment_mastery:bow/ench_power"
+    },
+    {
+      "id": "bow_branch_3",
+      "root": "imperio_enchantment_mastery:bow/ench_infinity"
+    }
+  ]
 }
