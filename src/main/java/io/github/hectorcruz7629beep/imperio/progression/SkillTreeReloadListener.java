@@ -83,7 +83,7 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
                 LOGGER.error(
                         "[Imperio] Ignoring invalid skill tree '{}': {}",
                         fileId,
-                        exception.getMessage()
+                        exception
                 );
             }
         }
