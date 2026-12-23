@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:tool",
+  "category": "tool",
+  "title": "tree.imperio_enchantment_mastery.tool.title",
+  "description": "tree.imperio_enchantment_mastery.tool.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:tool/unbreaking_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -5,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.unbreaking_i.title",
+      "description": "node.imperio_enchantment_mastery.tool.unbreaking_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/unbreaking_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -6,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.unbreaking_ii.title",
+      "description": "node.imperio_enchantment_mastery.tool.unbreaking_ii.description",
+      "cost": {
+        "mastery_xp": 30,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/unbreaking_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/unbreaking_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.unbreaking_iii.title",
+      "description": "node.imperio_enchantment_mastery.tool.unbreaking_iii.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/unbreaking_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/mending",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -2,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.mending.title",
+      "description": "node.imperio_enchantment_mastery.tool.mending.description",
+      "cost": {
+        "mastery_xp": 80,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -4,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.tool.vanishing_curse.description",
+      "cost": {
+        "mastery_xp": 110,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:vanishing_curse",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/efficiency_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -2,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.efficiency_i.title",
+      "description": "node.imperio_enchantment_mastery.tool.efficiency_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:efficiency",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/efficiency_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -2,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.efficiency_ii.title",
+      "description": "node.imperio_enchantment_mastery.tool.efficiency_ii.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:efficiency",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/efficiency_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -3,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.efficiency_iii.title",
+      "description": "node.imperio_enchantment_mastery.tool.efficiency_iii.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:efficiency",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/efficiency_iv",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.efficiency_iv.title",
+      "description": "node.imperio_enchantment_mastery.tool.efficiency_iv.description",
+      "cost": {
+        "mastery_xp": 75,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:efficiency",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/efficiency_v",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -5,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.efficiency_v.title",
+      "description": "node.imperio_enchantment_mastery.tool.efficiency_v.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 8
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/efficiency_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency_iv"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:efficiency",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/fortune_path",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": 2,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.fortune_path.title",
+      "description": "node.imperio_enchantment_mastery.tool.fortune_path.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/digger_tools"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fortune",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/digging_drop_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/silk_touch",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": 4,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.silk_touch.title",
+      "description": "node.imperio_enchantment_mastery.tool.silk_touch.description",
+      "cost": {
+        "mastery_xp": 45,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/digger_tools"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:silk_touch",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/digging_drop_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/fortune_ii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 3,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.fortune_ii.title",
+      "description": "node.imperio_enchantment_mastery.tool.fortune_ii.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/digger_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/fortune_path"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fortune",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/fortune_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 4,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.fortune_iii.title",
+      "description": "node.imperio_enchantment_mastery.tool.fortune_iii.description",
+      "cost": {
+        "mastery_xp": 80,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/digger_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/fortune_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fortune",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/axe_sharpness",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": -1,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.axe_sharpness.title",
+      "description": "node.imperio_enchantment_mastery.tool.axe_sharpness.description",
+      "cost": {
+        "mastery_xp": 70,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/axes"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 5
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/axe_combat_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/axe_smite",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": 1,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.axe_smite.title",
+      "description": "node.imperio_enchantment_mastery.tool.axe_smite.description",
+      "cost": {
+        "mastery_xp": 70,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/axes"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 5
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/axe_combat_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/axe_bane",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": 0,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.axe_bane.title",
+      "description": "node.imperio_enchantment_mastery.tool.axe_bane.description",
+      "cost": {
+        "mastery_xp": 70,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/axes"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 5
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/axe_combat_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/luck_of_the_sea",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -2,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.luck_of_the_sea.title",
+      "description": "node.imperio_enchantment_mastery.tool.luck_of_the_sea.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/fishing_rods"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:luck_of_the_sea",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/lure",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 2,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.tool.lure.title",
+      "description": "node.imperio_enchantment_mastery.tool.lure.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/fishing_rods"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:lure",
+          "level": 3
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:tool/unbreaking_i",
+      "to": "imperio_enchantment_mastery:tool/unbreaking_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/unbreaking_ii",
+      "to": "imperio_enchantment_mastery:tool/unbreaking_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency_i",
+      "to": "imperio_enchantment_mastery:tool/efficiency_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency_ii",
+      "to": "imperio_enchantment_mastery:tool/efficiency_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency_iii",
+      "to": "imperio_enchantment_mastery:tool/efficiency_iv"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency_iv",
+      "to": "imperio_enchantment_mastery:tool/efficiency_v"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/fortune_path",
+      "to": "imperio_enchantment_mastery:tool/fortune_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/fortune_ii",
+      "to": "imperio_enchantment_mastery:tool/fortune_iii"
+    }
+  ]
+}

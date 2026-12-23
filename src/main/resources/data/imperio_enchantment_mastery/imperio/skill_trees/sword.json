@@ -7,7 +7,7 @@
   "nodes": [
     {
       "id": "imperio_enchantment_mastery:sword/branch_edge",
-      "kind": "normal",
+      "kind": "exclusive",
       "rarity": "common",
       "position": {
         "x": -2,
@@ -20,14 +20,20 @@
         "mastery_xp": 0,
         "mastery_level": 1
       },
-      "requirements": [],
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
       "effects": [
         {
           "type": "unlock_enchantment",
           "enchantment": "minecraft:sharpness",
           "level": 1
         }
-      ]
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
     },
     {
       "id": "imperio_enchantment_mastery:sword/edge_ii",
@@ -48,6 +54,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/branch_edge"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -77,6 +87,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/edge_ii"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -102,7 +116,12 @@
         "mastery_xp": 0,
         "mastery_level": 1
       },
-      "requirements": [],
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
       "effects": [
         {
           "type": "unlock_enchantment",
@@ -130,6 +149,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/branch_duelist"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -164,6 +187,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/duelist_ii"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -194,7 +221,12 @@
         "mastery_xp": 0,
         "mastery_level": 1
       },
-      "requirements": [],
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
       "effects": [
         {
           "type": "unlock_enchantment",
@@ -222,6 +254,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/branch_flame"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -247,7 +283,12 @@
         "mastery_xp": 0,
         "mastery_level": 1
       },
-      "requirements": [],
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
       "effects": [
         {
           "type": "unlock_enchantment",
@@ -275,6 +316,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/branch_hunter"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -304,6 +349,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:sword/hunter_ii"
+        },
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
       "effects": [
@@ -408,6 +457,539 @@
         }
       ],
       "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/edge_iv",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.edge_iv.title",
+      "description": "node.imperio_enchantment_mastery.sword.edge_iv.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/edge_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/edge_v",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -6,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.edge_v.title",
+      "description": "node.imperio_enchantment_mastery.sword.edge_v.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 8
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/edge_iv"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/branch_smite",
+      "kind": "exclusive",
+      "rarity": "common",
+      "position": {
+        "x": -6,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.branch_smite.title",
+      "description": "node.imperio_enchantment_mastery.sword.branch_smite.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/smite_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -6,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.smite_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.smite_ii.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/branch_smite"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/smite_iii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -6,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.smite_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.smite_iii.description",
+      "cost": {
+        "mastery_xp": 40,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/smite_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/smite_iv",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.smite_iv.title",
+      "description": "node.imperio_enchantment_mastery.sword.smite_iv.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/smite_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/smite_v",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -4,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.smite_v.title",
+      "description": "node.imperio_enchantment_mastery.sword.smite_v.description",
+      "cost": {
+        "mastery_xp": 95,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/smite_iv"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/branch_bane",
+      "kind": "exclusive",
+      "rarity": "common",
+      "position": {
+        "x": 6,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.branch_bane.title",
+      "description": "node.imperio_enchantment_mastery.sword.branch_bane.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/bane_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 6,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.bane_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.bane_ii.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/branch_bane"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/bane_iii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 6,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.bane_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.bane_iii.description",
+      "cost": {
+        "mastery_xp": 40,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/bane_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/bane_iv",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 5,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.bane_iv.title",
+      "description": "node.imperio_enchantment_mastery.sword.bane_iv.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/bane_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/bane_v",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 4,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.bane_v.title",
+      "description": "node.imperio_enchantment_mastery.sword.bane_v.description",
+      "cost": {
+        "mastery_xp": 95,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/bane_iv"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/unbreaking_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": 0,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.unbreaking_i.title",
+      "description": "node.imperio_enchantment_mastery.sword.unbreaking_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/unbreaking_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 1,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.unbreaking_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.unbreaking_ii.description",
+      "cost": {
+        "mastery_xp": 35,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/unbreaking_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/unbreaking_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 2,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.unbreaking_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.unbreaking_iii.description",
+      "cost": {
+        "mastery_xp": 70,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/unbreaking_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/mending",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.mending.title",
+      "description": "node.imperio_enchantment_mastery.sword.mending.description",
+      "cost": {
+        "mastery_xp": 75,
+        "mastery_level": 5
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 0,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.sword.vanishing_curse.description",
+      "cost": {
+        "mastery_xp": 110,
+        "mastery_level": 7
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:vanishing_curse",
+          "level": 1
+        }
+      ]
     }
   ],
   "connections": [
@@ -462,6 +1044,54 @@
     {
       "from": "imperio_enchantment_mastery:sword/ascension",
       "to": "imperio_enchantment_mastery:sword/executioners_mark"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/edge_iii",
+      "to": "imperio_enchantment_mastery:sword/edge_iv"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/edge_iv",
+      "to": "imperio_enchantment_mastery:sword/edge_v"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/branch_smite",
+      "to": "imperio_enchantment_mastery:sword/smite_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/smite_ii",
+      "to": "imperio_enchantment_mastery:sword/smite_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/smite_iii",
+      "to": "imperio_enchantment_mastery:sword/smite_iv"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/smite_iv",
+      "to": "imperio_enchantment_mastery:sword/smite_v"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/branch_bane",
+      "to": "imperio_enchantment_mastery:sword/bane_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/bane_ii",
+      "to": "imperio_enchantment_mastery:sword/bane_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/bane_iii",
+      "to": "imperio_enchantment_mastery:sword/bane_iv"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/bane_iv",
+      "to": "imperio_enchantment_mastery:sword/bane_v"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/unbreaking_i",
+      "to": "imperio_enchantment_mastery:sword/unbreaking_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/unbreaking_ii",
+      "to": "imperio_enchantment_mastery:sword/unbreaking_iii"
     }
   ]
 }

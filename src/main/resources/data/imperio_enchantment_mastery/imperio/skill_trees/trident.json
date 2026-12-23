@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:trident",
+  "category": "trident",
+  "title": "tree.imperio_enchantment_mastery.trident.title",
+  "description": "tree.imperio_enchantment_mastery.trident.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:trident/unbreaking_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -5,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.unbreaking_i.title",
+      "description": "node.imperio_enchantment_mastery.trident.unbreaking_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/unbreaking_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -6,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.unbreaking_ii.title",
+      "description": "node.imperio_enchantment_mastery.trident.unbreaking_ii.description",
+      "cost": {
+        "mastery_xp": 30,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/unbreaking_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/unbreaking_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.unbreaking_iii.title",
+      "description": "node.imperio_enchantment_mastery.trident.unbreaking_iii.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/unbreaking_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/mending",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.mending.title",
+      "description": "node.imperio_enchantment_mastery.trident.mending.description",
+      "cost": {
+        "mastery_xp": 80,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -3,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.trident.vanishing_curse.description",
+      "cost": {
+        "mastery_xp": 110,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:vanishing_curse",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/impaling_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -2,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.impaling_i.title",
+      "description": "node.imperio_enchantment_mastery.trident.impaling_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:impaling",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/impaling_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -3,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.impaling_ii.title",
+      "description": "node.imperio_enchantment_mastery.trident.impaling_ii.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:impaling",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/impaling_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.impaling_iii.title",
+      "description": "node.imperio_enchantment_mastery.trident.impaling_iii.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:impaling",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/impaling_iv",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.impaling_iv.title",
+      "description": "node.imperio_enchantment_mastery.trident.impaling_iv.description",
+      "cost": {
+        "mastery_xp": 75,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:impaling",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/impaling_v",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -3,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.impaling_v.title",
+      "description": "node.imperio_enchantment_mastery.trident.impaling_v.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 8
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/impaling_iv"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:impaling",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/loyalty_i",
+      "kind": "exclusive",
+      "rarity": "common",
+      "position": {
+        "x": 2,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.loyalty_i.title",
+      "description": "node.imperio_enchantment_mastery.trident.loyalty_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:loyalty",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:trident/trident_current"
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/loyalty_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 3,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.loyalty_ii.title",
+      "description": "node.imperio_enchantment_mastery.trident.loyalty_ii.description",
+      "cost": {
+        "mastery_xp": 35,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/loyalty_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:loyalty",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/loyalty_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 4,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.loyalty_iii.title",
+      "description": "node.imperio_enchantment_mastery.trident.loyalty_iii.description",
+      "cost": {
+        "mastery_xp": 70,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/loyalty_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:loyalty",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/riptide_i",
+      "kind": "exclusive",
+      "rarity": "common",
+      "position": {
+        "x": 4,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.riptide_i.title",
+      "description": "node.imperio_enchantment_mastery.trident.riptide_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:riptide",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:trident/trident_current"
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/riptide_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 5,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.riptide_ii.title",
+      "description": "node.imperio_enchantment_mastery.trident.riptide_ii.description",
+      "cost": {
+        "mastery_xp": 35,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/riptide_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:riptide",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/riptide_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 5,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.riptide_iii.title",
+      "description": "node.imperio_enchantment_mastery.trident.riptide_iii.description",
+      "cost": {
+        "mastery_xp": 70,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/riptide_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:riptide",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:trident/channeling",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 3,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.trident.channeling.title",
+      "description": "node.imperio_enchantment_mastery.trident.channeling.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/tridents"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/loyalty_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:channeling",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:trident/unbreaking_i",
+      "to": "imperio_enchantment_mastery:trident/unbreaking_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/unbreaking_ii",
+      "to": "imperio_enchantment_mastery:trident/unbreaking_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling_i",
+      "to": "imperio_enchantment_mastery:trident/impaling_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling_ii",
+      "to": "imperio_enchantment_mastery:trident/impaling_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling_iii",
+      "to": "imperio_enchantment_mastery:trident/impaling_iv"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/impaling_iv",
+      "to": "imperio_enchantment_mastery:trident/impaling_v"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/loyalty_i",
+      "to": "imperio_enchantment_mastery:trident/loyalty_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/loyalty_ii",
+      "to": "imperio_enchantment_mastery:trident/loyalty_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/riptide_i",
+      "to": "imperio_enchantment_mastery:trident/riptide_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/riptide_ii",
+      "to": "imperio_enchantment_mastery:trident/riptide_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/loyalty_iii",
+      "to": "imperio_enchantment_mastery:trident/channeling"
+    }
+  ]
+}

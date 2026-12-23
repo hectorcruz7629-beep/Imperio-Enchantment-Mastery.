@@ -1,0 +1,778 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:bow",
+  "category": "bow",
+  "title": "tree.imperio_enchantment_mastery.bow.title",
+  "description": "tree.imperio_enchantment_mastery.bow.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:bow/unbreaking_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -5,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.unbreaking_i.title",
+      "description": "node.imperio_enchantment_mastery.bow.unbreaking_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/unbreaking_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -6,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.unbreaking_ii.title",
+      "description": "node.imperio_enchantment_mastery.bow.unbreaking_ii.description",
+      "cost": {
+        "mastery_xp": 30,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/unbreaking_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/unbreaking_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.unbreaking_iii.title",
+      "description": "node.imperio_enchantment_mastery.bow.unbreaking_iii.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/unbreaking_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -4,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.bow.vanishing_curse.description",
+      "cost": {
+        "mastery_xp": 105,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:vanishing_curse",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/power_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -3,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.power_i.title",
+      "description": "node.imperio_enchantment_mastery.bow.power_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:power",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/power_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -4,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.power_ii.title",
+      "description": "node.imperio_enchantment_mastery.bow.power_ii.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/power_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:power",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/power_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.power_iii.title",
+      "description": "node.imperio_enchantment_mastery.bow.power_iii.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/power_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:power",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/power_iv",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -6,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.power_iv.title",
+      "description": "node.imperio_enchantment_mastery.bow.power_iv.description",
+      "cost": {
+        "mastery_xp": 75,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/power_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:power",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/power_v",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -6,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.power_v.title",
+      "description": "node.imperio_enchantment_mastery.bow.power_v.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 8
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/power_iv"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:power",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/punch_i",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 1,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.punch_i.title",
+      "description": "node.imperio_enchantment_mastery.bow.punch_i.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:punch",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/punch_ii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 2,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.punch_ii.title",
+      "description": "node.imperio_enchantment_mastery.bow.punch_ii.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/punch_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:punch",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/flame",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 4,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.flame.title",
+      "description": "node.imperio_enchantment_mastery.bow.flame.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:flame",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/infinity",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": 3,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.infinity.title",
+      "description": "node.imperio_enchantment_mastery.bow.infinity.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:infinity",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:bow/bow_infinity_mending"
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/bow_mending",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": 5,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.bow_mending.title",
+      "description": "node.imperio_enchantment_mastery.bow.bow_mending.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/bows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:bow/bow_infinity_mending"
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/quick_charge_i",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 4,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.quick_charge_i.title",
+      "description": "node.imperio_enchantment_mastery.bow.quick_charge_i.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:quick_charge",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/quick_charge_ii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 5,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.quick_charge_ii.title",
+      "description": "node.imperio_enchantment_mastery.bow.quick_charge_ii.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/quick_charge_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:quick_charge",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/quick_charge_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 6,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.quick_charge_iii.title",
+      "description": "node.imperio_enchantment_mastery.bow.quick_charge_iii.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/quick_charge_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:quick_charge",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/piercing_i",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": -1,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.piercing_i.title",
+      "description": "node.imperio_enchantment_mastery.bow.piercing_i.description",
+      "cost": {
+        "mastery_xp": 25,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:piercing",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:bow/crossbow_bolt_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/multishot",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": 1,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.multishot.title",
+      "description": "node.imperio_enchantment_mastery.bow.multishot.description",
+      "cost": {
+        "mastery_xp": 45,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:multishot",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:bow/crossbow_bolt_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/piercing_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.piercing_ii.title",
+      "description": "node.imperio_enchantment_mastery.bow.piercing_ii.description",
+      "cost": {
+        "mastery_xp": 35,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/piercing_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:piercing",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/piercing_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -3,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.piercing_iii.title",
+      "description": "node.imperio_enchantment_mastery.bow.piercing_iii.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/piercing_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:piercing",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/piercing_iv",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -4,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.piercing_iv.title",
+      "description": "node.imperio_enchantment_mastery.bow.piercing_iv.description",
+      "cost": {
+        "mastery_xp": 95,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/piercing_iii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:piercing",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/crossbow_mending",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 6,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.bow.crossbow_mending.title",
+      "description": "node.imperio_enchantment_mastery.bow.crossbow_mending.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/crossbows"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:bow/unbreaking_i",
+      "to": "imperio_enchantment_mastery:bow/unbreaking_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/unbreaking_ii",
+      "to": "imperio_enchantment_mastery:bow/unbreaking_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/power_i",
+      "to": "imperio_enchantment_mastery:bow/power_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/power_ii",
+      "to": "imperio_enchantment_mastery:bow/power_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/power_iii",
+      "to": "imperio_enchantment_mastery:bow/power_iv"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/power_iv",
+      "to": "imperio_enchantment_mastery:bow/power_v"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/punch_i",
+      "to": "imperio_enchantment_mastery:bow/punch_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/quick_charge_i",
+      "to": "imperio_enchantment_mastery:bow/quick_charge_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/quick_charge_ii",
+      "to": "imperio_enchantment_mastery:bow/quick_charge_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/piercing_i",
+      "to": "imperio_enchantment_mastery:bow/piercing_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/piercing_ii",
+      "to": "imperio_enchantment_mastery:bow/piercing_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/piercing_iii",
+      "to": "imperio_enchantment_mastery:bow/piercing_iv"
+    }
+  ]
+}

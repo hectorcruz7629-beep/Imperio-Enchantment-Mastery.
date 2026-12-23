@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:armor",
+  "category": "armor",
+  "title": "tree.imperio_enchantment_mastery.armor.title",
+  "description": "tree.imperio_enchantment_mastery.armor.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:armor/unbreaking_i",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -5,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.unbreaking_i.title",
+      "description": "node.imperio_enchantment_mastery.armor.unbreaking_i.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/unbreaking_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -6,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.unbreaking_ii.title",
+      "description": "node.imperio_enchantment_mastery.armor.unbreaking_ii.description",
+      "cost": {
+        "mastery_xp": 30,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/unbreaking_i"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/unbreaking_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -5,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.unbreaking_iii.title",
+      "description": "node.imperio_enchantment_mastery.armor.unbreaking_iii.description",
+      "cost": {
+        "mastery_xp": 65,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/unbreaking_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/mending",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.mending.title",
+      "description": "node.imperio_enchantment_mastery.armor.mending.description",
+      "cost": {
+        "mastery_xp": 80,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": -3,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.armor.vanishing_curse.description",
+      "cost": {
+        "mastery_xp": 110,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/armor_equipment"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:vanishing_curse",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/protection",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": -2,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.protection.title",
+      "description": "node.imperio_enchantment_mastery.armor.protection.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:protection",
+          "level": 4
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_type"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/fire_protection",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": -1,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.fire_protection.title",
+      "description": "node.imperio_enchantment_mastery.armor.fire_protection.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fire_protection",
+          "level": 4
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_type"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/blast_protection",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": 1,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.blast_protection.title",
+      "description": "node.imperio_enchantment_mastery.armor.blast_protection.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:blast_protection",
+          "level": 4
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_type"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/projectile_protection",
+      "kind": "exclusive",
+      "rarity": "uncommon",
+      "position": {
+        "x": 2,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.projectile_protection.title",
+      "description": "node.imperio_enchantment_mastery.armor.projectile_protection.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:projectile_protection",
+          "level": 4
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/protection_type"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/respiration",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -5,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.respiration.title",
+      "description": "node.imperio_enchantment_mastery.armor.respiration.description",
+      "cost": {
+        "mastery_xp": 35,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/helmets"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:respiration",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/aqua_affinity",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -6,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.aqua_affinity.title",
+      "description": "node.imperio_enchantment_mastery.armor.aqua_affinity.description",
+      "cost": {
+        "mastery_xp": 50,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/helmets"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/respiration"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:aqua_affinity",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/feather_falling",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 5,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.feather_falling.title",
+      "description": "node.imperio_enchantment_mastery.armor.feather_falling.description",
+      "cost": {
+        "mastery_xp": 35,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/boots"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:feather_falling",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/depth_strider",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": 4,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.depth_strider.title",
+      "description": "node.imperio_enchantment_mastery.armor.depth_strider.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/boots"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:depth_strider",
+          "level": 3
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/boot_movement"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/frost_walker",
+      "kind": "exclusive",
+      "rarity": "rare",
+      "position": {
+        "x": 6,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.frost_walker.title",
+      "description": "node.imperio_enchantment_mastery.armor.frost_walker.description",
+      "cost": {
+        "mastery_xp": 55,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/boots"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:frost_walker",
+          "level": 2
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/boot_movement"
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/soul_speed",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 5,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.soul_speed.title",
+      "description": "node.imperio_enchantment_mastery.armor.soul_speed.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/boots"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:soul_speed",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/swift_sneak",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -3,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.swift_sneak.title",
+      "description": "node.imperio_enchantment_mastery.armor.swift_sneak.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/leggings"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:swift_sneak",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/thorns",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 3,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.thorns.title",
+      "description": "node.imperio_enchantment_mastery.armor.thorns.description",
+      "cost": {
+        "mastery_xp": 85,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:thorns",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:armor/binding_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 0,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.armor.binding_curse.title",
+      "description": "node.imperio_enchantment_mastery.armor.binding_curse.description",
+      "cost": {
+        "mastery_xp": 120,
+        "mastery_level": 8
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:binding_curse",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:armor/unbreaking_i",
+      "to": "imperio_enchantment_mastery:armor/unbreaking_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/unbreaking_ii",
+      "to": "imperio_enchantment_mastery:armor/unbreaking_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/respiration",
+      "to": "imperio_enchantment_mastery:armor/aqua_affinity"
+    }
+  ]
+}
