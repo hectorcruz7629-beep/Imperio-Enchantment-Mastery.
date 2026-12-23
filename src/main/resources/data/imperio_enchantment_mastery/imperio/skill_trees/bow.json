@@ -600,20 +600,20 @@
   ],
   "connections": [
     {
-      "from": "ench_power",
-      "to": "ench_punch"
+      "from": "imperio_enchantment_mastery:bow/ench_power",
+      "to": "imperio_enchantment_mastery:bow/ench_punch"
     },
     {
-      "from": "ench_punch",
-      "to": "ench_flame"
+      "from": "imperio_enchantment_mastery:bow/ench_punch",
+      "to": "imperio_enchantment_mastery:bow/ench_flame"
     },
     {
-      "from": "ench_unbreaking",
-      "to": "ench_mending"
+      "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:bow/ench_mending"
     },
     {
-      "from": "ench_mending",
-      "to": "ench_vanishing_curse"
+      "from": "imperio_enchantment_mastery:bow/ench_mending",
+      "to": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
     }
   ],
   "branches": [
