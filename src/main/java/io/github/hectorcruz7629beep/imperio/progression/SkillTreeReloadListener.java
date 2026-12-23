@@ -80,7 +80,7 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
         LOGGER.info("[Imperio] Loaded {} skill tree definition(s).", loadedTrees.size());
     }
 
-    private static SkillTreeDefinition parseTree(ResourceLocation fileId, JsonObject root) {
+    public static SkillTreeDefinition parseTree(ResourceLocation fileId, JsonObject root) {
         int schemaVersion = requiredInt(root, "schema_version");
         if (schemaVersion != 1) {
             throw new JsonParseException("Unsupported schema_version " + schemaVersion + "; expected 1.");
@@ -168,7 +168,8 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
                 nodes,
                 connections,
                 exclusiveGroups.size(),
-                specialGroups.size()
+                specialGroups.size(),
+                root.deepCopy()
         );
     }
 
