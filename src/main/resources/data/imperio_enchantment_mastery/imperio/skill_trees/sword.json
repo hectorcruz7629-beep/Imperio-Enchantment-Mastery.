@@ -1,12 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "imperio_enchantment_mastery:sword",
   "category": "sword",
-  "title": "tree.imperio_enchantment_mastery.sword.title",
-  "description": "tree.imperio_enchantment_mastery.sword.description",
   "nodes": [
     {
-      "id": "imperio_enchantment_mastery:sword/branch_edge",
+      "id": "imperio_enchantment_mastery:sword/ench_sharpness",
       "kind": "exclusive",
       "rarity": "common",
       "position": {
@@ -14,11 +12,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.branch_edge.title",
-      "description": "node.imperio_enchantment_mastery.sword.branch_edge.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_sharpness.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_sharpness.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -26,83 +32,158 @@
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:sharpness",
+      "initial_level": 1,
+      "max_level": 5,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sharpness",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
         }
       ],
       "choice_group": "imperio_enchantment_mastery:sword/damage_style"
     },
     {
-      "id": "imperio_enchantment_mastery:sword/edge_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -3,
-        "y": -2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.edge_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.edge_ii.description",
-      "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 2
-      },
-      "requirements": [
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/branch_edge"
-        },
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sharpness",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/edge_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -4,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.edge_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.edge_iii.description",
-      "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/edge_ii"
-        },
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sharpness",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/branch_duelist",
+      "id": "imperio_enchantment_mastery:sword/ench_sweeping",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -110,11 +191,19 @@
         "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.branch_duelist.title",
-      "description": "node.imperio_enchantment_mastery.sword.branch_duelist.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_sweeping.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_sweeping.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -122,16 +211,89 @@
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:sweeping",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sweeping",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:sword/duelist_ii",
+      "id": "imperio_enchantment_mastery:sword/ench_knockback",
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
@@ -139,75 +301,79 @@
         "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.duelist_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.duelist_ii.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_knockback.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_knockback.description",
       "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 2
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 3
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/branch_duelist"
+          "node": "imperio_enchantment_mastery:sword/ench_sweeping"
         },
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:knockback",
+      "initial_level": 1,
+      "max_level": 2,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sweeping",
-          "level": 2
-        },
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:knockback",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/duelist_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 4,
-        "y": -3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.duelist_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.duelist_iii.description",
-      "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/duelist_ii"
-        },
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ],
-      "effects": [
+      "application_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sweeping",
-          "level": 3
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:knockback",
-          "level": 2
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:sword/branch_flame",
+      "id": "imperio_enchantment_mastery:sword/ench_fire_aspect",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -215,11 +381,19 @@
         "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.branch_flame.title",
-      "description": "node.imperio_enchantment_mastery.sword.branch_flame.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_fire_aspect.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_fire_aspect.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -227,49 +401,55 @@
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:fire_aspect",
+      "initial_level": 1,
+      "max_level": 2,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:fire_aspect",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/flame_ii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -3,
-        "y": 2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.flame_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.flame_ii.description",
-      "cost": {
-        "mastery_xp": 55,
-        "mastery_level": 4
-      },
-      "requirements": [
+      ],
+      "application_costs": [
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/branch_flame"
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         },
         {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:fire_aspect",
-          "level": 2
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:sword/branch_hunter",
+      "id": "imperio_enchantment_mastery:sword/ench_looting",
       "kind": "normal",
       "rarity": "common",
       "position": {
@@ -277,11 +457,19 @@
         "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.branch_hunter.title",
-      "description": "node.imperio_enchantment_mastery.sword.branch_hunter.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_looting.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_looting.description",
       "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
@@ -289,77 +477,756 @@
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:looting",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:looting",
-          "level": 1
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:sword/hunter_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
+      "id": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_void_echo",
+      "kind": "special",
+      "rarity": "legendary",
       "position": {
-        "x": 3,
-        "y": 2
+        "x": -2,
+        "y": 5
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.hunter_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.hunter_ii.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.description",
       "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 2
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 6
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 3
+          },
+          {
+            "item": "minecraft:echo_shard",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/branch_hunter"
-        },
+          "node": "imperio_enchantment_mastery:sword/ascension"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:void_echo",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_executioners_mark",
+      "kind": "special",
+      "rarity": "legendary",
+      "position": {
+        "x": 2,
+        "y": 5
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 6
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 3
+          },
+          {
+            "item": "minecraft:echo_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/ascension"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:executioners_mark",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/ench_smite",
+      "kind": "exclusive",
+      "rarity": "common",
+      "position": {
+        "x": -6,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.ench_smite.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_smite.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         }
       ],
-      "effects": [
+      "enchantment": "minecraft:smite",
+      "initial_level": 1,
+      "max_level": 5,
+      "upgrade_costs": [
         {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:looting",
-          "level": 2
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/ench_bane_of_arthropods",
+      "kind": "exclusive",
+      "rarity": "common",
+      "position": {
+        "x": 6,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.ench_bane_of_arthropods.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_bane_of_arthropods.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
+      "enchantment": "minecraft:bane_of_arthropods",
+      "initial_level": 1,
+      "max_level": 5,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 3
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:echo_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/ench_unbreaking",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": 0,
+        "y": -4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.ench_unbreaking.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_unbreaking.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
+        }
+      ],
+      "enchantment": "minecraft:unbreaking",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:sword/hunter_iii",
+      "id": "imperio_enchantment_mastery:sword/ench_mending",
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": 4,
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.ench_mending.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_mending.description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 4
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [],
+      "enchantment": "minecraft:mending",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/ench_vanishing_curse",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 0,
         "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.hunter_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.hunter_iii.description",
+      "title": "node.imperio_enchantment_mastery.sword.ench_vanishing_curse.title",
+      "description": "node.imperio_enchantment_mastery.sword.ench_vanishing_curse.description",
       "cost": {
-        "mastery_xp": 85,
-        "mastery_level": 5
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
       },
-      "requirements": [
+      "requirements": [],
+      "enchantment": "minecraft:vanishing_curse",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/hunter_ii"
-        },
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:looting",
-          "level": 3
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
         }
       ]
     },
@@ -375,723 +1242,69 @@
       "title": "node.imperio_enchantment_mastery.sword.ascension.title",
       "description": "node.imperio_enchantment_mastery.sword.ascension.description",
       "cost": {
-        "mastery_xp": 220,
-        "mastery_level": 10
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 5
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 2
+          },
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 1
+          }
+        ]
       },
       "requirements": [
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/edge_iii"
+          "node": "imperio_enchantment_mastery:sword/ench_sharpness"
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/duelist_iii"
+          "node": "imperio_enchantment_mastery:sword/ench_sweeping"
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/flame_ii"
+          "node": "imperio_enchantment_mastery:sword/ench_fire_aspect"
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/hunter_iii"
-        }
-      ],
-      "effects": []
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/void_echo",
-      "kind": "special",
-      "rarity": "legendary",
-      "position": {
-        "x": -2,
-        "y": 5
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.void_echo.title",
-      "description": "node.imperio_enchantment_mastery.sword.void_echo.description",
-      "cost": {
-        "mastery_xp": 350,
-        "mastery_level": 15
-      },
-      "requirements": [
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/ascension"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "imperio_enchantment_mastery:void_echo",
-          "level": 1
-        }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/executioners_mark",
-      "kind": "special",
-      "rarity": "legendary",
-      "position": {
-        "x": 2,
-        "y": 5
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.executioners_mark.title",
-      "description": "node.imperio_enchantment_mastery.sword.executioners_mark.description",
-      "cost": {
-        "mastery_xp": 350,
-        "mastery_level": 15
-      },
-      "requirements": [
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/ascension"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "imperio_enchantment_mastery:executioners_mark",
-          "level": 1
-        }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/edge_iv",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -5,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.edge_iv.title",
-      "description": "node.imperio_enchantment_mastery.sword.edge_iv.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/edge_iii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sharpness",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/edge_v",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": -6,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.edge_v.title",
-      "description": "node.imperio_enchantment_mastery.sword.edge_v.description",
-      "cost": {
-        "mastery_xp": 100,
-        "mastery_level": 8
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/edge_iv"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:sharpness",
-          "level": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/branch_smite",
-      "kind": "exclusive",
-      "rarity": "common",
-      "position": {
-        "x": -6,
-        "y": 0
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.branch_smite.title",
-      "description": "node.imperio_enchantment_mastery.sword.branch_smite.description",
-      "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:smite",
-          "level": 1
-        }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/smite_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -6,
-        "y": 1
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.smite_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.smite_ii.description",
-      "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/branch_smite"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:smite",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/smite_iii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": -6,
-        "y": 2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.smite_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.smite_iii.description",
-      "cost": {
-        "mastery_xp": 40,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/smite_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:smite",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/smite_iv",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": -5,
-        "y": 3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.smite_iv.title",
-      "description": "node.imperio_enchantment_mastery.sword.smite_iv.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/smite_iii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:smite",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/smite_v",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": -4,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.smite_v.title",
-      "description": "node.imperio_enchantment_mastery.sword.smite_v.description",
-      "cost": {
-        "mastery_xp": 95,
-        "mastery_level": 7
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/smite_iv"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:smite",
-          "level": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/branch_bane",
-      "kind": "exclusive",
-      "rarity": "common",
-      "position": {
-        "x": 6,
-        "y": 0
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.branch_bane.title",
-      "description": "node.imperio_enchantment_mastery.sword.branch_bane.description",
-      "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:bane_of_arthropods",
-          "level": 1
-        }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/damage_style"
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/bane_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": 6,
-        "y": 1
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.bane_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.bane_ii.description",
-      "cost": {
-        "mastery_xp": 25,
-        "mastery_level": 2
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/branch_bane"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:bane_of_arthropods",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/bane_iii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": 6,
-        "y": 2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.bane_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.bane_iii.description",
-      "cost": {
-        "mastery_xp": 40,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/bane_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:bane_of_arthropods",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/bane_iv",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 5,
-        "y": 3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.bane_iv.title",
-      "description": "node.imperio_enchantment_mastery.sword.bane_iv.description",
-      "cost": {
-        "mastery_xp": 65,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/bane_iii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:bane_of_arthropods",
-          "level": 4
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/bane_v",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": 4,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.bane_v.title",
-      "description": "node.imperio_enchantment_mastery.sword.bane_v.description",
-      "cost": {
-        "mastery_xp": 95,
-        "mastery_level": 7
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/bane_iv"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:bane_of_arthropods",
-          "level": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/unbreaking_i",
-      "kind": "normal",
-      "rarity": "common",
-      "position": {
-        "x": 0,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.unbreaking_i.title",
-      "description": "node.imperio_enchantment_mastery.sword.unbreaking_i.description",
-      "cost": {
-        "mastery_xp": 0,
-        "mastery_level": 1
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/unbreaking_ii",
-      "kind": "normal",
-      "rarity": "uncommon",
-      "position": {
-        "x": 1,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.unbreaking_ii.title",
-      "description": "node.imperio_enchantment_mastery.sword.unbreaking_ii.description",
-      "cost": {
-        "mastery_xp": 35,
-        "mastery_level": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/unbreaking_i"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 2
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/unbreaking_iii",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 2,
-        "y": -4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.unbreaking_iii.title",
-      "description": "node.imperio_enchantment_mastery.sword.unbreaking_iii.description",
-      "cost": {
-        "mastery_xp": 70,
-        "mastery_level": 5
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/unbreaking_ii"
-        }
-      ],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:unbreaking",
-          "level": 3
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/mending",
-      "kind": "normal",
-      "rarity": "rare",
-      "position": {
-        "x": 0,
-        "y": 2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.mending.title",
-      "description": "node.imperio_enchantment_mastery.sword.mending.description",
-      "cost": {
-        "mastery_xp": 75,
-        "mastery_level": 5
-      },
-      "requirements": [],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:mending",
-          "level": 1
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/vanishing_curse",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": 0,
-        "y": 3
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.vanishing_curse.title",
-      "description": "node.imperio_enchantment_mastery.sword.vanishing_curse.description",
-      "cost": {
-        "mastery_xp": 110,
-        "mastery_level": 7
-      },
-      "requirements": [],
-      "effects": [
-        {
-          "type": "unlock_enchantment",
-          "enchantment": "minecraft:vanishing_curse",
-          "level": 1
+          "node": "imperio_enchantment_mastery:sword/ench_looting"
         }
       ]
     }
   ],
   "connections": [
     {
-      "from": "imperio_enchantment_mastery:sword/branch_edge",
-      "to": "imperio_enchantment_mastery:sword/edge_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/edge_ii",
-      "to": "imperio_enchantment_mastery:sword/edge_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/edge_iii",
+      "from": "imperio_enchantment_mastery:sword/ench_sharpness",
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/branch_duelist",
-      "to": "imperio_enchantment_mastery:sword/duelist_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/duelist_ii",
-      "to": "imperio_enchantment_mastery:sword/duelist_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/duelist_iii",
+      "from": "imperio_enchantment_mastery:sword/ench_sweeping",
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/branch_flame",
-      "to": "imperio_enchantment_mastery:sword/flame_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/flame_ii",
+      "from": "imperio_enchantment_mastery:sword/ench_fire_aspect",
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/branch_hunter",
-      "to": "imperio_enchantment_mastery:sword/hunter_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/hunter_ii",
-      "to": "imperio_enchantment_mastery:sword/hunter_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/hunter_iii",
+      "from": "imperio_enchantment_mastery:sword/ench_looting",
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
       "from": "imperio_enchantment_mastery:sword/ascension",
-      "to": "imperio_enchantment_mastery:sword/void_echo"
+      "to": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_void_echo"
     },
     {
       "from": "imperio_enchantment_mastery:sword/ascension",
-      "to": "imperio_enchantment_mastery:sword/executioners_mark"
+      "to": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_executioners_mark"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/edge_iii",
-      "to": "imperio_enchantment_mastery:sword/edge_iv"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/edge_iv",
-      "to": "imperio_enchantment_mastery:sword/edge_v"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/branch_smite",
-      "to": "imperio_enchantment_mastery:sword/smite_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/smite_ii",
-      "to": "imperio_enchantment_mastery:sword/smite_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/smite_iii",
-      "to": "imperio_enchantment_mastery:sword/smite_iv"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/smite_iv",
-      "to": "imperio_enchantment_mastery:sword/smite_v"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/branch_bane",
-      "to": "imperio_enchantment_mastery:sword/bane_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/bane_ii",
-      "to": "imperio_enchantment_mastery:sword/bane_iii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/bane_iii",
-      "to": "imperio_enchantment_mastery:sword/bane_iv"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/bane_iv",
-      "to": "imperio_enchantment_mastery:sword/bane_v"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/unbreaking_i",
-      "to": "imperio_enchantment_mastery:sword/unbreaking_ii"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/unbreaking_ii",
-      "to": "imperio_enchantment_mastery:sword/unbreaking_iii"
+      "from": "imperio_enchantment_mastery:sword/ench_sweeping",
+      "to": "imperio_enchantment_mastery:sword/ench_knockback"
     }
   ]
 }
