@@ -4,15 +4,16 @@ import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.network.ImperioNetwork;
 import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import io.github.hectorcruz7629beep.imperio.progression.SkillTreeClientCache;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Opens the local preview screen. Unlocking and spending XP are intentionally disabled. */
+/** Replaces the vanilla enchanting-table screen with Imperio's progression interface. */
 @Mod.EventBusSubscriber(
         modid = ImperioEnchantmentMastery.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.FORGE,
@@ -23,24 +24,25 @@ public final class ImperioClientEvents {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
+    public static void onScreenOpening(ScreenEvent.Opening event) {
+        if (!(event.getNewScreen() instanceof EnchantmentScreen)) {
             return;
         }
 
         Minecraft minecraft = Minecraft.getInstance();
-        if (ImperioClientKeys.OPEN_SCREEN.consumeClick()
-                && minecraft.player != null
-                && minecraft.screen == null) {
-            ItemStack heldItem = minecraft.player.getMainHandItem().copy();
-            String category = EquipmentTags.getTreeCategory(heldItem);
-            if (category != null) {
-                SkillTreeClientCache.markPending(
-                        new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category)
-                );
-            }
-            ImperioNetwork.requestTreeData();
-            minecraft.setScreen(new ImperioEnchantmentScreen(heldItem));
+        if (minecraft.player == null) {
+            return;
         }
+
+        ItemStack heldItem = minecraft.player.getMainHandItem().copy();
+        String category = EquipmentTags.getTreeCategory(heldItem);
+        if (category == null) {
+            return;
+        }
+
+        ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
+        SkillTreeClientCache.markPending(treeId);
+        ImperioNetwork.requestTreeData();
+        event.setNewScreen(new ImperioEnchantmentScreen(heldItem));
     }
 }
