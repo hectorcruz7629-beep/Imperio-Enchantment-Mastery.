@@ -35,6 +35,12 @@ La primera pantalla de **IMPERIO — MAESTRÍA** ya está implementada como prot
 
 **Esta pantalla es todavía una vista previa:** los estados y costes son ilustrativos. No consume materiales ni desbloquea habilidades. El motor de desbloqueos, la persistencia de decisiones y la estación de encantamiento se conectarán en una fase posterior. Consulta [la guía de la pantalla](docs/MASTERY_SCREEN_PREVIEW.md).
 
+## Catálogo de encantamientos personalizados
+
+La primera propuesta de contenido registra **210 encantamientos personalizados** en siete familias, con nombres, descripciones y niveles máximos en español e inglés. Cinco nombres especiales permanecen reservados hasta definir su familia, nivel y comportamiento. Consulta [el catálogo y el estado de efectos](docs/CUSTOM_ENCHANTMENTS.md).
+
+Los primeros manejadores de efectos ya cubren daño condicional, robo de vida, estados alterados y defensa. Los efectos que requieren estamina, esquiva, vuelo avanzado, proyectiles especiales o minería/recolección en área se implementarán al conectar esos subsistemas; no se presentan como terminados.
+
 ## Qué hace cada capa
 
 | Capa | Para qué sirve |
