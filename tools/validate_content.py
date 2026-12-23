@@ -295,6 +295,27 @@ def validate_tree(path: Path, data: Any) -> None:
         error(path, "'connections' must be an array")
         return
 
+    branches = data.get("branches", [])
+    if not isinstance(branches, list):
+        error(path, "'branches' must be an array")
+    else:
+        seen_branch_ids: set[str] = set()
+        for index, branch in enumerate(branches):
+            if not isinstance(branch, dict):
+                error(path, f"branches[{index}] must be an object")
+                continue
+            branch_id = branch.get("id")
+            root_id = branch.get("root")
+            title = branch.get("title")
+            if not isinstance(branch_id, str) or not branch_id.strip() or branch_id in seen_branch_ids:
+                error(path, f"branches[{index}].id must be a unique non-empty string")
+            else:
+                seen_branch_ids.add(branch_id)
+            if not is_resource_id(root_id) or root_id not in node_by_id:
+                error(path, f"branches[{index}].root references a missing node '{root_id}'")
+            if not isinstance(title, str) or not title.strip():
+                error(path, f"branches[{index}].title must be a translation key")
+
     seen_edges: set[tuple[str, str]] = set()
     for index, edge in enumerate(connections):
         if not isinstance(edge, dict):
