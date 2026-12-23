@@ -129,19 +129,21 @@ public final class EquipmentTags {
             return "sword";
         }
 
-        if (tagsEnabled() && (stack.is(BOWS) || stack.is(CROSSBOWS))) {
-            return "bow";
+        if ((tagsEnabled() && stack.is(CROSSBOWS)) || stack.getItem() instanceof CrossbowItem) {
+            return "crossbow";
         }
-        if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) {
+        if ((tagsEnabled() && stack.is(BOWS)) || stack.getItem() instanceof BowItem) {
             return "bow";
         }
 
+        if ((tagsEnabled() && stack.is(ELYTRA)) || stack.getItem() instanceof ElytraItem) {
+            return "elytra";
+        }
         if (tagsEnabled() && (stack.is(HELMETS) || stack.is(CHESTPLATES) || stack.is(LEGGINGS)
-                || stack.is(BOOTS) || stack.is(ELYTRA) || stack.is(SHIELDS))) {
+                || stack.is(BOOTS) || stack.is(SHIELDS))) {
             return "armor";
         }
-        if (stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem
-                || stack.getItem() instanceof ElytraItem) {
+        if (stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem) {
             return "armor";
         }
 
