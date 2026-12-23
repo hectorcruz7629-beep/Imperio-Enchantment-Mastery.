@@ -9,7 +9,7 @@
       "rarity": "common",
       "position": {
         "x": -3,
-        "y": -3
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_unbreaking.title",
@@ -118,8 +118,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -4,
-        "y": -4
+        "x": -3,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_mending.title",
@@ -175,8 +175,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": -5,
-        "y": -5
+        "x": -3,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_vanishing_curse.title",
@@ -378,7 +378,7 @@
       "rarity": "uncommon",
       "position": {
         "x": -2,
-        "y": -4
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_fire_protection.title",
@@ -527,7 +527,7 @@
       "rarity": "uncommon",
       "position": {
         "x": 0,
-        "y": -5
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_blast_protection.title",
@@ -676,7 +676,7 @@
       "rarity": "uncommon",
       "position": {
         "x": 2,
-        "y": -4
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_projectile_protection.title",
@@ -824,8 +824,8 @@
       "kind": "normal",
       "rarity": "uncommon",
       "position": {
-        "x": -3,
-        "y": 0
+        "x": -4,
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_respiration.title",
@@ -935,7 +935,7 @@
       "rarity": "rare",
       "position": {
         "x": -4,
-        "y": 2
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_aqua_affinity.title",
@@ -992,7 +992,7 @@
       "rarity": "uncommon",
       "position": {
         "x": 3,
-        "y": 0
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_feather_falling.title",
@@ -1136,7 +1136,7 @@
       "rarity": "rare",
       "position": {
         "x": 2,
-        "y": 2
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_depth_strider.title",
@@ -1255,7 +1255,7 @@
       "rarity": "rare",
       "position": {
         "x": 4,
-        "y": 2
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_frost_walker.title",
@@ -1340,7 +1340,7 @@
       "rarity": "rare",
       "position": {
         "x": 3,
-        "y": 4
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_soul_speed.title",
@@ -1686,7 +1686,7 @@
       "rarity": "epic",
       "position": {
         "x": 0,
-        "y": -1
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_binding_curse.title",
