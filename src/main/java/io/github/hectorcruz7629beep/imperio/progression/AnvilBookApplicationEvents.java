@@ -145,14 +145,14 @@ public final class AnvilBookApplicationEvents {
     private static String formatMaterials(JsonArray materials) {
         StringBuilder text = new StringBuilder();
         for (MaterialCosts.Requirement requirement : MaterialCosts.read(materials)) {
-            if (!text.isEmpty()) {
+            if (text.length() > 0) {
                 text.append(", ");
             }
             text.append(requirement.count())
                     .append(" × ")
                     .append(new ItemStack(requirement.item()).getHoverName().getString());
         }
-        return text.isEmpty() ? "—" : text.toString();
+        return text.length() == 0 ? "—" : text.toString();
     }
 
     private static JsonArray getApplicationCost(JsonObject node, int level) {
