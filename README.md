@@ -25,15 +25,17 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 
 ## Interfaz de maestría
 
-La primera pantalla de **IMPERIO — MAESTRÍA** ya está implementada como prototipo visual interactivo. En un mundo de desarrollo, pulsa **K** para abrirla.
+La interfaz se abre **al hacer clic derecho sobre la mesa de encantamientos vanilla**. Imperio sustituye su pantalla vanilla por el menú de Maestría. Ya no necesita una tecla de depuración.
 
-- Siete categorías visuales: armas cuerpo a cuerpo, armaduras, arcos, ballestas, tridente, élitros y herramientas.
-- Árbol con conexiones legibles, nodos separados y cinco etapas estructurales por categoría.
-- Estados ilustrativos diferenciados: completado, disponible y bloqueado.
-- Panel lateral de detalles y cierre con ESC o el botón Cerrar.
-- Fondo de piedra oscuro con cuadrícula discreta; no se dibujan partículas encima de textos ni controles.
+- Siete árboles iniciales cargados como datapack interno: cuerpo a cuerpo, armadura, arco, ballesta, tridente, élitros y herramientas.
+- La interfaz lee categorías, ramas, nodos, posiciones, conexiones, iconos, descripciones, costes, requisitos y efectos desde JSON.
+- Las categorías no están limitadas a una lista Java: un datapack puede añadir categorías y árboles nuevos.
+- El servidor carga y valida los árboles, y envía una instantánea comprimida al menú del cliente.
+- Fondo de piedra oscuro, nodos separados y panel lateral de detalles.
 
-**Esta pantalla es todavía una vista previa:** los estados y costes son ilustrativos. No consume materiales ni desbloquea habilidades. El motor de desbloqueos, la persistencia de decisiones y la estación de encantamiento se conectarán en una fase posterior. Consulta [la guía de la pantalla](docs/MASTERY_SCREEN_PREVIEW.md).
+**Alcance de esta fase:** la mesa ya abre el menú y muestra los árboles de datapack. La compra/desbloqueo autoritativo de nodos, el descuento de materiales y la aplicación de efectos todavía se desarrollan como siguiente capa funcional. La pantalla no presenta esos controles como terminados.
+
+Consulta [la guía de la mesa y los árboles de datapack](docs/MASTERY_SCREEN_PREVIEW.md).
 
 ## Qué hace cada capa
 
@@ -46,9 +48,9 @@ La primera pantalla de **IMPERIO — MAESTRÍA** ya está implementada como prot
 
 ## Estado real
 
-La base Forge compila en GitHub Actions. El código incluye configuración, clasificación de equipo por tags, datos persistentes por ItemStack con UUID, fuentes iniciales de XP, carga/validación de árboles desde datapacks y una primera capa de catálogo/aplicación de encantamientos vanilla.
+La base Forge incluye configuración, clasificación de equipo por tags, dominio/XP persistente por ItemStack, XP inicial por actividades, carga y validación de árboles desde datapacks, catálogo de encantamientos vanilla y el menú de Maestría conectado a la mesa de encantamientos.
 
-La pantalla de maestría ya tiene navegación por categorías, selección de nodos y presentación de estados de ejemplo. Todavía faltan la ejecución real de desbloqueos y efectos de nodos, la estación/bloque de encantamiento, el renderizado de iconos personalizados, la progresión completa de todas las familias de objetos, los perfiles de equipo, las integraciones específicas con mods y la progresión de jefes. La capa de catálogo debe pasar su compilación y pruebas dentro del juego antes de considerarse terminada.
+El menú se abre desde la mesa vanilla, y su contenido se deriva de las definiciones cargadas por el servidor. Se añadieron siete árboles iniciales dentro de los recursos del mod. El progreso personal, los costes/materiales y la ejecución de efectos de nodos aún no están conectados al menú; tampoco están completos el seguimiento de jefes y los adaptadores específicos de otros mods.
 
 ## Documentación y ejemplos
 

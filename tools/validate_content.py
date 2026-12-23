@@ -12,7 +12,6 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9/._-]+$")
-ALLOWED_CATEGORIES = {"sword", "armor", "bow", "tool"}
 ALLOWED_NODE_KINDS = {"normal", "exclusive", "special"}
 ALLOWED_REQUIREMENTS = {
     "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
@@ -83,8 +82,11 @@ def validate_tree(path: Path, data: Any) -> None:
     expected_tree_id = f"{namespace}:{path.stem}"
     if data.get("id") != expected_tree_id:
         error(path, f"'id' must match resource ID '{expected_tree_id}'")
-    if data.get("category") not in ALLOWED_CATEGORIES:
-        error(path, f"'category' must be one of {sorted(ALLOWED_CATEGORIES)}")
+    if not isinstance(data.get("category"), str) or not data["category"].strip():
+        error(path, "'category' must be a non-empty string; custom datapack categories are allowed")
+    for key in ("title", "description"):
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            error(path, f"'{key}' must be a non-empty translation key")
 
     nodes = data.get("nodes")
     if not isinstance(nodes, list) or not nodes:

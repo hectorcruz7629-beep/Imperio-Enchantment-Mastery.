@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:bow",
+  "category": "bow",
+  "title": "tree.imperio.bow.title",
+  "description": "tree.imperio.bow.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:bow/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/bow.png",
+      "title": "node.imperio.bow.root.title",
+      "description": "node.imperio.bow.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/power",
+      "kind": "normal",
+      "position": {
+        "x": -2,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.bow.power.title",
+      "description": "node.imperio.bow.power.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:power",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/punch",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.bow.punch.title",
+      "description": "node.imperio.bow.punch.description",
+      "cost": {
+        "mastery_xp": 120,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:punch",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/flame",
+      "kind": "normal",
+      "position": {
+        "x": 2,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.bow.flame.title",
+      "description": "node.imperio.bow.flame.description",
+      "cost": {
+        "mastery_xp": 140,
+        "mastery_level": 4
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:flame",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:bow/infinity",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.bow.infinity.title",
+      "description": "node.imperio.bow.infinity.description",
+      "cost": {
+        "mastery_xp": 220,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/power"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:infinity",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:bow/root",
+      "to": "imperio_enchantment_mastery:bow/power"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/root",
+      "to": "imperio_enchantment_mastery:bow/punch"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/root",
+      "to": "imperio_enchantment_mastery:bow/flame"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/power",
+      "to": "imperio_enchantment_mastery:bow/infinity"
+    }
+  ]
+}

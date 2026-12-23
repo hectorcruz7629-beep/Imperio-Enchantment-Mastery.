@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:tool",
+  "category": "tools",
+  "title": "tree.imperio.tool.title",
+  "description": "tree.imperio.tool.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:tool/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/diamond_pickaxe.png",
+      "title": "node.imperio.tool.root.title",
+      "description": "node.imperio.tool.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/efficiency",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.tool.efficiency.title",
+      "description": "node.imperio.tool.efficiency.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:efficiency",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/fortune",
+      "kind": "exclusive",
+      "position": {
+        "x": -2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.tool.fortune.title",
+      "description": "node.imperio.tool.fortune.description",
+      "cost": {
+        "mastery_xp": 180,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fortune",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/drop_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/silk_touch",
+      "kind": "exclusive",
+      "position": {
+        "x": 2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.tool.silk_touch.title",
+      "description": "node.imperio.tool.silk_touch.description",
+      "cost": {
+        "mastery_xp": 180,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:silk_touch",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:tool/drop_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:tool/mending",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 6
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.tool.mending.title",
+      "description": "node.imperio.tool.mending.description",
+      "cost": {
+        "mastery_xp": 230,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/efficiency"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:tool/root",
+      "to": "imperio_enchantment_mastery:tool/efficiency"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency",
+      "to": "imperio_enchantment_mastery:tool/fortune"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency",
+      "to": "imperio_enchantment_mastery:tool/silk_touch"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/efficiency",
+      "to": "imperio_enchantment_mastery:tool/mending"
+    }
+  ]
+}

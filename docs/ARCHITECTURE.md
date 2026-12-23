@@ -1,69 +1,86 @@
-# Arquitectura
+# Arquitectura de Imperio — Enchantment Mastery
 
-Imperio será un único mod Forge con módulos internos. Las integraciones opcionales no serán dependencias obligatorias.
+Imperio es un único mod Forge para **Minecraft Java 1.20.1 / Forge 47.4.0**. El mod proporciona el motor, la mesa de maestría, las reglas y los tipos de efecto. Los datapacks aportan ramas, nodos, textos, conexiones, requisitos y parámetros de los efectos existentes.
 
-## Orden de desarrollo: vanilla primero
+## Principio de diseño
 
-La primera versión completa se centrará exclusivamente en **Minecraft Java 1.20.1 vanilla**. El objetivo es que los 39 encantamientos vanilla funcionen con su comportamiento original antes de incorporar encantamientos externos.
+**El mod contiene el sistema; los datapacks contienen el contenido.**
 
-1. **Catálogo vanilla:** descubrir los encantamientos `minecraft:` desde Forge Registry, sin duplicar las instancias nativas.
-2. **Reglas nativas:** consultar nivel máximo, maldición, condición de tesoro, compatibilidad y aceptación por objeto.
-3. **Aplicación nativa:** añadir o mejorar encantamientos en el ItemStack usando `EnchantmentHelper`; Minecraft conserva sus efectos originales.
-4. **Progresión:** cada objeto tiene sus propios desbloqueos, mientras el jugador toma decisiones sobre ramas y especializaciones.
-5. **Efectos propios de Imperio:** ejecutar habilidades que no son encantamientos vanilla (por ejemplo, robo de vida, evasión, contraataque o daño elemental) mediante un motor de efectos separado y validado.
-6. **Interfaz:** mostrar nombre, descripción, nivel, coste, requisitos, incompatibilidades, categoría y efecto antes de confirmar una elección.
-7. **Datos externos:** datapacks para árboles y reglas; resource packs para iconos, GUI y traducciones.
+- El mod registra y abre la mesa de maestría, carga/valida definiciones, sincroniza el árbol al cliente, conserva progreso y ejecuta efectos permitidos.
+- Un datapack puede añadir un árbol, una categoría nueva, cualquier cantidad de nodos, ramificaciones y conexiones, costes, requisitos, encantamientos registrados y habilidades configuradas.
+- Un resource pack puede cambiar texturas, iconos y traducciones sin modificar las reglas del servidor.
+- Las integraciones opcionales amplían compatibilidad cuando un mod necesita una API o evento especial.
 
-El comportamiento de un encantamiento vanilla no se reprogramará dentro de Imperio. Por ejemplo, Sharpness, Mending, Silk Touch, Riptide y Channeling seguirán ejecutándose mediante el código nativo de Minecraft una vez aplicados.
+## Mesa de Maestría
 
-## Separación de responsabilidades
+La entrada normal es la **mesa de encantamientos vanilla**. Al hacer clic derecho, Imperio cancela la pantalla vanilla y abre un menú Forge desde el servidor.
 
-1. **Core:** inicialización, configuración, carga de datos y eventos comunes.
-2. **Equipment classification:** tags y perfiles para clasificar equipo vanilla y moddeado.
-3. **Item mastery:** XP, nivel, dominio, especialización y nodos guardados por ItemStack.
-4. **Player progression:** decisiones individuales y desbloqueos personales.
-5. **World progression:** desbloqueos compartidos por mundo/servidor, como jefes derrotados y reliquias.
-6. **Skill trees:** definición de árboles, nodos, enlaces, costes, requisitos y efectos permitidos.
-7. **Vanilla enchantment layer:** catálogo, restricciones, compatibilidad y aplicación de encantamientos nativos.
-8. **Custom skill effects:** habilidades especiales de Imperio, separadas de los encantamientos de Minecraft.
-9. **Workstation UI:** bloque/menú/pantalla propios.
-10. **Networking:** validación en servidor; el cliente solo solicita acciones y presenta datos.
-11. **Compatibility adapters:** integraciones aisladas para mods con mecánicas especiales.
+1. El servidor valida que el bloque objetivo sea una mesa de encantamientos.
+2. El servidor carga las definiciones vigentes de los datapacks.
+3. El menú envía al cliente una instantánea GZIP limitada de los árboles válidos.
+4. El cliente presenta los árboles y nodos; no decide costes ni progreso.
+5. El menú verifica distancia y que la mesa siga existiendo.
 
-## Extensión mediante configuración, datapacks y resource packs
+No hay una tecla de depuración como método normal de apertura.
 
-### Configuración
+## Árboles de habilidades
 
-Forge genera `config/imperio-common.toml`. Sirve para reglas globales: activar dominio de objetos, nivel máximo, multiplicador de experiencia, XP por actividad y habilitar árboles de datapacks o equipo registrado mediante tags.
+Los árboles se cargan desde:
+
+`data/<namespace>/imperio/skill_trees/<file>.json`
+
+El ID del árbol debe coincidir con `<namespace>:<file>`. El campo `category` es una etiqueta libre, no un enum de Java. Cualquier datapack puede introducir, por ejemplo, `melee`, `soulslike`, `hexes`, `mobility` o una categoría propia.
+
+Cada árbol define:
+- `title` y `description`: claves de traducción.
+- `nodes`: ID, tipo de nodo, posición, icono, título, descripción, coste, requisitos y efectos.
+- `connections`: enlaces dirigidos entre IDs de nodos.
+
+El cargador valida IDs, campos requeridos, costes no negativos, tipos permitidos, referencias de conexiones, grupos de elección, existencia de encantamientos y sus niveles máximos. Los árboles inválidos se omiten individualmente con un mensaje accionable.
+
+## Encantamientos y habilidades
+
+### Encantamientos existentes
+
+Un nodo puede usar `unlock_enchantment` con un ID ya registrado en Forge. Esto incluye Minecraft vanilla y encantamientos de otros mods instalados. Imperio valida el objeto, el nivel máximo y las incompatibilidades antes de aplicar el encantamiento mediante las APIs nativas de Minecraft.
+
+### Habilidades propias de Imperio
+
+Una habilidad personalizada se representa como un nodo/efecto de Imperio y su progreso se guarda en el objeto. Los datapacks pueden configurar cualquier tipo de efecto que el motor de Imperio ya soporte.
+
+**Límite técnico importante:** un datapack no puede añadir por sí mismo una clase Java ni registrar una instancia nueva en el registro de encantamientos de Minecraft 1.20.1. Puede crear ramas y habilidades declarativas usando efectos implementados por Imperio. Para una mecánica completamente nueva, primero se implementa un manejador genérico/seguro en el mod; después se expone como tipo de efecto parametrizable para datapacks.
+
+Por ello, los encantamientos personalizados del modpack se incorporarán como contenido del datapack personal, no como 210 registros obligatorios en el JAR base.
+
+## Orden de implementación
+
+1. **Core y equipo:** configuración, tags de objetos, XP y datos persistentes por ItemStack.
+2. **Árboles:** cargador/validador de datapacks, nodos, conexiones, grupos exclusivos y especiales.
+3. **Mesa:** reemplazo del menú vanilla, menú sincronizado y pantalla que dibuja definiciones dinámicas.
+4. **Progreso:** desbloqueos de servidor, requisitos, costes, exclusividad y persistencia de decisiones.
+5. **Efectos:** motor de efectos genéricos permitido y hooks para habilidades.
+6. **Encantamientos registrados:** compatibilidad vanilla y con registros de otros mods.
+7. **Contenido personal:** datapack IMPERIO para los árboles y habilidades del modpack.
+
+## Extensión mediante datapacks y resource packs
 
 ### Datapacks
 
-Los datapacks pueden ampliar tags de objetos y aportar árboles, nodos, costes, requisitos, enlaces, reglas de progresión y desbloqueos de jefes. El cargador valida los IDs de encantamientos contra el registro instalado y comprueba que el nivel pedido no supere el máximo permitido por ese encantamiento.
+Pueden añadir archivos de árboles, nuevas etiquetas de categoría, nodos, ubicaciones, conexiones, costes, requisitos, elecciones y efectos existentes. También pueden ampliar tags de objetos para incluir armas y equipo de otros mods.
 
 ### Resource packs
 
-Los resource packs proporcionan texturas de GUI, iconos de habilidad y traducciones. No pueden cambiar costes, desbloquear habilidades ni modificar el progreso del servidor.
+Pueden reemplazar recursos de GUI, iconos y traducciones. Los resource packs no cambian la autoridad del servidor, los costes ni el progreso.
 
-## Fase posterior: encantamientos de otros mods
+## Reglas de seguridad
 
-Una vez completada y probada la capa vanilla, el catálogo podrá descubrir entradas de otros namespaces. Los metadatos genéricos se leerán del registro; se añadirá un adaptador específico solo cuando el mod externo tenga reglas, eventos o efectos que no puedan resolverse con los hooks comunes.
+- El servidor es la autoridad para XP, desbloqueos, costes, materiales, compatibilidad y cambios de objetos.
+- El cliente solo presenta la definición sincronizada y envía solicitudes.
+- Los efectos se ejecutan desde una lista permitida y validada; no se aceptan nombres de clases ni código arbitrario desde JSON.
+- Las integraciones opcionales solo se cargan cuando el mod externo está presente.
+- No se cargan clases de cliente desde código común ni clases opcionales de mods ausentes.
+- El progreso por objeto debe sobrevivir a guardar, soltar, reparar, comerciar e intercambiar el objeto.
 
-## Reglas de seguridad y estabilidad
+## Estado de esta fase
 
-- El servidor es la autoridad para XP, costes, desbloqueos y cambios de objetos.
-- Los datos por objeto viajan con el ItemStack y deben sobrevivir a guardar, soltar, intercambiar, reparar y reiniciar.
-- La clasificación usa tags y perfiles de datos, nunca una lista cerrada únicamente con armas vanilla.
-- Los efectos se ejecutan desde una lista permitida y validada; no se aceptan clases Java arbitrarias desde datapacks.
-- Las integraciones se cargan solo cuando el mod externo está presente.
-- No se deben cargar clases cliente desde código común ni acceder a clases opcionales de mods no instalados.
-- Los requisitos de jefes ligados a estructuras validan el encuentro original y no solo la muerte de una entidad del mismo tipo.
-
-## Próximos hitos
-
-1. Completar y probar la aplicación de los 39 encantamientos vanilla.
-2. Implementar el motor de desbloqueos, ramas normales, exclusivas y especiales.
-3. Añadir las cuatro ramas principales y sus efectos propios.
-4. Construir la estación de encantamientos y la interfaz explicativa.
-5. Completar eventos de progresión para todas las familias de equipo vanilla (incluidos tridentes, ballestas, cañas, élitros y escudos).
-6. Añadir seguimiento de jefes, materiales y ramas ocultas.
-7. Abrir la capa de adaptadores para encantamientos y equipo de otros mods.
+La interacción de mesa, el menú sincronizado, el cargador de categorías libres y la pantalla basada en árboles de datapack están en implementación. El siguiente hito es conectar el progreso real, costes y ejecución de efectos de nodos.

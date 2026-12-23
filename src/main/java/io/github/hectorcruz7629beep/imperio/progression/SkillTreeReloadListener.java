@@ -15,6 +15,11 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Comparator;
+import java.util.zip.GZIPOutputStream;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -29,7 +34,6 @@ import java.util.Set;
 public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
-    private static final Set<String> CATEGORIES = Set.of("sword", "armor", "bow", "tool");
     private static final Set<String> NODE_KINDS = Set.of("normal", "exclusive", "special");
     private static final Set<String> REQUIREMENT_TYPES = Set.of(
             "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
@@ -46,6 +50,62 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
 
     public static Map<ResourceLocation, SkillTreeDefinition> getLoadedTrees() {
         return loadedTrees;
+    }
+
+    /**
+     * Builds a compact tree snapshot for the table menu. The GZIP payload is
+     * bounded by NetworkHooks' menu-open packet size limit.
+     */
+    public static byte[] createClientPayload() {
+        JsonObject root = new JsonObject();
+        JsonArray trees = new JsonArray();
+
+        loadedTrees.values().stream()
+                .sorted(Comparator.comparing(tree -> tree.id().toString()))
+                .forEach(tree -> {
+                    JsonObject encoded = new JsonObject();
+                    encoded.addProperty("id", tree.id().toString());
+                    encoded.addProperty("category", tree.category());
+                    encoded.addProperty("title", tree.title());
+                    encoded.addProperty("description", tree.description());
+
+                    JsonArray nodes = new JsonArray();
+                    tree.nodes().entrySet().stream()
+                            .sorted(Map.Entry.comparingByKey())
+                            .forEach(node -> nodes.add(node.getValue().deepCopy()));
+                    encoded.add("nodes", nodes);
+
+                    JsonArray connections = new JsonArray();
+                    for (SkillTreeDefinition.Connection connection : tree.connections()) {
+                        JsonObject edge = new JsonObject();
+                        edge.addProperty("from", connection.from().toString());
+                        edge.addProperty("to", connection.to().toString());
+                        connections.add(edge);
+                    }
+                    encoded.add("connections", connections);
+                    trees.add(encoded);
+                });
+
+        root.add("trees", trees);
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (GZIPOutputStream gzip = new GZIPOutputStream(bytes)) {
+                gzip.write(GSON.toJson(root).getBytes(StandardCharsets.UTF_8));
+            }
+            byte[] payload = bytes.toByteArray();
+            if (payload.length > 30_000) {
+                LOGGER.error(
+                        "[Imperio] Datapack tree snapshot is too large for the table menu ({} bytes compressed). "
+                                + "Reduce the number of visible nodes/trees.",
+                        payload.length
+                );
+                return new byte[0];
+            }
+            return payload;
+        } catch (IOException exception) {
+            LOGGER.error("[Imperio] Could not encode skill tree snapshot for the client.", exception);
+            return new byte[0];
+        }
     }
 
     @Override
@@ -93,12 +153,11 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
             );
         }
 
+        // Categories are identifiers, not a Java enum. Datapacks can introduce
+        // new branches/categories without modifying the Imperio JAR.
         String category = requiredString(root, "category");
-        if (!CATEGORIES.contains(category)) {
-            throw new JsonParseException(
-                    "Unknown category '" + category + "'. Expected one of " + CATEGORIES + "."
-            );
-        }
+        String title = requiredString(root, "title");
+        String description = requiredString(root, "description");
 
         JsonArray nodeArray = requiredArray(root, "nodes");
         if (nodeArray.isEmpty()) {
@@ -165,6 +224,8 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
         return new SkillTreeDefinition(
                 treeId,
                 category,
+                title,
+                description,
                 nodes,
                 connections,
                 exclusiveGroups.size(),

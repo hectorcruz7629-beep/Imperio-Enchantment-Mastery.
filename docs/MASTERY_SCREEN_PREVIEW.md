@@ -1,39 +1,53 @@
-# Imperio — Maestría: prototipo de interfaz
+# Imperio — Mesa de Maestría y árboles de datapack
 
-## Abrir la pantalla
+## Abrir la interfaz
 
-En un cliente de desarrollo de Minecraft 1.20.1 con Forge 47.4.0, entra en un mundo y pulsa **K**. También se puede cerrar con **ESC** o con el botón **Cerrar**.
+En Minecraft Java 1.20.1 con Forge 47.4.0, haz clic derecho sobre la **mesa de encantamientos vanilla**. Imperio cancela la pantalla vanilla y abre su menú sincronizado por el servidor. Se cierra con ESC o con el botón Cerrar.
 
-La pantalla se registra únicamente en el cliente. El código de entrada de teclado y la pantalla viven en el paquete `client`, por lo que no se cargan en un servidor dedicado.
+La tecla K ya no es un punto de entrada. El menú valida que el jugador permanezca cerca de la mesa y que el bloque siga existiendo.
 
-## Objetivo visual
+## Árboles y categorías
 
-- Fondo de piedra oscura y cuadrícula de bloques de bajo contraste.
-- Ninguna partícula decorativa se dibuja sobre la interfaz.
-- Selector superior con siete categorías de equipo.
-- Árbol central con nodos cuadrados, enlaces visibles y espacio suficiente para las etiquetas.
-- Colores distintos para nodos completados, disponibles y bloqueados.
-- Panel lateral para nombre, descripción, etapa y requisitos del nodo.
-- Pie de pantalla con instrucciones y cierre.
+Los árboles del mod y de los datapacks se cargan desde:
 
-## Categorías del prototipo
+`data/<namespace>/imperio/skill_trees/<tree_id>.json`
 
-1. Armas cuerpo a cuerpo
-2. Armaduras
-3. Arcos
-4. Ballestas
-5. Tridente
-6. Élitros
-7. Herramientas
+Cada archivo define:
+- `id`: ID del árbol; debe coincidir con el namespace y nombre del archivo.
+- `category`: etiqueta libre para agrupar/clasificar la rama. No es un enum Java; un datapack puede inventar categorías.
+- `title` y `description`: claves de traducción para el nombre y la descripción de la rama.
+- `nodes`: nodos, posiciones, iconos, descripciones, niveles/costes, requisitos y efectos.
+- `connections`: enlaces dirigidos entre nodos.
 
-Cada categoría tiene títulos estructurales y rutas de muestra propias. Estos rótulos organizan la navegación; **no son encantamientos nuevos ni efectos de juego**.
+El menú no contiene una lista fija de categorías: muestra los árboles que el servidor carga en los datapacks habilitados. Añadir un archivo de árbol nuevo añade una rama sin recompilar Imperio.
+
+## Menú y sincronización
+
+El servidor valida los árboles al recargar datapacks. Al abrir la mesa, genera una instantánea GZIP de los árboles válidos y la envía en los datos de apertura del menú. El tamaño comprimido se limita para respetar el máximo de datos que Forge permite en el paquete de apertura de GUI.
+
+El menú del servidor comprueba la distancia y que el bloque siga siendo una mesa de encantamientos. La pantalla del cliente solo presenta los datos recibidos; el cliente no decide desbloqueos ni costes.
+
+## Compatibilidad de encantamientos
+
+Un nodo puede usar `unlock_enchantment` para referirse a cualquier encantamiento ya registrado en Forge, incluidos los de Minecraft y los de otros mods presentes. El cargador comprueba que el ID exista y que el nivel solicitado no exceda el máximo del registro.
+
+Los datapacks también pueden describir habilidades mediante los tipos de efecto que Imperio admita. Un datapack puede combinar esos efectos existentes y configurar sus parámetros; no puede crear por sí solo código Java nuevo ni inventar un comportamiento que el mod no tenga implementado. Cuando se necesite una mecánica completamente nueva, se añade primero un manejador genérico o adaptador al mod y luego se configura desde el datapack.
+
+**Importante para IMPERIO:** los encantamientos personalizados propuestos para tu modpack deben ir en tu datapack como nodos/efectos de habilidad. El mod base debe aportar los tipos de efecto y el motor genérico, no registrar como contenido obligatorio cada encantamiento específico de tu paquete.
 
 ## Alcance actual
 
-Esta entrega implementa interacción visual: cambiar categoría, seleccionar nodos y consultar sus detalles. Los estados «completado», «disponible» y «bloqueado» son ilustrativos.
+Ya está implementado:
+- Interacción con la mesa vanilla y sustitución de la pantalla vanilla.
+- Menú Forge con posición del bloque y datos del servidor.
+- Árboles cargados dinámicamente desde datapacks.
+- Categorías libres, nodos, conexiones y panel de detalles.
+- Siete ramas iniciales de muestra en el mod base.
 
-No se descuentan objetos, experiencia ni materiales; no se escribe progreso al ItemStack ni al jugador, y no se aplican efectos. El botón de desbloqueo real no se presenta como funcional porque el motor de desbloqueos de servidor todavía no existe.
+Todavía falta:
+- Guardar y sincronizar los nodos desbloqueados por jugador/objeto.
+- Validar en servidor los requisitos y costes al desbloquear.
+- Descontar materiales y aplicar encantamientos/efectos.
+- Motor de efectos completo y compatibilidad de habilidades externas.
 
-## Próxima fase
-
-Conectar la definición visual a los árboles de datapacks y al motor de progresión validado por servidor. Después se añadirán las rutas reales de encantamientos vanilla, los encantamientos personalizados y las evoluciones de maldición a bendición.
+La pantalla actual no simula ni descuenta recursos; esos cambios solo se habilitarán cuando el motor de desbloqueos esté conectado.

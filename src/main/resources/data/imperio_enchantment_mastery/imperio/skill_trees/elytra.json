@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:elytra",
+  "category": "elytra",
+  "title": "tree.imperio.elytra.title",
+  "description": "tree.imperio.elytra.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:elytra/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/elytra.png",
+      "title": "node.imperio.elytra.root.title",
+      "description": "node.imperio.elytra.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:elytra/unbreaking",
+      "kind": "normal",
+      "position": {
+        "x": -1,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.elytra.unbreaking.title",
+      "description": "node.imperio.elytra.unbreaking.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:elytra/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:elytra/mending",
+      "kind": "normal",
+      "position": {
+        "x": 1,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.elytra.mending.title",
+      "description": "node.imperio.elytra.mending.description",
+      "cost": {
+        "mastery_xp": 220,
+        "mastery_level": 7
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:elytra/unbreaking"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:mending",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:elytra/root",
+      "to": "imperio_enchantment_mastery:elytra/unbreaking"
+    },
+    {
+      "from": "imperio_enchantment_mastery:elytra/unbreaking",
+      "to": "imperio_enchantment_mastery:elytra/mending"
+    }
+  ]
+}

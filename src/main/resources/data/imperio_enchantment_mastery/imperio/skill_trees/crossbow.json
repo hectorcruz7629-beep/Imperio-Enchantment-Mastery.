@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:crossbow",
+  "category": "crossbow",
+  "title": "tree.imperio.crossbow.title",
+  "description": "tree.imperio.crossbow.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:crossbow/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/crossbow.png",
+      "title": "node.imperio.crossbow.root.title",
+      "description": "node.imperio.crossbow.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:crossbow/quick_charge",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.crossbow.quick_charge.title",
+      "description": "node.imperio.crossbow.quick_charge.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:crossbow/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:quick_charge",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:crossbow/multishot",
+      "kind": "exclusive",
+      "position": {
+        "x": -2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.crossbow.multishot.title",
+      "description": "node.imperio.crossbow.multishot.description",
+      "cost": {
+        "mastery_xp": 170,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:crossbow/quick_charge"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:multishot",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:crossbow/bolt_mode"
+    },
+    {
+      "id": "imperio_enchantment_mastery:crossbow/piercing",
+      "kind": "exclusive",
+      "position": {
+        "x": 2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.crossbow.piercing.title",
+      "description": "node.imperio.crossbow.piercing.description",
+      "cost": {
+        "mastery_xp": 170,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:crossbow/quick_charge"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:piercing",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:crossbow/bolt_mode"
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:crossbow/root",
+      "to": "imperio_enchantment_mastery:crossbow/quick_charge"
+    },
+    {
+      "from": "imperio_enchantment_mastery:crossbow/quick_charge",
+      "to": "imperio_enchantment_mastery:crossbow/multishot"
+    },
+    {
+      "from": "imperio_enchantment_mastery:crossbow/quick_charge",
+      "to": "imperio_enchantment_mastery:crossbow/piercing"
+    }
+  ]
+}

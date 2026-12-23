@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:melee",
+  "category": "melee",
+  "title": "tree.imperio.melee.title",
+  "description": "tree.imperio.melee.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:melee/root",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "icon": "minecraft:textures/item/iron_sword.png",
+      "title": "node.imperio.melee.root.title",
+      "description": "node.imperio.melee.root.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 0
+      },
+      "requirements": [],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:melee/sharpness",
+      "kind": "normal",
+      "position": {
+        "x": -2,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.melee.sharpness.title",
+      "description": "node.imperio.melee.sharpness.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:melee/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:melee/smite",
+      "kind": "exclusive",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.melee.smite.title",
+      "description": "node.imperio.melee.smite.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:melee/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:smite",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:melee/damage_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:melee/bane",
+      "kind": "exclusive",
+      "position": {
+        "x": 2,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.melee.bane.title",
+      "description": "node.imperio.melee.bane.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 3
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:melee/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:bane_of_arthropods",
+          "level": 1
+        }
+      ],
+      "choice_group": "imperio_enchantment_mastery:melee/damage_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:melee/looting",
+      "kind": "normal",
+      "position": {
+        "x": -2,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.melee.looting.title",
+      "description": "node.imperio.melee.looting.description",
+      "cost": {
+        "mastery_xp": 180,
+        "mastery_level": 6
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:melee/sharpness"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:looting",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:melee/unbreaking",
+      "kind": "normal",
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio.melee.unbreaking.title",
+      "description": "node.imperio.melee.unbreaking.description",
+      "cost": {
+        "mastery_xp": 160,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:melee/root"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:melee/root",
+      "to": "imperio_enchantment_mastery:melee/sharpness"
+    },
+    {
+      "from": "imperio_enchantment_mastery:melee/root",
+      "to": "imperio_enchantment_mastery:melee/smite"
+    },
+    {
+      "from": "imperio_enchantment_mastery:melee/root",
+      "to": "imperio_enchantment_mastery:melee/bane"
+    },
+    {
+      "from": "imperio_enchantment_mastery:melee/sharpness",
+      "to": "imperio_enchantment_mastery:melee/looting"
+    },
+    {
+      "from": "imperio_enchantment_mastery:melee/root",
+      "to": "imperio_enchantment_mastery:melee/unbreaking"
+    }
+  ]
+}
