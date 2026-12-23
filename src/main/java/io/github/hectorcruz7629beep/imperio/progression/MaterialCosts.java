@@ -130,6 +130,33 @@ public final class MaterialCosts {
         }
     }
 
+    /** Default exploration cost for levels supplied dynamically by Apotheosis. */
+    public static JsonArray defaultUpgradeCost(int level) {
+        JsonArray cost = new JsonArray();
+        add(cost, "minecraft:lapis_lazuli", level <= 2 ? 3 : level <= 4 ? 5 : level <= 6 ? 8 : 12);
+        add(cost, "minecraft:amethyst_shard", level <= 2 ? 1 : level <= 4 ? 2 : level <= 6 ? 3 : 5);
+        if (level >= 3) {
+            add(cost, "minecraft:blaze_powder", level <= 4 ? 1 : 2);
+        }
+        if (level >= 5) {
+            add(cost, "minecraft:ender_pearl", 1);
+        }
+        if (level >= 7) {
+            add(cost, "minecraft:echo_shard", 1);
+        }
+        if (level >= 9) {
+            add(cost, "minecraft:nether_star", 1);
+        }
+        return cost;
+    }
+
+    private static void add(JsonArray target, String item, int count) {
+        JsonObject entry = new JsonObject();
+        entry.addProperty("item", item);
+        entry.addProperty("count", count);
+        target.add(entry);
+    }
+
     public static JsonArray empty() {
         return new JsonArray();
     }
