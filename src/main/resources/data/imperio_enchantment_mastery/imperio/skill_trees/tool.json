@@ -8,8 +8,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -5,
-        "y": -1
+        "x": -3,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_unbreaking.title",
@@ -118,8 +118,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -2,
-        "y": -4
+        "x": -4,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_mending.title",
@@ -144,6 +144,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:mending",
@@ -171,8 +175,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": -4,
-        "y": -4
+        "x": 3,
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_vanishing_curse.title",
@@ -224,8 +228,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -2,
-        "y": -1
+        "x": 0,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_efficiency.title",
@@ -402,8 +406,8 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": 2,
-        "y": -3
+        "x": -2,
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_fortune.title",
@@ -424,6 +428,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/digger_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_efficiency"
         }
       ],
       "enchantment": "minecraft:fortune",
@@ -513,8 +521,8 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": 4,
-        "y": -3
+        "x": 2,
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_silk_touch.title",
@@ -535,6 +543,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/digger_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_efficiency"
         }
       ],
       "enchantment": "minecraft:silk_touch",
@@ -747,7 +759,7 @@
       "rarity": "rare",
       "position": {
         "x": 1,
-        "y": 2
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_smite.title",
@@ -772,6 +784,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/axes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_sharpness"
         }
       ],
       "enchantment": "minecraft:smite",
@@ -929,8 +945,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 0,
-        "y": 3
+        "x": 3,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_bane_of_arthropods.title",
@@ -955,6 +971,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/axes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_sharpness"
         }
       ],
       "enchantment": "minecraft:bane_of_arthropods",
@@ -1113,7 +1133,7 @@
       "rarity": "rare",
       "position": {
         "x": -2,
-        "y": 3
+        "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.title",
@@ -1226,8 +1246,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": 2,
-        "y": 3
+        "x": -3,
+        "y": 5
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_lure.title",
@@ -1252,6 +1272,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/fishing_rods"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea"
         }
       ],
       "enchantment": "minecraft:lure",
@@ -1336,5 +1360,52 @@
       ]
     }
   ],
-  "connections": []
+  "connections": [
+    {
+      "from": "ench_unbreaking",
+      "to": "ench_mending"
+    },
+    {
+      "from": "ench_efficiency",
+      "to": "ench_fortune"
+    },
+    {
+      "from": "ench_efficiency",
+      "to": "ench_silk_touch"
+    },
+    {
+      "from": "ench_sharpness",
+      "to": "ench_smite"
+    },
+    {
+      "from": "ench_sharpness",
+      "to": "ench_bane_of_arthropods"
+    },
+    {
+      "from": "ench_luck_of_the_sea",
+      "to": "ench_lure"
+    }
+  ],
+  "branches": [
+    {
+      "id": "tool_branch_1",
+      "root": "imperio_enchantment_mastery:tool/ench_unbreaking"
+    },
+    {
+      "id": "tool_branch_2",
+      "root": "imperio_enchantment_mastery:tool/ench_efficiency"
+    },
+    {
+      "id": "tool_branch_3",
+      "root": "imperio_enchantment_mastery:tool/ench_sharpness"
+    },
+    {
+      "id": "tool_branch_4",
+      "root": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea"
+    },
+    {
+      "id": "tool_branch_5",
+      "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
+    }
+  ]
 }
