@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "id": "imperio_enchantment_mastery:sword",
+  "category": "sword",
+  "title": "tree.imperio_enchantment_mastery.sword.title",
+  "description": "tree.imperio_enchantment_mastery.sword.description",
+  "nodes": [
+    {
+      "id": "imperio_enchantment_mastery:sword/branch_edge",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -2,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.branch_edge.title",
+      "description": "node.imperio_enchantment_mastery.sword.branch_edge.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/edge_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -3,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.edge_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.edge_ii.description",
+      "cost": {
+        "mastery_xp": 40,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/branch_edge"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/edge_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.edge_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.edge_iii.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/edge_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sharpness",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/branch_duelist",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": 2,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.branch_duelist.title",
+      "description": "node.imperio_enchantment_mastery.sword.branch_duelist.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sweeping_edge",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/duelist_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 3,
+        "y": -2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.duelist_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.duelist_ii.description",
+      "cost": {
+        "mastery_xp": 40,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/branch_duelist"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:sweeping_edge",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/duelist_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 4,
+        "y": -3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.duelist_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.duelist_iii.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/duelist_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:knockback",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/branch_flame",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": -2,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.branch_flame.title",
+      "description": "node.imperio_enchantment_mastery.sword.branch_flame.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fire_aspect",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/flame_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": -3,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.flame_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.flame_ii.description",
+      "cost": {
+        "mastery_xp": 40,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/branch_flame"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:fire_aspect",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/flame_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": -4,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.flame_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.flame_iii.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/flame_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:unbreaking",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/branch_hunter",
+      "kind": "normal",
+      "rarity": "common",
+      "position": {
+        "x": 2,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.branch_hunter.title",
+      "description": "node.imperio_enchantment_mastery.sword.branch_hunter.description",
+      "cost": {
+        "mastery_xp": 0,
+        "mastery_level": 1
+      },
+      "requirements": [],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:looting",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/hunter_ii",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 3,
+        "y": 2
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.hunter_ii.title",
+      "description": "node.imperio_enchantment_mastery.sword.hunter_ii.description",
+      "cost": {
+        "mastery_xp": 40,
+        "mastery_level": 2
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/branch_hunter"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:looting",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/hunter_iii",
+      "kind": "normal",
+      "rarity": "rare",
+      "position": {
+        "x": 4,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.sword.hunter_iii.title",
+      "description": "node.imperio_enchantment_mastery.sword.hunter_iii.description",
+      "cost": {
+        "mastery_xp": 100,
+        "mastery_level": 5
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/hunter_ii"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "minecraft:looting",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/ascension",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 0,
+        "y": 4
+      },
+      "icon": "minecraft:textures/item/nether_star.png",
+      "title": "node.imperio_enchantment_mastery.sword.ascension.title",
+      "description": "node.imperio_enchantment_mastery.sword.ascension.description",
+      "cost": {
+        "mastery_xp": 250,
+        "mastery_level": 10
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/edge_iii"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/duelist_iii"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/flame_iii"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/hunter_iii"
+        }
+      ],
+      "effects": []
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/void_echo",
+      "kind": "special",
+      "rarity": "legendary",
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath",
+      "position": {
+        "x": -2,
+        "y": 5
+      },
+      "icon": "minecraft:textures/item/ender_eye.png",
+      "title": "node.imperio_enchantment_mastery.sword.void_echo.title",
+      "description": "node.imperio_enchantment_mastery.sword.void_echo.description",
+      "cost": {
+        "mastery_xp": 400,
+        "mastery_level": 15
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/ascension"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "imperio_enchantment_mastery:void_echo",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:sword/executioners_mark",
+      "kind": "special",
+      "rarity": "legendary",
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath",
+      "position": {
+        "x": 2,
+        "y": 5
+      },
+      "icon": "minecraft:textures/item/diamond_sword.png",
+      "title": "node.imperio_enchantment_mastery.sword.executioners_mark.title",
+      "description": "node.imperio_enchantment_mastery.sword.executioners_mark.description",
+      "cost": {
+        "mastery_xp": 400,
+        "mastery_level": 15
+      },
+      "requirements": [
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/ascension"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlock_enchantment",
+          "enchantment": "imperio_enchantment_mastery:executioners_mark",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imperio_enchantment_mastery:sword/branch_edge",
+      "to": "imperio_enchantment_mastery:sword/edge_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/edge_ii",
+      "to": "imperio_enchantment_mastery:sword/edge_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/edge_iii",
+      "to": "imperio_enchantment_mastery:sword/ascension"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/branch_duelist",
+      "to": "imperio_enchantment_mastery:sword/duelist_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/duelist_ii",
+      "to": "imperio_enchantment_mastery:sword/duelist_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/duelist_iii",
+      "to": "imperio_enchantment_mastery:sword/ascension"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/branch_flame",
+      "to": "imperio_enchantment_mastery:sword/flame_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/flame_ii",
+      "to": "imperio_enchantment_mastery:sword/flame_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/flame_iii",
+      "to": "imperio_enchantment_mastery:sword/ascension"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/branch_hunter",
+      "to": "imperio_enchantment_mastery:sword/hunter_ii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/hunter_ii",
+      "to": "imperio_enchantment_mastery:sword/hunter_iii"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/hunter_iii",
+      "to": "imperio_enchantment_mastery:sword/ascension"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ascension",
+      "to": "imperio_enchantment_mastery:sword/void_echo"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ascension",
+      "to": "imperio_enchantment_mastery:sword/executioners_mark"
+    }
+  ]
+}
