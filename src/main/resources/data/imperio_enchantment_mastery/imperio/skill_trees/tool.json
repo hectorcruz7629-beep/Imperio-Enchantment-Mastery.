@@ -1389,23 +1389,28 @@
   "branches": [
     {
       "id": "tool_branch_1",
-      "root": "imperio_enchantment_mastery:tool/ench_unbreaking"
+      "root": "imperio_enchantment_mastery:tool/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.tool.durability"
     },
     {
       "id": "tool_branch_2",
-      "root": "imperio_enchantment_mastery:tool/ench_efficiency"
+      "root": "imperio_enchantment_mastery:tool/ench_efficiency",
+      "title": "branch.imperio_enchantment_mastery.tool.extraction"
     },
     {
       "id": "tool_branch_3",
-      "root": "imperio_enchantment_mastery:tool/ench_sharpness"
+      "root": "imperio_enchantment_mastery:tool/ench_sharpness",
+      "title": "branch.imperio_enchantment_mastery.tool.war_tools"
     },
     {
       "id": "tool_branch_4",
-      "root": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea"
+      "root": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea",
+      "title": "branch.imperio_enchantment_mastery.tool.fishing"
     },
     {
       "id": "tool_branch_5",
-      "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
+      "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.tool.curses"
     }
   ]
 }
