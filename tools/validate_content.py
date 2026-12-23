@@ -203,6 +203,80 @@ def validate_tree(path: Path, data: Any) -> None:
             seen_edges.add(key)
 
 
+
+def validate_enchantment_catalog(path: Path, data: Any, decoded: dict[Path, Any]) -> None:
+    if not isinstance(data, dict):
+        error(path, "enchantment catalogue root must be an object")
+        return
+    if data.get("schema_version") != 1:
+        error(path, "'schema_version' must be integer 1")
+    entries = data.get("entries")
+    if not isinstance(entries, list):
+        error(path, "'entries' must be an array")
+        return
+
+    seen: set[str] = set()
+    counts: Counter[str] = Counter()
+    spanish_path = ROOT / "src/main/resources/assets/imperio_enchantment_mastery/lang/es_mx.json"
+    english_path = ROOT / "src/main/resources/assets/imperio_enchantment_mastery/lang/en_us.json"
+    spanish = decoded.get(spanish_path, {})
+    english = decoded.get(english_path, {})
+
+    for index, entry in enumerate(entries):
+        prefix = f"entries[{index}]"
+        if not isinstance(entry, dict):
+            error(path, f"{prefix} must be an object")
+            continue
+
+        entry_id = entry.get("id")
+        if not isinstance(entry_id, str) or re.fullmatch(r"[a-z0-9_]+", entry_id) is None:
+            error(path, f"{prefix}.id must be a lowercase registry path")
+            continue
+        if entry_id in seen:
+            error(path, f"duplicate custom enchantment ID '{entry_id}'")
+        seen.add(entry_id)
+
+        group = entry.get("group")
+        if group not in {"melee", "armor", "bow", "crossbow", "trident", "elytra", "tool", "special"}:
+            error(path, f"{prefix}.group is unsupported")
+            continue
+
+        status = entry.get("status")
+        max_level = entry.get("max_level")
+        if status == "needs_definition":
+            if group != "special" or max_level != 0 or entry.get("effect") != "needs_definition":
+                error(path, f"{prefix} reserved entries must use special/0/needs_definition")
+        else:
+            if group == "special":
+                error(path, f"{prefix} special entries must be marked needs_definition until specified")
+            if not is_int(max_level) or not 1 <= max_level <= 5:
+                error(path, f"{prefix}.max_level must be an integer from 1 to 5")
+            if not isinstance(entry.get("effect"), str) or not entry["effect"]:
+                error(path, f"{prefix}.effect must be a non-empty mechanic identifier")
+            counts[group] += 1
+            for locale, translations in (("es_mx", spanish), ("en_us", english)):
+                name_key = f"enchantment.imperio_enchantment_mastery.{entry_id}"
+                desc_key = f"{name_key}.desc"
+                if name_key not in translations:
+                    error(path, f"{locale} is missing translation '{name_key}'")
+                if desc_key not in translations:
+                    error(path, f"{locale} is missing translation '{desc_key}'")
+
+        if not isinstance(entry.get("name"), str) or not entry["name"].strip():
+            error(path, f"{prefix}.name must be non-empty")
+        if not isinstance(entry.get("description"), str) or not entry["description"].strip():
+            error(path, f"{prefix}.description must be non-empty")
+        if not isinstance(entry.get("tradeoff"), bool):
+            error(path, f"{prefix}.tradeoff must be boolean")
+
+    expected_groups = {"melee", "armor", "bow", "crossbow", "trident", "elytra", "tool"}
+    for group in sorted(expected_groups):
+        if counts[group] != 30:
+            error(path, f"group '{group}' must contain 30 registered proposals; found {counts[group]}")
+    if len(seen) != 215:
+        error(path, f"catalogue must contain 215 entries including reserved special names; found {len(seen)}")
+
+
 def main() -> int:
     json_files: set[Path] = set()
     for base in (ROOT / "src/main/resources", ROOT / "examples"):
@@ -231,6 +305,12 @@ def main() -> int:
     for path in tree_paths:
         validate_tree(path, decoded[path])
 
+    enchantment_catalogs = [
+        path for path in decoded if path.name == "enchantment_catalog.json"
+    ]
+    for path in enchantment_catalogs:
+        validate_enchantment_catalog(path, decoded[path], decoded)
+
     if ERRORS:
         print(f"Imperio content validation failed with {len(ERRORS)} error(s):")
         for entry in ERRORS:
@@ -240,7 +320,7 @@ def main() -> int:
     print(
         "Imperio content validation passed: "
         f"{len(json_files)} JSON file(s), {len(tag_paths)} item tag file(s), "
-        f"{len(tree_paths)} skill tree file(s)."
+        f"{len(tree_paths)} skill tree file(s), {len(enchantment_catalogs)} enchantment catalogue(s)."
     )
     return 0
 
