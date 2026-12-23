@@ -619,15 +619,18 @@
   "branches": [
     {
       "id": "bow_branch_1",
-      "root": "imperio_enchantment_mastery:bow/ench_unbreaking"
+      "root": "imperio_enchantment_mastery:bow/ench_unbreaking",
+      "title": "branch.imperio_enchantment_mastery.bow.preservation"
     },
     {
       "id": "bow_branch_2",
-      "root": "imperio_enchantment_mastery:bow/ench_power"
+      "root": "imperio_enchantment_mastery:bow/ench_power",
+      "title": "branch.imperio_enchantment_mastery.bow.precision"
     },
     {
       "id": "bow_branch_3",
-      "root": "imperio_enchantment_mastery:bow/ench_infinity"
+      "root": "imperio_enchantment_mastery:bow/ench_infinity",
+      "title": "branch.imperio_enchantment_mastery.bow.endless_quiver"
     }
   ]
 }
