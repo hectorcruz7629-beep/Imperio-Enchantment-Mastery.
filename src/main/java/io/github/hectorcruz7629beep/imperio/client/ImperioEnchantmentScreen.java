@@ -798,6 +798,7 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         boolean awaitingTable = isAwaitingTableApplication(node);
         JsonArray materials = getCurrentMaterialCost(node);
+        int experienceCost = getCurrentExperienceLevelsCost(node);
         if (awaitingTable) {
             y = drawWrapped(graphics,
                     Component.translatable("screen.imperio_enchantment_mastery.ready_for_table"),
@@ -805,12 +806,21 @@ public final class ImperioEnchantmentScreen extends Screen {
             y = drawWrapped(graphics,
                     Component.translatable("screen.imperio_enchantment_mastery.table_cost"),
                     x, y, textWidth, 0xFFE0C18B) + 5;
-        } else if (!materials.isEmpty()) {
+            y = drawMaterialCosts(graphics, materials, x, y, textWidth) + 3;
+            if (experienceCost > 0) {
+                y = drawExperienceCost(graphics, experienceCost, x, y, textWidth) + 5;
+            }
+        } else if (!materials.isEmpty() || experienceCost > 0) {
             graphics.drawString(font, Component.translatable(unlocked
                     ? "screen.imperio_enchantment_mastery.next_upgrade_cost"
                     : "screen.imperio_enchantment_mastery.unlock_cost"), x, y, 0xFFE0C18B, false);
             y += 13;
-            y = drawMaterialCosts(graphics, materials, x, y, textWidth) + 5;
+            if (!materials.isEmpty()) {
+                y = drawMaterialCosts(graphics, materials, x, y, textWidth) + 3;
+            }
+            if (experienceCost > 0) {
+                y = drawExperienceCost(graphics, experienceCost, x, y, textWidth) + 5;
+            }
         } else if (unlocked && node.has("enchantment")) {
             graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.max_rank"),
                     x, y, 0xFF9BC7A5, false);
@@ -931,6 +941,64 @@ public final class ImperioEnchantmentScreen extends Screen {
         return y;
     }
 
+    private int drawExperienceCost(GuiGraphics graphics, int requiredLevels, int x, int y, int textWidth) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null) {
+            return y;
+        }
+        boolean creative = minecraft.player.getAbilities().instabuild;
+        int availableLevels = minecraft.player.experienceLevel;
+        boolean canPay = creative || availableLevels >= requiredLevels;
+        ItemStack icon = new ItemStack(Items.EXPERIENCE_BOTTLE);
+        graphics.renderItem(icon, x, y - 2);
+        Component costText = creative
+                ? Component.translatable("screen.imperio_enchantment_mastery.experience_cost_creative",
+                        requiredLevels)
+                : Component.translatable("screen.imperio_enchantment_mastery.experience_cost",
+                        requiredLevels, availableLevels);
+        String label = costText.getString();
+        if (font.width(label) > textWidth - 24) {
+            label = font.plainSubstrByWidth(label, Math.max(30, textWidth - 24));
+        }
+        graphics.drawString(font, label, x + 22, y + 3,
+                canPay ? MAIN_TEXT : 0xFFD58E83, false);
+        return y + 18;
+    }
+
+    private int getCurrentExperienceLevelsCost(JsonObject node) {
+        if (node == null) {
+            return 0;
+        }
+        boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
+        if (!unlocked) {
+            return MaterialCosts.unlockExperienceLevels(node);
+        }
+        if (!node.has("enchantment")) {
+            return 0;
+        }
+        if (isAwaitingTableApplication(node)) {
+            int initialLevel = node.has("initial_level")
+                    ? Math.max(1, node.get("initial_level").getAsInt()) : 1;
+            return MaterialCosts.rankExperienceLevels(node, "application_costs", initialLevel);
+        }
+
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null
+                ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        if (enchantment == null) {
+            return 0;
+        }
+        int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
+        int currentLevel = Math.max(actualLevel,
+                ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId));
+        int configuredMaximum = node.has("max_level")
+                ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+        int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
+        int nextLevel = currentLevel + 1;
+        return nextLevel > maximum
+                ? 0 : MaterialCosts.rankExperienceLevels(node, "upgrade_costs", nextLevel);
+    }
+
     private boolean isAwaitingTableApplication(JsonObject node) {
         if (node == null || !node.has("enchantment")) {
             return false;
@@ -955,8 +1023,15 @@ public final class ImperioEnchantmentScreen extends Screen {
                     ? cost.getAsJsonArray("materials") : new JsonArray();
         }
 
-        if (!node.has("enchantment") || isAwaitingTableApplication(node)) {
+        if (!node.has("enchantment")) {
             return new JsonArray();
+        }
+        if (isAwaitingTableApplication(node)) {
+            int initialLevel = node.has("initial_level")
+                    ? Math.max(1, node.get("initial_level").getAsInt()) : 1;
+            JsonArray applicationMaterials = MaterialCosts.rankMaterials(node, "application_costs", initialLevel);
+            return applicationMaterials == null
+                    ? MaterialCosts.defaultApplicationCost() : applicationMaterials;
         }
         ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
         Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
@@ -972,18 +1047,9 @@ public final class ImperioEnchantmentScreen extends Screen {
             return new JsonArray();
         }
 
-        if (node.has("upgrade_costs") && node.get("upgrade_costs").isJsonArray()) {
-            for (JsonElement element : node.getAsJsonArray("upgrade_costs")) {
-                if (element.isJsonObject()) {
-                    JsonObject entry = element.getAsJsonObject();
-                    if (entry.has("level") && entry.get("level").getAsInt() == nextLevel
-                            && entry.has("materials") && entry.get("materials").isJsonArray()) {
-                        return entry.getAsJsonArray("materials");
-                    }
-                }
-            }
-        }
-        return MaterialCosts.defaultUpgradeCost(nextLevel);
+        JsonArray upgradeMaterials = MaterialCosts.rankMaterials(node, "upgrade_costs", nextLevel);
+        return upgradeMaterials == null || upgradeMaterials.isEmpty()
+                ? MaterialCosts.defaultUpgradeCost(nextLevel) : upgradeMaterials;
     }
 
     private boolean hasSelectedEnchantmentApplied(JsonObject node) {
@@ -1029,6 +1095,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         String key = milestoneComplete ? "screen.imperio_enchantment_mastery.milestone_complete"
                 : "maxed".equals(reason) ? "screen.imperio_enchantment_mastery.max_rank"
                 : "materials".equals(reason) ? "screen.imperio_enchantment_mastery.missing_materials"
+                : "experience".equals(reason) ? "screen.imperio_enchantment_mastery.missing_experience"
                 : reason != null ? "screen.imperio_enchantment_mastery.locked"
                 : isAwaitingTableApplication(node) ? "screen.imperio_enchantment_mastery.enchant_at_table"
                 : unlocked ? "screen.imperio_enchantment_mastery.upgrade"
@@ -1142,6 +1209,10 @@ public final class ImperioEnchantmentScreen extends Screen {
         JsonArray cost = getCurrentMaterialCost(node);
         if (!MaterialCosts.hasMaterials(Minecraft.getInstance().player, cost)) {
             return "materials";
+        }
+        if (!MaterialCosts.hasExperienceLevels(
+                Minecraft.getInstance().player, getCurrentExperienceLevelsCost(node))) {
+            return "experience";
         }
         return null;
     }

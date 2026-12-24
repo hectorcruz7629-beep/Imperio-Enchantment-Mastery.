@@ -88,13 +88,19 @@ public final class SkillTreeProgression {
             }
 
             int initialLevel = node.has("initial_level") ? Math.max(1, node.get("initial_level").getAsInt()) : 0;
-            JsonArray cost = node.getAsJsonObject("cost").getAsJsonArray("materials");
+            JsonObject costData = node.getAsJsonObject("cost");
+            JsonArray cost = costData.getAsJsonArray("materials");
+            int experienceCost = MaterialCosts.unlockExperienceLevels(node);
+            if (!MaterialCosts.hasExperienceLevels(player, experienceCost)) {
+                return "message.imperio_enchantment_mastery.unlock.experience";
+            }
             if (!MaterialCosts.hasMaterials(player, cost)) {
                 return "message.imperio_enchantment_mastery.unlock.materials";
             }
             if (!MaterialCosts.consumeMaterials(player, cost)) {
                 return "message.imperio_enchantment_mastery.unlock.materials";
             }
+            MaterialCosts.consumeExperienceLevels(player, experienceCost);
 
             ItemMasteryData.unlockNode(stack, nodeId);
             if (enchantmentId != null) {
@@ -139,12 +145,17 @@ public final class SkillTreeProgression {
         if (upgradeCost == null || upgradeCost.isEmpty()) {
             upgradeCost = MaterialCosts.defaultUpgradeCost(nextRank);
         }
+        int upgradeExperienceCost = MaterialCosts.rankExperienceLevels(node, "upgrade_costs", nextRank);
+        if (!MaterialCosts.hasExperienceLevels(player, upgradeExperienceCost)) {
+            return "message.imperio_enchantment_mastery.unlock.experience";
+        }
         if (!MaterialCosts.hasMaterials(player, upgradeCost)) {
             return "message.imperio_enchantment_mastery.unlock.materials";
         }
         if (!MaterialCosts.consumeMaterials(player, upgradeCost)) {
             return "message.imperio_enchantment_mastery.unlock.materials";
         }
+        MaterialCosts.consumeExperienceLevels(player, upgradeExperienceCost);
 
         // The tree upgrade is the actual upgrade: keep the mastery cap and
         // Minecraft's applied enchantment level in sync on the server.
@@ -237,35 +248,28 @@ public final class SkillTreeProgression {
             }
         }
 
-        JsonArray tableCost = new JsonArray();
-        JsonObject lapis = new JsonObject();
-        lapis.addProperty("item", "minecraft:lapis_lazuli");
-        lapis.addProperty("count", 1);
-        tableCost.add(lapis);
-
-        boolean creative = player.getAbilities().instabuild;
-        if (!creative) {
-            if (player.experienceLevel < 1) {
-                return "message.imperio_enchantment_mastery.table.experience";
-            }
-            if (!MaterialCosts.hasMaterials(player, tableCost)) {
-                return "message.imperio_enchantment_mastery.table.lapis";
-            }
+        JsonArray tableCost = MaterialCosts.rankMaterials(node, "application_costs", initialLevel);
+        if (tableCost == null) {
+            tableCost = MaterialCosts.defaultApplicationCost();
+        }
+        int tableExperienceCost = MaterialCosts.rankExperienceLevels(node, "application_costs", initialLevel);
+        if (!MaterialCosts.hasExperienceLevels(player, tableExperienceCost)) {
+            return "message.imperio_enchantment_mastery.table.experience";
+        }
+        if (!MaterialCosts.hasMaterials(player, tableCost)) {
+            return "message.imperio_enchantment_mastery.table.materials";
         }
 
         currentEnchantments.put(enchantment, initialLevel);
         net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(currentEnchantments, stack);
 
-        if (!creative) {
-            if (!MaterialCosts.consumeMaterials(player, tableCost)) {
-                // This should not occur after the server-side inventory check,
-                // but do not silently consume XP if the lapis changed meanwhile.
-                currentEnchantments.remove(enchantment);
-                net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(currentEnchantments, stack);
-                return "message.imperio_enchantment_mastery.table.lapis";
-            }
-            player.giveExperienceLevels(-1);
+        if (!MaterialCosts.consumeMaterials(player, tableCost)) {
+            // Roll back the enchantment if the inventory changed before payment.
+            currentEnchantments.remove(enchantment);
+            net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(currentEnchantments, stack);
+            return "message.imperio_enchantment_mastery.table.materials";
         }
+        MaterialCosts.consumeExperienceLevels(player, tableExperienceCost);
 
         player.getInventory().setChanged();
         return "message.imperio_enchantment_mastery.table.success";

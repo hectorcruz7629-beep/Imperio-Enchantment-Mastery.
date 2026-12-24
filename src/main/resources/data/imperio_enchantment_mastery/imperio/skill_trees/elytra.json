@@ -18,13 +18,14 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 3
           },
           {
-            "item": "minecraft:amethyst_shard",
-            "count": 1
+            "item": "minecraft:feather",
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -41,30 +42,28 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 5
+              "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -73,43 +72,42 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 1
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 5
-            },
-            {
-              "item": "minecraft:amethyst_shard",
               "count": 2
             },
             {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -128,17 +126,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
+            "count": 6
+          },
+          {
+            "item": "minecraft:feather",
             "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:rabbit_foot",
             "count": 2
           },
           {
-            "item": "minecraft:blaze_powder",
+            "item": "minecraft:amethyst_shard",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 2
       },
       "requirements": [
         {
@@ -163,10 +166,19 @@
               "count": 3
             },
             {
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 1
+            },
+            {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ]
     },
@@ -185,17 +197,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
+            "count": 6
+          },
+          {
+            "item": "minecraft:feather",
             "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:rabbit_foot",
             "count": 2
           },
           {
-            "item": "minecraft:blaze_powder",
+            "item": "minecraft:amethyst_shard",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 2
       },
       "requirements": [
         {
@@ -220,10 +237,19 @@
               "count": 3
             },
             {
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 1
+            },
+            {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ]
     },
@@ -243,13 +269,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -269,27 +300,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -301,10 +338,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -314,10 +352,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -327,14 +366,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -354,13 +390,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -384,27 +425,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -416,10 +463,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -429,10 +477,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -442,14 +491,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -469,13 +515,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -499,27 +550,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -531,10 +588,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -544,10 +602,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -557,14 +616,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -584,13 +640,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -614,27 +675,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -646,10 +713,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -659,10 +727,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -672,14 +741,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -699,13 +765,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -729,27 +800,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -761,10 +838,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -774,10 +852,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -787,14 +866,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -814,13 +890,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -845,10 +926,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         }
       ]
     },
@@ -868,13 +950,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 8
+          },
+          {
+            "item": "minecraft:bone",
+            "count": 5
+          },
+          {
+            "item": "minecraft:soul_sand",
+            "count": 3
+          },
+          {
+            "item": "minecraft:phantom_membrane",
+            "count": 1
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -895,30 +990,52 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 6
+            },
+            {
+              "item": "minecraft:bone",
+              "count": 4
+            },
+            {
+              "item": "minecraft:soul_sand",
+              "count": 2
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 9
+            },
+            {
+              "item": "minecraft:bone",
+              "count": 6
+            },
+            {
+              "item": "minecraft:soul_sand",
+              "count": 3
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         }
       ],
       "application_costs": [
@@ -927,43 +1044,78 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:bone",
+              "count": 3
+            },
+            {
+              "item": "minecraft:soul_sand",
               "count": 2
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:bone",
+              "count": 4
+            },
+            {
+              "item": "minecraft:soul_sand",
               "count": 3
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 7
+            },
+            {
+              "item": "minecraft:bone",
+              "count": 5
+            },
+            {
+              "item": "minecraft:soul_sand",
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
-              "item": "minecraft:blaze_powder",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 5
         }
       ]
     },
@@ -983,13 +1135,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 8
+          },
+          {
+            "item": "minecraft:feather",
+            "count": 5
+          },
+          {
+            "item": "minecraft:rabbit_foot",
+            "count": 3
+          },
+          {
+            "item": "minecraft:phantom_membrane",
+            "count": 1
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -1010,13 +1175,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 6
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 4
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 2
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ],
       "application_costs": [
@@ -1025,26 +1203,52 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 4
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 3
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         }
       ],
       "choice_group": "imperio_enchantment_mastery:elytra/flight_style"
@@ -1065,13 +1269,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1091,27 +1300,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1123,10 +1338,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1136,10 +1352,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1149,14 +1366,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -1176,13 +1390,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:blaze_powder",
+            "count": 3
+          },
+          {
+            "item": "minecraft:magma_cream",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1206,27 +1425,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:blaze_powder",
+              "count": 2
+            },
+            {
+              "item": "minecraft:magma_cream",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "count": 5
             },
             {
               "item": "minecraft:blaze_powder",
-              "count": 1
+              "count": 3
+            },
+            {
+              "item": "minecraft:magma_cream",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1238,10 +1463,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:blaze_powder",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1251,10 +1477,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:blaze_powder",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1264,14 +1491,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
               "item": "minecraft:blaze_powder",
-              "count": 1
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -1291,13 +1515,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1321,27 +1550,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1353,10 +1588,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1366,10 +1602,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1379,14 +1616,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ],
       "choice_group": "imperio_enchantment_mastery:elytra/flight_style"
@@ -1407,13 +1641,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "item": "minecraft:redstone",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1437,27 +1676,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:copper_ingot",
+              "count": 2
+            },
+            {
+              "item": "minecraft:redstone",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:copper_ingot",
+              "count": 3
+            },
+            {
+              "item": "minecraft:redstone",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1469,10 +1714,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:copper_ingot",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1482,10 +1728,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:copper_ingot",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1495,14 +1742,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:copper_ingot",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -1522,13 +1766,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1552,27 +1801,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1584,10 +1839,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1597,10 +1853,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1610,14 +1867,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -1637,13 +1891,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1667,27 +1926,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1699,10 +1964,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1712,10 +1978,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1725,14 +1992,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -1752,13 +2016,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1783,10 +2052,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         }
       ]
     },
@@ -1806,13 +2076,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -1836,27 +2111,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -1868,10 +2149,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -1881,10 +2163,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -1894,14 +2177,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -1921,13 +2201,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 8
+          },
+          {
+            "item": "minecraft:blaze_powder",
+            "count": 5
+          },
+          {
+            "item": "minecraft:magma_cream",
+            "count": 3
+          },
+          {
+            "item": "minecraft:fire_charge",
+            "count": 1
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -1948,30 +2241,52 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 6
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 4
+            },
+            {
+              "item": "minecraft:magma_cream",
+              "count": 2
+            },
+            {
+              "item": "minecraft:fire_charge",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "count": 9
             },
             {
               "item": "minecraft:blaze_powder",
+              "count": 6
+            },
+            {
+              "item": "minecraft:magma_cream",
+              "count": 3
+            },
+            {
+              "item": "minecraft:fire_charge",
+              "count": 1
+            },
+            {
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         }
       ],
       "application_costs": [
@@ -1980,43 +2295,78 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 3
+            },
+            {
+              "item": "minecraft:magma_cream",
               "count": 2
+            },
+            {
+              "item": "minecraft:fire_charge",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 4
+            },
+            {
+              "item": "minecraft:magma_cream",
               "count": 3
+            },
+            {
+              "item": "minecraft:fire_charge",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "count": 7
             },
             {
               "item": "minecraft:blaze_powder",
+              "count": 5
+            },
+            {
+              "item": "minecraft:magma_cream",
+              "count": 4
+            },
+            {
+              "item": "minecraft:fire_charge",
+              "count": 1
+            },
+            {
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 5
         }
       ]
     },
@@ -2036,13 +2386,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
+            "count": 6
+          },
+          {
+            "item": "minecraft:feather",
+            "count": 4
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 2
       },
       "requirements": [
         {
@@ -2059,51 +2418,70 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:feather",
               "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 6
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 5
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
             },
             {
-              "item": "minecraft:blaze_powder",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 4,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 5
+              "count": 7
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 6
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
             },
             {
-              "item": "minecraft:blaze_powder",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             },
             {
-              "item": "minecraft:ender_pearl",
+              "item": "minecraft:ghast_tear",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         }
       ],
       "application_costs": [
@@ -2112,64 +2490,88 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:feather",
               "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:feather",
               "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:feather",
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:rabbit_foot",
               "count": 2
             },
             {
-              "item": "minecraft:blaze_powder",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         },
         {
           "level": 4,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 5
+              "count": 6
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 4
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
             },
             {
-              "item": "minecraft:blaze_powder",
-              "count": 1
-            },
-            {
-              "item": "minecraft:ender_pearl",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 5
         }
       ]
     },
@@ -2189,13 +2591,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2219,27 +2626,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2251,10 +2664,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2264,10 +2678,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -2277,14 +2692,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -2304,13 +2716,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2334,10 +2751,15 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         }
       ],
       "application_costs": [
@@ -2349,10 +2771,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2362,10 +2785,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ]
     },
@@ -2385,13 +2809,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2415,27 +2844,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2447,10 +2882,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2460,10 +2896,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -2473,14 +2910,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -2500,13 +2934,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2530,27 +2969,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2562,10 +3007,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2575,10 +3021,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -2588,14 +3035,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -2615,13 +3059,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:blaze_powder",
+            "count": 3
+          },
+          {
+            "item": "minecraft:magma_cream",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2641,27 +3090,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:blaze_powder",
+              "count": 2
+            },
+            {
+              "item": "minecraft:magma_cream",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "count": 5
             },
             {
               "item": "minecraft:blaze_powder",
-              "count": 1
+              "count": 3
+            },
+            {
+              "item": "minecraft:magma_cream",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2673,10 +3128,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:blaze_powder",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2686,10 +3142,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:blaze_powder",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -2699,14 +3156,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
               "item": "minecraft:blaze_powder",
-              "count": 1
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ],
       "choice_group": "imperio_enchantment_mastery:elytra/trail_style"
@@ -2727,13 +3181,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:snowball",
+            "count": 3
+          },
+          {
+            "item": "minecraft:packed_ice",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2753,27 +3212,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:snowball",
+              "count": 2
+            },
+            {
+              "item": "minecraft:packed_ice",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:snowball",
+              "count": 3
+            },
+            {
+              "item": "minecraft:packed_ice",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2785,10 +3250,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:snowball",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2798,10 +3264,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:snowball",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -2811,14 +3278,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:snowball",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ],
       "choice_group": "imperio_enchantment_mastery:elytra/trail_style"
@@ -2839,13 +3303,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:spider_eye",
+            "count": 3
+          },
+          {
+            "item": "minecraft:fermented_spider_eye",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -2865,27 +3334,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:spider_eye",
+              "count": 2
+            },
+            {
+              "item": "minecraft:fermented_spider_eye",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:spider_eye",
+              "count": 3
+            },
+            {
+              "item": "minecraft:fermented_spider_eye",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2897,10 +3372,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:spider_eye",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -2910,10 +3386,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:spider_eye",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -2923,14 +3400,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:spider_eye",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ],
       "choice_group": "imperio_enchantment_mastery:elytra/trail_style"
@@ -2951,13 +3425,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 8
+          },
+          {
+            "item": "minecraft:feather",
+            "count": 5
+          },
+          {
+            "item": "minecraft:rabbit_foot",
+            "count": 3
+          },
+          {
+            "item": "minecraft:phantom_membrane",
+            "count": 1
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -2974,30 +3461,52 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 6
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 4
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 2
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 9
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 6
+            },
+            {
+              "item": "minecraft:rabbit_foot",
+              "count": 3
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         }
       ],
       "application_costs": [
@@ -3006,43 +3515,78 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 4
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 3
+            },
+            {
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 7
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 5
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "item": "minecraft:phantom_membrane",
+              "count": 1
             },
             {
-              "item": "minecraft:blaze_powder",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 5
         }
       ]
     },
@@ -3062,13 +3606,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -3088,10 +3637,15 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         }
       ],
       "application_costs": [
@@ -3103,10 +3657,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -3116,10 +3671,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ]
     },
@@ -3139,13 +3695,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -3169,27 +3730,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -3201,10 +3768,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -3214,10 +3782,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -3227,14 +3796,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -3254,13 +3820,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -3284,27 +3855,33 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 3
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -3316,10 +3893,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -3329,10 +3907,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         },
         {
           "level": 3,
@@ -3342,14 +3921,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 4
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -3369,13 +3945,18 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 4
           },
           {
-            "item": "minecraft:amethyst_shard",
+            "item": "minecraft:feather",
+            "count": 3
+          },
+          {
+            "item": "minecraft:rabbit_foot",
             "count": 1
           }
-        ]
+        ],
+        "experience_levels": 1
       },
       "requirements": [
         {
@@ -3399,10 +3980,15 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
+              "item": "minecraft:feather",
+              "count": 2
+            },
+            {
+              "item": "minecraft:rabbit_foot",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 1
         }
       ],
       "application_costs": [
@@ -3414,10 +4000,11 @@
               "count": 2
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 2
             }
-          ]
+          ],
+          "experience_levels": 1
         },
         {
           "level": 2,
@@ -3427,10 +4014,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "item": "minecraft:feather",
+              "count": 3
             }
-          ]
+          ],
+          "experience_levels": 2
         }
       ]
     },
@@ -3450,13 +4038,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 8
+          },
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 5
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 3
+          },
+          {
+            "item": "minecraft:prismarine_crystals",
+            "count": 1
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -3482,13 +4083,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:copper_ingot",
+              "count": 3
+            },
+            {
+              "item": "minecraft:redstone",
               "count": 2
+            },
+            {
+              "item": "minecraft:prismarine_crystals",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         }
       ]
     },
@@ -3508,13 +4122,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 2
+            "count": 8
+          },
+          {
+            "item": "minecraft:rotten_flesh",
+            "count": 5
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 3
+          },
+          {
+            "item": "minecraft:ghast_tear",
+            "count": 1
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
-        ]
+        ],
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -3535,30 +4162,52 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 6
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 4
+            },
+            {
+              "item": "minecraft:redstone",
+              "count": 2
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 9
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 6
+            },
+            {
+              "item": "minecraft:redstone",
+              "count": 3
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:blaze_powder",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         }
       ],
       "application_costs": [
@@ -3567,43 +4216,78 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 3
+            },
+            {
+              "item": "minecraft:redstone",
               "count": 2
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 3
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 4
+            },
+            {
+              "item": "minecraft:redstone",
               "count": 3
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 1
             },
             {
               "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 4
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 7
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 5
+            },
+            {
+              "item": "minecraft:redstone",
               "count": 4
             },
             {
-              "item": "minecraft:amethyst_shard",
-              "count": 2
+              "item": "minecraft:ghast_tear",
+              "count": 1
             },
             {
-              "item": "minecraft:blaze_powder",
+              "item": "minecraft:amethyst_shard",
               "count": 1
             }
-          ]
+          ],
+          "experience_levels": 5
         }
       ]
     }
