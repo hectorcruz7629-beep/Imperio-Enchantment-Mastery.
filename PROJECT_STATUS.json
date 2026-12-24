@@ -47,7 +47,8 @@
     "Custom enchanting-table action applies the first real enchantment rank only after the exact node has been unlocked; consumes 1 lapis lazuli and 1 player experience level (creative exempt)",
     "Server rejects mastery rank upgrades until the first real enchantment has been applied through the enchanting-table action",
     "Anvil rejects first-time enchantment application and only permits book upgrades up to the earned per-item mastery rank",
-    "Default skill-tree zoom set to 150 percent with zoom reset retaining the same default"
+    "Default skill-tree zoom set to 150 percent with zoom reset retaining the same default",
+    "Paso Fantasma now fully cancels a hit on a successful server-side roll; its chance scales with damage dealt recently, decays out of combat, is capped by rank, and has a short cooldown."
   ],
   "planned_not_implemented": [
     "Runtime resource-pack icon rendering",
@@ -58,7 +59,8 @@
     "Execution support for attribute modifiers, unlock_tree and other non-enchantment node effects",
     "Boss/world-flag progression requirements",
     "In-game multiplayer, balance and modpack compatibility tests",
-    "In-game layout verification with Imperio UI Resource Pack v3"
+    "In-game layout verification with Imperio UI Resource Pack v3",
+    "In-game verification and balance tuning for Paso Fantasma's damage-scaled full-dodge chance."
   ],
   "validation": {
     "initial_scaffold_ci": "success",
@@ -79,6 +81,7 @@
     "skill_tree_route_audit": "success: 13 built-in trees, no backwards dependency edges, duplicate node positions or missing references; routed connections avoid node intersections in geometric audit",
     "curse_progression_audit": "success",
     "table_application_flow": "implemented; needs in-game verification",
-    "anvil_upgrade_gate": "implemented; first-time book applications blocked"
+    "anvil_upgrade_gate": "implemented; first-time book applications blocked",
+    "phantom_step_dodge": "implemented in source; waiting for CI and Minecraft in-game verification"
   }
 }
