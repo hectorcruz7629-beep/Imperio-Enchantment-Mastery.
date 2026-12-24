@@ -14,6 +14,7 @@ import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ShieldItem;
@@ -181,6 +182,12 @@ public final class EquipmentTags {
             return "curios";
         }
 
+        // Mo' Enchants supports Angel's Blessing on Totems of Undying. The
+        // design catalog places that progression under the Armor family.
+        if (stack.is(Items.TOTEM_OF_UNDYING)) {
+            return "armor";
+        }
+
         // Curios accessories are a separate equipment family. Resolve them
         // after ordinary equipment so armor-like items retain their armor tree.
         if (isCuriosItem(stack)) {
@@ -245,6 +252,7 @@ public final class EquipmentTags {
 
     public static boolean isMasteryEligible(ItemStack stack) {
         return isMeleeWeapon(stack) || isRangedWeapon(stack) || isTool(stack)
-                || isArmor(stack) || isCuriosItem(stack);
+                || isArmor(stack) || isCuriosItem(stack)
+                || (stack != null && !stack.isEmpty() && stack.is(Items.TOTEM_OF_UNDYING));
     }
 }
