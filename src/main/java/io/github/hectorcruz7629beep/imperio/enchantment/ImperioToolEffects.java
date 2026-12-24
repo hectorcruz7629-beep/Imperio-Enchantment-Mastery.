@@ -12,6 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -23,7 +24,6 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ShearsItem;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.block.Block;
@@ -186,7 +186,7 @@ public final class ImperioToolEffects {
         if (persistent.getBoolean(MULTI_BREAK_GUARD)) return false;
 
         List<BlockPos> ordered = positions.stream().distinct()
-                .sorted(Comparator.comparingInt(BlockPos::getY).reversed())
+                .sorted(Comparator.comparingInt((BlockPos candidate) -> candidate.getY()).reversed())
                 .toList();
         persistent.putBoolean(MULTI_BREAK_GUARD, true);
         try {
@@ -308,7 +308,8 @@ public final class ImperioToolEffects {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled() || !(event.getPlayer() instanceof Player player)
+        Player player = event.getPlayer();
+        if (event.isCanceled() || player == null
                 || !(event.getLevel() instanceof ServerLevel level)
                 || player.getPersistentData().getBoolean(MULTI_BREAK_GUARD)) return;
 
@@ -552,10 +553,10 @@ public final class ImperioToolEffects {
         if (smelt > 0) {
             SimpleContainer container = new SimpleContainer(1);
             container.setItem(0, itemEntity.getItem().copy());
-            Optional<RecipeHolder<SmeltingRecipe>> recipe = level.getRecipeManager()
+            Optional<SmeltingRecipe> recipe = level.getRecipeManager()
                     .getRecipeFor(RecipeType.SMELTING, container, level);
             if (recipe.isPresent()) {
-                ItemStack result = recipe.get().value().assemble(container, level.registryAccess());
+                ItemStack result = recipe.get().assemble(container, level.registryAccess());
                 if (!result.isEmpty()) {
                     int countMultiplier = 1 + level(tool, "convergence_igneous_prospector");
                     result.setCount(Math.min(result.getMaxStackSize(),
@@ -665,6 +666,27 @@ public final class ImperioToolEffects {
         }
     }
 
+    private static Block woolBlock(net.minecraft.world.item.DyeColor color) {
+        return switch (color) {
+            case WHITE -> Blocks.WHITE_WOOL;
+            case ORANGE -> Blocks.ORANGE_WOOL;
+            case MAGENTA -> Blocks.MAGENTA_WOOL;
+            case LIGHT_BLUE -> Blocks.LIGHT_BLUE_WOOL;
+            case YELLOW -> Blocks.YELLOW_WOOL;
+            case LIME -> Blocks.LIME_WOOL;
+            case PINK -> Blocks.PINK_WOOL;
+            case GRAY -> Blocks.GRAY_WOOL;
+            case LIGHT_GRAY -> Blocks.LIGHT_GRAY_WOOL;
+            case CYAN -> Blocks.CYAN_WOOL;
+            case PURPLE -> Blocks.PURPLE_WOOL;
+            case BLUE -> Blocks.BLUE_WOOL;
+            case BROWN -> Blocks.BROWN_WOOL;
+            case GREEN -> Blocks.GREEN_WOOL;
+            case RED -> Blocks.RED_WOOL;
+            case BLACK -> Blocks.BLACK_WOOL;
+        };
+    }
+
     @SubscribeEvent
     public static void onShearSheep(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getTarget() instanceof Sheep sheep) || event.getEntity().level().isClientSide) return;
@@ -674,7 +696,7 @@ public final class ImperioToolEffects {
         int count = Math.max(1, bonus / 2);
         for (int i = 0; i < count; i++) {
             dropBonus((ServerLevel) sheep.level(), sheep.blockPosition(),
-                    new ItemStack(sheep.getColor().getDyedWool()));
+                    new ItemStack(woolBlock(sheep.getColor())));
         }
     }
 }
