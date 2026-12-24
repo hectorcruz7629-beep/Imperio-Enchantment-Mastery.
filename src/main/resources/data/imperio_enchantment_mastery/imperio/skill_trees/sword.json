@@ -622,7 +622,8 @@
           ]
         }
       ],
-      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath",
+      "effect_description": "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.effect_description"
     },
     {
       "id": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_executioners_mark",
@@ -676,7 +677,8 @@
           ]
         }
       ],
-      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath"
+      "choice_group": "imperio_enchantment_mastery:sword/legendary_oath",
+      "effect_description": "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.effect_description"
     },
     {
       "id": "imperio_enchantment_mastery:sword/ench_smite",
