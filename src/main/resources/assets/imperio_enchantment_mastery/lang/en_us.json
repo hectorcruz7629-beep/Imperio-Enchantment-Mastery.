@@ -235,7 +235,7 @@
   "node.imperio_enchantment_mastery.bow.piercing_iv.description": "Reach the maximum rank of Piercing.",
   "node.imperio_enchantment_mastery.bow.crossbow_mending.title": "Crossbow Maintenance",
   "node.imperio_enchantment_mastery.bow.crossbow_mending.description": "Mending I maintains the crossbow with experience.",
-  "tree.imperio_enchantment_mastery.tool.title": "Explorer's Craft",
+  "tree.imperio_enchantment_mastery.tool.title": "Tools",
   "tree.imperio_enchantment_mastery.tool.description": "Progression for mining tools, axes, shears and fishing rods.",
   "node.imperio_enchantment_mastery.tool.unbreaking_i.title": "Durable Handle I",
   "node.imperio_enchantment_mastery.tool.unbreaking_i.description": "The tool suffers less wear.",
@@ -452,5 +452,11 @@
   "branch.imperio_enchantment_mastery.shears.durability": "Durability",
   "branch.imperio_enchantment_mastery.shears.cutting": "Precision cutting",
   "branch.imperio_enchantment_mastery.fishing_rod.durability": "Durability",
-  "branch.imperio_enchantment_mastery.fishing_rod.angling": "Angling"
+  "branch.imperio_enchantment_mastery.fishing_rod.angling": "Angling",
+  "tree.imperio_enchantment_mastery.axe.title": "Axe",
+  "tree.imperio_enchantment_mastery.pickaxe.title": "Pickaxe",
+  "tree.imperio_enchantment_mastery.shovel.title": "Shovel",
+  "tree.imperio_enchantment_mastery.hoe.title": "Hoe",
+  "tree.imperio_enchantment_mastery.shears.title": "Shears",
+  "tree.imperio_enchantment_mastery.fishing_rod.title": "Fishing Rod"
 }
