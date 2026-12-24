@@ -53,6 +53,9 @@ public final class SkillTreeProgression {
         if (node.has("enchantment") && enchantment == null) {
             return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
         }
+        if (enchantment != null && !enchantment.canEnchant(stack)) {
+            return "message.imperio_enchantment_mastery.table.incompatible";
+        }
 
         boolean unlocked = ItemMasteryData.hasUnlockedNode(stack, nodeId);
         String requirementFailure = checkRequirements(player, stack, node);
@@ -321,53 +324,38 @@ public final class SkillTreeProgression {
     private static boolean hasUnlockedDependentNode(
             ItemStack stack, SkillTreeDefinition tree, ResourceLocation targetNode
     ) {
-        java.util.Set<ResourceLocation> dependencyFrontier = new java.util.HashSet<>();
-        dependencyFrontier.add(targetNode);
+        for (java.util.Map.Entry<ResourceLocation, JsonObject> entry : tree.nodes().entrySet()) {
+            ResourceLocation candidateId = entry.getKey();
+            if (candidateId.equals(targetNode)
+                    || !ItemMasteryData.hasUnlockedNode(stack, candidateId)) {
+                continue;
+            }
 
-        boolean changed;
-        do {
-            changed = false;
-            for (java.util.Map.Entry<ResourceLocation, JsonObject> entry : tree.nodes().entrySet()) {
-                ResourceLocation candidateId = entry.getKey();
-                if (dependencyFrontier.contains(candidateId)
-                        || !ItemMasteryData.hasUnlockedNode(stack, candidateId)) {
-                    continue;
-                }
+            JsonObject candidate = entry.getValue();
+            if (!candidate.has("requirements") || !candidate.get("requirements").isJsonArray()) {
+                continue;
+            }
 
-                JsonObject candidate = entry.getValue();
-                if (!candidate.has("requirements") || !candidate.get("requirements").isJsonArray()) {
-                    continue;
-                }
-
-                boolean dependsOnFrontier = false;
-                for (JsonElement requirementElement : candidate.getAsJsonArray("requirements")) {
-                    if (!requirementElement.isJsonObject()) continue;
-                    JsonObject requirement = requirementElement.getAsJsonObject();
-                    String type = requirement.has("type") ? requirement.get("type").getAsString() : "";
-                    if ("node_unlocked".equals(type) && requirement.has("node")) {
-                        ResourceLocation required = ResourceLocation.tryParse(requirement.get("node").getAsString());
-                        if (required != null && dependencyFrontier.contains(required)) {
-                            dependsOnFrontier = true;
-                        }
-                    } else if ("node_unlocked_any".equals(type) && requirement.has("nodes")
-                            && requirement.get("nodes").isJsonArray()) {
-                        for (JsonElement alternative : requirement.getAsJsonArray("nodes")) {
-                            ResourceLocation required = ResourceLocation.tryParse(alternative.getAsString());
-                            if (required != null && dependencyFrontier.contains(required)) {
-                                dependsOnFrontier = true;
-                                break;
-                            }
+            for (JsonElement requirementElement : candidate.getAsJsonArray("requirements")) {
+                if (!requirementElement.isJsonObject()) continue;
+                JsonObject requirement = requirementElement.getAsJsonObject();
+                String type = requirement.has("type") ? requirement.get("type").getAsString() : "";
+                if ("node_unlocked".equals(type) && requirement.has("node")) {
+                    ResourceLocation required = ResourceLocation.tryParse(requirement.get("node").getAsString());
+                    if (targetNode.equals(required)) {
+                        return true;
+                    }
+                } else if ("node_unlocked_any".equals(type) && requirement.has("nodes")
+                        && requirement.get("nodes").isJsonArray()) {
+                    for (JsonElement alternative : requirement.getAsJsonArray("nodes")) {
+                        ResourceLocation required = ResourceLocation.tryParse(alternative.getAsString());
+                        if (targetNode.equals(required)) {
+                            return true;
                         }
                     }
-                    if (dependsOnFrontier) break;
-                }
-
-                if (dependsOnFrontier) {
-                    return true;
                 }
             }
-        } while (changed);
-
+        }
         return false;
     }
 
