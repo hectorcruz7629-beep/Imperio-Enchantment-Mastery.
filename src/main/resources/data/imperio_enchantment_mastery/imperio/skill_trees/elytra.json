@@ -147,10 +147,6 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:elytra/ench_unbreaking"
-        },
-        {
-          "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:elytra/ench_vanishing_curse"
         }
       ],
@@ -208,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:elytra/ench_mending"
+          "node": "imperio_enchantment_mastery:elytra/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -234,15 +230,11 @@
   ],
   "connections": [
     {
-      "from": "imperio_enchantment_mastery:elytra/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:elytra/ench_mending"
-    },
-    {
       "from": "imperio_enchantment_mastery:elytra/ench_vanishing_curse",
       "to": "imperio_enchantment_mastery:elytra/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:elytra/ench_mending",
+      "from": "imperio_enchantment_mastery:elytra/ench_unbreaking",
       "to": "imperio_enchantment_mastery:elytra/ench_vanishing_curse"
     }
   ],
