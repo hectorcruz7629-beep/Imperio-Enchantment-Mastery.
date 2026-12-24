@@ -23,7 +23,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Data-driven branching mastery tree. Node unlocks are always validated by the server. */
@@ -177,10 +179,14 @@ public final class ImperioEnchantmentScreen extends Screen {
         int graphH = panelHeight - 80;
         blitTexture(graphics, GUI_MAP, graphX, graphY, graphW, graphH, 256, 256);
         drawInfoPanel(graphics, nodes);
+        // Keep the tree inside its map viewport instead of letting connectors or
+        // edge nodes spill into the details panel and footer.
+        graphics.enableScissor(graphX, graphY, graphX + graphW, graphY + graphH);
         drawConnections(graphics, tree, nodes);
         drawBranchLabels(graphics, tree, nodes);
         drawCentralItem(graphics);
         drawNodes(graphics, nodes, mouseX, mouseY);
+        graphics.disableScissor();
         drawFooter(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
@@ -197,8 +203,11 @@ public final class ImperioEnchantmentScreen extends Screen {
         int graphHeight = panelHeight - 104;
         graphCenterX = panelX + 10 + graphWidth / 2;
         graphCenterY = panelY + 59 + graphHeight / 2;
-        scaleX = Math.max(38, Math.min(54, graphWidth / 9));
-        scaleY = Math.max(34, Math.min(48, graphHeight / 8));
+        // Keep the graph grid square. Independent X/Y scales distort branch angles
+        // and squeeze vertically adjacent nodes into each other.
+        int uniformScale = Math.max(38, Math.min(54, Math.min(graphWidth / 9, graphHeight / 7)));
+        scaleX = uniformScale;
+        scaleY = uniformScale;
     }
 
     private Map<ResourceLocation, int[]> buildPositions(JsonArray nodes) {
@@ -340,17 +349,109 @@ public final class ImperioEnchantmentScreen extends Screen {
         if (!tree.has("branches") || !tree.get("branches").isJsonArray()) {
             return;
         }
+
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
+        List<int[]> occupiedLabels = new ArrayList<>();
+        int graphLeft = panelX + 8;
+        int graphTop = panelY + 48;
+        int graphRight = infoX - 10;
+        int graphBottom = panelY + panelHeight - 32;
+        int labelHeight = font.lineHeight;
+
         for (JsonElement element : tree.getAsJsonArray("branches")) {
-            if (!element.isJsonObject()) continue;
+            if (!element.isJsonObject()) {
+                continue;
+            }
             JsonObject branch = element.getAsJsonObject();
-            if (!branch.has("root") || !branch.has("title")) continue;
+            if (!branch.has("root") || !branch.has("title")) {
+                continue;
+            }
+
             ResourceLocation root = ResourceLocation.tryParse(branch.get("root").getAsString());
             int[] point = positions.get(root);
-            if (point == null) continue;
+            if (point == null) {
+                continue;
+            }
+
             Component label = Component.translatable(branch.get("title").getAsString());
-            graphics.drawCenteredString(font, label, point[0], point[1] - NODE_SIZE / 2 - 12, 0xFFD5C5A5);
+            int labelWidth = font.width(label);
+            int gap = 7;
+            int halfNode = NODE_SIZE / 2;
+
+            int[] above = new int[]{point[0] - labelWidth / 2, point[1] - halfNode - labelHeight - gap};
+            int[] below = new int[]{point[0] - labelWidth / 2, point[1] + halfNode + gap};
+            int[] left = new int[]{point[0] - halfNode - gap - labelWidth, point[1] - labelHeight / 2};
+            int[] right = new int[]{point[0] + halfNode + gap, point[1] - labelHeight / 2};
+
+            int dx = point[0] - graphCenterX;
+            int dy = point[1] - graphCenterY;
+            int[] inwardHorizontal = dx < 0 ? right : left;
+            int[] outwardHorizontal = dx < 0 ? left : right;
+            int[] inwardVertical = dy < 0 ? below : above;
+            int[] outwardVertical = dy < 0 ? above : below;
+            int[][] candidates = Math.abs(dx) >= Math.abs(dy)
+                    ? new int[][]{inwardHorizontal, inwardVertical, outwardHorizontal, outwardVertical}
+                    : new int[][]{inwardVertical, inwardHorizontal, outwardVertical, outwardHorizontal};
+
+            int[] chosen = null;
+            for (int[] candidate : candidates) {
+                int x = candidate[0];
+                int y = candidate[1];
+                if (x < graphLeft + 4 || x + labelWidth > graphRight - 4
+                        || y < graphTop + 4 || y + labelHeight > graphBottom - 4) {
+                    continue;
+                }
+
+                boolean blocked = false;
+                for (int[] occupied : occupiedLabels) {
+                    if (rectanglesIntersect(x - 3, y - 2, labelWidth + 6, labelHeight + 4,
+                            occupied[0], occupied[1], occupied[2], occupied[3])) {
+                        blocked = true;
+                        break;
+                    }
+                }
+                if (blocked) {
+                    continue;
+                }
+
+                // A label must not cover a different node or the central item socket.
+                for (Map.Entry<ResourceLocation, int[]> entry : positions.entrySet()) {
+                    if (entry.getKey().equals(root)) {
+                        continue;
+                    }
+                    int[] other = entry.getValue();
+                    if (rectanglesIntersect(x - 3, y - 2, labelWidth + 6, labelHeight + 4,
+                            other[0] - halfNode - 3, other[1] - halfNode - 3,
+                            NODE_SIZE + 6, NODE_SIZE + 6)) {
+                        blocked = true;
+                        break;
+                    }
+                }
+                if (!blocked && rectanglesIntersect(x - 3, y - 2, labelWidth + 6, labelHeight + 4,
+                        graphCenterX - 43, graphCenterY - 43, 86, 86)) {
+                    blocked = true;
+                }
+                if (!blocked) {
+                    chosen = candidate;
+                    break;
+                }
+            }
+
+            if (chosen != null) {
+                int x = chosen[0];
+                int y = chosen[1];
+                graphics.fill(x - 3, y - 2, x + labelWidth + 3, y + labelHeight + 2, 0xCC15130F);
+                graphics.fill(x - 3, y - 2, x + labelWidth + 3, y - 1, 0xFF756B5B);
+                graphics.fill(x - 3, y + labelHeight + 1, x + labelWidth + 3, y + labelHeight + 2, 0xFF756B5B);
+                graphics.drawString(font, label, x, y, 0xFFD5C5A5, false);
+                occupiedLabels.add(new int[]{x - 3, y - 2, labelWidth + 6, labelHeight + 4});
+            }
         }
+    }
+
+    private boolean rectanglesIntersect(int ax, int ay, int aw, int ah,
+                                        int bx, int by, int bw, int bh) {
+        return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
     }
 
     private void drawNodes(GuiGraphics graphics, JsonArray nodes, int mouseX, int mouseY) {
