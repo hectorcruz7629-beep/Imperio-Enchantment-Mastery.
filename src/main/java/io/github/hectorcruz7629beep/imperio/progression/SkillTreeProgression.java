@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import io.github.hectorcruz7629beep.imperio.enchantment.ApotheosisSupport;
+import io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -67,7 +68,7 @@ public final class SkillTreeProgression {
                     net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(stack);
             for (Enchantment existing : existingEnchantments.keySet()) {
                 if (existing != enchantment
-                        && (!enchantment.isCompatibleWith(existing) || !existing.isCompatibleWith(enchantment))) {
+                        && !ModEnchantments.areCompatible(enchantment, existing)) {
                     return "message.imperio_enchantment_mastery.unlock.incompatible_existing";
                 }
             }
@@ -231,7 +232,7 @@ public final class SkillTreeProgression {
                 new java.util.HashMap<>(net.minecraft.world.item.enchantment.EnchantmentHelper
                         .getEnchantments(stack));
         for (Enchantment existing : currentEnchantments.keySet()) {
-            if (!enchantment.isCompatibleWith(existing) || !existing.isCompatibleWith(enchantment)) {
+            if (!ModEnchantments.areCompatible(enchantment, existing)) {
                 return "message.imperio_enchantment_mastery.table.incompatible";
             }
         }
