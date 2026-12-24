@@ -40,6 +40,9 @@ public final class ImperioEnchantmentScreen extends Screen {
     private static final int MUTED_TEXT = 0xFFB7AC99;
     private static final int MAIN_TEXT = 0xFFE9E1D3;
     private static final int NODE_SIZE = 28;
+    // Keep connector endpoints aligned with the outermost node ring and arrow tip.
+    private static final int NODE_RADIUS = NODE_SIZE / 2 + 3;
+    private static final int CONNECTOR_ARROW_TIP = 3;
     private static final ResourceLocation GUI_PANEL = new ResourceLocation("imperio", "textures/gui/enchantment_tree/tree_panel.png");
     private static final ResourceLocation GUI_MAP = new ResourceLocation("imperio", "textures/gui/enchantment_tree/map_background.png");
     private static final ResourceLocation GUI_HEADER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/header.png");
@@ -229,7 +232,6 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.fill(graphX, graphY, graphX + graphWidth, graphY + graphHeight, 0xFF1A1916);
         drawBorder(graphics, graphX, graphY, graphWidth, graphHeight, 0xFF51483B);
         drawMapGrid(graphics);
-        drawStatusLegend(graphics);
         drawTreeControls(graphics);
 
         if (tree == null) {
@@ -245,6 +247,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                     graphCenterX, graphCenterY, MUTED_TEXT);
             drawInfoPanel(graphics, new JsonArray());
             drawTreeScrollbar(graphics);
+            drawStatusLegend(graphics);
             drawFooter(graphics);
             super.render(graphics, mouseX, mouseY, partialTick);
             return;
@@ -263,6 +266,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.disableScissor();
         drawTreeScrollbar(graphics);
         drawTreeControls(graphics);
+        // The status key is an overlay: render it after wires, nodes and controls
+        // so connector lines can never obscure its labels or color samples.
+        drawStatusLegend(graphics);
 
         drawFooter(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
@@ -376,7 +382,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
             int color = connectorColor(unlocked ? "active" : "copper");
             int startX = hubX + 17;
-            int endX = point[0] - NODE_SIZE / 2 - 4;
+            int endX = point[0] - NODE_RADIUS - CONNECTOR_ARROW_TIP;
             if (endX <= startX) continue;
 
             int laneX = Math.min(trunkX, endX - 2);
@@ -517,7 +523,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             ResourceLocation fromId, ResourceLocation toId
     ) {
         int collisions = 0;
-        int clearance = NODE_SIZE / 2 + 4;
+        int clearance = NODE_RADIUS + 1;
         for (Map.Entry<ResourceLocation, int[]> entry : positions.entrySet()) {
             if (entry.getKey().equals(fromId) || entry.getKey().equals(toId)) continue;
             int px = entry.getValue()[0];
@@ -562,8 +568,8 @@ public final class ImperioEnchantmentScreen extends Screen {
         int color = connectorColor(state);
         if (x1 <= x0) return;
 
-        int startX = x0 + NODE_SIZE / 2 + 2;
-        int endX = x1 - NODE_SIZE / 2 - 5;
+        int startX = x0 + NODE_RADIUS;
+        int endX = x1 - NODE_RADIUS - CONNECTOR_ARROW_TIP;
         if (endX <= startX + 4) return;
 
         // Cable-like routing: keep the elbows near the direct path and use
@@ -607,7 +613,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             int candidateY = midY + offset;
             if (candidateY < graphY + 8 || candidateY > graphY + graphHeight - 8) continue;
             int direction = candidateY < y1 ? 1 : -1;
-            int edgeY = y1 - direction * (NODE_SIZE / 2 + 5);
+            int edgeY = y1 - direction * (NODE_RADIUS + CONNECTOR_ARROW_TIP);
             int collisions = countPathIntersections(startX, y0, startX, candidateY,
                     positions, fromId, toId)
                     + countPathIntersections(startX, candidateY, endX, candidateY,
