@@ -257,8 +257,9 @@ public final class AutomaticEnchantmentCatalog {
                 changed = true;
             }
 
+            // Only rank upgrades use this progressive cost schedule. The initial
+            // table application is a separate, fixed action in SkillTreeProgression.
             replaceOvercapRankCosts(node, "upgrade_costs", originalMaximum, effectiveMaximum);
-            replaceOvercapRankCosts(node, "application_costs", originalMaximum, effectiveMaximum);
             changed = true;
         }
         return changed;
@@ -470,11 +471,13 @@ public final class AutomaticEnchantmentCatalog {
             case "armor" -> {
                 if (hasAny(path, "speed", "swift", "jump", "weightless", "density", "step", "fall", "walker",
                         "grace", "mobility", "panic")) return "movement";
-                if (hasAny(path, "vision", "night", "insomnia", "stealth", "eye", "sentinel", "detect", "sight")) return "perception";
-                if (hasAny(path, "thorn", "reflect", "retaliat", "revenge", "zeus", "scorch", "electric", "electrified")) return "reprisal";
+                if (hasAny(path, "vision", "night", "insomnia", "stealth", "eye", "sentinel", "detect", "sight",
+                        "blind", "nausea", "dark_realm", "darkness")) return "perception";
+                if (hasAny(path, "thorn", "reflect", "retaliat", "revenge", "zeus", "scorch", "electric",
+                        "electrified", "weakness", "wither")) return "reprisal";
                 if (hasAny(path, "heal", "regen", "vital", "bless", "antidote", "cure", "restore",
-                        "mending", "heart", "panic", "solar", "aquaphobia", "boiling", "frostbite",
-                        "fireproof")) return "resistance";
+                        "mending", "heart", "panic", "solar", "eternal", "resistant", "aquaphobia",
+                        "boiling", "frostbite", "fireproof", "undead")) return "resistance";
                 if ("defense".equals(generic)) return "fortress";
             }
             case "bow" -> {
@@ -523,11 +526,13 @@ public final class AutomaticEnchantmentCatalog {
             }
             case "pickaxe" -> {
                 if (hasAny(path, "mine", "ore", "vein", "stone", "obsidian", "fervor", "smelt", "rock",
-                        "breaker", "mining", "excavat", "reach", "stone_lover", "obsidian_buster")) return "mining";
+                        "breaker", "mining", "excavat", "reach", "stone_lover", "obsidian_buster",
+                        "shadow", "fumbling", "clumsy")) return "mining";
                 return "utility";
             }
             case "shovel" -> {
-                if (hasAny(path, "dig", "buried", "crypt", "grave", "sieve", "excav", "collapse", "earth")) return "digging";
+                if (hasAny(path, "dig", "buried", "crypt", "grave", "sieve", "excav", "collapse", "earth",
+                        "fumbling", "clumsy")) return "digging";
                 return "utility";
             }
             case "hoe" -> {
@@ -540,7 +545,7 @@ public final class AutomaticEnchantmentCatalog {
             }
             case "fishing_rod" -> {
                 if (hasAny(path, "fish", "hook", "lure", "catch", "angler", "fisher", "harpoon",
-                        "fishing", "aberrant", "chromatic")) return "fishing";
+                        "fishing", "aberrant", "chromatic", "snatch", "grappl")) return "fishing";
                 return "utility";
             }
         }
