@@ -82,7 +82,7 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     // The skill-tree canvas has its own zoom and camera offset. The details
     // panel keeps its independent text scroll.
-    private float treeZoom = 1.0F;
+    private float treeZoom = 1.5F;
     private float treePanX;
     private float treePanY;
     private boolean draggingTree;
@@ -1290,7 +1290,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             } else if (mouseX >= zoomX + 52) {
                 zoomTreeAt(1.14F, graphCenterX, graphCenterY);
             } else {
-                treeZoom = 1.0F;
+                treeZoom = 1.5F;
                 treePanX = 0.0F;
                 treePanY = 0.0F;
                 clampTreePan();
