@@ -1,18 +1,15 @@
 package io.github.hectorcruz7629beep.imperio.progression;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraftforge.event.AnvilUpdateEvent;
-import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -21,9 +18,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.Map;
 
 /**
- * Enchanted books remain real Minecraft books. This event only gates their use:
- * the target item must have unlocked enough rank and the player must pay the
- * exploration materials defined by the item's datapack tree.
+ * Enchanted books apply the real Minecraft enchantment at the anvil, but only
+ * after the exact enchantment node and requested rank have been earned in the
+ * item's mastery tree. The tree charges its own materials; the anvil does not.
  */
 @Mod.EventBusSubscriber(modid = ImperioEnchantmentMastery.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class AnvilBookApplicationEvents {
@@ -38,59 +35,30 @@ public final class AnvilBookApplicationEvents {
             return;
         }
 
-        ApplicationCheck check = checkBook(event.getPlayer(), left, right, null);
-        if (check == null) {
-            return;
-        }
-        if (check.failureKey() != null) {
+        String failureKey = checkBook(event.getPlayer(), left, right);
+        if (failureKey != null) {
             event.setCanceled(true);
-            event.getPlayer().displayClientMessage(Component.translatable(check.failureKey()), true);
-            return;
+            event.getPlayer().displayClientMessage(Component.translatable(failureKey), true);
         }
-        if (!MaterialCosts.hasMaterials(event.getPlayer(), check.materials())) {
-            event.setCanceled(true);
-            event.getPlayer().displayClientMessage(
-                    Component.translatable(
-                            "message.imperio_enchantment_mastery.book.materials_detail",
-                            formatMaterials(check.materials())
-                    ),
-                    false
-            );
-        }
-        // Do not set an output here. Vanilla or Apotheosis still calculates the
-        // real enchanted-book result and keeps its own repair-cost behavior.
+        // Leave output calculation, XP cost and repair-cost behavior to vanilla
+        // (or Apotheosis). No extra material is charged by this event.
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onAnvilRepair(AnvilRepairEvent event) {
-        if (!(event.getRight().getItem() instanceof EnchantedBookItem)) {
-            return;
-        }
-        ApplicationCheck check = checkBook(event.getEntity(), event.getLeft(), event.getRight(), event.getOutput());
-        if (check == null || check.failureKey() != null || check.materials().isEmpty()) {
-            return;
-        }
-        if (!MaterialCosts.consumeMaterials(event.getEntity(), check.materials())) {
-            // The preview check normally prevents this. The warning protects against
-            // inventory changes between preview and taking the output.
-            event.getEntity().displayClientMessage(
-                    Component.translatable(
-                            "message.imperio_enchantment_mastery.book.materials_detail",
-                            formatMaterials(check.materials())
-                    ),
-                    false
-            );
-        }
-    }
-
-    private static ApplicationCheck checkBook(Player player, ItemStack left, ItemStack book, ItemStack output) {
+    /**
+     * Returns null only when every enchantment on the book is already unlocked
+     * on this item at the requested rank. The existing enchantment level is
+     * deliberately NOT treated as proof of mastery: externally-added or
+     * pre-existing enchantments cannot bypass the skill tree.
+     */
+    private static String checkBook(Player player, ItemStack left, ItemStack book) {
         ResourceLocation treeId = SkillTreeReloadListener.ItemProfiles.getTreeId(left);
         if (treeId == null) {
             return null;
         }
+
         SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
         if (tree == null) {
-            return new ApplicationCheck(new JsonArray(), "message.imperio_enchantment_mastery.book.tree_missing");
+            return "message.imperio_enchantment_mastery.book.tree_missing";
         }
 
         Map<Enchantment, Integer> bookEnchantments = EnchantmentHelper.getEnchantments(book);
@@ -98,7 +66,6 @@ public final class AnvilBookApplicationEvents {
             return null;
         }
 
-        JsonArray requiredMaterials = new JsonArray();
         for (Map.Entry<Enchantment, Integer> entry : bookEnchantments.entrySet()) {
             Enchantment enchantment = entry.getKey();
             ResourceLocation enchantmentId = ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
@@ -106,69 +73,45 @@ public final class AnvilBookApplicationEvents {
                 continue;
             }
 
-            int oldLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, left);
+            int currentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, left);
             int bookLevel = Math.max(1, entry.getValue());
-            int targetLevel = output != null
-                    ? EnchantmentHelper.getItemEnchantmentLevel(enchantment, output)
-                    : (oldLevel == bookLevel ? oldLevel + 1 : Math.max(oldLevel, bookLevel));
-            if (targetLevel <= oldLevel) {
+            int targetLevel = currentLevel == bookLevel
+                    ? currentLevel + 1
+                    : Math.max(currentLevel, bookLevel);
+            if (targetLevel <= currentLevel) {
                 continue;
             }
 
-            JsonObject node = findEnchantmentNode(tree, enchantmentId);
-            if (node == null) {
-                return new ApplicationCheck(new JsonArray(), "message.imperio_enchantment_mastery.book.tree_missing");
+            ResourceLocation nodeId = findEnchantmentNode(tree, enchantmentId);
+            if (nodeId == null) {
+                return "message.imperio_enchantment_mastery.book.tree_missing";
             }
 
-            int allowedRank = Math.max(oldLevel, ItemMasteryData.getEnchantmentCap(left, enchantmentId));
-            if (allowedRank < targetLevel) {
-                return new ApplicationCheck(new JsonArray(), "message.imperio_enchantment_mastery.book.rank_locked");
+            // A later node cannot be applied until its own node has been
+            // unlocked through the server-validated prerequisite chain.
+            if (!ItemMasteryData.hasUnlockedNode(left, nodeId)) {
+                return "message.imperio_enchantment_mastery.book.node_locked";
             }
 
-            JsonArray cost = getApplicationCost(node, targetLevel);
-            requiredMaterials = MaterialCosts.merge(requiredMaterials, cost);
-        }
-
-        return new ApplicationCheck(requiredMaterials, null);
-    }
-
-    private static JsonObject findEnchantmentNode(SkillTreeDefinition tree, ResourceLocation enchantmentId) {
-        for (JsonObject node : tree.nodes().values()) {
-            if (node.has("enchantment") && enchantmentId.toString().equals(node.get("enchantment").getAsString())) {
-                return node;
+            int earnedRank = ItemMasteryData.getEnchantmentCap(left, enchantmentId);
+            if (earnedRank < targetLevel) {
+                return "message.imperio_enchantment_mastery.book.rank_locked";
             }
         }
+
         return null;
     }
 
-    private static String formatMaterials(JsonArray materials) {
-        StringBuilder text = new StringBuilder();
-        for (MaterialCosts.Requirement requirement : MaterialCosts.read(materials)) {
-            if (text.length() > 0) {
-                text.append(", ");
-            }
-            text.append(requirement.count())
-                    .append(" × ")
-                    .append(new ItemStack(requirement.item()).getHoverName().getString());
-        }
-        return text.length() == 0 ? "—" : text.toString();
-    }
-
-    private static JsonArray getApplicationCost(JsonObject node, int level) {
-        if (node.has("application_costs") && node.get("application_costs").isJsonArray()) {
-            for (JsonElement element : node.getAsJsonArray("application_costs")) {
-                if (element.isJsonObject()) {
-                    JsonObject entry = element.getAsJsonObject();
-                    if (entry.has("level") && entry.get("level").getAsInt() == level
-                            && entry.has("materials") && entry.get("materials").isJsonArray()) {
-                        return entry.getAsJsonArray("materials");
-                    }
-                }
+    private static ResourceLocation findEnchantmentNode(
+            SkillTreeDefinition tree, ResourceLocation enchantmentId
+    ) {
+        for (Map.Entry<ResourceLocation, JsonObject> entry : tree.nodes().entrySet()) {
+            JsonObject node = entry.getValue();
+            if (node.has("enchantment")
+                    && enchantmentId.toString().equals(node.get("enchantment").getAsString())) {
+                return entry.getKey();
             }
         }
-        return MaterialCosts.defaultUpgradeCost(level);
-    }
-
-    private record ApplicationCheck(JsonArray materials, String failureKey) {
+        return null;
     }
 }
