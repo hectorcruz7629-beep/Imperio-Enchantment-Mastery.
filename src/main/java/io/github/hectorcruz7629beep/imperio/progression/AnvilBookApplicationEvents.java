@@ -74,6 +74,12 @@ public final class AnvilBookApplicationEvents {
             }
 
             int currentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, left);
+            // An anvil is an upgrade station, never the first application path.
+            // The enchanting table must place the first real enchantment on the item.
+            if (currentLevel <= 0) {
+                return "message.imperio_enchantment_mastery.book.table_first";
+            }
+
             int bookLevel = Math.max(1, entry.getValue());
             int targetLevel = currentLevel == bookLevel
                     ? currentLevel + 1
