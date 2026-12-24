@@ -1345,10 +1345,6 @@
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
-    },
-    {
       "from": "imperio_enchantment_mastery:sword/ench_smite",
       "to": "imperio_enchantment_mastery:sword/ench_sweeping"
     },
@@ -1357,12 +1353,12 @@
       "to": "imperio_enchantment_mastery:sword/ench_sweeping"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/ench_mending",
-      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
-    },
-    {
       "from": "imperio_enchantment_mastery:sword/ench_vanishing_curse",
       "to": "imperio_enchantment_mastery:sword/ascension"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ench_mending",
+      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
     }
   ],
   "branches": [
