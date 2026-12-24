@@ -795,8 +795,16 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         y = drawNodeRequirements(graphics, node, nodes, x, y, textWidth) + 5;
 
+        boolean awaitingTable = isAwaitingTableApplication(node);
         JsonArray materials = getCurrentMaterialCost(node);
-        if (!materials.isEmpty()) {
+        if (awaitingTable) {
+            y = drawWrapped(graphics,
+                    Component.translatable("screen.imperio_enchantment_mastery.ready_for_table"),
+                    x, y, textWidth, 0xFF9BC7A5) + 3;
+            y = drawWrapped(graphics,
+                    Component.translatable("screen.imperio_enchantment_mastery.table_cost"),
+                    x, y, textWidth, 0xFFE0C18B) + 5;
+        } else if (!materials.isEmpty()) {
             graphics.drawString(font, Component.translatable(unlocked
                     ? "screen.imperio_enchantment_mastery.next_upgrade_cost"
                     : "screen.imperio_enchantment_mastery.unlock_cost"), x, y, 0xFFE0C18B, false);
@@ -903,6 +911,21 @@ public final class ImperioEnchantmentScreen extends Screen {
         return y;
     }
 
+    private boolean isAwaitingTableApplication(JsonObject node) {
+        if (node == null || !node.has("enchantment")) {
+            return false;
+        }
+        ResourceLocation id = nodeId(node);
+        if (id == null || !ItemMasteryData.hasUnlockedNode(getHeldItem(), id)) {
+            return false;
+        }
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null
+                ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        return enchantment != null
+                && EnchantmentHelper.getTagEnchantmentLevel(enchantment, getHeldItem()) <= 0;
+    }
+
     private JsonArray getCurrentMaterialCost(JsonObject node) {
         boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
         if (!unlocked) {
@@ -912,7 +935,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                     ? cost.getAsJsonArray("materials") : new JsonArray();
         }
 
-        if (!node.has("enchantment")) {
+        if (!node.has("enchantment") || isAwaitingTableApplication(node)) {
             return new JsonArray();
         }
         ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
@@ -963,6 +986,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                 : "maxed".equals(reason) ? "screen.imperio_enchantment_mastery.max_rank"
                 : "materials".equals(reason) ? "screen.imperio_enchantment_mastery.missing_materials"
                 : reason != null ? "screen.imperio_enchantment_mastery.locked"
+                : isAwaitingTableApplication(node) ? "screen.imperio_enchantment_mastery.enchant_at_table"
                 : unlocked ? "screen.imperio_enchantment_mastery.upgrade"
                 : "screen.imperio_enchantment_mastery.unlock";
         graphics.drawCenteredString(font, Component.translatable(key), x + w / 2, y + 7,
@@ -983,7 +1007,13 @@ public final class ImperioEnchantmentScreen extends Screen {
             if (enchantment == null) {
                 return "maxed";
             }
-            int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack);
+            int actualLevel = EnchantmentHelper.getTagEnchantmentLevel(enchantment, stack);
+            if (actualLevel <= 0) {
+                int initialLevel = node.has("initial_level")
+                        ? Math.max(1, node.get("initial_level").getAsInt()) : 1;
+                return ItemMasteryData.getEnchantmentCap(stack, enchantmentId) >= initialLevel
+                        ? null : "rank_locked";
+            }
             int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(stack, enchantmentId));
             int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
             int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
@@ -1333,9 +1363,13 @@ public final class ImperioEnchantmentScreen extends Screen {
             JsonObject node = tree == null ? null : findNode(getNodes(tree), selectedNodeId);
             if (node != null && getUnlockBlockReason(node) == null) {
                 ResourceLocation treeId = getTreeId();
-                ResourceLocation nodeId = nodeId(node);
-                if (treeId != null && nodeId != null) {
-                    ImperioNetwork.requestUnlock(treeId, nodeId);
+                ResourceLocation selectedId = nodeId(node);
+                if (treeId != null && selectedId != null) {
+                    if (isAwaitingTableApplication(node)) {
+                        ImperioNetwork.requestEnchant(treeId, selectedId);
+                    } else {
+                        ImperioNetwork.requestUnlock(treeId, selectedId);
+                    }
                 }
             }
             return true;
