@@ -13,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.LivingEntity;
@@ -181,14 +180,10 @@ public final class ImperioProjectileEffects {
     private static void spawnRainBonusArrow(
             AbstractArrow original, Player shooter, CompoundTag shotSnapshot
     ) {
-        ItemStack ammunition = original.getPickupItem();
-        AbstractArrow extra;
-        if (ammunition.getItem() instanceof ArrowItem arrowItem) {
-            extra = arrowItem.createArrow(shooter.level(), ammunition, shooter);
-        } else {
-            extra = new Arrow(shooter.level(), shooter);
-        }
-
+        // A normal arrow is used for the bonus projectile. Its velocity, base
+        // damage and Imperio shot snapshot are copied without calling the
+        // protected AbstractArrow#getPickupItem method.
+        AbstractArrow extra = new Arrow(shooter.level(), shooter);
         extra.setOwner(shooter);
         extra.setPos(original.getX(), original.getY(), original.getZ());
         extra.setBaseDamage(original.getBaseDamage());
