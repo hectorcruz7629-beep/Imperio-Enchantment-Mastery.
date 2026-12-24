@@ -64,8 +64,8 @@ public final class MaterialCosts {
     public static int baseExperienceLevels(String rarity) {
         return switch (rarity == null ? "common" : rarity.toLowerCase(java.util.Locale.ROOT)) {
             case "uncommon" -> 1;
-            case "rare" -> 2;
-            case "epic" -> 3;
+            case "rare" -> 3;
+            case "epic" -> 4;
             case "legendary" -> 6;
             default -> 1;
         };
