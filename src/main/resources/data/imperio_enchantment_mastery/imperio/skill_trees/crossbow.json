@@ -267,7 +267,7 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": -1,
+        "x": 3,
         "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -293,6 +293,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:crossbow/ench_quick_charge"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
         }
       ],
       "enchantment": "minecraft:multishot",
@@ -517,7 +521,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:crossbow/ench_unbreaking"
+          "node": "imperio_enchantment_mastery:crossbow/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -557,6 +561,14 @@
     {
       "from": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
       "to": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:crossbow/ench_mending",
+      "to": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:crossbow/ench_multishot"
     }
   ],
   "branches": [
