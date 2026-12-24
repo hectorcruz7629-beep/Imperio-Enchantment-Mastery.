@@ -23,6 +23,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -114,6 +115,57 @@ public final class ImperioCatalogEffects {
         long now = attacker.level().getGameTime();
         String targetId = target.getStringUUID();
         float damage = event.getAmount();
+
+        int debtorEdge = level(weapon, "debtor_edge");
+        if (debtorEdge > 0) {
+            boolean sameTarget = targetId.equals(state.getString("debtor_edge_target"))
+                    && now - state.getLong("debtor_edge_tick") <= 60L;
+            int combo = sameTarget ? Math.min(8, state.getInt("debtor_edge_combo") + 1) : 1;
+            damage *= 1.0F + 0.025F * debtorEdge * combo;
+            state.putString("debtor_edge_target", targetId);
+            state.putInt("debtor_edge_combo", combo);
+            state.putLong("debtor_edge_tick", now);
+            if (combo % 3 == 0) attacker.getFoodData().addExhaustion(0.12F * debtorEdge);
+        }
+
+        int butcherOath = level(weapon, "butcher_oath");
+        if (butcherOath > 0) {
+            boolean marked = targetId.equals(state.getString("butcher_oath_target"))
+                    && now <= state.getLong("butcher_oath_expires");
+            if (marked) {
+                damage *= 1.0F + 0.08F * butcherOath;
+            } else {
+                damage *= 0.90F;
+                state.putString("butcher_oath_target", targetId);
+                state.putLong("butcher_oath_expires", now + 120L);
+            }
+        }
+
+        int brittleSteel = level(weapon, "brittle_steel");
+        int targetArmor = target.getArmorValue();
+        if (brittleSteel > 0 && targetArmor > 0) {
+            damage *= 1.0F + Math.min(0.20F, targetArmor * 0.0125F * brittleSteel);
+            if (weapon.isDamageableItem() && now - state.getLong("brittle_steel_wear_tick") >= 20L) {
+                weapon.hurtAndBreak(1, attacker,
+                        entity -> entity.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
+                state.putLong("brittle_steel_wear_tick", now);
+            }
+        }
+
+        int stockStrike = level(weapon, "stock_strike");
+        if (stockStrike > 0 && weapon.getItem() instanceof net.minecraft.world.item.CrossbowItem) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 18 + 8 * stockStrike, 1));
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 18 + 8 * stockStrike, 0));
+            net.minecraft.world.phys.Vec3 recoil = target.position().subtract(attacker.position()).normalize();
+            target.setDeltaMovement(target.getDeltaMovement().add(recoil.scale(0.10D * stockStrike)));
+            target.hurtMarked = true;
+        }
+
+        ItemStack wings = attacker.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+        int hawkDive = level(wings, "hawk_dive");
+        if (hawkDive > 0 && attacker.isFallFlying() && attacker.getDeltaMovement().y < -0.15D) {
+            damage *= 1.0F + 0.07F * hawkDive;
+        }
 
         int bloodDebt = level(weapon, "blood_debt");
         if (bloodDebt > 0) {
@@ -401,6 +453,16 @@ public final class ImperioCatalogEffects {
         state.putLong("last_combat_tick", now);
         save(attacker, state);
         event.setAmount(damage);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerKnockback(LivingKnockBackEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof Player player)) return;
+        int ironWill = armorLevel(player, "iron_will");
+        if (ironWill <= 0) return;
+        long lastCombat = data(player).getLong("last_combat_tick");
+        if (player.level().getGameTime() - lastCombat > 40L) return;
+        event.setStrength(event.getStrength() * Math.max(0.25F, 1.0F - 0.12F * ironWill));
     }
 
     private static void applyArmorEffects(LivingHurtEvent event, Player player) {
