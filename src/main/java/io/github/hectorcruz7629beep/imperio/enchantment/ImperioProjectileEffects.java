@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -336,11 +337,6 @@ public final class ImperioProjectileEffects {
                 damage *= 1.0F + 0.14F * lifebloodArrow;
             }
 
-            int decoy = level(shot, "decoy");
-            if (decoy > 0) {
-                activateDecoyField(shooter, target.position(), decoy);
-            }
-
             int emberTip = level(shot, "ember_tip");
             if (emberTip > 0) target.setSecondsOnFire(2 + emberTip);
 
@@ -594,6 +590,41 @@ public final class ImperioProjectileEffects {
         event.setAmount(Math.max(0.0F, damage));
     }
 
+    /**
+     * Señuelo is triggered by the projectile collision itself, not by damage.
+     * This covers both block impacts and direct entity hits (including targets
+     * that are immune to damage or otherwise do not fire LivingHurtEvent).
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onDecoyProjectileImpact(ProjectileImpactEvent event) {
+        if (event.getProjectile().level().isClientSide
+                || !(event.getProjectile() instanceof AbstractArrow projectile)
+                || !(projectile.getOwner() instanceof Player shooter)) {
+            return;
+        }
+
+        CompoundTag shot = projectile.getPersistentData().getCompound(PROJECTILE_DATA);
+        if (shot.isEmpty() || shot.getBoolean("decoy_activated")) return;
+
+        int rank = level(shot, "decoy");
+        if (rank <= 0) return;
+
+        LivingEntity focusTarget = null;
+        if (event.getRayTraceResult() instanceof EntityHitResult entityHit
+                && entityHit.getEntity() instanceof LivingEntity livingTarget
+                && livingTarget != shooter && livingTarget.isAlive()) {
+            focusTarget = livingTarget;
+        }
+
+        Vec3 impactPosition = focusTarget != null
+                ? focusTarget.position()
+                : event.getRayTraceResult().getLocation();
+        activateDecoyField(shooter, impactPosition, rank, focusTarget);
+
+        shot.putBoolean("decoy_activated", true);
+        projectile.getPersistentData().put(PROJECTILE_DATA, shot);
+    }
+
     @SubscribeEvent
     public static void onCrossbowBlockImpact(ProjectileImpactEvent event) {
         if (event.getProjectile().level().isClientSide
@@ -662,7 +693,14 @@ public final class ImperioProjectileEffects {
         shooter.containerMenu.broadcastChanges();
     }
 
-    private static void activateDecoyField(Player shooter, Vec3 position, int rank) {
+    private static void activateDecoyField(
+            Player shooter, Vec3 position, int rank, LivingEntity focusTarget
+    ) {
+        CompoundTag previousField = shooter.getPersistentData().getCompound(DECOY_FIELD);
+        if (!previousField.isEmpty()) {
+            clearDecoyField(shooter, previousField);
+        }
+
         CompoundTag field = new CompoundTag();
         field.putDouble("x", position.x);
         field.putDouble("y", position.y);
@@ -670,7 +708,11 @@ public final class ImperioProjectileEffects {
         field.putDouble("radius", 7.0D + 2.0D * rank);
         field.putLong("expires", shooter.level().getGameTime() + 80L + 40L * rank);
         field.putInt("rank", rank);
+        if (focusTarget != null && focusTarget.isAlive() && focusTarget.level() == shooter.level()) {
+            field.putUUID("focus_target", focusTarget.getUUID());
+        }
         shooter.getPersistentData().put(DECOY_FIELD, field);
+        updateDecoyField(shooter, field, shooter.level().getGameTime());
     }
 
     private static void updateDecoyField(Player owner, CompoundTag field, long now) {
@@ -681,24 +723,54 @@ public final class ImperioProjectileEffects {
         int rank = Math.max(1, field.getInt("rank"));
         AABB area = new AABB(x - radius, y - radius, z - radius,
                 x + radius, y + radius, z + radius);
+
+        LivingEntity focusTarget = null;
+        if (field.hasUUID("focus_target")) {
+            java.util.UUID focusId = field.getUUID("focus_target");
+            focusTarget = owner.level().getEntitiesOfClass(
+                    LivingEntity.class, area.inflate(1.0D),
+                    candidate -> candidate.isAlive() && focusId.equals(candidate.getUUID())
+            ).stream().findFirst().orElse(null);
+        }
+
         java.util.List<Mob> hostiles = owner.level().getEntitiesOfClass(
                 Mob.class, area,
                 mob -> mob.isAlive() && mob instanceof Enemy
         );
 
         for (Mob mob : hostiles) {
+            if (mob == focusTarget) continue;
+
             CompoundTag lure = mob.getPersistentData().getCompound(DECOY_LURE);
             lure.putUUID("owner", owner.getUUID());
             lure.putLong("expires", field.getLong("expires"));
             mob.getPersistentData().put(DECOY_LURE, lure);
             mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 12, 0, true, false));
 
+            // A direct entity hit has a clear victim: keep every hostile that
+            // can attack it focused on that victim, instead of asking each mob
+            // to pick a random nearby rival or the player who fired the arrow.
+            if (focusTarget != null && mob.canAttack(focusTarget)) {
+                if (mob.getTarget() != focusTarget) {
+                    mob.setTarget(focusTarget);
+                }
+                continue;
+            }
+
+            // A block/ground impact has no victim. In that case the field draws
+            // hostiles to its center and makes compatible, different mob types
+            // fight each other when they meet there.
             Mob rival = hostiles.stream()
-                    .filter(other -> other != mob && other.getType() != mob.getType())
+                    .filter(other -> other != mob
+                            && other != focusTarget
+                            && other.getType() != mob.getType()
+                            && mob.canAttack(other))
                     .min((a, b) -> Double.compare(mob.distanceToSqr(a), mob.distanceToSqr(b)))
                     .orElse(null);
             if (rival != null) {
-                mob.setTarget(rival);
+                if (mob.getTarget() != rival) {
+                    mob.setTarget(rival);
+                }
             } else if (mob.getTarget() == null || mob.getTarget() == owner) {
                 mob.getNavigation().moveTo(x, y, z, 1.0D + 0.08D * rank);
             }
@@ -717,19 +789,27 @@ public final class ImperioProjectileEffects {
         double z = field.getDouble("z");
         double radius = field.getDouble("radius");
         AABB area = new AABB(x - radius, y - radius, z - radius,
-                x + radius, y + radius, z + radius);
+                x + radius, y + radius, z + radius).inflate(24.0D);
+        java.util.UUID focusId = field.hasUUID("focus_target")
+                ? field.getUUID("focus_target") : null;
+
         for (Mob mob : owner.level().getEntitiesOfClass(Mob.class, area, candidate -> true)) {
             CompoundTag lure = mob.getPersistentData().getCompound(DECOY_LURE);
-            if (lure.hasUUID("owner") && owner.getUUID().equals(lure.getUUID("owner"))) {
-                Entity target = mob.getTarget();
-                if (target instanceof Mob other) {
-                    CompoundTag otherLure = other.getPersistentData().getCompound(DECOY_LURE);
-                    if (otherLure.hasUUID("owner") && owner.getUUID().equals(otherLure.getUUID("owner"))) {
-                        mob.setTarget(null);
-                    }
-                }
-                mob.getPersistentData().remove(DECOY_LURE);
+            if (!lure.hasUUID("owner") || !owner.getUUID().equals(lure.getUUID("owner"))) {
+                continue;
             }
+
+            LivingEntity target = mob.getTarget();
+            boolean wasFocusedTarget = focusId != null && target != null
+                    && focusId.equals(target.getUUID());
+            boolean wasPartOfThisField = target instanceof Mob other
+                    && other.getPersistentData().getCompound(DECOY_LURE).hasUUID("owner")
+                    && owner.getUUID().equals(
+                            other.getPersistentData().getCompound(DECOY_LURE).getUUID("owner"));
+            if (wasFocusedTarget || wasPartOfThisField) {
+                mob.setTarget(null);
+            }
+            mob.getPersistentData().remove(DECOY_LURE);
         }
     }
 
