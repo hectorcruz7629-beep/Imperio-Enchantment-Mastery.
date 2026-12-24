@@ -36,7 +36,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private static final int BORDER = 0xFF756B5B;
     private static final int MUTED_TEXT = 0xFFB7AC99;
     private static final int MAIN_TEXT = 0xFFE9E1D3;
-    private static final int NODE_SIZE = 44;
+    private static final int NODE_SIZE = 34;
     private static final ResourceLocation GUI_PANEL = new ResourceLocation("imperio", "textures/gui/enchantment_tree/tree_panel.png");
     private static final ResourceLocation GUI_MAP = new ResourceLocation("imperio", "textures/gui/enchantment_tree/map_background.png");
     private static final ResourceLocation GUI_HEADER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/header.png");
@@ -63,6 +63,10 @@ public final class ImperioEnchantmentScreen extends Screen {
     private int panelWidth;
     private int panelHeight;
     private int infoX;
+    private int graphX;
+    private int graphY;
+    private int graphWidth;
+    private int graphHeight;
     private int graphCenterX;
     private int graphCenterY;
     private int scaleX;
@@ -137,22 +141,36 @@ public final class ImperioEnchantmentScreen extends Screen {
         renderBackground(graphics);
         calculateLayout();
 
-        graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, PANEL_BACKGROUND);
-        blitTexture(graphics, GUI_PANEL, panelX, panelY, panelWidth, panelHeight, 256, 256);
-        drawBorder(graphics, panelX, panelY, panelWidth, panelHeight, BORDER);
-        blitTexture(graphics, GUI_HEADER, panelX + 2, panelY + 2, panelWidth - 4, 28, 256, 28);
-        graphics.drawString(font, title, panelX + 12, panelY + 10, MAIN_TEXT, false);
-        drawDomainIndicator(graphics);
-        graphics.drawString(
-                font,
+        // A vanilla-styled frame: warm stone panels, quiet copper trim and no
+        // dependency on optional texture files from a separate resource pack.
+        graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xFF11100E);
+        graphics.fill(panelX + 2, panelY + 2, panelX + panelWidth - 2, panelY + panelHeight - 2,
+                PANEL_BACKGROUND);
+        drawBorder(graphics, panelX, panelY, panelWidth, panelHeight, 0xFF85745A);
+        graphics.fill(panelX + 3, panelY + 3, panelX + panelWidth - 3, panelY + 30, PANEL_HEADER);
+        graphics.fill(panelX + 3, panelY + 30, panelX + panelWidth - 3, panelY + 31, 0xFF7A6141);
+
+        graphics.drawString(font, title, panelX + 13, panelY + 9, MAIN_TEXT, false);
+        graphics.drawString(font,
                 Component.translatable("screen.imperio_enchantment_mastery.subtitle"),
-                panelX + 12,
-                panelY + 36,
-                MUTED_TEXT,
-                false
-        );
+                panelX + 13, panelY + 34, MUTED_TEXT, false);
+
+        ResourceLocation currentTreeId = getTreeId();
+        String categoryName = currentTreeId == null ? "—"
+                : currentTreeId.getPath().replace('_', ' ').toUpperCase();
+        graphics.drawString(font, categoryName, panelX + panelWidth - 174, panelY + 10,
+                0xFFE0C18B, false);
+        ItemStack held = getHeldItem();
+        if (!held.isEmpty()) {
+            graphics.renderItem(held, panelX + panelWidth - 36, panelY + 7);
+            graphics.renderItemDecorations(font, held, panelX + panelWidth - 36, panelY + 7);
+        }
 
         JsonObject tree = getTreeDocument();
+        graphics.fill(graphX, graphY, graphX + graphWidth, graphY + graphHeight, 0xFF1A1916);
+        drawBorder(graphics, graphX, graphY, graphWidth, graphHeight, 0xFF51483B);
+        drawMapGrid(graphics);
+
         if (tree == null) {
             ResourceLocation treeId = getTreeId();
             String status = SkillTreeClientCache.getStatus(treeId);
@@ -162,14 +180,9 @@ public final class ImperioEnchantmentScreen extends Screen {
                 case "invalid_data" -> "screen.imperio_enchantment_mastery.tree_invalid";
                 default -> "screen.imperio_enchantment_mastery.tree_loading";
             };
-            graphics.drawCenteredString(
-                    font,
-                    Component.translatable(messageKey),
-                    graphCenterX,
-                    graphCenterY,
-                    MUTED_TEXT
-            );
-            drawCentralItem(graphics);
+            graphics.drawCenteredString(font, Component.translatable(messageKey),
+                    graphCenterX, graphCenterY, MUTED_TEXT);
+            drawInfoPanel(graphics, new JsonArray());
             drawFooter(graphics);
             super.render(graphics, mouseX, mouseY, partialTick);
             return;
@@ -177,41 +190,62 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         JsonArray nodes = getNodes(tree);
         ensureSelectedNode(nodes);
-        int graphX = panelX + 8;
-        int graphY = panelY + 48;
-        int graphW = infoX - panelX - 18;
-        int graphH = panelHeight - 80;
-        blitTexture(graphics, GUI_MAP, graphX, graphY, graphW, graphH, 256, 256);
         drawInfoPanel(graphics, nodes);
-        // Keep the tree inside its map viewport instead of letting connectors or
-        // edge nodes spill into the details panel and footer.
-        graphics.enableScissor(graphX, graphY, graphX + graphW, graphY + graphH);
+
+        graphics.enableScissor(graphX + 1, graphY + 1, graphX + graphWidth - 1, graphY + graphHeight - 1);
         drawConnections(graphics, tree, nodes);
         drawBranchLabels(graphics, tree, nodes);
-        drawCentralItem(graphics);
         drawNodes(graphics, nodes, mouseX, mouseY);
         graphics.disableScissor();
+
         drawFooter(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     private void calculateLayout() {
-        panelWidth = Math.min(790, Math.max(300, width - 20));
-        panelHeight = Math.min(440, Math.max(230, height - 20));
+        panelWidth = Math.min(940, Math.max(320, width - 16));
+        panelHeight = Math.min(520, Math.max(230, height - 16));
         panelX = (width - panelWidth) / 2;
         panelY = (height - panelHeight) / 2;
 
-        infoWidth = Math.min(216, Math.max(154, panelWidth / 3));
+        infoWidth = Math.min(242, Math.max(174, panelWidth / 3));
         infoX = panelX + panelWidth - infoWidth - 10;
-        int graphWidth = infoX - panelX - 20;
-        int graphHeight = panelHeight - 104;
-        graphCenterX = panelX + 10 + graphWidth / 2;
-        graphCenterY = panelY + 59 + graphHeight / 2;
-        // Keep the graph grid square. Independent X/Y scales distort branch angles
-        // and squeeze vertically adjacent nodes into each other.
-        int uniformScale = Math.max(38, Math.min(54, Math.min(graphWidth / 9, graphHeight / 7)));
+        graphX = panelX + 12;
+        graphY = panelY + 48;
+        graphWidth = infoX - graphX - 10;
+        graphHeight = panelHeight - 82;
+
+        graphCenterX = graphX + graphWidth / 2;
+        graphCenterY = graphY + graphHeight / 2;
+
+        int maxGridX = 4;
+        int maxGridY = 3;
+        JsonObject tree = getTreeDocument();
+        JsonArray nodes = getNodes(tree);
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject() || !element.getAsJsonObject().has("position")) {
+                continue;
+            }
+            JsonObject pos = element.getAsJsonObject().getAsJsonObject("position");
+            maxGridX = Math.max(maxGridX, Math.abs(pos.get("x").getAsInt()));
+            maxGridY = Math.max(maxGridY, Math.abs(pos.get("y").getAsInt()));
+        }
+
+        int horizontalFit = Math.max(16, (graphWidth - NODE_SIZE - 24) / Math.max(1, maxGridX * 2));
+        int verticalFit = Math.max(16, (graphHeight - NODE_SIZE - 42) / Math.max(1, maxGridY * 2));
+        int uniformScale = Math.max(16, Math.min(48, Math.min(horizontalFit, verticalFit)));
         scaleX = uniformScale;
         scaleY = uniformScale;
+    }
+
+    private void drawMapGrid(GuiGraphics graphics) {
+        int spacing = Math.max(22, scaleX);
+        for (int x = graphX + spacing; x < graphX + graphWidth; x += spacing) {
+            graphics.fill(x, graphY + 2, x + 1, graphY + graphHeight - 2, 0xFF24221E);
+        }
+        for (int y = graphY + spacing; y < graphY + graphHeight; y += spacing) {
+            graphics.fill(graphX + 2, y, graphX + graphWidth - 2, y + 1, 0xFF24221E);
+        }
     }
 
     private Map<ResourceLocation, int[]> buildPositions(JsonArray nodes) {
@@ -236,8 +270,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private void drawConnections(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
         JsonArray connections = tree.has("connections") && tree.get("connections").isJsonArray()
-                ? tree.getAsJsonArray("connections")
-                : new JsonArray();
+                ? tree.getAsJsonArray("connections") : new JsonArray();
 
         for (JsonElement element : connections) {
             if (!element.isJsonObject()) {
@@ -248,41 +281,58 @@ public final class ImperioEnchantmentScreen extends Screen {
             ResourceLocation to = ResourceLocation.tryParse(connection.get("to").getAsString());
             int[] start = positions.get(from);
             int[] end = positions.get(to);
-            JsonObject fromNode = findNode(nodes, from);
-            JsonObject toNode = findNode(nodes, to);
-            if (start == null || end == null || fromNode == null || toNode == null) {
+            if (start == null || end == null || findNode(nodes, from) == null || findNode(nodes, to) == null) {
                 continue;
             }
 
             boolean fromUnlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), from);
             boolean toUnlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), to);
-            drawBranchConnection(graphics, start[0], start[1], end[0], end[1],
-                    fromUnlocked && toUnlocked ? "active" : (fromUnlocked ? "copper" : "locked"));
+            String state = fromUnlocked && toUnlocked ? "active" : (fromUnlocked ? "copper" : "locked");
+            drawBranchConnection(graphics, start[0], start[1], end[0], end[1], state);
         }
+    }
 
-        // Unparented nodes are the visible roots of each branch and connect to the item socket.
-        for (JsonElement element : nodes) {
-            if (!element.isJsonObject()) {
-                continue;
-            }
-            JsonObject node = element.getAsJsonObject();
-            JsonArray requirements = node.has("requirements") ? node.getAsJsonArray("requirements") : new JsonArray();
-            boolean hasNodeParent = false;
-            for (JsonElement requirement : requirements) {
-                if (requirement.isJsonObject()
-                        && requirement.getAsJsonObject().has("type")
-                        && "node_unlocked".equals(requirement.getAsJsonObject().get("type").getAsString())) {
-                    hasNodeParent = true;
-                    break;
-                }
-            }
-            ResourceLocation id = nodeId(node);
-            int[] point = positions.get(id);
-            if (!hasNodeParent && point != null) {
-                boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
-                drawBranchConnection(graphics, graphCenterX, graphCenterY, point[0], point[1],
-                        unlocked ? "active" : "copper");
-            }
+    private int connectorColor(String state) {
+        return switch (state) {
+            case "active" -> 0xFF7EBA91;
+            case "copper" -> 0xFFD0A05E;
+            default -> 0xFF5A554B;
+        };
+    }
+
+    private void drawWireHorizontal(GuiGraphics graphics, int x0, int x1, int y, int color) {
+        int left = Math.min(x0, x1);
+        int right = Math.max(x0, x1);
+        if (right <= left) return;
+        graphics.fill(left, y - 3, right, y + 4, 0xFF0D0C0A);
+        graphics.fill(left, y - 1, right, y + 2, color);
+    }
+
+    private void drawWireVertical(GuiGraphics graphics, int x, int y0, int y1, int color) {
+        int top = Math.min(y0, y1);
+        int bottom = Math.max(y0, y1);
+        if (bottom <= top) return;
+        graphics.fill(x - 3, top, x + 4, bottom, 0xFF0D0C0A);
+        graphics.fill(x - 1, top, x + 2, bottom, color);
+    }
+
+    private void drawArrowHead(GuiGraphics graphics, int x, int y, boolean horizontal, int direction, int color) {
+        if (horizontal && direction > 0) {
+            graphics.fill(x - 5, y - 5, x - 3, y + 6, color);
+            graphics.fill(x - 3, y - 5, x + 1, y - 3, color);
+            graphics.fill(x - 3, y + 3, x + 1, y + 5, color);
+        } else if (horizontal) {
+            graphics.fill(x + 3, y - 5, x + 5, y + 6, color);
+            graphics.fill(x - 1, y - 5, x + 3, y - 3, color);
+            graphics.fill(x - 1, y + 3, x + 3, y + 5, color);
+        } else if (direction > 0) {
+            graphics.fill(x - 5, y - 5, x + 6, y - 3, color);
+            graphics.fill(x - 5, y - 3, x - 3, y + 1, color);
+            graphics.fill(x + 3, y - 3, x + 5, y + 1, color);
+        } else {
+            graphics.fill(x - 5, y + 3, x + 6, y + 5, color);
+            graphics.fill(x - 5, y - 1, x - 3, y + 3, color);
+            graphics.fill(x + 3, y - 1, x + 5, y + 3, color);
         }
     }
 
@@ -294,162 +344,53 @@ public final class ImperioEnchantmentScreen extends Screen {
             int y1,
             String state
     ) {
-        int halfNode = NODE_SIZE / 2;
-        if (Math.abs(x1 - x0) <= 8) {
-            int direction = y1 >= y0 ? 1 : -1;
-            int startY = y0 + direction * halfNode;
-            int endY = y1 - direction * halfNode;
-            drawChainVertical(graphics, x0, startY, endY, state);
-            return;
-        }
-        if (Math.abs(y1 - y0) <= 8) {
-            int direction = x1 >= x0 ? 1 : -1;
-            int startX = x0 + direction * halfNode;
-            int endX = x1 - direction * halfNode;
-            drawChainHorizontal(graphics, startX, endX, y0, state);
-            return;
-        }
+        int color = connectorColor(state);
+        int dx = x1 - x0;
+        int dy = y1 - y0;
+        if (dx == 0 && dy == 0) return;
 
-        // Route every diagonal graph edge through a right-angle junction.
-        int verticalDirection = y1 >= y0 ? 1 : -1;
-        int startY = y0 + verticalDirection * halfNode;
-        int endY = y1 - verticalDirection * halfNode;
-        int midY = startY + (endY - startY) / 2;
-        drawChainVertical(graphics, x0, startY, midY, state);
-        drawChainHorizontal(graphics, x0, x1, midY, state);
-        drawChainVertical(graphics, x1, midY, endY, state);
-        ResourceLocation elbow = "active".equals(state) ? GUI_CONNECTOR_ACTIVE_ELBOW : GUI_CONNECTOR_ELBOW;
-        blitTexture(graphics, elbow, x0 - 8, midY - 8, 16, 16, 16, 16);
-        blitTexture(graphics, elbow, x1 - 8, midY - 8, 16, 16, 16, 16);
-    }
-
-    private void drawChainHorizontal(GuiGraphics graphics, int x0, int x1, int y, String state) {
-        int left = Math.min(x0, x1);
-        int width = Math.abs(x1 - x0);
-        if (width <= 0) return;
-        ResourceLocation texture = "active".equals(state) ? CHAIN_ACTIVE_H
-                : ("locked".equals(state) ? CHAIN_LOCKED_H : CHAIN_COPPER_H);
-        for (int cursor = left; cursor < left + width; cursor += 12) {
-            int segmentWidth = Math.min(12, left + width - cursor);
-            graphics.blit(texture, cursor, y - 5, segmentWidth, 10,
-                    0.0F, 0.0F, segmentWidth, 10, 12, 10);
-        }
-    }
-
-    private void drawChainVertical(GuiGraphics graphics, int x, int y0, int y1, String state) {
-        int top = Math.min(y0, y1);
-        int height = Math.abs(y1 - y0);
-        if (height <= 0) return;
-        ResourceLocation texture = "active".equals(state) ? CHAIN_ACTIVE_V
-                : ("locked".equals(state) ? CHAIN_LOCKED_V : CHAIN_COPPER_V);
-        for (int cursor = top; cursor < top + height; cursor += 12) {
-            int segmentHeight = Math.min(12, top + height - cursor);
-            graphics.blit(texture, x - 5, cursor, 10, segmentHeight,
-                    0.0F, 0.0F, 10, segmentHeight, 10, 12);
+        if (Math.abs(dx) >= Math.abs(dy)) {
+            int direction = dx >= 0 ? 1 : -1;
+            int startX = x0 + direction * (NODE_SIZE / 2);
+            int endX = x1 - direction * (NODE_SIZE / 2);
+            int middleX = startX + (endX - startX) / 2;
+            drawWireHorizontal(graphics, startX, middleX, y0, color);
+            drawWireVertical(graphics, middleX, y0, y1, color);
+            drawWireHorizontal(graphics, middleX, endX, y1, color);
+            drawArrowHead(graphics, endX, y1, true, direction, color);
+        } else {
+            int direction = dy >= 0 ? 1 : -1;
+            int startY = y0 + direction * (NODE_SIZE / 2);
+            int endY = y1 - direction * (NODE_SIZE / 2);
+            int middleY = startY + (endY - startY) / 2;
+            drawWireVertical(graphics, x0, startY, middleY, color);
+            drawWireHorizontal(graphics, x0, x1, middleY, color);
+            drawWireVertical(graphics, x1, middleY, endY, color);
+            drawArrowHead(graphics, x1, endY, false, direction, color);
         }
     }
 
     private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
-        if (!tree.has("branches") || !tree.get("branches").isJsonArray()) {
-            return;
-        }
+        if (!tree.has("branches") || !tree.get("branches").isJsonArray()) return;
 
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
-        List<int[]> occupiedLabels = new ArrayList<>();
-        int graphLeft = panelX + 8;
-        int graphTop = panelY + 48;
-        int graphRight = infoX - 10;
-        int graphBottom = panelY + panelHeight - 32;
-        int labelHeight = font.lineHeight;
-
         for (JsonElement element : tree.getAsJsonArray("branches")) {
-            if (!element.isJsonObject()) {
-                continue;
-            }
+            if (!element.isJsonObject()) continue;
             JsonObject branch = element.getAsJsonObject();
-            if (!branch.has("root") || !branch.has("title")) {
-                continue;
-            }
-
+            if (!branch.has("root") || !branch.has("title")) continue;
             ResourceLocation root = ResourceLocation.tryParse(branch.get("root").getAsString());
             int[] point = positions.get(root);
-            if (point == null) {
-                continue;
-            }
+            if (point == null) continue;
 
             Component label = Component.translatable(branch.get("title").getAsString());
-            int labelWidth = font.width(label);
-            int gap = 7;
-            int halfNode = NODE_SIZE / 2;
-
-            int[] above = new int[]{point[0] - labelWidth / 2, point[1] - halfNode - labelHeight - gap};
-            int[] below = new int[]{point[0] - labelWidth / 2, point[1] + halfNode + gap};
-            int[] left = new int[]{point[0] - halfNode - gap - labelWidth, point[1] - labelHeight / 2};
-            int[] right = new int[]{point[0] + halfNode + gap, point[1] - labelHeight / 2};
-
-            int dx = point[0] - graphCenterX;
-            int dy = point[1] - graphCenterY;
-            int[] inwardHorizontal = dx < 0 ? right : left;
-            int[] outwardHorizontal = dx < 0 ? left : right;
-            int[] inwardVertical = dy < 0 ? below : above;
-            int[] outwardVertical = dy < 0 ? above : below;
-            int[][] candidates = Math.abs(dx) >= Math.abs(dy)
-                    ? new int[][]{inwardHorizontal, inwardVertical, outwardHorizontal, outwardVertical}
-                    : new int[][]{inwardVertical, inwardHorizontal, outwardVertical, outwardHorizontal};
-
-            int[] chosen = null;
-            for (int[] candidate : candidates) {
-                int x = candidate[0];
-                int y = candidate[1];
-                if (x < graphLeft + 4 || x + labelWidth > graphRight - 4
-                        || y < graphTop + 4 || y + labelHeight > graphBottom - 4) {
-                    continue;
-                }
-
-                boolean blocked = false;
-                for (int[] occupied : occupiedLabels) {
-                    if (rectanglesIntersect(x - 3, y - 2, labelWidth + 6, labelHeight + 4,
-                            occupied[0], occupied[1], occupied[2], occupied[3])) {
-                        blocked = true;
-                        break;
-                    }
-                }
-                if (blocked) {
-                    continue;
-                }
-
-                // A label must not cover a different node or the central item socket.
-                for (Map.Entry<ResourceLocation, int[]> entry : positions.entrySet()) {
-                    if (entry.getKey().equals(root)) {
-                        continue;
-                    }
-                    int[] other = entry.getValue();
-                    if (rectanglesIntersect(x - 3, y - 2, labelWidth + 6, labelHeight + 4,
-                            other[0] - halfNode - 3, other[1] - halfNode - 3,
-                            NODE_SIZE + 6, NODE_SIZE + 6)) {
-                        blocked = true;
-                        break;
-                    }
-                }
-                if (!blocked && rectanglesIntersect(x - 3, y - 2, labelWidth + 6, labelHeight + 4,
-                        graphCenterX - 43, graphCenterY - 43, 86, 86)) {
-                    blocked = true;
-                }
-                if (!blocked) {
-                    chosen = candidate;
-                    break;
-                }
-            }
-
-            if (chosen != null) {
-                int x = chosen[0];
-                int y = chosen[1];
-                graphics.fill(x - 3, y - 2, x + labelWidth + 3, y + labelHeight + 2, 0xCC15130F);
-                graphics.fill(x - 3, y - 2, x + labelWidth + 3, y - 1, 0xFF756B5B);
-                graphics.fill(x - 3, y + labelHeight + 1, x + labelWidth + 3, y + labelHeight + 2, 0xFF756B5B);
-                graphics.drawString(font, label, x, y, 0xFFD5C5A5, false);
-                occupiedLabels.add(new int[]{x - 3, y - 2, labelWidth + 6, labelHeight + 4});
-            }
+            int labelWidth = Math.min(graphWidth - 16, Math.max(64, font.width(label) + 12));
+            int x = Math.max(graphX + 5, Math.min(graphX + graphWidth - labelWidth - 5,
+                    point[0] - labelWidth / 2));
+            int y = Math.max(graphY + 4, point[1] - NODE_SIZE / 2 - 17);
+            graphics.fill(x, y, x + labelWidth, y + 14, 0xE52A241C);
+            graphics.fill(x, y, x + labelWidth, y + 1, 0xFF8A704A);
+            graphics.fill(x, y + 13, x + labelWidth, y + 14, 0xFF5B4A34);
+            graphics.drawCenteredString(font, label, x + labelWidth / 2, y + 3, 0xFFE0C99E);
         }
     }
 
@@ -460,37 +401,75 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     private void drawNodes(GuiGraphics graphics, JsonArray nodes, int mouseX, int mouseY) {
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
+        int labelWidth = Math.max(46, Math.min(82, Math.round(scaleX * 1.7F)));
+
         for (JsonElement element : nodes) {
-            if (!element.isJsonObject()) {
-                continue;
-            }
+            if (!element.isJsonObject()) continue;
             JsonObject node = element.getAsJsonObject();
             ResourceLocation id = nodeId(node);
             int[] point = positions.get(id);
-            if (point == null) {
-                continue;
-            }
+            if (point == null) continue;
 
             boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
             String reason = getUnlockBlockReason(node);
             boolean selected = id.equals(selectedNodeId);
             boolean hovered = Math.abs(mouseX - point[0]) <= NODE_SIZE / 2
                     && Math.abs(mouseY - point[1]) <= NODE_SIZE / 2;
-            String rarity = getNodeFrameRarity(node);
-            String state = (selected || hovered) ? "selected" : (unlocked ? "unlocked" : "locked");
-            ResourceLocation frame = new ResourceLocation("imperio",
-                    "textures/gui/enchantment_tree/nodes/node_" + rarity + "_" + state + "_44.png");
-            blitTexture(graphics, frame, point[0] - NODE_SIZE / 2, point[1] - NODE_SIZE / 2,
-                    NODE_SIZE, NODE_SIZE, 44, 44);
+            int frameColor = selected || hovered ? 0xFFE6C17A
+                    : unlocked ? 0xFF76A985 : rarityColor(node);
+            int fillColor = selected ? 0xFF51412C : (unlocked ? 0xFF293B30 : 0xFF292723);
+            int x = point[0] - NODE_SIZE / 2;
+            int y = point[1] - NODE_SIZE / 2;
 
-            // A real item icon sits inside each square frame.
-            graphics.renderItem(new ItemStack(unlocked ? Items.ENCHANTED_BOOK : Items.BOOK),
-                    point[0] - 8, point[1] - 8);
+            graphics.fill(x - 2, y - 2, x + NODE_SIZE + 2, y + NODE_SIZE + 2, 0xFF0D0C0A);
+            graphics.fill(x - 1, y - 1, x + NODE_SIZE + 1, y + NODE_SIZE + 1, frameColor);
+            graphics.fill(x + 2, y + 2, x + NODE_SIZE - 2, y + NODE_SIZE - 2, fillColor);
+            drawBorder(graphics, x + 2, y + 2, NODE_SIZE - 4, NODE_SIZE - 4,
+                    selected ? 0xFFFFE1A1 : (unlocked ? 0xFF8FC49A : 0xFF625B50));
 
-            if (hovered || selected) {
-                Component label = Component.translatable(node.get("title").getAsString());
-                graphics.drawCenteredString(font, label, point[0], point[1] + NODE_SIZE / 2 + 3,
-                        selected ? MAIN_TEXT : MUTED_TEXT);
+            boolean iconDrawn = false;
+            if (node.has("icon")) {
+                ResourceLocation icon = ResourceLocation.tryParse(node.get("icon").getAsString());
+                if (icon != null) {
+                    blitTexture(graphics, icon, point[0] - 8, point[1] - 8, 16, 16, 16, 16);
+                    iconDrawn = true;
+                }
+            }
+            if (!iconDrawn) {
+                graphics.renderItem(new ItemStack(Items.ENCHANTED_BOOK), point[0] - 8, point[1] - 8);
+            }
+
+            if ("exclusive".equals(node.get("kind").getAsString())) {
+                graphics.fill(x + NODE_SIZE - 7, y + 3, x + NODE_SIZE - 3, y + 7, 0xFFE4B96D);
+            } else if ("special".equals(node.get("kind").getAsString())) {
+                graphics.fill(x + NODE_SIZE - 8, y + 3, x + NODE_SIZE - 3, y + 8, 0xFFFFD56A);
+            }
+
+            Component titleText = Component.translatable(node.get("title").getAsString());
+            List<Component> titleLines = font.split(titleText, labelWidth - 6);
+            int visibleLines = Math.min(2, titleLines.size());
+            int labelY = point[1] + NODE_SIZE / 2 + 3;
+            int labelHeight = Math.max(10, visibleLines * 8 + 2);
+            if (selected || hovered) {
+                graphics.fill(point[0] - labelWidth / 2 - 2, labelY - 1,
+                        point[0] + labelWidth / 2 + 2, labelY + labelHeight, 0xE51A1814);
+                graphics.fill(point[0] - labelWidth / 2 - 2, labelY - 1,
+                        point[0] + labelWidth / 2 + 2, labelY, frameColor);
+            }
+            for (int line = 0; line < visibleLines; line++) {
+                graphics.drawCenteredString(font, titleLines.get(line), point[0],
+                        labelY + line * 8, selected || hovered ? MAIN_TEXT : 0xFFC8BEAA);
+            }
+
+            if (unlocked && node.has("enchantment")) {
+                ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+                Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+                if (enchantment != null) {
+                    int actual = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
+                    int allowed = ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId);
+                    graphics.drawString(font, Math.max(actual, allowed) + "/" + ApotheosisSupport.getMaxLevel(enchantment),
+                            x + 2, y + NODE_SIZE - 8, 0xFFE8D8B7, false);
+                }
             }
         }
     }
@@ -711,9 +690,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         int w = infoWidth - 30;
         int h = 22;
         int background = unlocked ? 0xFF354139 : (available ? 0xFF554832 : 0xFF302D28);
-        blitTexture(graphics, available ? GUI_BUTTON_NORMAL : GUI_BUTTON_DISABLED,
-                x, y, w, h, 256, 32);
-        graphics.fill(x + 2, y + 2, x + w - 2, y + h - 2, background & 0x99FFFFFF);
+        graphics.fill(x, y, x + w, y + h, background);
+        graphics.fill(x + 2, y + 2, x + w - 2, y + 3, available ? 0xFFE1C18B : 0xFF625B50);
+        graphics.fill(x + 2, y + h - 3, x + w - 2, y + h - 2, 0xFF161411);
         drawBorder(graphics, x, y, w, h, available ? 0xFFB8A477 : BORDER);
         boolean milestoneComplete = unlocked && !node.has("enchantment");
         Component label = milestoneComplete
@@ -858,8 +837,10 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     private void drawFooter(GuiGraphics graphics) {
         int y = panelY + panelHeight - 18;
-        blitTexture(graphics, GUI_FOOTER, panelX + 2, panelY + panelHeight - 28,
-                panelWidth - 4, 26, 256, 26);
+        graphics.fill(panelX + 3, panelY + panelHeight - 28,
+                panelX + panelWidth - 3, panelY + panelHeight - 3, 0xFF29251F);
+        graphics.fill(panelX + 3, panelY + panelHeight - 28,
+                panelX + panelWidth - 3, panelY + panelHeight - 27, 0xFF69563C);
         graphics.drawString(font,
                 Component.translatable("screen.imperio_enchantment_mastery.footer"),
                 panelX + 11, y, MUTED_TEXT, false);
