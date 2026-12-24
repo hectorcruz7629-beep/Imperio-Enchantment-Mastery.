@@ -12,7 +12,6 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9/._-]+$")
-ALLOWED_CATEGORIES = {"sword", "trident", "armor", "bow", "crossbow", "elytra", "tool"}
 ALLOWED_NODE_KINDS = {"normal", "exclusive", "special"}
 ALLOWED_REQUIREMENTS = {
     "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
@@ -162,8 +161,9 @@ def validate_tree(path: Path, data: Any) -> None:
     expected_tree_id = f"{namespace}:{path.stem}"
     if data.get("id") != expected_tree_id:
         error(path, f"'id' must match resource ID '{expected_tree_id}'")
-    if data.get("category") not in ALLOWED_CATEGORIES:
-        error(path, f"'category' must be one of {sorted(ALLOWED_CATEGORIES)}")
+    category = data.get("category")
+    if not isinstance(category, str) or not category.strip():
+        error(path, "'category' must be a non-empty string; custom datapack categories are supported")
 
     nodes = data.get("nodes")
     if not isinstance(nodes, list) or not nodes:
@@ -336,6 +336,50 @@ def validate_tree(path: Path, data: Any) -> None:
             seen_edges.add(key)
 
 
+
+def validate_item_profile(path: Path, data: Any) -> None:
+    if not isinstance(data, dict):
+        error(path, "item profile root must be an object")
+        return
+
+    try:
+        data_index = path.parts.index("data")
+        namespace = path.parts[data_index + 1]
+        profile_index = path.parts.index("item_profiles")
+        relative = Path(*path.parts[profile_index + 1:]).with_suffix("")
+        expected_id = f"{namespace}:{relative.as_posix()}"
+    except (ValueError, IndexError):
+        error(path, "profile must be inside data/<namespace>/imperio/item_profiles/")
+        return
+
+    if data.get("id") != expected_id:
+        error(path, f"'id' must match resource ID '{expected_id}'")
+    if not is_resource_id(data.get("tree")):
+        error(path, "'tree' must be a namespaced skill-tree resource ID")
+
+    has_matcher = False
+    for key in ("items", "item_tags"):
+        values = data.get(key, [])
+        if not isinstance(values, list):
+            error(path, f"'{key}' must be an array")
+            continue
+        seen: set[str] = set()
+        for index, value in enumerate(values):
+            if not is_resource_id(value):
+                error(path, f"{key}[{index}] must be a namespaced resource ID")
+                continue
+            if value in seen:
+                error(path, f"duplicate {key} entry '{value}'")
+            seen.add(value)
+            has_matcher = True
+
+    if not has_matcher:
+        error(path, "profile must contain at least one item or item_tags entry")
+    priority = data.get("priority", 0)
+    if not is_int(priority):
+        error(path, "'priority' must be an integer")
+
+
 def main() -> int:
     json_files: set[Path] = set()
     for base in (ROOT / "src/main/resources", ROOT / "examples"):
@@ -363,6 +407,13 @@ def main() -> int:
     ]
     for path in tree_paths:
         validate_tree(path, decoded[path])
+
+    profile_paths = [
+        path for path in decoded
+        if "imperio" in path.parts and "item_profiles" in path.parts
+    ]
+    for path in profile_paths:
+        validate_item_profile(path, decoded[path])
 
     if ERRORS:
         print(f"Imperio content validation failed with {len(ERRORS)} error(s):")
