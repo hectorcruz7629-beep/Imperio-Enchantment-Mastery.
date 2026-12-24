@@ -8,8 +8,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": 0,
-        "y": -2
+        "x": -2,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.elytra.ench_unbreaking.title",
@@ -118,8 +118,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -1,
-        "y": 0
+        "x": 0,
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.elytra.ench_mending.title",
@@ -175,8 +175,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": 1,
-        "y": 0
+        "x": 0,
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.elytra.ench_vanishing_curse.title",
