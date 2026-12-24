@@ -439,5 +439,18 @@
   "branch.imperio_enchantment_mastery.tool.curses": "Maldiciones",
   "branch.imperio_enchantment_mastery.crossbow.reload_mastery": "Dominio de recarga",
   "branch.imperio_enchantment_mastery.crossbow.maintenance": "Mantenimiento",
-  "branch.imperio_enchantment_mastery.elytra.wing_integrity": "Integridad alar"
+  "branch.imperio_enchantment_mastery.elytra.wing_integrity": "Integridad alar",
+  "branch.imperio_enchantment_mastery.axe.durability": "Resistencia",
+  "branch.imperio_enchantment_mastery.axe.woodcutting": "Tala y extracción",
+  "branch.imperio_enchantment_mastery.axe.combat": "Estilo de combate · elige uno",
+  "branch.imperio_enchantment_mastery.pickaxe.durability": "Durabilidad",
+  "branch.imperio_enchantment_mastery.pickaxe.mining": "Minería",
+  "branch.imperio_enchantment_mastery.shovel.durability": "Durabilidad",
+  "branch.imperio_enchantment_mastery.shovel.excavation": "Excavación",
+  "branch.imperio_enchantment_mastery.hoe.durability": "Durabilidad",
+  "branch.imperio_enchantment_mastery.hoe.cultivation": "Cultivo",
+  "branch.imperio_enchantment_mastery.shears.durability": "Durabilidad",
+  "branch.imperio_enchantment_mastery.shears.cutting": "Corte preciso",
+  "branch.imperio_enchantment_mastery.fishing_rod.durability": "Durabilidad",
+  "branch.imperio_enchantment_mastery.fishing_rod.angling": "Pesca"
 }
