@@ -373,7 +373,7 @@ public final class ModEnchantments {
             Map.entry("aerial_dodge", java.util.Set.of("gargoyle_pact")),
             Map.entry("gargoyle_pact", java.util.Set.of("aerial_dodge")),
             Map.entry("pilgrim", java.util.Set.of("oath_weight")),
-            Map.entry("oath_weight", java.util.Set.of("pilgrim")),
+            Map.entry("oath_weight", java.util.Set.of("pilgrim"))
     );
 
     /**
