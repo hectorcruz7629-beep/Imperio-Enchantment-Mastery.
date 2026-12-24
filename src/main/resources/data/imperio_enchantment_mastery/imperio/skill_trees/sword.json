@@ -1347,10 +1347,6 @@
     {
       "from": "imperio_enchantment_mastery:sword/ench_smite",
       "to": "imperio_enchantment_mastery:sword/ascension"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/ench_bane_of_arthropods",
-      "to": "imperio_enchantment_mastery:sword/ascension"
     }
   ],
   "branches": [
