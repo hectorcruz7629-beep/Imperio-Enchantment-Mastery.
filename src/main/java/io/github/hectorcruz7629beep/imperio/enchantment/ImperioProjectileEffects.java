@@ -752,8 +752,14 @@ public final class ImperioProjectileEffects {
             // to pick a random nearby rival or the player who fired the arrow.
             if (focusTarget != null && mob.canAttack(focusTarget)) {
                 if (mob.getTarget() != focusTarget) {
+                    // Feed the normal retaliation goal as well as setting the
+                    // active target, so target selectors do not immediately
+                    // discard the forced encounter.
+                    mob.setLastHurtByMob(focusTarget);
                     mob.setTarget(focusTarget);
                 }
+                lure.putUUID("target", focusTarget.getUUID());
+                mob.getPersistentData().put(DECOY_LURE, lure);
                 continue;
             }
 
@@ -769,8 +775,11 @@ public final class ImperioProjectileEffects {
                     .orElse(null);
             if (rival != null) {
                 if (mob.getTarget() != rival) {
+                    mob.setLastHurtByMob(rival);
                     mob.setTarget(rival);
                 }
+                lure.putUUID("target", rival.getUUID());
+                mob.getPersistentData().put(DECOY_LURE, lure);
             } else if (mob.getTarget() == null || mob.getTarget() == owner) {
                 mob.getNavigation().moveTo(x, y, z, 1.0D + 0.08D * rank);
             }
@@ -800,13 +809,21 @@ public final class ImperioProjectileEffects {
             }
 
             LivingEntity target = mob.getTarget();
+            boolean wasAssignedTarget = lure.hasUUID("target")
+                    && (target != null && lure.getUUID("target").equals(target.getUUID())
+                    || mob.getLastHurtByMob() != null
+                    && lure.getUUID("target").equals(mob.getLastHurtByMob().getUUID()));
             boolean wasFocusedTarget = focusId != null && target != null
                     && focusId.equals(target.getUUID());
             boolean wasPartOfThisField = target instanceof Mob other
                     && other.getPersistentData().getCompound(DECOY_LURE).hasUUID("owner")
                     && owner.getUUID().equals(
                             other.getPersistentData().getCompound(DECOY_LURE).getUUID("owner"));
-            if (wasFocusedTarget || wasPartOfThisField) {
+            if (wasAssignedTarget && mob.getLastHurtByMob() != null
+                    && lure.getUUID("target").equals(mob.getLastHurtByMob().getUUID())) {
+                mob.setLastHurtByMob(null);
+            }
+            if (wasAssignedTarget || wasFocusedTarget || wasPartOfThisField) {
                 mob.setTarget(null);
             }
             mob.getPersistentData().remove(DECOY_LURE);
