@@ -1056,6 +1056,20 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
 
+        if (!unlocked && node.has("enchantment")) {
+            ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+            Enchantment selected = enchantmentId == null
+                    ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+            if (selected != null) {
+                for (Enchantment existing : EnchantmentHelper.getEnchantments(stack).keySet()) {
+                    if (existing != selected
+                            && (!selected.isCompatibleWith(existing) || !existing.isCompatibleWith(selected))) {
+                        return "incompatible_existing";
+                    }
+                }
+            }
+        }
+
         if (!unlocked) {
             JsonArray requirements = node.has("requirements") ? node.getAsJsonArray("requirements") : new JsonArray();
             for (JsonElement requirementElement : requirements) {
