@@ -223,9 +223,9 @@ public final class ImperioToolEffects {
         return ItemStack.EMPTY;
     }
 
-    private static void tryReplantCrop(ServerLevel level, Player player, CropBlock crop, BlockPos pos) {
+    private static void tryReplantCrop(ServerLevel level, Player player, CropBlock crop, BlockPos pos, BlockState harvestedState) {
         if (!has(player.getMainHandItem(), "eternal_planting")) return;
-        ItemStack seed = cropSeed(level.getBlockState(pos));
+        ItemStack seed = cropSeed(harvestedState);
         if (seed.isEmpty()) return;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack inventoryStack = player.getInventory().getItem(i);
@@ -339,13 +339,15 @@ public final class ImperioToolEffects {
             }
         }
 
-        if (has(tool, "field_reaper") && state.getBlock() instanceof CropBlock crop
-                && crop.isMaxAge(state)) {
-            List<BlockPos> crops = area3x3(player, pos).stream()
-                    .filter(p -> level.getBlockState(p).getBlock() instanceof CropBlock candidate
-                            && candidate.isMaxAge(level.getBlockState(p)))
-                    .toList();
-            if (crops.size() > 1) {
+        if ((has(tool, "field_reaper") || has(tool, "eternal_planting"))
+                && state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
+            List<BlockPos> crops = has(tool, "field_reaper")
+                    ? area3x3(player, pos).stream()
+                            .filter(p -> level.getBlockState(p).getBlock() instanceof CropBlock candidate
+                                    && candidate.isMaxAge(level.getBlockState(p)))
+                            .toList()
+                    : List.of(pos.immutable());
+            if (!crops.isEmpty()) {
                 event.setCanceled(true);
                 persistent.putBoolean(MULTI_BREAK_GUARD, true);
                 try {
@@ -353,7 +355,7 @@ public final class ImperioToolEffects {
                         BlockState cropState = level.getBlockState(cropPos);
                         if (cropState.getBlock() instanceof CropBlock candidate) {
                             level.destroyBlock(cropPos, true, player);
-                            tryReplantCrop(level, player, candidate, cropPos);
+                            tryReplantCrop(level, player, candidate, cropPos, cropState);
                         }
                     }
                 } finally {
@@ -384,12 +386,12 @@ public final class ImperioToolEffects {
                     player.getFoodData().getSaturationLevel() + 0.15F * level(tool, "living_sap")));
         }
 
-        if (has(tool, "leñador_de_guerra") && state.is(BlockTags.LOGS)) {
+        if (has(tool, "war_woodcutter") && state.is(BlockTags.LOGS)) {
             player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                     net.minecraft.world.effect.MobEffects.ABSORPTION, 80, 0));
         }
 
-        if ((has(tool, "sepulturero") || has(tool, "tamiz_de_ceniza"))) {
+        if ((has(tool, "gravedigger") || has(tool, "ash_sieve"))) {
             if (state.is(Blocks.DIRT) || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.GRAVEL)
                     || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND)) {
                 int grave = level(tool, "gravedigger");
@@ -410,16 +412,16 @@ public final class ImperioToolEffects {
             dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
         }
 
-        if (has(tool, "avaria_maldita") || has(tool, "cursed_greed")) {
-            int greed = Math.max(level(tool, "cursed_greed"), level(tool, "avaria_maldita"));
+        if (has(tool, "cursed_greed")) {
+            int greed = level(tool, "cursed_greed");
             if (greed > 0 && player.getRandom().nextFloat() < 0.06F * greed) {
                 dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
                 damageTool(player, tool, 2 * greed);
             }
         }
 
-        if (has(tool, "temple_de_hoguera") || has(tool, "bonfire_temper")) {
-            int temper = Math.max(level(tool, "bonfire_temper"), level(tool, "temple_de_hoguera"));
+        if (has(tool, "bonfire_temper")) {
+            int temper = level(tool, "bonfire_temper");
             if (temper > 0 && nearHeatSource(level, pos, 4)
                     && player.getRandom().nextFloat() < 0.04F * temper && tool.isDamageableItem()) {
                 tool.setDamageValue(Math.max(0, tool.getDamageValue() - 1));
