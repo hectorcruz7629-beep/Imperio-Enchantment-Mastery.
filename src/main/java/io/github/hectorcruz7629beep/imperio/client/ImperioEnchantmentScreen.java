@@ -1104,7 +1104,7 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         int unlockX = infoX + 10;
         int unlockY = panelY + panelHeight - 58;
-        int unlockW = infoWidth - 30;
+        int unlockW = infoWidth - 20;
         if (mouseX >= unlockX && mouseX <= unlockX + unlockW
                 && mouseY >= unlockY && mouseY <= unlockY + 22) {
             JsonObject tree = getTreeDocument();
@@ -1139,7 +1139,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         calculateLayout();
         if (mouseX >= infoX && mouseX <= infoX + infoWidth
                 && mouseY >= panelY + 32 && mouseY <= panelY + panelHeight - 30) {
-            infoScrollOffset = Math.max(0, Math.min(320,
+            infoScrollOffset = Math.max(0, Math.min(480,
                     infoScrollOffset + (delta > 0 ? -18 : 18)));
             return true;
         }
