@@ -81,9 +81,11 @@ public final class ImperioEnchantmentScreen extends Screen {
     private int scaleX;
     private int scaleY;
     private int infoWidth;
-    private int minGridX;
-    private int maxGridX;
-    private int maxGridY;
+    // Keep fractional datapack coordinates so close branches do not collapse onto
+    // the same pixel row or column when a tree grows.
+    private float minGridX;
+    private float maxGridX;
+    private float maxGridY;
     private int infoScrollOffset;
     private int infoContentHeight;
 
@@ -167,8 +169,8 @@ public final class ImperioEnchantmentScreen extends Screen {
             return;
         }
         JsonObject position = node.getAsJsonObject("position");
-        int gridX = position.get("x").getAsInt();
-        int gridY = position.get("y").getAsInt();
+        float gridX = position.get("x").getAsFloat();
+        float gridY = position.get("y").getAsFloat();
         float unpannedX = graphX + 58.0F
                 + (gridX - minGridX) * scaleX * treeZoom;
         treePanX = Math.min(0.0F, graphCenterX - unpannedX);
@@ -292,16 +294,16 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphCenterX = graphX + graphWidth / 2;
         graphCenterY = graphY + graphHeight / 2;
 
-        int minX = 0;
-        int maxX = 0;
-        int maxY = 0;
+        float minX = 0.0F;
+        float maxX = 0.0F;
+        float maxY = 0.0F;
         JsonArray nodes = getNodes(getTreeDocument());
         boolean found = false;
         for (JsonElement element : nodes) {
             if (!element.isJsonObject() || !element.getAsJsonObject().has("position")) continue;
             JsonObject pos = element.getAsJsonObject().getAsJsonObject("position");
-            int x = pos.get("x").getAsInt();
-            int y = pos.get("y").getAsInt();
+            float x = pos.get("x").getAsFloat();
+            float y = pos.get("y").getAsFloat();
             if (!found) {
                 minX = x;
                 maxX = x;
@@ -314,11 +316,12 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
         minGridX = minX;
 
-        int columns = Math.max(1, maxX - minX);
+        int columns = Math.max(1, (int) Math.ceil(maxX - minX));
+        int verticalRows = Math.max(1, (int) Math.ceil(maxY * 2.0F));
         int horizontalFit = Math.max(32,
-                (graphWidth - 58 - NODE_SIZE / 2 - 24) / columns);
+                (graphWidth - 58 - NODE_RADIUS - 24) / columns);
         int verticalFit = Math.max(30,
-                (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
+                (graphHeight - NODE_SIZE - 30) / verticalRows);
         scaleX = Math.max(40, Math.min(52, horizontalFit));
         scaleY = Math.max(36, Math.min(38, verticalFit));
         maxGridX = maxX;
@@ -344,8 +347,8 @@ public final class ImperioEnchantmentScreen extends Screen {
             ResourceLocation id = nodeId(node);
             if (id == null || !node.has("position") || !node.get("position").isJsonObject()) continue;
             JsonObject position = node.getAsJsonObject("position");
-            int x = position.get("x").getAsInt();
-            int y = position.get("y").getAsInt();
+            float x = position.get("x").getAsFloat();
+            float y = position.get("y").getAsFloat();
             int screenX = graphX + 58
                     + Math.round((x - minGridX) * scaleX * treeZoom + treePanX);
             int screenY = graphCenterY
@@ -547,18 +550,73 @@ public final class ImperioEnchantmentScreen extends Screen {
         return collisions;
     }
 
+    /**
+     * Draw a compact, symmetric arrow whose final pixel is exactly centered
+     * on the destination node. The old stepped shape extended past its
+     * supplied endpoint, which made vertical arrows look offset.
+     */
     private void drawVerticalArrowHead(GuiGraphics graphics, int x, int y, int direction, int color) {
-        if (direction > 0) {
-            graphics.fill(x - 1, y - 7, x + 2, y + 1, color);
-            graphics.fill(x - 4, y - 3, x + 5, y - 1, color);
-            graphics.fill(x - 3, y - 1, x + 4, y + 1, color);
-            graphics.fill(x - 2, y + 1, x + 3, y + 3, color);
-        } else {
-            graphics.fill(x - 1, y - 1, x + 2, y + 7, color);
-            graphics.fill(x - 4, y + 1, x + 5, y + 3, color);
-            graphics.fill(x - 3, y - 1, x + 4, y + 1, color);
-            graphics.fill(x - 2, y - 3, x + 3, y - 1, color);
+        int sign = direction >= 0 ? 1 : -1;
+        for (int row = 0; row <= 5; row++) {
+            int rowY = y - sign * (5 - row);
+            int halfWidth = 5 - row;
+            graphics.fill(x - halfWidth, rowY, x + halfWidth + 1, rowY + 1, color);
         }
+    }
+
+    /**
+     * Routes branches which advance up or down into the CENTER of the target
+     * node. Their final leg is vertical, independent of the horizontal
+     * distance between the two nodes.
+     */
+    private void drawVerticalTargetConnection(
+            GuiGraphics graphics, int x0, int y0, int x1, int y1, int color,
+            Map<ResourceLocation, int[]> positions, ResourceLocation fromId, ResourceLocation toId
+    ) {
+        int direction = Integer.compare(y1, y0);
+        if (direction == 0) return;
+
+        int sourceEdgeY = y0 + direction * (NODE_RADIUS + 2);
+        int targetTipY = y1 - direction * (NODE_RADIUS + 2);
+        int arrowBaseY = targetTipY - direction * 5;
+        if (direction * (arrowBaseY - sourceEdgeY) <= 1) return;
+
+        if (x0 == x1) {
+            drawWireVertical(graphics, x0, sourceEdgeY, arrowBaseY, color);
+            drawVerticalArrowHead(graphics, x1, targetTipY, direction, color);
+            return;
+        }
+
+        int middleY = (sourceEdgeY + arrowBaseY) / 2;
+        int bestLaneY = middleY;
+        int bestCollisions = Integer.MAX_VALUE;
+        int bestDistance = Integer.MAX_VALUE;
+
+        for (int offset : new int[]{0, -12, 12, -24, 24, -36, 36}) {
+            int laneY = middleY + offset;
+            if (laneY < graphY + 8 || laneY > graphY + graphHeight - 8) continue;
+
+            int collisions = countPathIntersections(
+                    x0, sourceEdgeY, x0, laneY, positions, fromId, toId)
+                    + countPathIntersections(
+                    x0, laneY, x1, laneY, positions, fromId, toId)
+                    + countPathIntersections(
+                    x1, laneY, x1, arrowBaseY, positions, fromId, toId);
+            int distance = Math.abs(offset);
+            if (collisions < bestCollisions
+                    || (collisions == bestCollisions && distance < bestDistance)) {
+                bestCollisions = collisions;
+                bestDistance = distance;
+                bestLaneY = laneY;
+            }
+        }
+
+        drawWireVertical(graphics, x0, sourceEdgeY, bestLaneY, color);
+        drawWireHorizontal(graphics, x0, x1, bestLaneY, color);
+        drawWireVertical(graphics, x1, bestLaneY, arrowBaseY, color);
+        drawJunction(graphics, x0, bestLaneY, color);
+        drawJunction(graphics, x1, bestLaneY, color);
+        drawVerticalArrowHead(graphics, x1, targetTipY, direction, color);
     }
 
     private void drawBranchConnection(
@@ -566,14 +624,19 @@ public final class ImperioEnchantmentScreen extends Screen {
             Map<ResourceLocation, int[]> positions, ResourceLocation fromId, ResourceLocation toId
     ) {
         int color = connectorColor(state);
+        if (y0 != y1) {
+            drawVerticalTargetConnection(graphics, x0, y0, x1, y1, color,
+                    positions, fromId, toId);
+            return;
+        }
         if (x1 <= x0) return;
 
         int startX = x0 + NODE_RADIUS;
         int endX = x1 - NODE_RADIUS - CONNECTOR_ARROW_TIP;
         if (endX <= startX + 4) return;
 
-        // Cable-like routing: keep the elbows near the direct path and use
-        // only small lateral adjustments when a nearby node blocks the wire.
+        // Keep the existing horizontal route: its arrowheads were already
+        // aligned correctly and do not need a visual change.
         int centerLaneX = startX + (endX - startX) / 2;
         int bestLaneX = centerLaneX;
         int bestXCollisions = Integer.MAX_VALUE;
@@ -592,10 +655,8 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         if (bestXCollisions == 0) {
             drawWireHorizontal(graphics, startX, bestLaneX, y0, color);
-            drawWireVertical(graphics, bestLaneX, y0, y1, color);
             drawWireHorizontal(graphics, bestLaneX, endX, y1, color);
             drawJunction(graphics, bestLaneX, y0, color);
-            drawJunction(graphics, bestLaneX, y1, color);
             drawJunction(graphics, endX, y1, color);
             drawArrowHead(graphics, endX, y1, color);
             return;
@@ -607,8 +668,6 @@ public final class ImperioEnchantmentScreen extends Screen {
         int bestDistance = Integer.MAX_VALUE;
         int targetDirection = 0;
         int targetEdgeY = y1;
-        // Never send a wire to the opposite side of the panel to dodge a node.
-        // A narrow 8 px corridor keeps sibling lines visually parallel.
         for (int offset = -24; offset <= 24; offset += 8) {
             int candidateY = midY + offset;
             if (candidateY < graphY + 8 || candidateY > graphY + graphHeight - 8) continue;
@@ -636,7 +695,6 @@ public final class ImperioEnchantmentScreen extends Screen {
         drawWireVertical(graphics, endX, bestY, targetEdgeY, color);
         drawJunction(graphics, startX, bestY, color);
         drawJunction(graphics, endX, bestY, color);
-        drawJunction(graphics, endX, targetEdgeY, color);
         drawVerticalArrowHead(graphics, endX, targetEdgeY, targetDirection, color);
     }
 
@@ -1455,14 +1513,18 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private int getTreeMaxPanY() {
-        int halfContent = Math.round(maxGridY * scaleY * treeZoom) + NODE_SIZE / 2 + 12;
-        return Math.max(0, halfContent - graphHeight / 2);
+        // Reserve an extra third of the viewport beyond the last node. This
+        // lets players move end nodes away from the bottom edge and leaves
+        // room for datapacks that add more rows later.
+        int halfContent = Math.round(maxGridY * scaleY * treeZoom) + NODE_RADIUS + 12;
+        int extraTravel = Math.max(48, graphHeight / 3);
+        return Math.max(0, halfContent - graphHeight / 2 + extraTravel);
     }
 
     private int getTreeMaxPanX() {
         int rightMost = graphX + 58
                 + Math.round((maxGridX - minGridX) * scaleX * treeZoom)
-                + NODE_SIZE / 2 + 8;
+                + NODE_RADIUS + 8;
         return Math.max(0, rightMost - (graphX + graphWidth - 12));
     }
 
