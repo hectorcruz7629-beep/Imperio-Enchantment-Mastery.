@@ -35,10 +35,15 @@ public final class ImperioClientEvents {
         }
 
         ItemStack heldItem = minecraft.player.getMainHandItem().copy();
+        // Do not replace the vanilla table for an empty hand or a non-equipment
+        // item (for example the table block itself). Imperio's tree is for the
+        // actual compatible item held by the player.
+        if (heldItem.isEmpty() || !EquipmentTags.isMasteryEligible(heldItem)) {
+            return;
+        }
+
         SkillTreeClientCache.beginRequest();
         ImperioNetwork.requestTreeData();
-        // Even unsupported items use Imperio's screen so the vanilla enchanting
-        // interface is fully replaced; the screen explains why no tree is available.
         event.setNewScreen(new ImperioEnchantmentScreen(heldItem));
     }
 }
