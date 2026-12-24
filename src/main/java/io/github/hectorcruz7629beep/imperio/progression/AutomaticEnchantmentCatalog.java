@@ -44,6 +44,9 @@ public final class AutomaticEnchantmentCatalog {
     );
     private static final int MAX_COLUMNS_PER_BRANCH = 5;
     private static final int MAX_EXPLICIT_UPGRADE_COSTS = 12;
+    private static final MobType[] PROBED_MOB_TYPES = {
+            MobType.UNDEFINED, MobType.UNDEAD, MobType.ARTHROPOD, MobType.ILLAGER, MobType.WATER
+    };
 
     private AutomaticEnchantmentCatalog() {
     }
@@ -143,17 +146,27 @@ public final class AutomaticEnchantmentCatalog {
                     branches.add(branchDefinition);
                 }
                 branchRow += rowCount + 1;
-                totalAdded += branchNodes.size();
             }
 
-            SkillTreeDefinition rebuilt = SkillTreeReloadListener.parseTree(treeId, document);
-            enriched.put(treeId, rebuilt);
-            LOGGER.info(
-                    "[Imperio] Automatically discovered {} external enchantment(s) for tree '{}' ({} branch group(s)).",
-                    branchNodesCount(byBranch),
-                    treeId,
-                    byBranch.size()
-            );
+            int addedForTree = branchNodesCount(byBranch);
+            try {
+                SkillTreeDefinition rebuilt = SkillTreeReloadListener.parseTree(treeId, document);
+                enriched.put(treeId, rebuilt);
+                totalAdded += addedForTree;
+                LOGGER.info(
+                        "[Imperio] Automatically discovered {} external enchantment(s) for tree '{}' ({} branch group(s)).",
+                        addedForTree,
+                        treeId,
+                        byBranch.size()
+                );
+            } catch (RuntimeException exception) {
+                // A malformed third-party override must never disable a valid built-in tree.
+                LOGGER.error(
+                        "[Imperio] Automatic discovery could not enrich tree '{}'; keeping its original definition: {}",
+                        treeId,
+                        exception.getMessage()
+                );
+            }
         }
 
         if (totalAdded > 0) {
@@ -334,7 +347,7 @@ public final class AutomaticEnchantmentCatalog {
         // This detects functional damage bonuses even when the registry ID is opaque.
         try {
             int level = Math.max(1, enchantment.getMaxLevel());
-            for (MobType mobType : MobType.values()) {
+            for (MobType mobType : PROBED_MOB_TYPES) {
                 if (enchantment.getDamageBonus(level, mobType) > 0.0F) {
                     return "offense";
                 }
