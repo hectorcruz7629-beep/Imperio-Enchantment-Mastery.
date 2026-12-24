@@ -9,7 +9,7 @@
       "rarity": "common",
       "position": {
         "x": -3,
-        "y": -1
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_sharpness.title",
@@ -188,7 +188,7 @@
       "rarity": "common",
       "position": {
         "x": -1,
-        "y": -1
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_sweeping.title",
@@ -302,7 +302,7 @@
       "rarity": "uncommon",
       "position": {
         "x": 1,
-        "y": -1
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_knockback.title",
@@ -680,7 +680,7 @@
       "rarity": "common",
       "position": {
         "x": -3,
-        "y": 1
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_smite.title",
@@ -858,8 +858,8 @@
       "kind": "exclusive",
       "rarity": "common",
       "position": {
-        "x": -1,
-        "y": 1
+        "x": -3,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_bane_of_arthropods.title",
@@ -1038,7 +1038,7 @@
       "rarity": "common",
       "position": {
         "x": -3,
-        "y": -3
+        "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_unbreaking.title",
@@ -1148,7 +1148,7 @@
       "rarity": "rare",
       "position": {
         "x": -1,
-        "y": -3
+        "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_mending.title",
@@ -1201,7 +1201,7 @@
       "rarity": "epic",
       "position": {
         "x": 1,
-        "y": -3
+        "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_vanishing_curse.title",
