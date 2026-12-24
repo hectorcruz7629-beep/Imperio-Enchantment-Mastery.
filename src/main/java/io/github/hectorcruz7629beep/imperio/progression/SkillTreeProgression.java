@@ -153,6 +153,20 @@ public final class SkillTreeProgression {
                         return "message.imperio_enchantment_mastery.unlock.requirement";
                     }
                 }
+                case "node_unlocked_any" -> {
+                    JsonArray alternatives = requirement.getAsJsonArray("nodes");
+                    boolean anyUnlocked = false;
+                    for (JsonElement alternative : alternatives) {
+                        ResourceLocation required = ResourceLocation.tryParse(alternative.getAsString());
+                        if (required != null && ItemMasteryData.hasUnlockedNode(stack, required)) {
+                            anyUnlocked = true;
+                            break;
+                        }
+                    }
+                    if (!anyUnlocked) {
+                        return "message.imperio_enchantment_mastery.unlock.requirement";
+                    }
+                }
                 case "player_level" -> {
                     int level = requirement.has("level") ? requirement.get("level").getAsInt() : 0;
                     if (player.experienceLevel < level) {
