@@ -79,6 +79,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private int maxGridX;
     private int maxGridY;
     private int infoScrollOffset;
+    private int infoContentHeight;
 
     // The skill-tree canvas has its own zoom and camera offset. The details
     // panel keeps its independent text scroll.
@@ -818,15 +819,31 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         String reason = getUnlockBlockReason(node);
         if (reason == null) {
-            drawWrapped(graphics, Component.translatable(unlocked
+            y = drawWrapped(graphics, Component.translatable(unlocked
                     ? "screen.imperio_enchantment_mastery.node_unlocked"
                     : "screen.imperio_enchantment_mastery.node_available"),
-                    x, y, textWidth, 0xFF9BC7A5);
+                    x, y, textWidth, 0xFF9BC7A5) + 5;
         } else {
-            drawWrapped(graphics,
+            y = drawWrapped(graphics,
                     Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
-                    x, y, textWidth, 0xFFD58E83);
+                    x, y, textWidth, 0xFFD58E83) + 5;
         }
+
+        if (node.has("effect_description")) {
+            graphics.fill(x, y, x + textWidth, y + 1, 0xFF51483B);
+            y += 8;
+            graphics.drawString(font,
+                    Component.translatable("screen.imperio_enchantment_mastery.effect_description"),
+                    x, y, 0xFFE0C18B, false);
+            y += 13;
+            y = drawWrapped(graphics,
+                    Component.translatable(node.get("effect_description").getAsString()),
+                    x, y, textWidth, MAIN_TEXT) + 4;
+        }
+
+        infoContentHeight = Math.max(0, y + infoScrollOffset - (contentTop + 3));
+        infoScrollOffset = Math.min(infoScrollOffset,
+                Math.max(0, infoContentHeight - (contentBottom - contentTop)));
         graphics.disableScissor();
         drawUnlockButton(graphics, reason == null, unlocked, node, reason);
         if (hasSelectedEnchantmentApplied(node)) {
@@ -1488,7 +1505,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         calculateLayout();
         if (mouseX >= infoX && mouseX <= infoX + infoWidth
                 && mouseY >= panelY + 32 && mouseY <= panelY + panelHeight - 30) {
-            infoScrollOffset = Math.max(0, Math.min(480,
+            int visibleInfoHeight = Math.max(1, panelHeight - 139);
+            int maximumInfoScroll = Math.max(0, infoContentHeight - visibleInfoHeight);
+            infoScrollOffset = Math.max(0, Math.min(maximumInfoScroll,
                     infoScrollOffset + (delta > 0 ? -18 : 18)));
             return true;
         }
