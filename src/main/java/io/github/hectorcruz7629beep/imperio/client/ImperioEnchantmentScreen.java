@@ -61,6 +61,9 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     private final ItemStack fallbackItem;
     private ResourceLocation selectedNodeId;
+    private final List<RequirementLink> requirementLinks = new ArrayList<>();
+    private ResourceLocation blockingNodeId;
+    private Component blockingEnchantmentName;
     private int panelX;
     private int panelY;
     private int panelWidth;
@@ -88,6 +91,9 @@ public final class ImperioEnchantmentScreen extends Screen {
     private float treePanY;
     private boolean draggingTree;
     private boolean draggingTreeScrollbar;
+
+    private record RequirementLink(int xMin, int yMin, int xMax, int yMax, ResourceLocation target) {
+    }
 
     public ImperioEnchantmentScreen(ItemStack heldItem) {
         super(Component.translatable("screen.imperio_enchantment_mastery.title"));
@@ -135,6 +141,36 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
         return null;
+    }
+
+    private ResourceLocation findNodeForEnchantment(JsonArray nodes, ResourceLocation enchantmentId) {
+        if (enchantmentId == null) {
+            return null;
+        }
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject()) continue;
+            JsonObject candidate = element.getAsJsonObject();
+            if (!candidate.has("enchantment")) continue;
+            if (enchantmentId.toString().equals(candidate.get("enchantment").getAsString())) {
+                return nodeId(candidate);
+            }
+        }
+        return null;
+    }
+
+    private void focusNode(ResourceLocation target, JsonArray nodes) {
+        JsonObject node = findNode(nodes, target);
+        if (node == null || !node.has("position") || !node.get("position").isJsonObject()) {
+            return;
+        }
+        JsonObject position = node.getAsJsonObject("position");
+        int gridX = position.get("x").getAsInt();
+        int gridY = position.get("y").getAsInt();
+        float unpannedX = graphX + 58.0F
+                + (gridX - minGridX) * scaleX * treeZoom;
+        treePanX = Math.min(0.0F, graphCenterX - unpannedX);
+        treePanY = -gridY * scaleY * treeZoom;
+        clampTreePan();
     }
 
     private ResourceLocation nodeId(JsonObject node) {
@@ -738,6 +774,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.details"),
                 x, top + 9, MAIN_TEXT, false);
 
+        requirementLinks.clear();
+        blockingNodeId = null;
+        blockingEnchantmentName = null;
         JsonObject node = findNode(nodes, selectedNodeId);
         int contentTop = top + 34;
         int buttonY = panelY + panelHeight - 65;
@@ -836,7 +875,22 @@ public final class ImperioEnchantmentScreen extends Screen {
         } else {
             y = drawWrapped(graphics,
                     Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
-                    x, y, textWidth, 0xFFD58E83) + 5;
+                    x, y, textWidth, 0xFFD58E83) + 3;
+            if (blockingEnchantmentName != null) {
+                Component detail = Component.translatable(
+                        "screen.imperio_enchantment_mastery.block."
+                                + ("choice_locked".equals(reason) ? "choice_locked_named" : "incompatible_existing_named"),
+                        blockingEnchantmentName
+                );
+                int detailTop = y;
+                int detailBottom = drawWrapped(graphics, detail, x, y, textWidth, 0xFFE0C18B);
+                if (blockingNodeId != null) {
+                    requirementLinks.add(new RequirementLink(x, detailTop, x + textWidth, detailBottom, blockingNodeId));
+                }
+                y = detailBottom + 5;
+            } else {
+                y += 5;
+            }
         }
 
         if (node.has("effect_description")) {
@@ -877,6 +931,8 @@ public final class ImperioEnchantmentScreen extends Screen {
             String type = requirement.has("type") ? requirement.get("type").getAsString() : "";
             String label;
             boolean met = true;
+            ResourceLocation missingNode = null;
+            List<ResourceLocation> missingAlternatives = new ArrayList<>();
 
             if ("node_unlocked".equals(type)) {
                 ResourceLocation requiredId = ResourceLocation.tryParse(requirement.get("node").getAsString());
@@ -884,6 +940,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                 label = requiredNode == null ? requirement.get("node").getAsString()
                         : Component.translatable(requiredNode.get("title").getAsString()).getString();
                 met = requiredId != null && ItemMasteryData.hasUnlockedNode(held, requiredId);
+                if (!met) missingNode = requiredId;
             } else if ("node_unlocked_any".equals(type)) {
                 JsonArray alternatives = requirement.getAsJsonArray("nodes");
                 List<String> labels = new ArrayList<>();
@@ -894,7 +951,11 @@ public final class ImperioEnchantmentScreen extends Screen {
                     if (requiredNode != null) {
                         labels.add(Component.translatable(requiredNode.get("title").getAsString()).getString());
                     }
-                    if (requiredId != null && ItemMasteryData.hasUnlockedNode(held, requiredId)) met = true;
+                    if (requiredId != null && ItemMasteryData.hasUnlockedNode(held, requiredId)) {
+                        met = true;
+                    } else if (requiredId != null) {
+                        missingAlternatives.add(requiredId);
+                    }
                 }
                 label = String.join(" / ", labels);
             } else if ("item_tag".equals(type)) {
@@ -910,9 +971,32 @@ public final class ImperioEnchantmentScreen extends Screen {
                 label = Component.translatable("screen.imperio_enchantment_mastery.req_special").getString();
             }
 
-            String prefix = met ? "✓ " : "• ";
-            Component line = Component.literal(prefix + label);
-            y = drawWrapped(graphics, line, x + 2, y, width - 2, met ? 0xFF9BC7A5 : 0xFFB7AC99) + 1;
+            if (!met && !missingAlternatives.isEmpty()) {
+                y = drawWrapped(graphics,
+                        Component.translatable("screen.imperio_enchantment_mastery.req_one_of"),
+                        x + 2, y, width - 2, 0xFFB7AC99) + 1;
+                for (ResourceLocation alternativeId : missingAlternatives) {
+                    JsonObject alternativeNode = findNode(nodes, alternativeId);
+                    String alternativeName = alternativeNode != null && alternativeNode.has("title")
+                            ? Component.translatable(alternativeNode.get("title").getAsString()).getString()
+                            : alternativeId.toString();
+                    int linkTop = y;
+                    int linkBottom = drawWrapped(graphics, Component.literal("› " + alternativeName),
+                            x + 4, y, width - 4, 0xFFE0C18B);
+                    requirementLinks.add(new RequirementLink(x + 2, linkTop, x + width, linkBottom, alternativeId));
+                    y = linkBottom + 1;
+                }
+                continue;
+            }
+
+            int lineTop = y;
+            Component line = Component.literal(met ? "✓ " + label : "› Falta: " + label);
+            int lineBottom = drawWrapped(graphics, line, x + 2, y, width - 2,
+                    met ? 0xFF9BC7A5 : 0xFFE0C18B);
+            if (!met && missingNode != null) {
+                requirementLinks.add(new RequirementLink(x + 2, lineTop, x + width, lineBottom, missingNode));
+            }
+            y = lineBottom + 1;
         }
         return y;
     }
@@ -1105,6 +1189,8 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private String getUnlockBlockReason(JsonObject node) {
+        blockingNodeId = null;
+        blockingEnchantmentName = null;
         ResourceLocation id = nodeId(node);
         ItemStack stack = getHeldItem();
         boolean unlocked = id != null && ItemMasteryData.hasUnlockedNode(stack, id);
@@ -1136,6 +1222,11 @@ public final class ImperioEnchantmentScreen extends Screen {
             ResourceLocation group = ResourceLocation.tryParse(node.get("choice_group").getAsString());
             String chosen = ItemMasteryData.getChosenChoice(stack, group);
             if (chosen != null && !chosen.equals(id.toString())) {
+                blockingNodeId = ResourceLocation.tryParse(chosen);
+                JsonObject chosenNode = findNode(getNodes(getTreeDocument()), blockingNodeId);
+                if (chosenNode != null && chosenNode.has("title")) {
+                    blockingEnchantmentName = Component.translatable(chosenNode.get("title").getAsString());
+                }
                 return "choice_locked";
             }
         }
@@ -1151,6 +1242,13 @@ public final class ImperioEnchantmentScreen extends Screen {
                 for (Enchantment existing : EnchantmentHelper.getEnchantments(stack).keySet()) {
                     if (existing != selected
                             && !io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments.areCompatible(selected, existing)) {
+                        ResourceLocation existingId = ForgeRegistries.ENCHANTMENTS.getKey(existing);
+                        blockingNodeId = findNodeForEnchantment(getNodes(getTreeDocument()), existingId);
+                        blockingEnchantmentName = Component.translatable(existing.getDescriptionId());
+                        JsonObject existingNode = findNode(getNodes(getTreeDocument()), blockingNodeId);
+                        if (existingNode != null && existingNode.has("title")) {
+                            blockingEnchantmentName = Component.translatable(existingNode.get("title").getAsString());
+                        }
                         return "incompatible_existing";
                     }
                 }
@@ -1524,7 +1622,17 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         JsonObject tree = getTreeDocument();
         if (tree != null) {
-            for (Map.Entry<ResourceLocation, int[]> entry : buildPositions(getNodes(tree)).entrySet()) {
+            JsonArray currentNodes = getNodes(tree);
+            for (RequirementLink link : requirementLinks) {
+                if (mouseX >= link.xMin() && mouseX <= link.xMax()
+                        && mouseY >= link.yMin() && mouseY <= link.yMax()) {
+                    selectedNodeId = link.target();
+                    infoScrollOffset = 0;
+                    focusNode(link.target(), currentNodes);
+                    return true;
+                }
+            }
+            for (Map.Entry<ResourceLocation, int[]> entry : buildPositions(currentNodes).entrySet()) {
                 int[] point = entry.getValue();
                 if (isPointOnNode(mouseX, mouseY, point[0], point[1])) {
                     selectedNodeId = entry.getKey();

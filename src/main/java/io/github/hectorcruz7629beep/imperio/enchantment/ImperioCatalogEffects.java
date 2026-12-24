@@ -452,13 +452,20 @@ public final class ImperioCatalogEffects {
         int stancebreaker = level(weapon, "stancebreaker");
         if (stancebreaker > 0) {
             int hits = state.getInt("stancebreaker_hits");
-            if (!targetId.equals(state.getString("stancebreaker_target")) || now - state.getLong("stancebreaker_tick") > 60L) {
+            if (!targetId.equals(state.getString("stancebreaker_target"))
+                    || now - state.getLong("stancebreaker_tick") > 60L) {
                 hits = 0;
             }
             hits++;
-            if (hits >= 4) {
+            int requiredHits = Math.max(2, 5 - stancebreaker);
+            if (hits >= requiredHits) {
+                boolean boss = isBossLike(target);
+                int stunDuration = boss
+                        ? Math.min(21, 12 + 3 * (stancebreaker - 1))
+                        : Math.min(59, 35 + 8 * (stancebreaker - 1));
+                int amplifier = Math.min(1, (stancebreaker - 1) / 2);
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
-                        isBossLike(target) ? 12 : 35, 0));
+                        stunDuration, amplifier));
                 hits = 0;
             }
             state.putInt("stancebreaker_hits", hits);

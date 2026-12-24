@@ -13,6 +13,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ArrowItem;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -49,6 +52,10 @@ public final class ImperioProjectileEffects {
     private static final String PROJECTILE_DATA = "imperio_projectile_enchantments";
     private static final String BLEED_DATA = "imperio_projectile_bleed";
     private static final String RICOCHET_GUARD = "imperio_ricochet_guard";
+    private static final String HAWKEYE_MARK = "imperio_hawkeye_mark";
+    private static final String DECOY_FIELD = "imperio_decoy_field";
+    private static final String DECOY_LURE = "imperio_decoy_lure";
+    private static final String RAIN_CYCLE = "imperio_rain_of_judgment_cycle";
 
     private ImperioProjectileEffects() {
     }
@@ -115,8 +122,23 @@ public final class ImperioProjectileEffects {
                         entity -> entity.broadcastBreakEvent(shooter.getUsedItemHand()));
             }
         }
-        shooter.getPersistentData().put(PENDING_SHOT,
-                captureShot(weapon, shooter, family, event.getCharge()));
+
+        CompoundTag snapshot = captureShot(weapon, shooter, family, event.getCharge());
+        if ("bow".equals(family)) {
+            int rainRank = level(weapon, "rain_of_judgment");
+            if (rainRank > 0 && event.getCharge() >= 20) {
+                // One extra arrow on a predictable cycle: rank I every 5 full draws,
+                // rank II every 4, and rank III every 3. Never spawns a volley.
+                int interval = Math.max(3, 6 - Math.min(3, rainRank));
+                int count = weapon.getOrCreateTag().getInt(RAIN_CYCLE) + 1;
+                if (count >= interval) {
+                    snapshot.putBoolean("rain_bonus_arrow", true);
+                    count = 0;
+                }
+                weapon.getOrCreateTag().putInt(RAIN_CYCLE, count);
+            }
+        }
+        shooter.getPersistentData().put(PENDING_SHOT, snapshot);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -141,7 +163,49 @@ public final class ImperioProjectileEffects {
             return;
         }
 
+        boolean spawnRainArrow = snapshot.getBoolean("rain_bonus_arrow");
         projectile.getPersistentData().put(PROJECTILE_DATA, snapshot);
+
+        if (spawnRainArrow) {
+            // Clear the pending flag before spawning so the second projectile
+            // cannot recursively create a third arrow from the same shot.
+            CompoundTag safePending = shooter.getPersistentData().getCompound(PENDING_SHOT).copy();
+            safePending.putBoolean("rain_bonus_arrow", false);
+            shooter.getPersistentData().put(PENDING_SHOT, safePending);
+            snapshot.putBoolean("rain_bonus_arrow", false);
+            projectile.getPersistentData().put(PROJECTILE_DATA, snapshot);
+            spawnRainBonusArrow(projectile, shooter, snapshot);
+        }
+    }
+
+    private static void spawnRainBonusArrow(
+            AbstractArrow original, Player shooter, CompoundTag shotSnapshot
+    ) {
+        ItemStack ammunition = original.getPickupItem();
+        AbstractArrow extra;
+        if (ammunition.getItem() instanceof ArrowItem arrowItem) {
+            extra = arrowItem.createArrow(shooter.level(), ammunition, shooter);
+        } else {
+            extra = new Arrow(shooter.level(), shooter);
+        }
+
+        extra.setOwner(shooter);
+        extra.setPos(original.getX(), original.getY(), original.getZ());
+        extra.setBaseDamage(original.getBaseDamage());
+        Vec3 velocity = original.getDeltaMovement();
+        if (velocity.lengthSqr() > 1.0E-6D) {
+            Vec3 spread = velocity.normalize().add(
+                    shooter.getRandom().triangle(0.0D, 0.025D),
+                    shooter.getRandom().triangle(0.0D, 0.025D),
+                    shooter.getRandom().triangle(0.0D, 0.025D)
+            ).normalize().scale(velocity.length());
+            extra.setDeltaMovement(spread);
+        }
+
+        CompoundTag extraSnapshot = shotSnapshot.copy();
+        extraSnapshot.putBoolean("rain_bonus_arrow", false);
+        extra.getPersistentData().put(PROJECTILE_DATA, extraSnapshot);
+        shooter.level().addFreshEntity(extra);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -172,7 +236,20 @@ public final class ImperioProjectileEffects {
 
             int hawkeye = level(shot, "hawkeye");
             if (hawkeye > 0) {
-                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60 + 30 * hawkeye, 0));
+                long now = shooter.level().getGameTime();
+                CompoundTag mark = target.getPersistentData().getCompound(HAWKEYE_MARK);
+                boolean markedByThisShooter = mark.hasUUID("owner")
+                        && shooter.getUUID().equals(mark.getUUID("owner"))
+                        && now <= mark.getLong("expires");
+                if (markedByThisShooter) {
+                    damage *= 1.0F + 0.06F * hawkeye;
+                }
+                mark.putUUID("owner", shooter.getUUID());
+                mark.putLong("expires", now + 100L + 40L * hawkeye);
+                mark.putInt("rank", hawkeye);
+                target.getPersistentData().put(HAWKEYE_MARK, mark);
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING,
+                        100 + 40 * hawkeye, 0, true, true));
             }
             int executionPoint = level(shot, "convergence_execution_point");
             if (executionPoint > 0 && hawkeye > 0 && level(shot, "watchman_shot") > 0 && distance >= 12.0D) {
@@ -214,14 +291,19 @@ public final class ImperioProjectileEffects {
             int bloodArrow = level(shot, "blood_arrow");
             if (bloodArrow > 0) applyBleed(target, shooter, bloodArrow);
 
-            int rain = level(shot, "rain_of_judgment");
-            if (rain > 0) areaDamage(shooter, target, damage * (0.08F * rain), 2.0D + rain);
+            // Rain of Judgment creates one additional arrow at release on its
+            // full-draw cycle; it is intentionally not an area-damage effect.
 
             int ricochet = level(shot, "ricochet_arrow");
             if (ricochet > 0) chainDamage(shooter, target, damage * (0.16F * ricochet), 3.0D + ricochet);
 
             int distantStagger = level(shot, "distant_stagger");
             if (distantStagger > 0) {
+                // Long-range shots gain damage steadily up to 40 blocks.
+                float distanceBonus = (float) Math.min(
+                        0.24D, (distance / 40.0D) * 0.08D * distantStagger
+                );
+                damage *= 1.0F + distanceBonus;
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
                         25 + 10 * distantStagger, Math.min(1, distantStagger - 1)));
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30 + 10 * distantStagger, 0));
@@ -258,9 +340,9 @@ public final class ImperioProjectileEffects {
                 damage *= 1.0F + 0.14F * lifebloodArrow;
             }
 
-            if (target instanceof Mob mob && level(shot, "decoy") > 0) {
-                mob.setTarget(shooter);
-                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0));
+            int decoy = level(shot, "decoy");
+            if (decoy > 0) {
+                activateDecoyField(shooter, target.position(), decoy);
             }
 
             int emberTip = level(shot, "ember_tip");
@@ -584,6 +666,77 @@ public final class ImperioProjectileEffects {
         shooter.containerMenu.broadcastChanges();
     }
 
+    private static void activateDecoyField(Player shooter, Vec3 position, int rank) {
+        CompoundTag field = new CompoundTag();
+        field.putDouble("x", position.x);
+        field.putDouble("y", position.y);
+        field.putDouble("z", position.z);
+        field.putDouble("radius", 7.0D + 2.0D * rank);
+        field.putLong("expires", shooter.level().getGameTime() + 80L + 40L * rank);
+        field.putInt("rank", rank);
+        shooter.getPersistentData().put(DECOY_FIELD, field);
+    }
+
+    private static void updateDecoyField(Player owner, CompoundTag field, long now) {
+        double x = field.getDouble("x");
+        double y = field.getDouble("y");
+        double z = field.getDouble("z");
+        double radius = field.getDouble("radius");
+        int rank = Math.max(1, field.getInt("rank"));
+        AABB area = new AABB(x - radius, y - radius, z - radius,
+                x + radius, y + radius, z + radius);
+        java.util.List<Mob> hostiles = owner.level().getEntitiesOfClass(
+                Mob.class, area,
+                mob -> mob.isAlive() && mob instanceof Enemy
+        );
+
+        for (Mob mob : hostiles) {
+            CompoundTag lure = mob.getPersistentData().getCompound(DECOY_LURE);
+            lure.putUUID("owner", owner.getUUID());
+            lure.putLong("expires", field.getLong("expires"));
+            mob.getPersistentData().put(DECOY_LURE, lure);
+            mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 12, 0, true, false));
+
+            Mob rival = hostiles.stream()
+                    .filter(other -> other != mob && other.getType() != mob.getType())
+                    .min((a, b) -> Double.compare(mob.distanceToSqr(a), mob.distanceToSqr(b)))
+                    .orElse(null);
+            if (rival != null) {
+                mob.setTarget(rival);
+            } else if (mob.getTarget() == null || mob.getTarget() == owner) {
+                mob.getNavigation().moveTo(x, y, z, 1.0D + 0.08D * rank);
+            }
+        }
+
+        if (owner.level() instanceof net.minecraft.server.level.ServerLevel server
+                && now % 10L == 0L) {
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH,
+                    x, y + 0.35D, z, 3 + rank, 0.25D, 0.2D, 0.25D, 0.01D);
+        }
+    }
+
+    private static void clearDecoyField(Player owner, CompoundTag field) {
+        double x = field.getDouble("x");
+        double y = field.getDouble("y");
+        double z = field.getDouble("z");
+        double radius = field.getDouble("radius");
+        AABB area = new AABB(x - radius, y - radius, z - radius,
+                x + radius, y + radius, z + radius);
+        for (Mob mob : owner.level().getEntitiesOfClass(Mob.class, area, candidate -> true)) {
+            CompoundTag lure = mob.getPersistentData().getCompound(DECOY_LURE);
+            if (lure.hasUUID("owner") && owner.getUUID().equals(lure.getUUID("owner"))) {
+                Entity target = mob.getTarget();
+                if (target instanceof Mob other) {
+                    CompoundTag otherLure = other.getPersistentData().getCompound(DECOY_LURE);
+                    if (otherLure.hasUUID("owner") && owner.getUUID().equals(otherLure.getUUID("owner"))) {
+                        mob.setTarget(null);
+                    }
+                }
+                mob.getPersistentData().remove(DECOY_LURE);
+            }
+        }
+    }
+
     private static void applyBleed(LivingEntity target, Player shooter, int level) {
         CompoundTag bleed = target.getPersistentData().getCompound(BLEED_DATA);
         bleed.putInt("stacks", Math.min(4, bleed.getInt("stacks") + level));
@@ -652,6 +805,23 @@ public final class ImperioProjectileEffects {
                 }
             }
             entity.getPersistentData().remove("imperio_runic_mark");
+        }
+
+        CompoundTag hawkeye = entity.getPersistentData().getCompound(HAWKEYE_MARK);
+        if (!hawkeye.isEmpty() && now > hawkeye.getLong("expires")) {
+            entity.getPersistentData().remove(HAWKEYE_MARK);
+        }
+
+        if (entity instanceof Player player) {
+            CompoundTag decoyField = player.getPersistentData().getCompound(DECOY_FIELD);
+            if (!decoyField.isEmpty()) {
+                if (now >= decoyField.getLong("expires")) {
+                    clearDecoyField(player, decoyField);
+                    player.getPersistentData().remove(DECOY_FIELD);
+                } else if (now % 5L == 0L) {
+                    updateDecoyField(player, decoyField, now);
+                }
+            }
         }
     }
 }
