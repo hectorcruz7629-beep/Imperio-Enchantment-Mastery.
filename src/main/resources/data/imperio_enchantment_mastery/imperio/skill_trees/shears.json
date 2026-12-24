@@ -408,6 +408,654 @@
           ]
         }
       ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:shears/catalog_generous_shearing",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 6,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.shears.catalog_generous_shearing.title",
+      "description": "node.imperio_enchantment_mastery.shears.catalog_generous_shearing.description",
+      "effect_description": "node.imperio_enchantment_mastery.shears.catalog_generous_shearing.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/shears"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:generous_shearing",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:shears/catalog_herbalist_hand",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 7,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.shears.catalog_herbalist_hand.title",
+      "description": "node.imperio_enchantment_mastery.shears.catalog_herbalist_hand.description",
+      "effect_description": "node.imperio_enchantment_mastery.shears.catalog_herbalist_hand.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/shears"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:shears/catalog_generous_shearing"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:herbalist_hand",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:shears/catalog_grateful_steel",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 6,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.shears.catalog_grateful_steel.title",
+      "description": "node.imperio_enchantment_mastery.shears.catalog_grateful_steel.description",
+      "effect_description": "node.imperio_enchantment_mastery.shears.catalog_grateful_steel.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:grateful_steel",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:shears/catalog_bonfire_temper",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 7,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.shears.catalog_bonfire_temper.title",
+      "description": "node.imperio_enchantment_mastery.shears.catalog_bonfire_temper.description",
+      "effect_description": "node.imperio_enchantment_mastery.shears.catalog_bonfire_temper.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:shears/catalog_grateful_steel"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:bonfire_temper",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:shears/catalog_soul_pocket",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 8,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.shears.catalog_soul_pocket.title",
+      "description": "node.imperio_enchantment_mastery.shears.catalog_soul_pocket.description",
+      "effect_description": "node.imperio_enchantment_mastery.shears.catalog_soul_pocket.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:shears/catalog_bonfire_temper"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:soul_pocket",
+      "initial_level": 1,
+      "max_level": 2,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:shears/catalog_cursed_greed",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 9,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.shears.catalog_cursed_greed.title",
+      "description": "node.imperio_enchantment_mastery.shears.catalog_cursed_greed.description",
+      "effect_description": "node.imperio_enchantment_mastery.shears.catalog_cursed_greed.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:shears/catalog_soul_pocket"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:cursed_greed",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
     }
   ],
   "connections": [
@@ -422,6 +1070,22 @@
     {
       "from": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
       "to": "imperio_enchantment_mastery:tool/ench_efficiency"
+    },
+    {
+      "from": "imperio_enchantment_mastery:shears/catalog_generous_shearing",
+      "to": "imperio_enchantment_mastery:shears/catalog_herbalist_hand"
+    },
+    {
+      "from": "imperio_enchantment_mastery:shears/catalog_grateful_steel",
+      "to": "imperio_enchantment_mastery:shears/catalog_bonfire_temper"
+    },
+    {
+      "from": "imperio_enchantment_mastery:shears/catalog_bonfire_temper",
+      "to": "imperio_enchantment_mastery:shears/catalog_soul_pocket"
+    },
+    {
+      "from": "imperio_enchantment_mastery:shears/catalog_soul_pocket",
+      "to": "imperio_enchantment_mastery:shears/catalog_cursed_greed"
     }
   ],
   "branches": [
@@ -439,6 +1103,16 @@
       "id": "shears_curse_branch",
       "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
       "title": "branch.imperio_enchantment_mastery.shears.curses"
+    },
+    {
+      "id": "catalog_shearing",
+      "root": "imperio_enchantment_mastery:shears/catalog_generous_shearing",
+      "title": "branch.imperio_enchantment_mastery.shears.catalog_shearing"
+    },
+    {
+      "id": "catalog_utility",
+      "root": "imperio_enchantment_mastery:shears/catalog_grateful_steel",
+      "title": "branch.imperio_enchantment_mastery.shears.catalog_utility"
     }
   ]
 }
