@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/ench_unbreaking"
+          "node": "imperio_enchantment_mastery:tool/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -232,8 +232,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -3,
-        "y": 2
+        "x": 3,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_luck_of_the_sea.title",
@@ -258,6 +258,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:tools/fishing_rods"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
         }
       ],
       "enchantment": "minecraft:luck_of_the_sea",
@@ -346,8 +350,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -1,
-        "y": 2
+        "x": 5,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_lure.title",
@@ -470,8 +474,12 @@
       "to": "imperio_enchantment_mastery:tool/ench_lure"
     },
     {
-      "from": "imperio_enchantment_mastery:tool/ench_unbreaking",
+      "from": "imperio_enchantment_mastery:tool/ench_mending",
       "to": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:tool/ench_luck_of_the_sea"
     }
   ],
   "branches": [
