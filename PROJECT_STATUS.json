@@ -20,25 +20,34 @@
     "Server-authoritative node unlock validation using mastery level, item XP and prerequisite nodes",
     "Per-ItemStack unlocked-node persistence and permanent mutually-exclusive choice groups",
     "Four parallel sword mastery branches converging into one of two mutually-exclusive legendary specializations",
-    "Original legendary sword enchantments: Void Echo and Executioner's Mark"
+    "Original legendary sword enchantments: Void Echo and Executioner's Mark",
+    "Seven complete built-in branching trees for sword, armor, bow, crossbow, trident, elytra and tools",
+    "Server-side material-based node unlocks and enchantment-rank upgrades",
+    "Per-ItemStack unlocked nodes, exclusive choices and allowed enchantment-rank caps",
+    "Anvil book-application material checks while retaining vanilla enchanted books",
+    "Configurable enchanted-book scarcity in global loot and master-level librarian trade restriction",
+    "Datapack-defined equipment profiles that map exact item IDs or item tags to arbitrary tree IDs",
+    "Enchanting-table replacement screen with graph branches, segmented connectors, node rarity frames and details panel"
   ],
   "planned_not_implemented": [
     "Runtime resource-pack icon rendering",
     "Full progression event coverage for thrown tridents, shield blocking, elytra use and all equipment types",
-    "Datapack item profiles",
     "Boss progression and world unlock loader",
     "Third-party mod compatibility adapters",
     "Dedicated test suite and in-game modpack compatibility tests",
     "Built-in branching trees for armor, bows and tools",
     "Execution support for attribute modifiers, unlock_tree and other non-enchantment node effects",
     "Boss/world-flag progression requirements",
-    "In-game multiplayer, balance and modpack compatibility tests"
+    "In-game multiplayer, balance and modpack compatibility tests",
+    "In-game layout verification with Imperio UI Resource Pack v3"
   ],
   "validation": {
     "initial_scaffold_ci": "success",
     "previous_gameplay_and_datapack_build": "success",
     "current_vanilla_catalog_build": "success",
-    "minecraft_client_test": "not run for branching build",
-    "branching_sword_tree_build": "success"
+    "minecraft_client_test": "not run",
+    "branching_sword_tree_build": "success",
+    "restored_full_progression_build": "success",
+    "custom_item_profiles_build": "success"
   }
 }
