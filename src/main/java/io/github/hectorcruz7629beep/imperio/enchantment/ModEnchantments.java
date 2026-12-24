@@ -3,6 +3,7 @@ package io.github.hectorcruz7629beep.imperio.enchantment;
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import io.github.hectorcruz7629beep.imperio.progression.SkillTreeReloadListener;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
