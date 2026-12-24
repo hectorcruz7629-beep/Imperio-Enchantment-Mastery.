@@ -94,7 +94,9 @@ Example:
 
 The profile's tree is used consistently by the client display, server-side node unlocks and anvil book-application checks. Exact item matches and tag matches are evaluated in priority order. If no profile matches, Imperio falls back to its built-in vanilla equipment families.
 
-The linked tree still lives at `data/<tree_namespace>/imperio/skill_trees/<tree_path>.json`. Its top-level `category` is an arbitrary non-empty label used for organization; it is no longer limited to the seven built-in families.
+The linked tree still lives at `data/<tree_namespace>/imperio/skill_trees/<tree_path>.json`. Its top-level `category` is an arbitrary non-empty label used for organization; it is no longer limited to the built-in families.
+
+Built-in equipment is split into distinct trees: `sword`, `axe`, `pickaxe`, `shovel`, `hoe`, `shears`, `fishing_rod`, `armor`, `bow`, `crossbow`, `trident` and `elytra`. The older `tool` tree remains as a compatibility fallback, but no longer contains fishing-rod or axe-combat nodes. The vanilla axe tree contains digger enchantments plus its Java 1.20.1 anvil-compatible combat enchantments; it never contains Luck of the Sea or Lure.
 
 ## 3. Skill-tree schema version 2
 
@@ -104,7 +106,7 @@ The server reload listener reads:
 
 For example, `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as resource ID `imperio_addon:sword`; its JSON `id` must match.
 
-Schema version 2 supports one node per enchantment, named branches and explicit connections. The `category` field is a free-form non-empty label. Built-in trees use `sword`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and `tool`, while add-ons can define any other category and map equipment to it with an item profile. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
+Schema version 2 supports one node per enchantment, named branches and explicit directional connections. The `category` field is a free-form non-empty label. Built-in trees use `sword`, `axe`, `pickaxe`, `shovel`, `hoe`, `shears`, `fishing_rod`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and the legacy `tool` fallback, while add-ons can define any other category and map equipment to it with an item profile. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
 
 ```json
 {
@@ -162,9 +164,11 @@ Fields:
 - `cost.materials`: items consumed to unlock the node.
 - `upgrade_costs`: cost to raise the permitted rank to the listed level.
 - `application_costs`: cost charged when a matching enchanted book is applied in an anvil.
-- `requirements`: prerequisite nodes, item tags, exact items or player-level checks.
+- `requirements`: prerequisite nodes, item tags, exact items or player-level checks. `node_unlocked` requires one exact node; `node_unlocked_any` requires at least one node from its `nodes` array.
 
 Each material entry contains a registered item ID and a positive count. If an Apotheosis-configured rank has no explicit datapack cost, Imperio uses its fallback exploration-material cost. Datapacks should define explicit costs when an add-on needs a different economy.
+
+Progression is sequential when a node requires `node_unlocked`: unlock the preceding node first. Clicking an already unlocked enchantment node improves that enchantment's permitted rank; it does not unlock a second copy of the same enchantment. Nodes in the same `choice_group` are mutually exclusive and must be presented as alternatives, not as prerequisites for one another. Use `node_unlocked_any` when a later node should accept any one of several valid branch endings.
 
 The legacy schema version 1 remains readable for existing add-on datapacks, but its old mastery XP/level costs do not define new material progression. New trees should use version 2.
 
