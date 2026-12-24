@@ -739,7 +739,7 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         JsonObject node = findNode(nodes, selectedNodeId);
         int contentTop = top + 34;
-        int buttonY = panelY + panelHeight - 58;
+        int buttonY = panelY + panelHeight - 65;
         int contentBottom = buttonY - 8;
         graphics.enableScissor(infoX + 5, contentTop, infoX + infoWidth - 5, contentBottom);
         int y = contentTop + 3 - infoScrollOffset;
@@ -829,6 +829,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
         graphics.disableScissor();
         drawUnlockButton(graphics, reason == null, unlocked, node, reason);
+        if (hasSelectedEnchantmentApplied(node)) {
+            drawRemoveEnchantmentButton(graphics);
+        }
     }
 
     private int drawNodeRequirements(
@@ -966,13 +969,37 @@ public final class ImperioEnchantmentScreen extends Screen {
         return MaterialCosts.defaultUpgradeCost(nextLevel);
     }
 
+    private boolean hasSelectedEnchantmentApplied(JsonObject node) {
+        if (node == null || !node.has("enchantment")) {
+            return false;
+        }
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null
+                ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        return enchantment != null
+                && EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem()) > 0;
+    }
+
+    private void drawRemoveEnchantmentButton(GuiGraphics graphics) {
+        int x = infoX + 10;
+        int y = panelY + panelHeight - 45;
+        int w = infoWidth - 20;
+        int h = 15;
+        graphics.fill(x, y, x + w, y + h, 0xFF3D2927);
+        graphics.fill(x + 2, y + 2, x + w - 2, y + 3, 0xFF9D6256);
+        drawBorder(graphics, x, y, w, h, 0xFF8B625A);
+        graphics.drawCenteredString(font,
+                Component.translatable("screen.imperio_enchantment_mastery.remove_enchantment"),
+                x + w / 2, y + 4, 0xFFE8C7BE);
+    }
+
     private void drawUnlockButton(
             GuiGraphics graphics, boolean available, boolean unlocked, JsonObject node, String reason
     ) {
         int x = infoX + 10;
-        int y = panelY + panelHeight - 58;
+        int y = panelY + panelHeight - 65;
         int w = infoWidth - 20;
-        int h = 22;
+        int h = 18;
         int background = available
                 ? (unlocked ? 0xFF354139 : 0xFF554832)
                 : 0xFF302D28;
@@ -1355,10 +1382,10 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
 
         int unlockX = infoX + 10;
-        int unlockY = panelY + panelHeight - 58;
+        int unlockY = panelY + panelHeight - 65;
         int unlockW = infoWidth - 20;
         if (mouseX >= unlockX && mouseX <= unlockX + unlockW
-                && mouseY >= unlockY && mouseY <= unlockY + 22) {
+                && mouseY >= unlockY && mouseY <= unlockY + 18) {
             JsonObject tree = getTreeDocument();
             JsonObject node = tree == null ? null : findNode(getNodes(tree), selectedNodeId);
             if (node != null && getUnlockBlockReason(node) == null) {
@@ -1370,6 +1397,21 @@ public final class ImperioEnchantmentScreen extends Screen {
                     } else {
                         ImperioNetwork.requestUnlock(treeId, selectedId);
                     }
+                }
+            }
+            return true;
+        }
+
+        int removeY = panelY + panelHeight - 45;
+        if (mouseX >= unlockX && mouseX <= unlockX + unlockW
+                && mouseY >= removeY && mouseY <= removeY + 15) {
+            JsonObject tree = getTreeDocument();
+            JsonObject node = tree == null ? null : findNode(getNodes(tree), selectedNodeId);
+            if (hasSelectedEnchantmentApplied(node)) {
+                ResourceLocation treeId = getTreeId();
+                ResourceLocation selectedId = nodeId(node);
+                if (treeId != null && selectedId != null) {
+                    ImperioNetwork.requestRemoveEnchantment(treeId, selectedId);
                 }
             }
             return true;
