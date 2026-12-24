@@ -210,3 +210,11 @@ A datapack can describe costs, rank ceilings, requirements and presentation. It 
 ## 9. Validation
 
 Run `python tools/validate_content.py` before distributing a datapack. The validator checks both legacy schema version 1 and material-based schema version 2, resource IDs, rank costs, item costs, node references and choice groups.
+
+## 10. Optional cursed branches
+
+Vanishing and Binding are optional risk choices, not mandatory progression gates. The built-in Vanishing Curse node branches from the durability foundation (Unbreaking) and never acts as a prerequisite for a stronger enchantment or milestone. Its effect is purely negative by design: the item disappears on death instead of dropping, which can be useful when deliberately denying an opponent the item in PvP or for challenge-oriented builds.
+
+Binding Curse appears only in the armor tree. It is grouped with the cursed route and requires the basic durability foundation, but it does not unlock a defensive bonus. It prevents the worn armor piece from being removed until death or item breakage. The tree labels these nodes as curses so the player can distinguish a deliberate drawback from a power upgrade.
+
+Datapacks should keep cursed nodes on optional side branches. Do not make a curse a prerequisite for a combat, defense, mobility or mastery reward. If an add-on introduces another curse, describe its drawback explicitly in the node description and keep its route separate from beneficial progression.
