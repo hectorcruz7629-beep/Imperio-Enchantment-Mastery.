@@ -517,7 +517,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:crossbow/ench_mending"
+          "node": "imperio_enchantment_mastery:crossbow/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -555,7 +555,7 @@
       "to": "imperio_enchantment_mastery:crossbow/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:crossbow/ench_mending",
+      "from": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
       "to": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
     }
   ],
@@ -569,6 +569,11 @@
       "id": "crossbow_branch_2",
       "root": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
       "title": "branch.imperio_enchantment_mastery.crossbow.maintenance"
+    },
+    {
+      "id": "crossbow_curse_branch",
+      "root": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.crossbow.curses"
     }
   ]
 }
