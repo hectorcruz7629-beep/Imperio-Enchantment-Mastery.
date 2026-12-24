@@ -6,7 +6,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownTrident;
@@ -15,6 +18,7 @@ import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -26,6 +30,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Server-side trident enchantment effects. The enchantment snapshot is stored
@@ -35,6 +40,7 @@ import java.util.Map;
 public final class ImperioTridentEffects {
     private static final String PENDING = "imperio_pending_trident";
     private static final String PROJECTILE = "imperio_trident_enchantments";
+    private static final UUID PHALANX_REACH_MODIFIER = UUID.fromString("87f34208-4b10-4f97-a5b8-5a9dd50e6d20");
 
     private ImperioTridentEffects() {
     }
@@ -326,8 +332,26 @@ public final class ImperioTridentEffects {
         Player player = event.player;
         ItemStack held = player.getMainHandItem();
         if (!(held.getItem() instanceof TridentItem)) held = player.getOffhandItem();
-        if (!(held.getItem() instanceof TridentItem)) return;
+        boolean holdingTrident = held.getItem() instanceof TridentItem;
         long now = player.level().getGameTime();
+
+        AttributeInstance reach = player.getAttribute(ForgeMod.ENTITY_REACH.get());
+        if (reach != null) {
+            int phalanx = holdingTrident
+                    ? EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("phalanx"), held) : 0;
+            AttributeModifier existing = reach.getModifier(PHALANX_REACH_MODIFIER);
+            if (phalanx <= 0) {
+                if (existing != null) reach.removeModifier(PHALANX_REACH_MODIFIER);
+            } else {
+                double amount = 0.35D + 0.20D * phalanx;
+                if (existing == null || Math.abs(existing.getAmount() - amount) > 0.0001D) {
+                    reach.removeModifier(PHALANX_REACH_MODIFIER);
+                    reach.addTransientModifier(new AttributeModifier(PHALANX_REACH_MODIFIER,
+                            "Imperio Phalanx reach", amount, AttributeModifier.Operation.ADDITION));
+                }
+            }
+        }
+        if (!holdingTrident) return;
 
         int abyssHeir = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("abyss_heir"), held);
         if (abyssHeir > 0) {
@@ -352,6 +376,20 @@ public final class ImperioTridentEffects {
         if (captainsAnchor > 0 && player.isSprinting()) {
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20, 0, true, false));
         }
+
+        int waterWall = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("water_wall"), held);
+        if (waterWall > 0 && player.isInWater() && player.isBlocking() && now % 5L == 0L) {
+            double radius = 3.0D + 0.5D * waterWall;
+            for (LivingEntity enemy : player.level().getEntitiesOfClass(
+                    LivingEntity.class, player.getBoundingBox().inflate(radius),
+                    entity -> entity != player && entity.isAlive() && entity instanceof Enemy)) {
+                Vec3 away = enemy.position().subtract(player.position()).normalize();
+                enemy.setDeltaMovement(enemy.getDeltaMovement().add(away.scale(0.16D + 0.08D * waterWall)));
+                enemy.hurtMarked = true;
+                enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 12, 0));
+            }
+        }
+
     }
 
     @SubscribeEvent
