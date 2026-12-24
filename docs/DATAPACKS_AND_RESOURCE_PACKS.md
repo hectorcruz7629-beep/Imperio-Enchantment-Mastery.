@@ -218,3 +218,64 @@ Built-in examples:
 - **Fishing rod:** Vanishing Curse opens Luck of the Sea, followed by Lure.
 
 Binding Curse remains an explicit drawback: it prevents removing the worn armor piece until death or item breakage. These curse requirements are intentional progression costs, not accidental gates. Do not add a curse to an unrelated branch merely to make that branch harder; every curse should have a clear thematic relationship to the superior reward it unlocks. The node detail panel should show the curse effect and all required preceding nodes.
+
+## 11. Automatic discovery of external enchantments
+
+After registered items and enchantments are available, Imperio scans the active registries and the equipment families it already recognizes. A third-party enchantment is added to a compatible built-in tree when its own `canEnchant` check or the item's Forge `canApplyAtEnchantingTable` check accepts at least one item in that family. An absent mod contributes no registry entries, so its enchantments are not added.
+
+The automatic layer does not recreate or replace an enchantment's effect. The original mod continues to execute it. Imperio only supplies a progression node, the registered maximum rank, a conservative default rarity and material/experience costs.
+
+### Automatic branch assignment
+
+The fallback branch classifier is deterministic, not random. It recognizes common words in the enchantment registry path and the enchantment's curse flag. It can place a recognizable ID in offense, defense, control, mobility, utility or curses. An ID whose purpose cannot be inferred safely goes into **Other enchantments**. This is only a first-pass organization: registry IDs do not reveal the complete gameplay behavior, so known mods should receive specific adapters and semantic branch assignments after their effects are reviewed.
+
+Native enchantment conflicts are checked through both enchantments' own `isCompatibleWith` implementations. Imperio's explicit specializations are layered on top of that rule. If an external mod does not implement its compatibility rules correctly, a specific adapter will be required.
+
+### Datapack metadata overrides
+
+A datapack can tune automatically discovered metadata without replacing an entire skill tree. Add one file under:
+
+`data/<namespace>/imperio/enchantment_overrides/<name>.json`
+
+Example:
+
+```json
+{
+  "enchantment": "examplemod:heavy_impact",
+  "category": "sword",
+  "branch": "control",
+  "branch_title": "branch.my_pack.sword.heavy_impact",
+  "rarity": "epic",
+  "title": "enchantment.examplemod.heavy_impact",
+  "description": "node.my_pack.heavy_impact.description",
+  "max_level": 3,
+  "cost": {
+    "materials": [
+      { "item": "minecraft:lapis_lazuli", "count": 12 },
+      { "item": "minecraft:amethyst_shard", "count": 4 }
+    ],
+    "experience_levels": 6
+  },
+  "upgrade_costs": [
+    {
+      "level": 2,
+      "materials": [
+        { "item": "minecraft:lapis_lazuli", "count": 8 }
+      ],
+      "experience_levels": 4
+    },
+    {
+      "level": 3,
+      "materials": [
+        { "item": "minecraft:lapis_lazuli", "count": 10 },
+        { "item": "minecraft:amethyst_shard", "count": 2 }
+      ],
+      "experience_levels": 5
+    }
+  ]
+}
+```
+
+Supported override fields are `branch`, `branch_title`, `rarity`, `title`, `description`, `icon`, `max_level`, `initial_level`, `cost`, `upgrade_costs` and `requirements`. The optional `category` scopes the override to one equipment tree; omit it to apply the metadata to every automatically generated occurrence of that enchantment. Item costs are validated against the active registries when the tree is rebuilt.
+
+Overrides customize Imperio's progression metadata; they cannot add a registry enchantment, change its original effect, or force it onto equipment rejected by the original enchantment/item compatibility checks.

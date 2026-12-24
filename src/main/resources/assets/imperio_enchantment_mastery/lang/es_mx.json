@@ -1862,5 +1862,13 @@
   "screen.imperio_enchantment_mastery.legend.acquired": "Adquirido",
   "screen.imperio_enchantment_mastery.legend.available": "Disponible",
   "screen.imperio_enchantment_mastery.legend.locked": "Bloqueado",
-  "screen.imperio_enchantment_mastery.legend.incompatible": "Incompatible"
+  "screen.imperio_enchantment_mastery.legend.incompatible": "Incompatible",
+  "node.imperio_enchantment_mastery.automatic.description": "Detectado automáticamente. El efecto original sigue perteneciendo al mod que registró el encantamiento; Imperio administra su progresión.",
+  "branch.imperio_enchantment_mastery.automatic.offense": "Ofensiva — detección automática",
+  "branch.imperio_enchantment_mastery.automatic.defense": "Defensa — detección automática",
+  "branch.imperio_enchantment_mastery.automatic.control": "Control — detección automática",
+  "branch.imperio_enchantment_mastery.automatic.mobility": "Movilidad — detección automática",
+  "branch.imperio_enchantment_mastery.automatic.utility": "Utilidad — detección automática",
+  "branch.imperio_enchantment_mastery.automatic.curses": "Maldiciones — detección automática",
+  "branch.imperio_enchantment_mastery.automatic.general": "Otros encantamientos — detección automática"
 }

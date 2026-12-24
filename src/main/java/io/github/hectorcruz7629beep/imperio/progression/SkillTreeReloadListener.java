@@ -92,7 +92,9 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
             }
         }
 
-        loadedTrees = Map.copyOf(parsedTrees);
+        Map<ResourceLocation, SkillTreeDefinition> completeTrees =
+                AutomaticEnchantmentCatalog.enrich(parsedTrees, resourceManager);
+        loadedTrees = Map.copyOf(completeTrees);
         for (SkillTreeDefinition tree : loadedTrees.values()) {
             LOGGER.info(
                     "[Imperio] Registered skill tree '{}' (category={}, nodes={}, connections={}).",

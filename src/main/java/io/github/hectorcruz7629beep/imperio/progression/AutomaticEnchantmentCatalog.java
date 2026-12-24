@@ -1,0 +1,487 @@
+package io.github.hectorcruz7629beep.imperio.progression;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.slf4j.Logger;
+import com.mojang.logging.LogUtils;
+
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+/**
+ * Adds registered third-party enchantments to existing equipment trees.
+ *
+ * This layer never implements an external enchantment effect. It only discovers
+ * registry entries, asks the enchantment/item whether they are compatible, and
+ * supplies safe progression metadata. Detailed metadata can be overridden with
+ * data/<namespace>/imperio/enchantment_overrides/*.json.
+ */
+public final class AutomaticEnchantmentCatalog {
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final String OVERRIDE_DIRECTORY = "imperio/enchantment_overrides";
+    private static final List<String> BRANCH_ORDER = List.of(
+            "offense", "defense", "control", "mobility", "utility", "curses", "general"
+    );
+    private static final int MAX_COLUMNS_PER_BRANCH = 5;
+
+    private AutomaticEnchantmentCatalog() {
+    }
+
+    public static Map<ResourceLocation, SkillTreeDefinition> enrich(
+            Map<ResourceLocation, SkillTreeDefinition> source,
+            ResourceManager resourceManager
+    ) {
+        Map<ResourceLocation, SkillTreeDefinition> enriched = new HashMap<>(source);
+        Map<String, List<ItemStack>> equipmentByCategory = discoverEquipment();
+        List<Override> overrides = loadOverrides(resourceManager);
+        int totalAdded = 0;
+
+        for (Map.Entry<ResourceLocation, SkillTreeDefinition> entry : source.entrySet()) {
+            ResourceLocation treeId = entry.getKey();
+            SkillTreeDefinition tree = entry.getValue();
+            if (!ImperioEnchantmentMastery.MOD_ID.equals(treeId.getNamespace())) {
+                continue;
+            }
+
+            List<ItemStack> compatibleEquipment = equipmentByCategory.get(tree.category());
+            if (compatibleEquipment == null || compatibleEquipment.isEmpty()) {
+                continue;
+            }
+
+            JsonObject document = tree.document();
+            JsonArray nodes = getOrCreateArray(document, "nodes");
+            Set<ResourceLocation> alreadyPresent = collectEnchantmentIds(nodes);
+            List<Enchantment> discovered = discoverEnchantments(compatibleEquipment, alreadyPresent);
+            if (discovered.isEmpty()) {
+                continue;
+            }
+
+            float minimumX = findBound(nodes, "x", true, 0.0F);
+            float maximumY = findBound(nodes, "y", false, 0.0F);
+            Map<String, List<JsonObject>> byBranch = new TreeMap<>(Comparator
+                    .comparingInt(AutomaticEnchantmentCatalog::branchOrder)
+                    .thenComparing(value -> value));
+
+            for (Enchantment enchantment : discovered) {
+                ResourceLocation enchantmentId = ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
+                if (enchantmentId == null) {
+                    continue;
+                }
+
+                String branch = classifyBranch(enchantmentId, enchantment);
+                JsonObject node = createNode(treeId, enchantmentId, enchantment, branch);
+                applyOverrides(node, enchantmentId, tree.category(), overrides);
+                String finalBranch = node.has("branch")
+                        ? node.get("branch").getAsString() : branch;
+                byBranch.computeIfAbsent(finalBranch, ignored -> new ArrayList<>()).add(node);
+            }
+
+            if (byBranch.isEmpty()) {
+                continue;
+            }
+
+            JsonArray branches = getOrCreateArray(document, "branches");
+            JsonArray connections = getOrCreateArray(document, "connections");
+            Set<String> existingBranchIds = collectBranchIds(branches);
+            int branchRow = 0;
+
+            for (Map.Entry<String, List<JsonObject>> branchEntry : byBranch.entrySet()) {
+                String branch = branchEntry.getKey();
+                List<JsonObject> branchNodes = branchEntry.getValue();
+                branchNodes.sort(Comparator.comparing(node -> node.get("enchantment").getAsString()));
+                int rowCount = Math.max(1, (branchNodes.size() + MAX_COLUMNS_PER_BRANCH - 1)
+                        / MAX_COLUMNS_PER_BRANCH);
+                float branchY = maximumY + 5.0F + branchRow * 3.2F;
+
+                for (int index = 0; index < branchNodes.size(); index++) {
+                    JsonObject node = branchNodes.get(index);
+                    JsonObject position = node.getAsJsonObject("position");
+                    position.addProperty("x", minimumX + (index % MAX_COLUMNS_PER_BRANCH) * 3.0F);
+                    position.addProperty("y", branchY + (index / MAX_COLUMNS_PER_BRANCH) * 2.5F);
+                    nodes.add(node);
+
+                    if (index > 0) {
+                        JsonObject connection = new JsonObject();
+                        connection.addProperty("from", branchNodes.get(index - 1).get("id").getAsString());
+                        connection.addProperty("to", node.get("id").getAsString());
+                        connections.add(connection);
+                    }
+                }
+
+                JsonObject first = branchNodes.get(0);
+                String root = first.get("id").getAsString();
+                String branchId = "auto_" + safePath(branch);
+                if (existingBranchIds.add(branchId)) {
+                    JsonObject branchDefinition = new JsonObject();
+                    branchDefinition.addProperty("id", branchId);
+                    branchDefinition.addProperty("root", root);
+                    String titleKey = first.has("branch_title")
+                            ? first.get("branch_title").getAsString()
+                            : "branch.imperio_enchantment_mastery.automatic." + safePath(branch);
+                    branchDefinition.addProperty("title", titleKey);
+                    branches.add(branchDefinition);
+                }
+                branchRow += rowCount + 1;
+                totalAdded += branchNodes.size();
+            }
+
+            SkillTreeDefinition rebuilt = SkillTreeReloadListener.parseTree(treeId, document);
+            enriched.put(treeId, rebuilt);
+            LOGGER.info(
+                    "[Imperio] Automatically discovered {} external enchantment(s) for tree '{}' ({} branch group(s)).",
+                    branchNodesCount(byBranch),
+                    treeId,
+                    byBranch.size()
+            );
+        }
+
+        if (totalAdded > 0) {
+            LOGGER.info("[Imperio] Automatic catalog added {} registered external enchantment node(s).", totalAdded);
+        } else {
+            LOGGER.info("[Imperio] Automatic catalog found no additional external enchantments for loaded trees.");
+        }
+        return Map.copyOf(enriched);
+    }
+
+    private static Map<String, List<ItemStack>> discoverEquipment() {
+        Map<String, List<ItemStack>> result = new LinkedHashMap<>();
+        for (Item item : ForgeRegistries.ITEMS.getValues()) {
+            if (item == Items.AIR) {
+                continue;
+            }
+            ItemStack stack = new ItemStack(item);
+            String category = EquipmentTags.getTreeCategory(stack);
+            if (category != null) {
+                result.computeIfAbsent(category, ignored -> new ArrayList<>()).add(stack);
+            }
+        }
+        return result;
+    }
+
+    private static List<Enchantment> discoverEnchantments(
+            List<ItemStack> equipment,
+            Set<ResourceLocation> alreadyPresent
+    ) {
+        List<Enchantment> result = new ArrayList<>();
+        for (Enchantment enchantment : ForgeRegistries.ENCHANTMENTS.getValues()) {
+            ResourceLocation enchantmentId = ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
+            if (enchantmentId == null
+                    || "minecraft".equals(enchantmentId.getNamespace())
+                    || ImperioEnchantmentMastery.MOD_ID.equals(enchantmentId.getNamespace())
+                    || alreadyPresent.contains(enchantmentId)) {
+                continue;
+            }
+
+            boolean compatible = false;
+            for (ItemStack stack : equipment) {
+                if (enchantment.canEnchant(stack) || stack.canApplyAtEnchantingTable(enchantment)) {
+                    compatible = true;
+                    break;
+                }
+            }
+            if (compatible) {
+                result.add(enchantment);
+            }
+        }
+        result.sort(Comparator.comparing(value -> ForgeRegistries.ENCHANTMENTS.getKey(value).toString()));
+        return result;
+    }
+
+    private static JsonObject createNode(
+            ResourceLocation treeId,
+            ResourceLocation enchantmentId,
+            Enchantment enchantment,
+            String branch
+    ) {
+        JsonObject node = new JsonObject();
+        String nodePath = treeId.getPath() + "/auto_" + safePath(enchantmentId.getNamespace())
+                + "_" + safePath(enchantmentId.getPath()) + "_" 
+                + Integer.toHexString(enchantmentId.toString().hashCode());
+        node.addProperty("id", new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, nodePath).toString());
+        node.addProperty("kind", "normal");
+        String rarity = defaultRarity(enchantment);
+        node.addProperty("rarity", rarity);
+        node.addProperty("branch", branch);
+        node.addProperty("auto_generated", true);
+
+        JsonObject position = new JsonObject();
+        position.addProperty("x", 0);
+        position.addProperty("y", 0);
+        node.add("position", position);
+        node.addProperty("icon", "minecraft:textures/item/enchanted_book.png");
+        node.addProperty("title", "enchantment." + enchantmentId.getNamespace() + "." + enchantmentId.getPath());
+        node.addProperty("description", "node.imperio_enchantment_mastery.automatic.description");
+        node.addProperty("enchantment", enchantmentId.toString());
+        node.addProperty("initial_level", 1);
+        int maximum = Math.max(1, enchantment.getMaxLevel());
+        node.addProperty("max_level", maximum);
+        node.add("cost", createUnlockCost(rarity));
+        node.add("requirements", new JsonArray());
+        node.add("upgrade_costs", createUpgradeCosts(rarity, maximum));
+        return node;
+    }
+
+    private static JsonObject createUnlockCost(String rarity) {
+        JsonObject cost = new JsonObject();
+        JsonArray materials = new JsonArray();
+        int lapis = switch (rarity) {
+            case "uncommon" -> 5;
+            case "rare" -> 8;
+            case "epic", "legendary" -> 12;
+            default -> 3;
+        };
+        addMaterial(materials, "minecraft:lapis_lazuli", lapis);
+        if ("uncommon".equals(rarity)) {
+            addMaterial(materials, "minecraft:amethyst_shard", 1);
+        } else if ("rare".equals(rarity)) {
+            addMaterial(materials, "minecraft:amethyst_shard", 2);
+        } else if ("epic".equals(rarity) || "legendary".equals(rarity)) {
+            addMaterial(materials, "minecraft:amethyst_shard", 3);
+            addMaterial(materials, "minecraft:blaze_powder", 1);
+        }
+        cost.add("materials", materials);
+        cost.addProperty("experience_levels", MaterialCosts.baseExperienceLevels(rarity));
+        return cost;
+    }
+
+    private static JsonArray createUpgradeCosts(String rarity, int maximum) {
+        JsonArray costs = new JsonArray();
+        int baseLapis = switch (rarity) {
+            case "uncommon" -> 3;
+            case "rare" -> 5;
+            case "epic", "legendary" -> 8;
+            default -> 2;
+        };
+        for (int level = 2; level <= maximum; level++) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("level", level);
+            JsonArray materials = new JsonArray();
+            addMaterial(materials, "minecraft:lapis_lazuli", baseLapis + level - 2);
+            if ("uncommon".equals(rarity) || "rare".equals(rarity)
+                    || "epic".equals(rarity) || "legendary".equals(rarity)) {
+                addMaterial(materials, "minecraft:amethyst_shard",
+                        Math.max(1, level / 2 + ("uncommon".equals(rarity) ? 0 : 1)));
+            }
+            if (("epic".equals(rarity) || "legendary".equals(rarity)) && level >= 3) {
+                addMaterial(materials, "minecraft:blaze_powder", 1);
+            }
+            entry.add("materials", materials);
+            entry.addProperty("experience_levels",
+                    Math.min(10, MaterialCosts.baseExperienceLevels(rarity) + level - 2));
+            costs.add(entry);
+        }
+        return costs;
+    }
+
+    private static String defaultRarity(Enchantment enchantment) {
+        if (enchantment.isCurse()) {
+            return "epic";
+        }
+        if (enchantment.isTreasureOnly() || enchantment.getMaxLevel() >= 7) {
+            return "rare";
+        }
+        if (enchantment.getMaxLevel() >= 4) {
+            return "uncommon";
+        }
+        return "common";
+    }
+
+    /**
+     * The fallback classifier is deliberately conservative. It uses stable
+     * registry-name hints and curse metadata; unknown effects go to "general"
+     * instead of being assigned a gameplay meaning that Imperio cannot verify.
+     */
+    private static String classifyBranch(ResourceLocation id, Enchantment enchantment) {
+        if (enchantment.isCurse()) {
+            return "curses";
+        }
+        String path = id.getPath().toLowerCase(java.util.Locale.ROOT);
+        if (hasAny(path, "protection", "resistance", "ward", "shield", "guard", "armor",
+                "health", "vital", "regen", "healing", "thorn", "fortify", "block", "deflect", "parry")) {
+            return "defense";
+        }
+        if (hasAny(path, "stun", "slow", "freeze", "snare", "root", "bind", "trap", "shackle",
+                "silence", "stagger", "knockback", "repel", "pull", "anchor", "immobil")) {
+            return "control";
+        }
+        if (hasAny(path, "speed", "swift", "step", "jump", "leap", "glide", "flight", "dash",
+                "dodge", "sprint", "fall", "wind", "air")) {
+            return "mobility";
+        }
+        if (hasAny(path, "efficiency", "fortune", "loot", "mending", "repair", "durability",
+                "silk", "touch", "mining", "harvest", "fishing", "lure", "luck", "experience",
+                "xp", "reach", "vision", "night", "respiration", "aqua", "breathe", "oxygen",
+                "torch", "light", "smelt", "magnet", "pickup", "capacity")) {
+            return "utility";
+        }
+        if (hasAny(path, "damage", "attack", "sharpness", "power", "strength", "smite", "bane",
+                "bleed", "crit", "pierce", "break", "execute", "flame", "fire", "frost", "ice",
+                "venom", "poison", "lightning", "thunder", "explosion", "blast", "projectile",
+                "rend", "slash", "strike", "soul", "siphon", "leech", "drain")) {
+            return "offense";
+        }
+        return "general";
+    }
+
+    private static boolean hasAny(String value, String... terms) {
+        for (String term : terms) {
+            if (value.contains(term)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static List<Override> loadOverrides(ResourceManager manager) {
+        List<Override> result = new ArrayList<>();
+        Map<ResourceLocation, Resource> resources = manager.listResources(
+                OVERRIDE_DIRECTORY,
+                id -> id.getPath().endsWith(".json")
+        );
+        List<ResourceLocation> ids = new ArrayList<>(resources.keySet());
+        ids.sort(Comparator.comparing(ResourceLocation::toString));
+        for (ResourceLocation resourceId : ids) {
+            try (Reader reader = resources.get(resourceId).openAsReader()) {
+                JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+                ResourceLocation enchantment = ResourceLocation.tryParse(
+                        json.has("enchantment") ? json.get("enchantment").getAsString() : ""
+                );
+                if (enchantment == null) {
+                    throw new IllegalArgumentException("Missing or invalid 'enchantment' resource ID.");
+                }
+                String category = json.has("category") ? json.get("category").getAsString() : "";
+                result.add(new Override(enchantment, category, json.deepCopy()));
+            } catch (Exception exception) {
+                LOGGER.error("[Imperio] Ignoring invalid enchantment override '{}': {}",
+                        resourceId, exception.getMessage());
+            }
+        }
+        LOGGER.info("[Imperio] Loaded {} automatic enchantment metadata override(s).", result.size());
+        return List.copyOf(result);
+    }
+
+    private static void applyOverrides(
+            JsonObject node,
+            ResourceLocation enchantmentId,
+            String category,
+            List<Override> overrides
+    ) {
+        for (Override override : overrides) {
+            if (!override.enchantment().equals(enchantmentId)
+                    || (!override.category().isEmpty() && !override.category().equals(category))) {
+                continue;
+            }
+            JsonObject data = override.data();
+            copyIfPresent(data, node, "branch");
+            copyIfPresent(data, node, "branch_title");
+            copyIfPresent(data, node, "rarity");
+            copyIfPresent(data, node, "title");
+            copyIfPresent(data, node, "description");
+            copyIfPresent(data, node, "icon");
+            copyIfPresent(data, node, "max_level");
+            copyIfPresent(data, node, "initial_level");
+            copyIfPresent(data, node, "cost");
+            copyIfPresent(data, node, "upgrade_costs");
+            copyIfPresent(data, node, "requirements");
+        }
+    }
+
+    private static void copyIfPresent(JsonObject source, JsonObject target, String key) {
+        if (source.has(key)) {
+            target.add(key, source.get(key).deepCopy());
+        }
+    }
+
+    private static Set<ResourceLocation> collectEnchantmentIds(JsonArray nodes) {
+        Set<ResourceLocation> result = new HashSet<>();
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject()) continue;
+            JsonObject node = element.getAsJsonObject();
+            if (node.has("enchantment")) {
+                ResourceLocation id = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+                if (id != null) result.add(id);
+            }
+        }
+        return result;
+    }
+
+    private static Set<String> collectBranchIds(JsonArray branches) {
+        Set<String> result = new HashSet<>();
+        for (JsonElement element : branches) {
+            if (element.isJsonObject() && element.getAsJsonObject().has("id")) {
+                result.add(element.getAsJsonObject().get("id").getAsString());
+            }
+        }
+        return result;
+    }
+
+    private static JsonArray getOrCreateArray(JsonObject root, String key) {
+        if (root.has(key) && root.get(key).isJsonArray()) {
+            return root.getAsJsonArray(key);
+        }
+        JsonArray result = new JsonArray();
+        root.add(key, result);
+        return result;
+    }
+
+    private static float findBound(JsonArray nodes, String axis, boolean minimum, float fallback) {
+        float result = fallback;
+        boolean found = false;
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject()) continue;
+            JsonObject node = element.getAsJsonObject();
+            if (!node.has("position") || !node.get("position").isJsonObject()) continue;
+            JsonObject position = node.getAsJsonObject("position");
+            if (!position.has(axis) || !position.get(axis).isJsonPrimitive()) continue;
+            float value = position.get(axis).getAsFloat();
+            if (!found || (minimum ? value < result : value > result)) {
+                result = value;
+                found = true;
+            }
+        }
+        return result;
+    }
+
+    private static int branchOrder(String branch) {
+        int index = BRANCH_ORDER.indexOf(branch);
+        return index < 0 ? BRANCH_ORDER.size() : index;
+    }
+
+    private static int branchNodesCount(Map<String, List<JsonObject>> branches) {
+        return branches.values().stream().mapToInt(List::size).sum();
+    }
+
+    private static String safePath(String value) {
+        return value.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9_./-]", "_")
+                .replace('/', '_').replace('-', '_').replace('.', '_');
+    }
+
+    private static void addMaterial(JsonArray materials, String item, int count) {
+        JsonObject material = new JsonObject();
+        material.addProperty("item", item);
+        material.addProperty("count", Math.max(1, count));
+        materials.add(material);
+    }
+
+    private record Override(ResourceLocation enchantment, String category, JsonObject data) {
+    }
+}

@@ -1761,5 +1761,13 @@
   "screen.imperio_enchantment_mastery.legend.acquired": "Acquired",
   "screen.imperio_enchantment_mastery.legend.available": "Available",
   "screen.imperio_enchantment_mastery.legend.locked": "Locked",
-  "screen.imperio_enchantment_mastery.legend.incompatible": "Incompatible"
+  "screen.imperio_enchantment_mastery.legend.incompatible": "Incompatible",
+  "node.imperio_enchantment_mastery.automatic.description": "Automatically detected. The original mod still owns this enchantment's effect; Imperio manages its progression.",
+  "branch.imperio_enchantment_mastery.automatic.offense": "Offense — automatic discovery",
+  "branch.imperio_enchantment_mastery.automatic.defense": "Defense — automatic discovery",
+  "branch.imperio_enchantment_mastery.automatic.control": "Control — automatic discovery",
+  "branch.imperio_enchantment_mastery.automatic.mobility": "Mobility — automatic discovery",
+  "branch.imperio_enchantment_mastery.automatic.utility": "Utility — automatic discovery",
+  "branch.imperio_enchantment_mastery.automatic.curses": "Curses — automatic discovery",
+  "branch.imperio_enchantment_mastery.automatic.general": "Other enchantments — automatic discovery"
 }
