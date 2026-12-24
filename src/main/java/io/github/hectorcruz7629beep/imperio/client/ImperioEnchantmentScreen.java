@@ -87,8 +87,6 @@ public final class ImperioEnchantmentScreen extends Screen {
     private float treePanY;
     private boolean draggingTree;
     private boolean draggingTreeScrollbar;
-    private double lastDragX;
-    private double lastDragY;
 
     public ImperioEnchantmentScreen(ItemStack heldItem) {
         super(Component.translatable("screen.imperio_enchantment_mastery.title"));
@@ -1191,7 +1189,6 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     private void drawTreeScrollbar(GuiGraphics graphics) {
         int maxPan = getTreeMaxPanY();
-        if (maxPan <= 0) return;
         int x = graphX + graphWidth - 8;
         int top = treeScrollbarTrackTop();
         int bottom = treeScrollbarTrackBottom();
@@ -1200,6 +1197,11 @@ public final class ImperioEnchantmentScreen extends Screen {
         int thumbTop = treeScrollbarThumbTop();
         int thumbHeight = treeScrollbarThumbHeight();
         graphics.fill(x - 1, thumbTop, x + 5, thumbTop + thumbHeight, 0xFF171511);
+        if (maxPan <= 0) {
+            // Keep a visible, subdued side rail even while the whole tree fits.
+            graphics.fill(x, thumbTop + 1, x + 4, thumbTop + thumbHeight - 1, 0xFF5A5040);
+            return;
+        }
         graphics.fill(x, thumbTop + 1, x + 4, thumbTop + thumbHeight - 1, 0xFFB18A52);
         graphics.fill(x + 1, thumbTop + 2, x + 3, thumbTop + thumbHeight - 2, 0xFFD8B77D);
     }
@@ -1305,14 +1307,12 @@ public final class ImperioEnchantmentScreen extends Screen {
             int thumbBottom = thumbTop + treeScrollbarThumbHeight();
             if (mouseY >= thumbTop && mouseY <= thumbBottom) {
                 draggingTreeScrollbar = true;
-                lastDragY = mouseY;
             } else {
                 float page = graphHeight * 0.72F;
                 treePanY += mouseY < thumbTop ? page : -page;
                 clampTreePan();
                 draggingTreeScrollbar = true;
-                lastDragY = mouseY;
-            }
+                }
             return true;
         }
 
@@ -1355,7 +1355,6 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         if (isInsideTreeViewport(mouseX, mouseY)) {
             draggingTree = true;
-            lastDragX = mouseX;
             lastDragY = mouseY;
             return true;
         }
