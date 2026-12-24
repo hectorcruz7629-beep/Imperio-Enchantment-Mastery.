@@ -21,6 +21,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
@@ -45,6 +46,12 @@ public final class ImperioCatalogEffects {
     private static final String DATA = "imperio_catalog_effects";
     private static final String RECUSION_GUARD = "imperio_catalog_secondary_hit";
     private static final String MARTYR_GUARD = "imperio_martyr_transfer";
+    private static final String PHANTOM_STEP_MOMENTUM = "phantom_step_damage_momentum";
+    private static final String PHANTOM_STEP_MOMENTUM_TICK = "phantom_step_momentum_tick";
+    private static final float PHANTOM_STEP_MOMENTUM_DECAY_PER_TICK = 0.10F;
+    private static final float PHANTOM_STEP_CHANCE_PER_DAMAGE = 0.005F;
+    private static final float PHANTOM_STEP_MAX_MOMENTUM = 80.0F;
+    private static final long PHANTOM_STEP_COOLDOWN_TICKS = 30L;
     private static final UUID CROW_DANCE_MODIFIER =
             UUID.fromString("2c1f71a3-0d93-4f44-aab5-65d90a9b7d12");
 
@@ -105,6 +112,90 @@ public final class ImperioCatalogEffects {
         if (victim instanceof Player player) {
             applyArmorEffects(event, player);
         }
+    }
+
+    /**
+     * Records the real damage a player deals while wearing Paso Fantasma.
+     * Momentum decays over time, so sustained combat raises the dodge chance
+     * without leaving it permanently charged outside combat.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onPlayerDamageDealt(LivingDamageEvent event) {
+        if (event.getEntity().level().isClientSide || event.getAmount() <= 0.0F) return;
+        if (!(event.getSource().getEntity() instanceof Player attacker)
+                || attacker == event.getEntity()
+                || armorLevel(attacker, "phantom_step") <= 0) {
+            return;
+        }
+
+        long now = attacker.level().getGameTime();
+        CompoundTag state = data(attacker);
+        float momentum = state.getFloat(PHANTOM_STEP_MOMENTUM);
+        long previousTick = state.getLong(PHANTOM_STEP_MOMENTUM_TICK);
+        if (previousTick > 0L && now > previousTick) {
+            momentum = Math.max(0.0F, momentum
+                    - (now - previousTick) * PHANTOM_STEP_MOMENTUM_DECAY_PER_TICK);
+        }
+
+        momentum = Math.min(PHANTOM_STEP_MAX_MOMENTUM, momentum + event.getAmount());
+        state.putFloat(PHANTOM_STEP_MOMENTUM, momentum);
+        state.putLong(PHANTOM_STEP_MOMENTUM_TICK, now);
+        save(attacker, state);
+    }
+
+    /**
+     * Paso Fantasma has a binary result: a successful roll cancels the whole hit.
+     * Its chance grows with damage dealt recently and is capped by enchantment rank.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onPhantomStepDodge(LivingHurtEvent event) {
+        if (event.getEntity().level().isClientSide
+                || !(event.getEntity() instanceof Player player)
+                || event.getAmount() <= 0.0F
+                || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return;
+        }
+
+        int rank = armorLevel(player, "phantom_step");
+        if (rank <= 0) return;
+
+        long now = player.level().getGameTime();
+        CompoundTag state = data(player);
+        if (now < state.getLong("phantom_step_ready")) return;
+
+        float momentum = state.getFloat(PHANTOM_STEP_MOMENTUM);
+        long previousTick = state.getLong(PHANTOM_STEP_MOMENTUM_TICK);
+        if (previousTick > 0L && now > previousTick) {
+            momentum = Math.max(0.0F, momentum
+                    - (now - previousTick) * PHANTOM_STEP_MOMENTUM_DECAY_PER_TICK);
+        }
+        momentum = Math.min(PHANTOM_STEP_MAX_MOMENTUM, momentum);
+
+        float baseChance = 0.05F * Math.min(3, rank);
+        float rankCap = switch (Math.min(3, rank)) {
+            case 1 -> 0.25F;
+            case 2 -> 0.40F;
+            default -> 0.55F;
+        };
+        float chance = Math.min(rankCap,
+                baseChance + momentum * PHANTOM_STEP_CHANCE_PER_DAMAGE);
+
+        // One roll every 1.5 seconds, whether it succeeds or fails.
+        state.putLong("phantom_step_ready", now + PHANTOM_STEP_COOLDOWN_TICKS);
+        state.putFloat(PHANTOM_STEP_MOMENTUM, momentum);
+        state.putLong(PHANTOM_STEP_MOMENTUM_TICK, now);
+
+        if (player.getRandom().nextFloat() < chance) {
+            // A successful dodge spends part of the stored combat momentum.
+            state.putFloat(PHANTOM_STEP_MOMENTUM, momentum * 0.35F);
+            // Preserve the synergy with Paso del Duelista / Contraataque Espectral.
+            state.putLong("phantom_ready_until", now + 60L);
+            save(player, state);
+            event.setCanceled(true);
+            return;
+        }
+
+        save(player, state);
     }
 
     private static void applyMeleeEffects(LivingHurtEvent event, Player attacker, LivingEntity target) {
@@ -488,15 +579,6 @@ public final class ImperioCatalogEffects {
         CompoundTag state = data(player);
         long now = player.level().getGameTime();
         float damage = event.getAmount();
-
-        int phantom = armorLevel(player, "phantom_step");
-        if (phantom > 0 && state.getLong("phantom_step_ready") <= now) {
-            float maxAvoidance = phantom == 1 ? 0.35F : phantom == 2 ? 0.65F : 1.0F;
-            float avoidance = 0.05F + player.getRandom().nextFloat() * (maxAvoidance - 0.05F);
-            damage *= 1.0F - avoidance;
-            state.putLong("phantom_step_ready", now + 30L);
-            if (avoidance >= 0.85F) state.putLong("phantom_ready_until", now + 60L);
-        }
 
         int ashSkin = armorLevel(player, "ash_skin");
         if (ashSkin > 0 && state.getLong("ash_skin_ready") <= now) {
