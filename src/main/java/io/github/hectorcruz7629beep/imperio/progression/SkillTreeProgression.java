@@ -62,6 +62,16 @@ public final class SkillTreeProgression {
         if (requirementFailure != null) {
             return requirementFailure;
         }
+        if (!unlocked && enchantment != null) {
+            java.util.Map<Enchantment, Integer> existingEnchantments =
+                    net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(stack);
+            for (Enchantment existing : existingEnchantments.keySet()) {
+                if (existing != enchantment
+                        && (!enchantment.isCompatibleWith(existing) || !existing.isCompatibleWith(enchantment))) {
+                    return "message.imperio_enchantment_mastery.unlock.incompatible_existing";
+                }
+            }
+        }
 
         if (!unlocked) {
             String kind = node.get("kind").getAsString();
