@@ -24,7 +24,7 @@
     "Seven complete built-in branching trees for sword, armor, bow, crossbow, trident, elytra and tools",
     "Server-side material-based node unlocks and enchantment-rank upgrades",
     "Per-ItemStack unlocked nodes, exclusive choices and allowed enchantment-rank caps",
-    "Anvil book applications require the exact enchantment node and earned rank on that item; vanilla XP costs remain, but no mastery materials are charged at the anvil",
+    "Enchanted books can only upgrade an enchantment already applied to the item at the table; anvil upgrades require the exact unlocked node and earned rank, cost no mastery materials, and retain vanilla XP costs",
     "Configurable enchanted-book scarcity in global loot and master-level librarian trade restriction",
     "Datapack-defined equipment profiles that map exact item IDs or item tags to arbitrary tree IDs",
     "Separate built-in item mastery families and skill trees for axes, pickaxes, shovels, hoes, shears and fishing rods",
@@ -38,12 +38,16 @@
     "Vanilla enchantment effect descriptions localized in Spanish (Mexico) and English",
     "Skill-tree validation across all 13 built-in equipment families: no missing node references or duplicate node positions",
     "Reduced-size item-rooted enchantment skill-tree window with compact circular enchantment nodes",
-    "Scrollable node details panel separating enchantment effect, rank, prerequisites and mastery-tree costs",
+    "Scrollable node details panel separating enchantment effect, rank, prerequisites and mastery-tree costs, with a dedicated table-application action after node unlock",
     "Obstacle-aware orthogonal skill-tree connectors with fine lines, rounded junction points and no arrowheads",
     "Cursed-sacrifice progression: Vanishing Curse precedes superior branch rewards such as Fortune, Infinity, Multishot, Channeling, Ascension, and specialized equipment upgrades",
     "Armor Binding Curse opens the Thorns retaliation route; Vanishing Curse opens the Swift Sneak route",
     "Spanish and English descriptions explain the Vanishing Curse drawback and its role as a prerequisite",
-    "Zoomable and pannable skill-tree canvas with wheel zoom, drag navigation and a vertical scrollbar"
+    "Zoomable and pannable skill-tree canvas with wheel zoom, drag navigation and a vertical scrollbar",
+    "Custom enchanting-table action applies the first real enchantment rank only after the exact node has been unlocked; consumes 1 lapis lazuli and 1 player experience level (creative exempt)",
+    "Server rejects mastery rank upgrades until the first real enchantment has been applied through the enchanting-table action",
+    "Anvil rejects first-time enchantment application and only permits book upgrades up to the earned per-item mastery rank",
+    "Default skill-tree zoom set to 150 percent with zoom reset retaining the same default"
   ],
   "planned_not_implemented": [
     "Runtime resource-pack icon rendering",
@@ -73,6 +77,8 @@
     "latest_small_skill_tree_ui_build": "success",
     "latest_small_skill_tree_ui_sha256": "4a0f1e21a7c4cac34dbd8e2535f808de92a5c4d699443f00268c19e85e7aa3e2",
     "skill_tree_route_audit": "success: 13 built-in trees, no backwards dependency edges, duplicate node positions or missing references; routed connections avoid node intersections in geometric audit",
-    "curse_progression_audit": "success"
+    "curse_progression_audit": "success",
+    "table_application_flow": "implemented; needs in-game verification",
+    "anvil_upgrade_gate": "implemented; first-time book applications blocked"
   }
 }
