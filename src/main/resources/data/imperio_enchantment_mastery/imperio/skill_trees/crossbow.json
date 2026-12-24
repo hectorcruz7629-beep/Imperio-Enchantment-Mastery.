@@ -559,16 +559,12 @@
       "to": "imperio_enchantment_mastery:crossbow/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:crossbow/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
+      "from": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:crossbow/ench_multishot"
     },
     {
       "from": "imperio_enchantment_mastery:crossbow/ench_mending",
       "to": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse"
-    },
-    {
-      "from": "imperio_enchantment_mastery:crossbow/ench_vanishing_curse",
-      "to": "imperio_enchantment_mastery:crossbow/ench_multishot"
     }
   ],
   "branches": [
