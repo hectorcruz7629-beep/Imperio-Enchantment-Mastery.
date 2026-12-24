@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/ench_mending"
+          "node": "imperio_enchantment_mastery:trident/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -699,10 +699,6 @@
       "to": "imperio_enchantment_mastery:trident/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:trident/ench_mending",
-      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
-    },
-    {
       "from": "imperio_enchantment_mastery:trident/ench_impaling",
       "to": "imperio_enchantment_mastery:trident/ench_loyalty"
     },
@@ -713,6 +709,10 @@
     {
       "from": "imperio_enchantment_mastery:trident/ench_impaling",
       "to": "imperio_enchantment_mastery:trident/ench_riptide"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
     }
   ],
   "branches": [
@@ -725,6 +725,11 @@
       "id": "trident_branch_2",
       "root": "imperio_enchantment_mastery:trident/ench_impaling",
       "title": "branch.imperio_enchantment_mastery.trident.abyss_hunter"
+    },
+    {
+      "id": "trident_curse_branch",
+      "root": "imperio_enchantment_mastery:trident/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.trident.curses"
     }
   ]
 }
