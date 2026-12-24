@@ -7,6 +7,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -148,10 +152,25 @@ public final class ImperioProjectileEffects {
             if (hawkeye > 0) {
                 target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60 + 30 * hawkeye, 0));
             }
+            int executionPoint = level(shot, "convergence_execution_point");
+            if (executionPoint > 0 && hawkeye > 0 && level(shot, "watchman_shot") > 0 && distance >= 12.0D) {
+                damage *= 1.0F + 0.12F * executionPoint;
+            }
 
             int anchor = level(shot, "anchor_arrow");
             if (anchor > 0) {
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30 + 20 * anchor, 0));
+            }
+            int vineSnare = level(shot, "vine_snare");
+            int thornPrison = level(shot, "convergence_thorn_prison");
+            if (vineSnare > 0) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                        isBossLike(target) ? 20 : 45 + 15 * vineSnare, isBossLike(target) ? 0 : 2));
+            }
+            if (thornPrison > 0 && anchor > 0 && vineSnare > 0 && !isBossLike(target)) {
+                target.setDeltaMovement(target.getDeltaMovement().scale(0.15D));
+                target.hurtMarked = true;
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 3));
             }
 
             int wingHunter = level(shot, "wing_hunter");
@@ -167,6 +186,55 @@ public final class ImperioProjectileEffects {
 
             int bloodArrow = level(shot, "blood_arrow");
             if (bloodArrow > 0) applyBleed(target, shooter, bloodArrow);
+
+            int rain = level(shot, "rain_of_judgment");
+            if (rain > 0) areaDamage(shooter, target, damage * (0.08F * rain), 2.0D + rain);
+
+            int ricochet = level(shot, "ricochet_arrow");
+            if (ricochet > 0) chainDamage(shooter, target, damage * (0.16F * ricochet), 3.0D + ricochet);
+
+            int distantStagger = level(shot, "distant_stagger");
+            if (distantStagger > 0) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                        25 + 10 * distantStagger, Math.min(1, distantStagger - 1)));
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30 + 10 * distantStagger, 0));
+            }
+
+            int lantern = level(shot, "lantern");
+            if (lantern > 0) {
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80 + 40 * lantern, 0));
+                if (shooter.level() instanceof net.minecraft.server.level.ServerLevel server) {
+                    server.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                            target.getX(), target.getY() + 0.8D, target.getZ(),
+                            8 * lantern, 0.35D, 0.45D, 0.35D, 0.01D);
+                }
+            }
+
+            int thunderstring = level(shot, "thunderstring");
+            if (thunderstring > 0 && shot.getInt("charge") >= 18) {
+                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(shooter.level());
+                if (bolt != null) {
+                    bolt.moveTo(target.getX(), target.getY(), target.getZ());
+                    shooter.level().addFreshEntity(bolt);
+                }
+            }
+
+            int loyalQuiver = level(shot, "loyal_quiver");
+            if (loyalQuiver > 0 && shooter.getRandom().nextFloat() < 0.12F * loyalQuiver) {
+                shooter.getInventory().add(new ItemStack(Items.ARROW));
+            }
+
+            int lifebloodArrow = level(shot, "lifeblood_arrow");
+            if (lifebloodArrow > 0 && shooter.getHealth() > 1.0F) {
+                float cost = Math.min(shooter.getHealth() - 1.0F, 0.45F * lifebloodArrow);
+                shooter.hurt(shooter.damageSources().magic(), cost);
+                damage *= 1.0F + 0.14F * lifebloodArrow;
+            }
+
+            if (target instanceof Mob mob && level(shot, "decoy") > 0) {
+                mob.setTarget(shooter);
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0));
+            }
 
             int emberTip = level(shot, "ember_tip");
             if (emberTip > 0) target.setSecondsOnFire(2 + emberTip);
@@ -263,6 +331,12 @@ public final class ImperioProjectileEffects {
                 damage *= 1.0F + 0.08F * finalBolt;
             }
 
+            int titanDestroyer = level(shot, "convergence_titan_destroyer");
+            if (titanDestroyer > 0 && level(shot, "boss_hunter") > 0
+                    && level(shot, "armor_piercing_bolt") > 0 && target.getMaxHealth() >= 80.0F) {
+                damage *= 1.0F + 0.12F * titanDestroyer;
+            }
+
             int bossHunter = level(shot, "boss_hunter");
             if (bossHunter > 0 && target.getMaxHealth() >= 80.0F) {
                 CompoundTag state = shooter.getPersistentData().getCompound("imperio_crossbow_boss_hunter");
@@ -285,6 +359,23 @@ public final class ImperioProjectileEffects {
             int explosive = level(shot, "explosive_bolt");
             if (explosive > 0) {
                 areaDamage(shooter, target, damage * (0.18F + 0.05F * explosive), 2.0D + explosive);
+            }
+
+            int overload = level(shot, "overload");
+            if (overload > 0) damage *= 1.0F + 0.18F * overload;
+
+            int tripleBurst = level(shot, "triple_burst");
+            if (tripleBurst > 0) {
+                areaDamage(shooter, target, damage * (0.08F * tripleBurst), 1.5D + tripleBurst);
+            }
+
+            int parapet = level(shot, "parapet");
+            if (parapet > 0) shooter.getPersistentData().putLong("imperio_parapet_until",
+                    shooter.level().getGameTime() + 35L);
+
+            int armorerSaver = level(shot, "armorer_saver");
+            if (armorerSaver > 0 && shooter.getRandom().nextFloat() < 0.10F * armorerSaver) {
+                shooter.getInventory().add(new ItemStack(Items.ARROW));
             }
 
             int fireMouth = level(shot, "fire_mouth");
@@ -321,6 +412,14 @@ public final class ImperioProjectileEffects {
 
             int soporific = level(shot, "soporific");
             if (soporific > 0) target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60 + 30 * soporific, 0));
+
+            int silence = level(shot, "silence");
+            if (silence > 0) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50 + 20 * silence, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50 + 20 * silence, 0));
+                target.getPersistentData().putLong("imperio_silenced_until",
+                        target.level().getGameTime() + 50L + 20L * silence);
+            }
 
             int runicBolt = level(shot, "runic_bolt");
             if (runicBolt > 0) {
