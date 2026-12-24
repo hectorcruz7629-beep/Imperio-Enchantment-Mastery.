@@ -235,7 +235,7 @@
   "node.imperio_enchantment_mastery.bow.piercing_iv.description": "Alcanza el máximo grado de Perforación.",
   "node.imperio_enchantment_mastery.bow.crossbow_mending.title": "Mantenimiento de ballesta",
   "node.imperio_enchantment_mastery.bow.crossbow_mending.description": "Reparación I mantiene la ballesta con experiencia.",
-  "tree.imperio_enchantment_mastery.tool.title": "Oficio del explorador",
+  "tree.imperio_enchantment_mastery.tool.title": "Herramientas",
   "tree.imperio_enchantment_mastery.tool.description": "Progresión para herramientas de minería, hachas, tijeras y cañas de pescar.",
   "node.imperio_enchantment_mastery.tool.unbreaking_i.title": "Mango resistente I",
   "node.imperio_enchantment_mastery.tool.unbreaking_i.description": "La herramienta sufre menos desgaste.",
@@ -452,5 +452,11 @@
   "branch.imperio_enchantment_mastery.shears.durability": "Durabilidad",
   "branch.imperio_enchantment_mastery.shears.cutting": "Corte preciso",
   "branch.imperio_enchantment_mastery.fishing_rod.durability": "Durabilidad",
-  "branch.imperio_enchantment_mastery.fishing_rod.angling": "Pesca"
+  "branch.imperio_enchantment_mastery.fishing_rod.angling": "Pesca",
+  "tree.imperio_enchantment_mastery.axe.title": "Hacha",
+  "tree.imperio_enchantment_mastery.pickaxe.title": "Pico",
+  "tree.imperio_enchantment_mastery.shovel.title": "Pala",
+  "tree.imperio_enchantment_mastery.hoe.title": "Azada",
+  "tree.imperio_enchantment_mastery.shears.title": "Tijeras",
+  "tree.imperio_enchantment_mastery.fishing_rod.title": "Caña de pescar"
 }
