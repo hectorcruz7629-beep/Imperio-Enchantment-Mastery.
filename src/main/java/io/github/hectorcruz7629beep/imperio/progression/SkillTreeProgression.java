@@ -66,6 +66,7 @@ public final class SkillTreeProgression {
         ResourceLocation enchantmentId = node.has("enchantment")
                 ? ResourceLocation.tryParse(node.get("enchantment").getAsString())
                 : null;
+        if (AutomaticEnchantmentCatalog.excluded(enchantmentId)) return "message.imperio_enchantment_mastery.table.incompatible";
         Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
         if (node.has("enchantment") && enchantment == null) {
             return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
@@ -229,6 +230,7 @@ public final class SkillTreeProgression {
         }
 
         ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        if (AutomaticEnchantmentCatalog.excluded(enchantmentId)) return "message.imperio_enchantment_mastery.table.incompatible";
         Enchantment enchantment = enchantmentId == null
                 ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
         if (enchantment == null) {

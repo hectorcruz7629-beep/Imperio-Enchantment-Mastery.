@@ -37,8 +37,44 @@ import java.util.TreeMap;
  * data/<namespace>/imperio/enchantment_overrides/*.json.
  */
 public final class AutomaticEnchantmentCatalog {
+    private static String canonical(String name){
+        return name.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]","");
+    }
+    static boolean excluded(ResourceLocation id){
+        if(id==null || !"randomenchants2".equals(id.getNamespace())) return false;
+        String path=canonical(id.getPath());
+        return path.equals("instantdeath") || path.equals("instantdeathenchantment") || path.equals("instantdeathenchant") || path.equals("enchantmentinstantdeath");
+    }
+    private static JsonObject readAtlas(){
+        try(var input=AutomaticEnchantmentCatalog.class.getResourceAsStream("/imperio_external_catalog.json")){
+            if(input!=null)try(var reader=new java.io.InputStreamReader(input,java.nio.charset.StandardCharsets.UTF_8)){
+                return JsonParser.parseReader(reader).getAsJsonObject();
+            }
+        }catch(Exception e){LOGGER.warn("[Imperio] Catalog unavailable",e);}
+        return new JsonObject();
+    }
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String OVERRIDE_DIRECTORY = "imperio/enchantment_overrides";
+    private static final JsonObject ATLAS=readAtlas();
+    private static void customize(JsonObject node,ResourceLocation id){
+        String base=id.getNamespace()+":";
+        String path=canonical(id.getPath()).replaceFirst("enchantment$","");
+        JsonObject row=ATLAS.getAsJsonObject(base+path);
+        if(row==null && path.endsWith("curse"))row=ATLAS.getAsJsonObject(base+"curseof"+path.substring(0,path.length()-5));
+        if(row==null)return;
+        for(String field:List.of("title","description","branch","branch_title","rarity")) node.addProperty(field,row.get(field).getAsString());
+        String rarity=row.get("rarity").getAsString();
+        JsonObject cost=createUnlockCost(rarity);
+        JsonArray inputs=row.getAsJsonArray("materials");
+        boolean complete=inputs.size()>0;
+        for(var input:inputs){
+            var material=ResourceLocation.tryParse(input.getAsJsonObject().get("item").getAsString());
+            if(material==null || !ForgeRegistries.ITEMS.containsKey(material)){complete=false;break;}
+        }
+        if(complete)cost.add("materials",inputs.deepCopy());
+        node.add("cost",cost);
+        node.add("upgrade_costs",createUpgradeCosts(rarity,node.get("max_level").getAsInt()));
+    }
     private static final List<String> BRANCH_ORDER = List.of(
             "offense", "defense", "control", "mobility", "utility", "curses", "general"
     );
@@ -94,6 +130,7 @@ public final class AutomaticEnchantmentCatalog {
 
                 String branch = classifyBranch(enchantmentId, enchantment);
                 JsonObject node = createNode(treeId, enchantmentId, enchantment, branch);
+                customize(node,enchantmentId);
                 applyOverrides(node, enchantmentId, tree.category(), overrides);
                 String finalBranch = node.has("branch")
                         ? node.get("branch").getAsString() : branch;
@@ -126,7 +163,7 @@ public final class AutomaticEnchantmentCatalog {
 
                     if (index > 0) {
                         JsonObject connection = new JsonObject();
-                        connection.addProperty("from", branchNodes.get(index - 1).get("id").getAsString());
+                        connection.addProperty("from", branchNodes.get((index - 1)/2).get("id").getAsString());
                         connection.addProperty("to", node.get("id").getAsString());
                         connections.add(connection);
                     }
@@ -202,7 +239,7 @@ public final class AutomaticEnchantmentCatalog {
             if (enchantmentId == null
                     || "minecraft".equals(enchantmentId.getNamespace())
                     || ImperioEnchantmentMastery.MOD_ID.equals(enchantmentId.getNamespace())
-                    || alreadyPresent.contains(enchantmentId)) {
+                    || excluded(enchantmentId) || alreadyPresent.contains(enchantmentId)) {
                 continue;
             }
 
@@ -543,3 +580,4 @@ public final class AutomaticEnchantmentCatalog {
     private record Override(ResourceLocation enchantment, String category, JsonObject data) {
     }
 }
+

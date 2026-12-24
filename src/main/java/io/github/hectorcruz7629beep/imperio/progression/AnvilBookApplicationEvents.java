@@ -31,6 +31,14 @@ public final class AnvilBookApplicationEvents {
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
         ItemStack left = event.getLeft();
         ItemStack right = event.getRight();
+        if(!left.isEmpty() && !right.isEmpty()){
+            for(var candidate:EnchantmentHelper.getEnchantments(right).keySet()){
+                if(AutomaticEnchantmentCatalog.excluded(ForgeRegistries.ENCHANTMENTS.getKey(candidate))){
+                    event.setCanceled(true);
+                    return;
+                }
+            }
+        }
         if (left.isEmpty() || !(right.getItem() instanceof EnchantedBookItem)) {
             return;
         }
@@ -136,3 +144,4 @@ public final class AnvilBookApplicationEvents {
         return null;
     }
 }
+

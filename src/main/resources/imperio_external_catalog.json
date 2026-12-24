@@ -1,0 +1,2613 @@
+{
+ "extra_enchantments:paincycle": {
+  "title": "Ciclo de dolor",
+  "description": "Los golpes consumen salud para acumular cargas; al llegar a tres, el siguiente ataque libera daño adicional.",
+  "branch": "atlas_i_sangre_y_sacrificio",
+  "branch_title": "I. Sangre y sacrificio",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:lifesteal": {
+  "title": "Robo de vida (Extra)",
+  "description": "Al matar una criatura neutral u hostil, restaura vida según la vida máxima de la víctima.",
+  "branch": "atlas_i_sangre_y_sacrificio",
+  "branch_title": "I. Sangre y sacrificio",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:ghast_tear",
+    "count": 1
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:soulreaper": {
+  "title": "Segador de almas",
+  "description": "Reduce el daño del arma a cambio de una probabilidad de curarse en cada golpe contra criaturas neutrales u hostiles.",
+  "branch": "atlas_i_sangre_y_sacrificio",
+  "branch_title": "I. Sangre y sacrificio",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:bone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:glowstone_dust",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:lifesteal": {
+  "title": "Robo de vida (Mo')",
+  "description": "Los golpes tienen una probabilidad de curar al portador.",
+  "branch": "atlas_i_sangre_y_sacrificio",
+  "branch_title": "I. Sangre y sacrificio",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:glowstone_dust",
+    "count": 4
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:bloodthirst": {
+  "title": "Sed de sangre",
+  "description": "Actívalo para obtener temporalmente más daño a cambio de consumir parte de tu salud.",
+  "branch": "atlas_i_sangre_y_sacrificio",
+  "branch_title": "I. Sangre y sacrificio",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:truelifesteal": {
+  "title": "Robo de vida verdadero",
+  "description": "Roba vida a las entidades golpeadas.",
+  "branch": "atlas_i_sangre_y_sacrificio",
+  "branch_title": "I. Sangre y sacrificio",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:heart_of_the_sea",
+    "count": 1
+   },
+   {
+    "item": "minecraft:glowstone_dust",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:disarm": {
+  "title": "Desarme",
+  "description": "Puede desarmar al objetivo y entregar al jugador el objeto que llevaba en la mano principal.",
+  "branch": "atlas_ii_ruptura_y_combos",
+  "branch_title": "II. Ruptura y combos",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:gauntlet_of_guard",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:floating": {
+  "title": "Flotación",
+  "description": "Hace levitar a la entidad golpeada o alcanzada.",
+  "branch": "atlas_ii_ruptura_y_combos",
+  "branch_title": "II. Ruptura y combos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 4
+   },
+   {
+    "item": "minecraft:feather",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:paralysis": {
+  "title": "Parálisis",
+  "description": "Paraliza temporalmente a la entidad golpeada.",
+  "branch": "atlas_ii_ruptura_y_combos",
+  "branch_title": "II. Ruptura y combos",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:cobweb",
+    "count": 4
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:cursedjumping": {
+  "title": "Salto maldito",
+  "description": "Fuerza al objetivo a saltar lo bastante alto como para poder morir al caer.",
+  "branch": "atlas_ii_ruptura_y_combos",
+  "branch_title": "II. Ruptura y combos",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:slime_ball",
+    "count": 4
+   }
+  ]
+ },
+ "apotheosis:scavenger": {
+  "title": "Carroñero",
+  "description": "Añade 2,5 % por nivel de probabilidad de repetir la tabla de botín al matar una criatura.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "legendary",
+  "materials": []
+ },
+ "apotheosis:knowledgeoftheages": {
+  "title": "Conocimiento de las eras",
+  "description": "Convierte el botín de criaturas en orbes de experiencia.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:illagersbane": {
+  "title": "Azote de saqueadores",
+  "description": "Aumenta el daño contra saqueadores e illagers.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:emerald",
+    "count": 4
+   },
+   {
+    "item": "minecraft:crossbow",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:guardingstrike": {
+  "title": "Golpe guardián",
+  "description": "Matar criaturas neutrales u hostiles concede Resistencia durante un periodo breve.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:bone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:fishermansblade": {
+  "title": "Hoja del pescador",
+  "description": "Inflige daño adicional a criaturas acuáticas.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:lionfish_spike",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:crystallized_coral_fragments",
+    "count": 2
+   },
+   {
+    "item": "minecraft:prismarine",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:hunter": {
+  "title": "Cazador",
+  "description": "Aumenta el daño contra animales.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:bone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:leather",
+    "count": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:ultimatefinish": {
+  "title": "Remate definitivo",
+  "description": "Los enemigos abatidos explotan y dañan a criaturas cercanas sin dañar bloques ni al usuario.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:gunpowder",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:revenant": {
+  "title": "Renacido",
+  "description": "Tiene probabilidad de eliminar instantáneamente criaturas no muertas.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "epic",
+  "materials": []
+ },
+ "randomenchants2:discord": {
+  "title": "Discordia",
+  "description": "Hace que criaturas hostiles cercanas ataquen al objetivo golpeado.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   },
+   {
+    "item": "minecraft:gunpowder",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:dungeoneering": {
+  "title": "Expedicionario de mazmorras",
+  "description": "Las criaturas abatidas pueden soltar objetos de la tabla de botín de mazmorras vanilla.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "epic",
+  "materials": []
+ },
+ "randomenchants2:magnetic": {
+  "title": "Magnético",
+  "description": "El botín de las criaturas abatidas se recoge directamente en el inventario.",
+  "branch": "atlas_iii_caza_y_ejecucion",
+  "branch_title": "III. Caza y ejecución",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:reach": {
+  "title": "Alcance (Extra)",
+  "description": "Aumenta el alcance de interacción y golpe del objeto encantado.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:frenzy": {
+  "title": "Frenesí",
+  "description": "Matar criaturas neutrales u hostiles puede otorgar Fuerza y Velocidad temporalmente.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 4
+   },
+   {
+    "item": "minecraft:sugar",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:swiftness": {
+  "title": "Rapidez (Extra)",
+  "description": "Aumenta la velocidad de ataque del objeto encantado.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:sugar",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "count": 1
+   }
+  ]
+ },
+ "extra_enchantments:enigmaresonator": {
+  "title": "Resonador enigma",
+  "description": "Puede aumentar el daño según la cantidad de corazones actuales del portador.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:criticalblow": {
+  "title": "Golpe crítico",
+  "description": "Da un 10 % por nivel de probabilidad de asestar un golpe crítico que causa 150 % de daño.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "count": 2
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:firststrike": {
+  "title": "Primer golpe",
+  "description": "El primer golpe inflige un 25 % más de daño.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:flint",
+    "count": 2
+   },
+   {
+    "item": "minecraft:sugar",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:swift": {
+  "title": "Rápido",
+  "description": "Aumenta la velocidad de recarga/recuperación del ataque.",
+  "branch": "atlas_iv_ritmo_y_maestria",
+  "branch_title": "IV. Ritmo y maestría",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:sugar",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:freezingaspect": {
+  "title": "Aspecto congelante",
+  "description": "Congela brevemente a los enemigos golpeados.",
+  "branch": "atlas_v_juramentos_elementales",
+  "branch_title": "V. Juramentos elementales",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "minecraft:blue_ice",
+    "count": 2
+   },
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:iceaspect": {
+  "title": "Aspecto de hielo",
+  "description": "Congela o ralentiza a los enemigos golpeados.",
+  "branch": "atlas_v_juramentos_elementales",
+  "branch_title": "V. Juramentos elementales",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:crystallized_coral_fragments",
+    "count": 2
+   },
+   {
+    "item": "minecraft:snowball",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:venomfang": {
+  "title": "Colmillo venenoso",
+  "description": "Envenena a los enemigos atacados.",
+  "branch": "atlas_v_juramentos_elementales",
+  "branch_title": "V. Juramentos elementales",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:spider_eye",
+    "count": 4
+   },
+   {
+    "item": "minecraft:honey_bottle",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:aquaslash": {
+  "title": "Tajo acuoso",
+  "description": "Inflige más daño a criaturas vulnerables al agua.",
+  "branch": "atlas_v_juramentos_elementales",
+  "branch_title": "V. Juramentos elementales",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:crystallized_coral_fragments",
+    "count": 2
+   },
+   {
+    "item": "minecraft:prismarine",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:chaosstrike": {
+  "title": "Golpe caótico",
+  "description": "Aplica efectos aleatorios al objetivo golpeado.",
+  "branch": "atlas_v_juramentos_elementales",
+  "branch_title": "V. Juramentos elementales",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:lightning": {
+  "title": "Relámpago",
+  "description": "Invoca un rayo sobre la entidad golpeada.",
+  "branch": "atlas_v_juramentos_elementales",
+  "branch_title": "V. Juramentos elementales",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:overshield": {
+  "title": "Sobrescudo",
+  "description": "Aumenta la salud máxima del portador.",
+  "branch": "atlas_i_fortaleza_y_absorcion",
+  "branch_title": "I. Fortaleza y absorción",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "minecraft:echo_shard",
+    "count": 1
+   },
+   {
+    "item": "minecraft:netherite_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:vitality": {
+  "title": "Vitalidad",
+  "description": "Aumenta la salud máxima en medio corazón por nivel.",
+  "branch": "atlas_i_fortaleza_y_absorcion",
+  "branch_title": "I. Fortaleza y absorción",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "minecraft:heart_of_the_sea",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:netherite_ingot",
+    "count": 1
+   }
+  ]
+ },
+ "randomenchants2:etherealembrace": {
+  "title": "Abrazo etéreo",
+  "description": "Ofrece una probabilidad de atravesar ataques; la probabilidad aumenta por nivel.",
+  "branch": "atlas_i_fortaleza_y_absorcion",
+  "branch_title": "I. Fortaleza y absorción",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:phantom_membrane",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:resistant": {
+  "title": "Resistente",
+  "description": "Evita que el objeto sufra daño por cactus, explosiones o lava.",
+  "branch": "atlas_i_fortaleza_y_absorcion",
+  "branch_title": "I. Fortaleza y absorción",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:obsidian",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:lifemending": {
+  "title": "Reparación vital",
+  "description": "Consume la curación recibida para reparar el equipo encantado en vez de conservarla íntegra como salud.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:heart_of_the_sea",
+    "count": 1
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:electrified": {
+  "title": "Electrificado",
+  "description": "Reduce el daño de rayos y puede descargar un rayo sobre quien te golpea o a quien golpeas durante tormenta.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:angelsblessing": {
+  "title": "Bendición del ángel",
+  "description": "Añade un uso extra al tótem por nivel.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:echo_shard",
+    "count": 1
+   },
+   {
+    "item": "minecraft:totem_of_undying",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:fireproofing": {
+  "title": "Protección ígnea",
+  "description": "Vuelve inmune al fuego y la lava mientras se lleva la pechera.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:ignitium_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_flame",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:panic": {
+  "title": "Pánico",
+  "description": "Al llegar a un nivel crítico de salud, concede regeneración y velocidad temporal.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:heart_of_the_sea",
+    "count": 1
+   },
+   {
+    "item": "minecraft:sugar",
+    "count": 4
+   },
+   {
+    "item": "minecraft:golden_apple",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:eternal": {
+  "title": "Eterno",
+  "description": "Evita que el objeto encantado desaparezca al quedar en el mundo.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:emerald",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:solar": {
+  "title": "Solar",
+  "description": "Repara el objeto durante el día y cerca de una antorcha con luz suficiente.",
+  "branch": "atlas_ii_recuperacion_y_resistencia",
+  "branch_title": "II. Recuperación y resistencia",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_flame",
+    "count": 1
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:glowstone_dust",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:stablefooting": {
+  "title": "Pisada estable",
+  "description": "Al minar en el aire, trata la velocidad como si el jugador estuviera de pie en el suelo.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:feather",
+    "count": 4
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:hellwalker": {
+  "title": "Caminante infernal",
+  "description": "Permite caminar sobre lava y concede una pequeña protección contra fuego/lava.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:ignitium_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "cataclysm:eye_of_flame",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:magmawalker": {
+  "title": "Caminante de magma",
+  "description": "Crea un camino transitable al caminar sobre lava.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:ignitium_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "minecraft:obsidian",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:savinggrace": {
+  "title": "Gracia salvadora",
+  "description": "Impulsa al jugador hacia arriba si cae al vacío.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:echo_shard",
+    "count": 1
+   },
+   {
+    "item": "minecraft:phantom_membrane",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:weightless": {
+  "title": "Ingrávido",
+  "description": "Reduce la gravedad del jugador, permitiendo saltos más altos y caídas más lentas.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:feather",
+    "count": 4
+   },
+   {
+    "item": "minecraft:phantom_membrane",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:swiftness": {
+  "title": "Rapidez (Mo')",
+  "description": "Aumenta la velocidad de movimiento del portador.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:sugar",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "count": 1
+   }
+  ]
+ },
+ "randomenchants2:dimensionalshuffle": {
+  "title": "Barajada dimensional",
+  "description": "Teletransporta al jugador para alejarlo del peligro.",
+  "branch": "atlas_iii_movimiento_y_agotamiento",
+  "branch_title": "III. Movimiento y agotamiento",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "count": 2
+   },
+   {
+    "item": "minecraft:echo_shard",
+    "count": 1
+   }
+  ]
+ },
+ "apotheosis:reflectivedefenses": {
+  "title": "Defensas reflectantes",
+  "description": "Al bloquear un golpe cuerpo a cuerpo, puede devolver una parte del daño al atacante y desgasta el escudo.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:gauntlet_of_guard",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:icythorns": {
+  "title": "Espinas de hielo",
+  "description": "Al recibir un ataque, puede ralentizar al agresor durante un tiempo proporcional al nivel.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "minecraft:snowball",
+    "count": 4
+   },
+   {
+    "item": "cataclysm:crystallized_coral_fragments",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:berserkersfury": {
+  "title": "Furia del berserker",
+  "description": "Al recibir daño concede Resistencia, Fuerza y Velocidad, pero también causa daño corrupto adicional al usuario.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   }
+  ]
+ },
+ "apotheosis:shieldbash": {
+  "title": "Golpe de escudo",
+  "description": "Atacar con el escudo causa daño adicional y consume mucha durabilidad del escudo.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:gauntlet_of_guard",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "cataclysm:black_steel_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:rebounding": {
+  "title": "Rechazo",
+  "description": "Empuja hacia atrás a los atacantes cuerpo a cuerpo.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:slime_ball",
+    "count": 2
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:burningthorns": {
+  "title": "Espinas ardientes",
+  "description": "Probabilidad de incendiar al atacante cuando golpea al portador.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ignitium_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "minecraft:flint",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:freezingthorns": {
+  "title": "Espinas congelantes",
+  "description": "Puede congelar brevemente a quien golpea al portador.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "minecraft:snowball",
+    "count": 4
+   },
+   {
+    "item": "cataclysm:crystallized_coral_fragments",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:reflect": {
+  "title": "Reflejo",
+  "description": "Los proyectiles bloqueados con el escudo se redirigen al atacante con potencia duplicada.",
+  "branch": "atlas_iv_represalia_y_pactos",
+  "branch_title": "IV. Represalia y pactos",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:gauntlet_of_guard",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:spectralvision": {
+  "title": "Visión espectral",
+  "description": "Resalta brevemente a quien te ataca y evita el efecto de oscuridad.",
+  "branch": "atlas_v_percepcion_y_sigilo",
+  "branch_title": "V. Percepción y sigilo",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:spider_eye",
+    "count": 2
+   },
+   {
+    "item": "minecraft:glowstone_dust",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:nightvision": {
+  "title": "Visión nocturna",
+  "description": "Concede visión nocturna mientras se lleva el casco.",
+  "branch": "atlas_v_percepcion_y_sigilo",
+  "branch_title": "V. Percepción y sigilo",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:golden_carrot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:glowstone_dust",
+    "count": 2
+   },
+   {
+    "item": "minecraft:spider_eye",
+    "count": 1
+   }
+  ]
+ },
+ "randomenchants2:zensanctuary": {
+  "title": "Santuario zen",
+  "description": "Genera un efecto de tranquilidad alrededor del portador.",
+  "branch": "atlas_v_percepcion_y_sigilo",
+  "branch_title": "V. Percepción y sigilo",
+  "rarity": "rare",
+  "materials": []
+ },
+ "extra_enchantments:resonatingshot": {
+  "title": "Disparo resonante",
+  "description": "Puede añadir daño a la flecha en función de los corazones del jugador.",
+  "branch": "atlas_i_precision_y_distancia",
+  "branch_title": "I. Precisión y distancia",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "randomenchants2:homing": {
+  "title": "Buscador",
+  "description": "La flecha busca y se dirige hacia el monstruo más cercano.",
+  "branch": "atlas_i_precision_y_distancia",
+  "branch_title": "I. Precisión y distancia",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:spider_eye",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "randomenchants2:trueshot": {
+  "title": "Tiro verdadero",
+  "description": "El proyectil viaja en línea recta sin caída por gravedad.",
+  "branch": "atlas_i_precision_y_distancia",
+  "branch_title": "I. Precisión y distancia",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "minecraft:feather",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "mo_enchants:levitating": {
+  "title": "Levitación",
+  "description": "Los objetivos alcanzados por flechas comienzan a levitar.",
+  "branch": "atlas_ii_control_y_captura",
+  "branch_title": "II. Control y captura",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "mo_enchants:detonation": {
+  "title": "Detonación",
+  "description": "Los enemigos abatidos por la flecha explotan y dañan a las criaturas cercanas sin romper bloques.",
+  "branch": "atlas_iii_volumenes_y_rebotes",
+  "branch_title": "III. Volúmenes y rebotes",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 1
+   },
+   {
+    "item": "minecraft:gunpowder",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "randomenchants2:exploding": {
+  "title": "Explosivo",
+  "description": "Provoca una explosión al impactar; la potencia escala según el nivel.",
+  "branch": "atlas_iii_volumenes_y_rebotes",
+  "branch_title": "III. Volúmenes y rebotes",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:ignitium_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:gunpowder",
+    "count": 8
+   }
+  ]
+ },
+ "randomenchants2:shattering": {
+  "title": "Quebravidrios",
+  "description": "Las flechas rompen bloques de cristal al impactar.",
+  "branch": "atlas_iii_volumenes_y_rebotes",
+  "branch_title": "III. Volúmenes y rebotes",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   },
+   {
+    "item": "minecraft:flint",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:ricochet": {
+  "title": "Rebote",
+  "description": "Las flechas rebotan en paredes.",
+  "branch": "atlas_iii_volumenes_y_rebotes",
+  "branch_title": "III. Volúmenes y rebotes",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "apotheosis:endlessquiver": {
+  "title": "Carcaj infinito",
+  "description": "Evita consumir flechas al disparar.",
+  "branch": "atlas_iv_ritmo_movilidad_y_sustento",
+  "branch_title": "IV. Ritmo, movilidad y sustento",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:echo_shard",
+    "count": 1
+   }
+  ]
+ },
+ "extra_enchantments:shadowshot": {
+  "title": "Disparo sombrío",
+  "description": "Matar de noche con una flecha puede otorgar invisibilidad e invulnerabilidad durante 10 segundos.",
+  "branch": "atlas_iv_ritmo_movilidad_y_sustento",
+  "branch_title": "IV. Ritmo, movilidad y sustento",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:phantom_membrane",
+    "count": 1
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "randomenchants2:backtothechamber": {
+  "title": "Regreso a la recámara",
+  "description": "Puede devolver la munición al tirador; la probabilidad aumenta por nivel.",
+  "branch": "atlas_iv_ritmo_movilidad_y_sustento",
+  "branch_title": "IV. Ritmo, movilidad y sustento",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:feather",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "extra_enchantments:electrifyingshot": {
+  "title": "Disparo electrificante",
+  "description": "Las flechas tienen una probabilidad baja de electrificar al objetivo durante tormenta.",
+  "branch": "atlas_v_municion_elemental",
+  "branch_title": "V. Munición elemental",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "mo_enchants:conduction": {
+  "title": "Conducción",
+  "description": "Durante tormentas, las flechas alcanzan objetivos con rayos.",
+  "branch": "atlas_v_municion_elemental",
+  "branch_title": "V. Munición elemental",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "mo_enchants:frost": {
+  "title": "Escarcha",
+  "description": "Congela y ralentiza a los enemigos impactados; la ralentización crece por nivel.",
+  "branch": "atlas_v_municion_elemental",
+  "branch_title": "V. Munición elemental",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "minecraft:snowball",
+    "count": 4
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "randomenchants2:torches": {
+  "title": "Antorchas",
+  "description": "Ilumina zonas inaccesibles al disparar una flecha.",
+  "branch": "atlas_v_municion_elemental",
+  "branch_title": "V. Munición elemental",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:torch",
+    "count": 4
+   },
+   {
+    "item": "minecraft:coal",
+    "count": 2
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "extra_enchantments:targetlock": {
+  "title": "Bloqueo de objetivo",
+  "description": "Disparar repetidamente al mismo objetivo aumenta poco a poco el daño; cambiar de objetivo reinicia la acumulación.",
+  "branch": "atlas_i_penetracion_y_asedio",
+  "branch_title": "I. Penetración y asedio",
+  "rarity": "epic",
+  "materials": []
+ },
+ "apotheosis:crescendoofbolts": {
+  "title": "Crescendo de virotes",
+  "description": "Añade un disparo de proyectil extra por nivel sin consumir una nueva carga.",
+  "branch": "atlas_ii_municion_de_asedio",
+  "branch_title": "II. Munición de asedio",
+  "rarity": "legendary",
+  "materials": []
+ },
+ "extra_enchantments:incandescent": {
+  "title": "Incandescente",
+  "description": "Cada virote impactado prende fuego al objetivo.",
+  "branch": "atlas_ii_municion_de_asedio",
+  "branch_title": "II. Munición de asedio",
+  "rarity": "rare",
+  "materials": []
+ },
+ "extra_enchantments:supercharge": {
+  "title": "Sobrecarga",
+  "description": "Aumenta el daño y el retroceso de los disparos de ballesta.",
+  "branch": "atlas_ii_municion_de_asedio",
+  "branch_title": "II. Munición de asedio",
+  "rarity": "epic",
+  "materials": []
+ },
+ "extra_enchantments:levitationalshot": {
+  "title": "Disparo levitante",
+  "description": "Los virotes elevan brevemente a los enemigos alcanzados.",
+  "branch": "atlas_iii_control_y_captura",
+  "branch_title": "III. Control y captura",
+  "rarity": "rare",
+  "materials": []
+ },
+ "randomenchants2:transposition": {
+  "title": "Transposición",
+  "description": "Intercambia la posición del atacante y del objetivo alcanzado.",
+  "branch": "atlas_iii_control_y_captura",
+  "branch_title": "III. Control y captura",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "count": 1
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:quickdraw": {
+  "title": "Recarga rápida (Random)",
+  "description": "Acelera la recarga de disparos.",
+  "branch": "atlas_iv_movilidad_y_recarga",
+  "branch_title": "IV. Movilidad y recarga",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:sugar",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:teleportation": {
+  "title": "Teletransporte",
+  "description": "Teletransporta al tirador al lugar desde el que disparó, salvo condiciones peligrosas como lava cercana.",
+  "branch": "atlas_iv_movilidad_y_recarga",
+  "branch_title": "IV. Movilidad y recarga",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:ender_pearl",
+    "count": 2
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 4
+   }
+  ]
+ },
+ "apotheosis:spearfishing": {
+  "title": "Pesca con arpón",
+  "description": "Las bajas con tridente arrojado tienen un 3,5 % por nivel de dejar un pez aleatorio.",
+  "branch": "atlas_ii_caza_marina",
+  "branch_title": "II. Caza marina",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:crystallized_coral_fragments",
+    "count": 2
+   },
+   {
+    "item": "minecraft:prismarine",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:kineticprotection": {
+  "title": "Protección cinética",
+  "description": "Reduce el daño recibido por colisiones durante el vuelo con élitros según el nivel.",
+  "branch": "atlas_i_durabilidad_y_seguridad",
+  "branch_title": "I. Durabilidad y seguridad",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "minecraft:feather",
+    "count": 4
+   },
+   {
+    "item": "minecraft:phantom_membrane",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:boonoftheearth": {
+  "title": "Bendición de la tierra",
+  "description": "Al minar piedra simple puede producir minerales mediante una tabla de botín.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:amethyst_crab_shell",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   }
+  ]
+ },
+ "apotheosis:minersfervor": {
+  "title": "Fervor del minero",
+  "description": "Aumenta la velocidad de minería bajo el nivel del mar y la reduce por encima de él.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:rockmending": {
+  "title": "Reparación pétrea",
+  "description": "Al minar roca, puede evitar el desgaste de durabilidad de la herramienta.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:cobblestone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:smeltingtouch": {
+  "title": "Toque fundidor",
+  "description": "Funde automáticamente los bloques/minerales extraídos.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 2
+   },
+   {
+    "item": "minecraft:flint",
+    "count": 1
+   }
+  ]
+ },
+ "randomenchants2:stonelover": {
+  "title": "Amante de la piedra",
+  "description": "Al romper piedra, tiene una probabilidad del 80 % de devolver durabilidad a la herramienta.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:cobblestone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:stonebound": {
+  "title": "Atado a la piedra",
+  "description": "Aumenta la velocidad de minería cuando la herramienta tiene poca durabilidad, pero reduce el daño de ataque.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:cobblestone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:obsidianbuster": {
+  "title": "Rompeobsidiana",
+  "description": "Acelera la extracción de obsidiana.",
+  "branch": "atlas_i_mineria_y_vetas",
+  "branch_title": "I. Minería y vetas",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 2
+   },
+   {
+    "item": "minecraft:obsidian",
+    "count": 4
+   }
+  ]
+ },
+ "apotheosis:chainsaw": {
+  "title": "Motosierra",
+  "description": "Derriba el árbol completo al romper un tronco.",
+  "branch": "atlas_ii_tala_y_madera",
+  "branch_title": "II. Tala y madera",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:black_steel_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:dark_oak_log",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:lumberjack": {
+  "title": "Leñador (Random)",
+  "description": "Al cortar la base, derriba el árbol completo.",
+  "branch": "atlas_ii_tala_y_madera",
+  "branch_title": "II. Tala y madera",
+  "rarity": "common",
+  "materials": []
+ },
+ "extra_enchantments:experiencecatalyst": {
+  "title": "Catalizador de experiencia",
+  "description": "Aumenta la experiencia obtenida mientras el objeto está en la mano principal.",
+  "branch": "atlas_iii_excavacion_y_hallazgos",
+  "branch_title": "III. Excavación y hallazgos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "minecraft:lapis_lazuli",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   },
+   {
+    "item": "minecraft:experience_bottle",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:reach": {
+  "title": "Alcance minero",
+  "description": "Aumenta el alcance de minería en un bloque por nivel.",
+  "branch": "atlas_iii_excavacion_y_hallazgos",
+  "branch_title": "III. Excavación y hallazgos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:randomness": {
+  "title": "Azar",
+  "description": "Puede generar objetos aleatorios al romper bloques.",
+  "branch": "atlas_iii_excavacion_y_hallazgos",
+  "branch_title": "III. Excavación y hallazgos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:gold_ingot",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:equalmine": {
+  "title": "Minado igualado",
+  "description": "Los bloques con dureza superior a 1 se rompen con una velocidad más uniforme.",
+  "branch": "atlas_iii_excavacion_y_hallazgos",
+  "branch_title": "III. Excavación y hallazgos",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:amethyst_shard",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   }
+  ]
+ },
+ "apotheosis:naturesblessing": {
+  "title": "Bendición de la naturaleza",
+  "description": "Permite usar la azada como si aplicara polvo de hueso a cultivos.",
+  "branch": "atlas_iv_agricultura_y_cosecha",
+  "branch_title": "IV. Agricultura y cosecha",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:bone_meal",
+    "count": 4
+   },
+   {
+    "item": "minecraft:emerald",
+    "count": 2
+   },
+   {
+    "item": "cataclysm:amethyst_crab_shell",
+    "count": 1
+   }
+  ]
+ },
+ "apotheosis:tempting": {
+  "title": "Tentación",
+  "description": "Los animales de granja cercanos siguen al jugador mientras sostiene la azada encantada.",
+  "branch": "atlas_iv_agricultura_y_cosecha",
+  "branch_title": "IV. Agricultura y cosecha",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:wheat",
+    "count": 4
+   },
+   {
+    "item": "minecraft:carrot",
+    "count": 2
+   },
+   {
+    "item": "minecraft:emerald",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:greenthumb": {
+  "title": "Pulgar verde",
+  "description": "Evita cosechar accidentalmente cultivos y tallos que todavía no han madurado.",
+  "branch": "atlas_iv_agricultura_y_cosecha",
+  "branch_title": "IV. Agricultura y cosecha",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:wheat_seeds",
+    "count": 4
+   },
+   {
+    "item": "minecraft:bone_meal",
+    "count": 2
+   },
+   {
+    "item": "minecraft:emerald",
+    "count": 1
+   }
+  ]
+ },
+ "randomenchants2:harvest": {
+  "title": "Cosecha a distancia",
+  "description": "Cosecha cultivos como melones y calabazas al alcanzarlos con una flecha.",
+  "branch": "atlas_iv_agricultura_y_cosecha",
+  "branch_title": "IV. Agricultura y cosecha",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "minecraft:wheat_seeds",
+    "count": 4
+   },
+   {
+    "item": "minecraft:bone_meal",
+    "count": 2
+   },
+   {
+    "item": "minecraft:arrow",
+    "count": 8
+   }
+  ]
+ },
+ "apotheosis:chromaticaberration": {
+  "title": "Aberración cromática",
+  "description": "Al esquilar ovejas, puede entregar lana de un color aleatorio.",
+  "branch": "atlas_v_pesca_y_recoleccion",
+  "branch_title": "V. Pesca y recolección",
+  "rarity": "common",
+  "materials": []
+ },
+ "apotheosis:workerexploitation": {
+  "title": "Explotación laboral",
+  "description": "Daña a las ovejas, pero duplica la lana obtenida al esquilarlas.",
+  "branch": "atlas_v_pesca_y_recoleccion",
+  "branch_title": "V. Pesca y recolección",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 4
+   }
+  ]
+ },
+ "apotheosis:growthserum": {
+  "title": "Suero de crecimiento",
+  "description": "Las ovejas tienen una probabilidad del 50 % de regenerar la lana inmediatamente después de esquilarlas.",
+  "branch": "atlas_v_pesca_y_recoleccion",
+  "branch_title": "V. Pesca y recolección",
+  "rarity": "legendary",
+  "materials": [
+   {
+    "item": "cataclysm:amethyst_crab_shell",
+    "count": 1
+   },
+   {
+    "item": "minecraft:bone_meal",
+    "count": 4
+   },
+   {
+    "item": "minecraft:slime_ball",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:snatching": {
+  "title": "Despojo",
+  "description": "Permite arrancar piezas de armadura a las criaturas alcanzadas.",
+  "branch": "atlas_v_pesca_y_recoleccion",
+  "branch_title": "V. Pesca y recolección",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:amethyst_crab_shell",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:string",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:grappler": {
+  "title": "Garfio",
+  "description": "Impulsa al jugador hacia la ubicación donde aterriza el anzuelo.",
+  "branch": "atlas_v_pesca_y_recoleccion",
+  "branch_title": "V. Pesca y recolección",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:string",
+    "count": 4
+   },
+   {
+    "item": "minecraft:slime_ball",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:curseofattrition": {
+  "title": "Maldición de desgaste †",
+  "description": "Reduce la velocidad de ataque del objeto encantado.",
+  "branch": "atlas_combate_iv_ritmo_y_maestria",
+  "branch_title": "Combate: IV. Ritmo y maestría",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:cobweb",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:curseofblindness": {
+  "title": "Maldición de ceguera †",
+  "description": "Aplica ceguera al jugador mientras lleva el casco.",
+  "branch": "atlas_armaduras_v_percepcion_y_sigilo",
+  "branch_title": "Armaduras: V. Percepción y sigilo",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:ink_sac",
+    "count": 2
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:curseofincompatibility": {
+  "title": "Maldición de incompatibilidad †",
+  "description": "Impide que el objeto sea compatible con cualquier otro encantamiento o maldición.",
+  "branch": "atlas_general_incompatibilidad_global_sin_rama_exclusiva",
+  "branch_title": "General — incompatibilidad global (sin rama exclusiva)",
+  "rarity": "rare",
+  "materials": []
+ },
+ "extra_enchantments:curseofnausea": {
+  "title": "Maldición de náusea †",
+  "description": "Provoca náusea mientras se lleva el casco.",
+  "branch": "atlas_armaduras_v_percepcion_y_sigilo",
+  "branch_title": "Armaduras: V. Percepción y sigilo",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:brown_mushroom",
+    "count": 2
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:curseofslowness": {
+  "title": "Maldición de lentitud †",
+  "description": "Reduce considerablemente la velocidad de movimiento y de minería.",
+  "branch": "atlas_armaduras_iii_movimiento_y_agotamiento",
+  "branch_title": "Armaduras: III. Movimiento y agotamiento",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:snowball",
+    "count": 4
+   },
+   {
+    "item": "minecraft:cobweb",
+    "count": 2
+   }
+  ]
+ },
+ "extra_enchantments:curseoftheundead": {
+  "title": "Maldición del no muerto †",
+  "description": "Hace que el portador arda bajo la luz solar.",
+  "branch": "atlas_armaduras_ii_recuperacion_y_resistencia",
+  "branch_title": "Armaduras: II. Recuperación y resistencia",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:bone",
+    "count": 2
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   }
+  ]
+ },
+ "extra_enchantments:curseofweakness": {
+  "title": "Maldición de debilidad †",
+  "description": "Reduce el daño que inflige el jugador.",
+  "branch": "atlas_armaduras_iv_represalia_y_pactos",
+  "branch_title": "Armaduras: IV. Represalia y pactos",
+  "rarity": "common",
+  "materials": []
+ },
+ "extra_enchantments:curseofwithering": {
+  "title": "Maldición de marchitamiento †",
+  "description": "Aplica Wither durante 15 segundos después de recibir un golpe.",
+  "branch": "atlas_armaduras_iv_represalia_y_pactos",
+  "branch_title": "Armaduras: IV. Represalia y pactos",
+  "rarity": "rare",
+  "materials": []
+ },
+ "extra_enchantments:curseofzeus": {
+  "title": "Maldición de Zeus †",
+  "description": "Si una criatura golpea al portador mientras llueve, cae un rayo sobre él.",
+  "branch": "atlas_armaduras_iv_represalia_y_pactos",
+  "branch_title": "Armaduras: IV. Represalia y pactos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_storm",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_bars",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:curseofaquaphobia": {
+  "title": "Maldición de fobia acuática †",
+  "description": "El portador recibe daño mientras está sumergido en agua.",
+  "branch": "atlas_armaduras_ii_recuperacion_y_resistencia",
+  "branch_title": "Armaduras: II. Recuperación y resistencia",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   },
+   {
+    "item": "minecraft:prismarine",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:curseofboiling": {
+  "title": "Maldición de ebullición †",
+  "description": "Prende fuego al portador en biomas cálidos o secos y en el Nether.",
+  "branch": "atlas_armaduras_ii_recuperacion_y_resistencia",
+  "branch_title": "Armaduras: II. Recuperación y resistencia",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_flame",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "minecraft:red_sand",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:curseofdensity": {
+  "title": "Maldición de densidad †",
+  "description": "Aumenta la gravedad, haciendo caer más rápido y reduciendo la altura del salto.",
+  "branch": "atlas_armaduras_iii_movimiento_y_agotamiento",
+  "branch_title": "Armaduras: III. Movimiento y agotamiento",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:ancient_metal_ingot",
+    "count": 1
+   },
+   {
+    "item": "minecraft:stone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:lead",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:curseoffrostbite": {
+  "title": "Maldición de congelación †",
+  "description": "Congela al portador en biomas fríos.",
+  "branch": "atlas_armaduras_iii_movimiento_y_agotamiento",
+  "branch_title": "Armaduras: III. Movimiento y agotamiento",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_abyss",
+    "count": 1
+   },
+   {
+    "item": "minecraft:snowball",
+    "count": 4
+   },
+   {
+    "item": "minecraft:blue_ice",
+    "count": 2
+   }
+  ]
+ },
+ "mo_enchants:curseofharming": {
+  "title": "Maldición de daño propio †",
+  "description": "El jugador recibe daño al dañar a otra criatura.",
+  "branch": "atlas_combate_i_sangre_y_sacrificio",
+  "branch_title": "Combate: I. Sangre y sacrificio",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:curseofinsomnia": {
+  "title": "Maldición de insomnio †",
+  "description": "Provoca pesadillas que impiden dormir.",
+  "branch": "atlas_armaduras_v_percepcion_y_sigilo",
+  "branch_title": "Armaduras: V. Percepción y sigilo",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:phantom_membrane",
+    "count": 2
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 4
+   }
+  ]
+ },
+ "mo_enchants:curseofsacrifice": {
+  "title": "Maldición de sacrificio †",
+  "description": "Drena la fuerza vital del usuario al atacar y la transfiere al enemigo.",
+  "branch": "atlas_combate_i_sangre_y_sacrificio",
+  "branch_title": "Combate: I. Sangre y sacrificio",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:lacrima",
+    "count": 1
+   },
+   {
+    "item": "minecraft:heart_of_the_sea",
+    "count": 1
+   }
+  ]
+ },
+ "mo_enchants:curseofscorching": {
+  "title": "Maldición de abrasamiento †",
+  "description": "Prende fuego al portador cuando recibe daño.",
+  "branch": "atlas_armaduras_iv_represalia_y_pactos",
+  "branch_title": "Armaduras: IV. Represalia y pactos",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_flame",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:dying_embers",
+    "count": 2
+   },
+   {
+    "item": "minecraft:coal",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:shadowscurse": {
+  "title": "Maldición de las sombras †",
+  "description": "La luz intensa debilita las herramientas que el jugador lleva en la mano.",
+  "branch": "atlas_herramientas_i_mineria_y_vetas",
+  "branch_title": "Herramientas: I. Minería y vetas",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:ink_sac",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:breakingcurse": {
+  "title": "Maldición de rotura †",
+  "description": "Los objetos se desgastan y rompen mucho más rápido.",
+  "branch": "atlas_herramientas_i_mineria_y_vetas",
+  "branch_title": "Herramientas: I. Minería y vetas",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:iron_nugget",
+    "count": 4
+   },
+   {
+    "item": "minecraft:cobweb",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:darkkingdomcurse": {
+  "title": "Maldición del reino oscuro †",
+  "description": "Las entidades cercanas se vuelven agresivas contra el portador.",
+  "branch": "atlas_armaduras_v_percepcion_y_sigilo",
+  "branch_title": "Armaduras: V. Percepción y sigilo",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "minecraft:rotten_flesh",
+    "count": 4
+   }
+  ]
+ },
+ "randomenchants2:butterfingerscurse": {
+  "title": "Maldición de manos torpes †",
+  "description": "Los objetos se resbalan de la mano del jugador.",
+  "branch": "atlas_herramientas_iii_excavacion_y_hallazgos",
+  "branch_title": "Herramientas: III. Excavación y hallazgos",
+  "rarity": "rare",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:slime_ball",
+    "count": 4
+   },
+   {
+    "item": "minecraft:cobweb",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:fumblingcurse": {
+  "title": "Maldición de torpeza †",
+  "description": "La velocidad y precisión al romper bloques se vuelven deficientes.",
+  "branch": "atlas_herramientas_iii_excavacion_y_hallazgos",
+  "branch_title": "Herramientas: III. Excavación y hallazgos",
+  "rarity": "common",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:cobblestone",
+    "count": 4
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 2
+   }
+  ]
+ },
+ "randomenchants2:lingeringshadowscurse": {
+  "title": "Maldición de sombras persistentes †",
+  "description": "Al atacar, monstruos cercanos pueden teletransportarse junto al jugador.",
+  "branch": "atlas_combate_iii_caza_y_ejecucion",
+  "branch_title": "Combate: III. Caza y ejecución",
+  "rarity": "epic",
+  "materials": [
+   {
+    "item": "cataclysm:eye_of_void",
+    "count": 1
+   },
+   {
+    "item": "cataclysm:eye_of_curse",
+    "count": 1
+   },
+   {
+    "item": "minecraft:blaze_powder",
+    "count": 4
+   }
+  ]
+ }
+}
