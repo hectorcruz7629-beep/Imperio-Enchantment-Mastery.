@@ -28,11 +28,16 @@
     "Configurable enchanted-book scarcity in global loot and master-level librarian trade restriction",
     "Datapack-defined equipment profiles that map exact item IDs or item tags to arbitrary tree IDs",
     "Enchanting-table replacement screen with graph branches, segmented connectors, node rarity frames and details panel",
-    "Mastery GUI redesigned as a pixel-art stone/copper map with explicit directional arrows, rarity/state node cards and exclusive-choice group frames",
     "Separate built-in item mastery families and skill trees for axes, pickaxes, shovels, hoes, shears and fishing rods",
     "Generic tool compatibility tree no longer exposes fishing-rod or axe-only combat enchantments",
     "Sequential prerequisite validation with node_unlocked_any alternative branch support",
-    "Configured enchantment rank caps respected by server upgrades and client UI"
+    "Configured enchantment rank caps respected by server upgrades and client UI",
+    "Skill-tree layout rooted at the held item, with circular enchantment nodes and direct branch connectors",
+    "Scrollable enchantment detail panel with separate requirements, unlock/upgrade costs and anvil book-application costs",
+    "Vanishing Curse moved to optional side branches from Unbreaking across all built-in equipment trees; curses never gate later power progression",
+    "Armor Binding Curse grouped with the optional curse route",
+    "Vanilla enchantment effect descriptions localized in Spanish (Mexico) and English",
+    "Skill-tree validation across all 13 built-in equipment families: no missing node references or duplicate node positions"
   ],
   "planned_not_implemented": [
     "Runtime resource-pack icon rendering",
@@ -40,7 +45,6 @@
     "Boss progression and world unlock loader",
     "Third-party mod compatibility adapters",
     "Dedicated test suite and in-game modpack compatibility tests",
-    "Built-in branching trees for armor, bows and tools",
     "Execution support for attribute modifiers, unlock_tree and other non-enchantment node effects",
     "Boss/world-flag progression requirements",
     "In-game multiplayer, balance and modpack compatibility tests",
@@ -57,6 +61,8 @@
     "repaired_tool_families": "success",
     "sequential_branch_validation": "success",
     "latest_repair_build": "success",
-    "latest_repair_artifact_sha256": "d95b54d82085e45bceb39788a958ad78987fec319b735ae289468eaee872929b"
+    "latest_repair_artifact_sha256": "d95b54d82085e45bceb39788a958ad78987fec319b735ae289468eaee872929b",
+    "latest_repaired_skill_tree_ui_build": "success",
+    "latest_repaired_skill_tree_ui_sha256": "77c10535a00f3c54b54b1312254091bc38459d0799a00091376a2af41ff6f818"
   }
 }
