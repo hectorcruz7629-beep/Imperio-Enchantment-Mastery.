@@ -36,7 +36,7 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 
 ## Estado de implementación
 
-La rama de restauración recupera el sistema de progresión material por objeto, los siete árboles ramificados completos, nodos únicos por encantamiento, costes para desbloqueos y mejoras de rango, y comprobación de materiales al aplicar libros encantados en el yunque. La pantalla de la mesa de encantamientos se sustituye por el mapa de ramas de Imperio y no requiere tecla K. Los perfiles de objetos por datapack permiten crear familias personalizadas para equipo de otros mods.
+La rama de restauración conserva el sistema de progresión material por objeto, los árboles ramificados, nodos únicos por encantamiento, costes para desbloqueos y mejoras de rango, y la comprobación de materiales al aplicar libros en el yunque. La interfaz de la mesa se rediseñó como un mapa pixel-art de piedra y cobre con flechas de progresión, nodos por rareza y marcos de elecciones excluyentes. Las herramientas están separadas en árboles de hacha, pico, pala, azada, tijeras y caña de pescar; ya no comparten sus encantamientos específicos. Los perfiles de objetos por datapack permiten crear familias personalizadas para equipo de otros mods.
 
 Los libros siguen siendo libros encantados vanilla: el árbol no aplica el encantamiento automáticamente. Los intercambios vanilla de libros encantados del bibliotecario se reservan al nivel maestro. Apotheosis es opcional y puede ampliar el límite efectivo de los rangos.
 
