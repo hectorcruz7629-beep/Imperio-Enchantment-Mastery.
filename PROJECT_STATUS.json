@@ -82,6 +82,7 @@
     "curse_progression_audit": "success",
     "table_application_flow": "implemented; needs in-game verification",
     "anvil_upgrade_gate": "implemented; first-time book applications blocked",
-    "phantom_step_dodge": "implemented in source; waiting for CI and Minecraft in-game verification"
+    "phantom_step_dodge": "source implemented; Forge build and content validation passed in GitHub Actions run 51517659261; Minecraft in-game verification pending",
+    "phantom_step_build_commit": "a53a4a9381cf3ce126fd85689052cef19e9d76f7"
   }
 }
