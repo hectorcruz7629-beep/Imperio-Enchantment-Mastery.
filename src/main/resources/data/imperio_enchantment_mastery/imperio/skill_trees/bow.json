@@ -2308,7 +2308,7 @@
     {
       "id": "imperio_enchantment_mastery:bow/catalog_decoy",
       "kind": "normal",
-      "rarity": "uncommon",
+      "rarity": "legendary",
       "position": {
         "x": 10,
         "y": -2
@@ -2321,18 +2321,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 4
+            "count": 6
           },
           {
             "item": "minecraft:arrow",
-            "count": 3
+            "count": 4
           },
           {
             "item": "minecraft:feather",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
             "count": 1
           }
         ],
-        "experience_levels": 1
+        "experience_levels": 2
       },
       "requirements": [
         {
@@ -2353,18 +2357,18 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 4
             },
             {
               "item": "minecraft:arrow",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:feather",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 1
+          "experience_levels": 2
         }
       ],
       "application_costs": [
@@ -2373,11 +2377,15 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:arrow",
-              "count": 2
+              "count": 3
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 1
             }
           ],
           "experience_levels": 1
@@ -2387,11 +2395,15 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 4
             },
             {
               "item": "minecraft:arrow",
-              "count": 3
+              "count": 4
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 1
             }
           ],
           "experience_levels": 2
