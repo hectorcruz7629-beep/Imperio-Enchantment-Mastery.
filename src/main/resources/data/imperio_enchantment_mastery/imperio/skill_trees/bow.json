@@ -1263,7 +1263,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:bow/catalog_deadly_patience",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 10,
@@ -1384,8 +1384,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:bow/draw_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:bow/catalog_heavy_arrow",
@@ -3133,7 +3132,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:bow/catalog_light_string",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 6,
@@ -3250,8 +3249,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:bow/draw_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:bow/catalog_retreat",
@@ -5109,182 +5107,6 @@
           "experience_levels": 3
         }
       ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/catalog_convergence_execution_point",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 10,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.catalog_convergence_execution_point.title",
-      "description": "node.imperio_enchantment_mastery.bow.catalog_convergence_execution_point.description",
-      "effect_description": "node.imperio_enchantment_mastery.bow.catalog_convergence_execution_point.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:arrow",
-            "count": 11
-          },
-          {
-            "item": "minecraft:feather",
-            "count": 8
-          },
-          {
-            "item": "minecraft:gunpowder",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/catalog_watchman_shot"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/catalog_hawkeye"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_execution_point",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:arrow",
-              "count": 7
-            },
-            {
-              "item": "minecraft:feather",
-              "count": 4
-            },
-            {
-              "item": "minecraft:gunpowder",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:bow/catalog_convergence_thorn_prison",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 11,
-        "y": 5.2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.title",
-      "description": "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.description",
-      "effect_description": "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:arrow",
-            "count": 11
-          },
-          {
-            "item": "minecraft:feather",
-            "count": 8
-          },
-          {
-            "item": "minecraft:gunpowder",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/bows"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/catalog_anchor_arrow"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/catalog_vine_snare"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_thorn_prison",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:arrow",
-              "count": 7
-            },
-            {
-              "item": "minecraft:feather",
-              "count": 4
-            },
-            {
-              "item": "minecraft:gunpowder",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
     }
   ],
   "connections": [
@@ -5415,22 +5237,6 @@
     {
       "from": "imperio_enchantment_mastery:bow/catalog_dawn_arrow",
       "to": "imperio_enchantment_mastery:bow/catalog_thunderstring"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/catalog_watchman_shot",
-      "to": "imperio_enchantment_mastery:bow/catalog_convergence_execution_point"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/catalog_hawkeye",
-      "to": "imperio_enchantment_mastery:bow/catalog_convergence_execution_point"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/catalog_anchor_arrow",
-      "to": "imperio_enchantment_mastery:bow/catalog_convergence_thorn_prison"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/catalog_vine_snare",
-      "to": "imperio_enchantment_mastery:bow/catalog_convergence_thorn_prison"
     }
   ],
   "branches": [
@@ -5478,11 +5284,6 @@
       "id": "catalog_elemental",
       "root": "imperio_enchantment_mastery:bow/catalog_blood_arrow",
       "title": "branch.imperio_enchantment_mastery.bow.catalog_elemental"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:bow/catalog_convergence_execution_point",
-      "title": "branch.imperio_enchantment_mastery.bow.catalog_convergences"
     }
   ]
 }
