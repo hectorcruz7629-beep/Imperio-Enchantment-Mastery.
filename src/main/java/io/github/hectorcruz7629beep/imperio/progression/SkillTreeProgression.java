@@ -86,6 +86,7 @@ public final class SkillTreeProgression {
             if (enchantmentId != null) {
                 ItemMasteryData.setEnchantmentCap(stack, enchantmentId, initialLevel);
             }
+            player.getInventory().setChanged();
             if ("exclusive".equals(kind) || "special".equals(kind)) {
                 ItemMasteryData.recordChoice(stack, ResourceLocation.tryParse(node.get("choice_group").getAsString()), nodeId);
             }
@@ -122,6 +123,7 @@ public final class SkillTreeProgression {
         }
 
         ItemMasteryData.setEnchantmentCap(stack, enchantmentId, nextRank);
+        player.getInventory().setChanged();
         return "message.imperio_enchantment_mastery.upgrade.success";
     }
 
