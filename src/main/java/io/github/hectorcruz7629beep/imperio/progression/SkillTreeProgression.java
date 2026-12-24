@@ -303,9 +303,8 @@ public final class SkillTreeProgression {
             return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
         }
 
-        if (!ItemMasteryData.hasUnlockedNode(stack, nodeId)) {
-            return "message.imperio_enchantment_mastery.remove.not_applied";
-        }
+        // A pre-enchanted item may not have this node unlocked yet; removal
+        // must still work so the player can clear externally applied enchantments.
 
         // A prerequisite cannot be removed while a later unlocked node still
         // depends on it. Remove the dependent enchantments first, from the leaves inward.
