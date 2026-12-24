@@ -10,6 +10,10 @@ import java.util.function.Supplier;
 
 /** Sends a validated tree or an explicit status explaining why it is unavailable. */
 public final class SyncTreeDataPacket {
+    // Compact built-in trees currently reach about 90,000 JSON characters.
+    // The default UTF limit (32,767) prevented larger trees from syncing to clients.
+    private static final int MAX_TREE_JSON_LENGTH = 262_144;
+
     private final ResourceLocation treeId;
     private final String status;
     private final String json;
@@ -23,14 +27,14 @@ public final class SyncTreeDataPacket {
     public static void encode(SyncTreeDataPacket message, FriendlyByteBuf buffer) {
         buffer.writeResourceLocation(message.treeId);
         buffer.writeUtf(message.status, 64);
-        buffer.writeUtf(message.json, 32767);
+        buffer.writeUtf(message.json, MAX_TREE_JSON_LENGTH);
     }
 
     public static SyncTreeDataPacket decode(FriendlyByteBuf buffer) {
         return new SyncTreeDataPacket(
                 buffer.readResourceLocation(),
                 buffer.readUtf(64),
-                buffer.readUtf(32767)
+                buffer.readUtf(MAX_TREE_JSON_LENGTH)
         );
     }
 
