@@ -9,7 +9,7 @@
       "rarity": "common",
       "position": {
         "x": -3,
-        "y": -1
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_unbreaking.title",
@@ -118,8 +118,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": -3,
-        "y": 3
+        "x": 1,
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_vanishing_curse.title",
@@ -175,8 +175,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": 0,
-        "y": -3
+        "x": -3,
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_power.title",
@@ -354,7 +354,7 @@
       "rarity": "uncommon",
       "position": {
         "x": -1,
-        "y": -1
+        "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_punch.title",
@@ -433,7 +433,7 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -2,
+        "x": 1,
         "y": 1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -490,8 +490,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": 3,
-        "y": 0
+        "x": -3,
+        "y": 3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_infinity.title",
@@ -544,8 +544,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": -4,
-        "y": 1
+        "x": -1,
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_mending.title",
