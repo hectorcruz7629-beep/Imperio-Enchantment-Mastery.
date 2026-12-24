@@ -1083,7 +1083,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                 }
                 for (Enchantment existing : EnchantmentHelper.getEnchantments(stack).keySet()) {
                     if (existing != selected
-                            && (!selected.isCompatibleWith(existing) || !existing.isCompatibleWith(selected))) {
+                            && !io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments.areCompatible(selected, existing)) {
                         return "incompatible_existing";
                     }
                 }
