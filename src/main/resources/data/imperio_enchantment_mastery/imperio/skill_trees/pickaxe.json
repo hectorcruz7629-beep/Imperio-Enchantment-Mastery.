@@ -577,6 +577,1364 @@
         }
       ],
       "choice_group": "imperio_enchantment_mastery:tool/digging_drop_style"
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_miners_vein",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 6,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_miners_vein.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_miners_vein.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_miners_vein.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:miners_vein",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_crypt_digger",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 7,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_crypt_digger.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_crypt_digger.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_crypt_digger.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_miners_vein"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:crypt_digger",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_inner_forge",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 8,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_inner_forge.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_inner_forge.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_inner_forge.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_crypt_digger"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:inner_forge",
+      "initial_level": 1,
+      "max_level": 1,
+      "upgrade_costs": [],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_stone_hearing",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 9,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_stone_hearing.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_stone_hearing.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_stone_hearing.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_inner_forge"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:stone_hearing",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_abyssal_breaker",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 10,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_abyssal_breaker.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_abyssal_breaker.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_abyssal_breaker.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_stone_hearing"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:abyssal_breaker",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_mine_pulse",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 11,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_mine_pulse.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_mine_pulse.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_mine_pulse.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_abyssal_breaker"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:mine_pulse",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_abyss_warning",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 12,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_abyss_warning.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_abyss_warning.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_abyss_warning.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_mine_pulse"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:abyss_warning",
+      "initial_level": 1,
+      "max_level": 2,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_condemned_pickaxe",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 13,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_condemned_pickaxe.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_condemned_pickaxe.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_condemned_pickaxe.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_abyss_warning"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:condemned_pickaxe",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_devouring_pick",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 14,
+        "y": -1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_devouring_pick.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_devouring_pick.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_devouring_pick.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/pickaxes"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_condemned_pickaxe"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:devouring_pick",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_grateful_steel",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 6,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_grateful_steel.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_grateful_steel.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_grateful_steel.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:grateful_steel",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_bonfire_temper",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 7,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_bonfire_temper.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_bonfire_temper.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_bonfire_temper.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_grateful_steel"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:bonfire_temper",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_soul_pocket",
+      "kind": "normal",
+      "rarity": "uncommon",
+      "position": {
+        "x": 8,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_soul_pocket.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_soul_pocket.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_soul_pocket.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_bonfire_temper"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:soul_pocket",
+      "initial_level": 1,
+      "max_level": 2,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:pickaxe/catalog_cursed_greed",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 9,
+        "y": 1
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_cursed_greed.title",
+      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_cursed_greed.description",
+      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_cursed_greed.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:tools/mastery_tools"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:pickaxe/catalog_soul_pocket"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:cursed_greed",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
     }
   ],
   "connections": [
@@ -599,6 +1957,50 @@
     {
       "from": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
       "to": "imperio_enchantment_mastery:tool/ench_fortune"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_miners_vein",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_crypt_digger"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_crypt_digger",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_inner_forge"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_inner_forge",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_stone_hearing"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_stone_hearing",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_abyssal_breaker"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_abyssal_breaker",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_mine_pulse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_mine_pulse",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_abyss_warning"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_abyss_warning",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_condemned_pickaxe"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_condemned_pickaxe",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_devouring_pick"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_grateful_steel",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_bonfire_temper"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_bonfire_temper",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_soul_pocket"
+    },
+    {
+      "from": "imperio_enchantment_mastery:pickaxe/catalog_soul_pocket",
+      "to": "imperio_enchantment_mastery:pickaxe/catalog_cursed_greed"
     }
   ],
   "branches": [
@@ -616,6 +2018,16 @@
       "id": "pickaxe_curse_branch",
       "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
       "title": "branch.imperio_enchantment_mastery.pickaxe.curses"
+    },
+    {
+      "id": "catalog_mining",
+      "root": "imperio_enchantment_mastery:pickaxe/catalog_miners_vein",
+      "title": "branch.imperio_enchantment_mastery.pickaxe.catalog_mining"
+    },
+    {
+      "id": "catalog_utility",
+      "root": "imperio_enchantment_mastery:pickaxe/catalog_grateful_steel",
+      "title": "branch.imperio_enchantment_mastery.pickaxe.catalog_utility"
     }
   ]
 }
