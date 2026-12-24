@@ -2,7 +2,8 @@ package io.github.hectorcruz7629beep.imperio.enchantment;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -376,7 +377,7 @@ public final class ImperioCatalogEffects {
         }
 
         int spellSeal = armorLevel(player, "spell_seal");
-        if (spellSeal > 0 && event.getSource().isMagic()) {
+        if (spellSeal > 0 && (event.getSource().is(DamageTypes.MAGIC) || event.getSource().is(DamageTypes.INDIRECT_MAGIC))) {
             damage *= 1.0F - 0.04F * spellSeal;
         }
 
@@ -393,7 +394,7 @@ public final class ImperioCatalogEffects {
         }
 
         int steadfast = armorLevel(player, "steadfast_roots");
-        if (steadfast > 0 && (event.getSource().isFall() || event.getSource().isExplosion())) {
+        if (steadfast > 0 && (event.getSource().is(DamageTypeTags.IS_FALL) || event.getSource().is(DamageTypeTags.IS_EXPLOSION))) {
             damage *= 1.0F - 0.10F * steadfast;
         }
 
