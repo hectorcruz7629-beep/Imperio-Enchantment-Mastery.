@@ -691,7 +691,6 @@ public final class ImperioCatalogEffects {
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60, 0, true, false));
         }
 
-        CompoundTag state = data(player);
         if (state.getLong("crow_dance_speed_until") > 0L
                 && now > state.getLong("crow_dance_speed_until")) {
             AttributeInstance attackSpeed = player.getAttribute(Attributes.ATTACK_SPEED);
