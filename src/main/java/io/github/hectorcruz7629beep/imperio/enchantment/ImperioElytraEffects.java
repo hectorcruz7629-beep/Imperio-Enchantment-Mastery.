@@ -108,12 +108,15 @@ public final class ImperioElytraEffects {
             }
 
             int ashBoost = level(wings, "ash_boost");
-            if (ashBoost > 0 && player.isSprinting() && ready(state, "ash_boost", now)
-                    && player.getFoodData().getFoodLevel() > 0) {
-                player.getFoodData().addExhaustion(0.25F * ashBoost);
-                player.setDeltaMovement(player.getDeltaMovement().add(player.getLookAngle().scale(0.25D + 0.10D * ashBoost)));
+            int ashWings = level(wings, "ash_wings");
+            if ((ashBoost > 0 || ashWings > 0) && player.isSprinting()
+                    && ready(state, "ash_boost", now) && player.getFoodData().getFoodLevel() > 0) {
+                float saturationCost = 0.25F * ashBoost + 0.38F * ashWings;
+                player.getFoodData().addExhaustion(saturationCost);
+                double boostPower = 0.25D + 0.10D * ashBoost + 0.12D * ashWings;
+                player.setDeltaMovement(player.getDeltaMovement().add(player.getLookAngle().scale(boostPower)));
                 player.hurtMarked = true;
-                setCooldown(state, "ash_boost", now, 50);
+                setCooldown(state, "ash_boost", now, Math.max(30, 50 - 3 * ashWings));
             }
 
             int aerialDodge = level(wings, "aerial_dodge");
