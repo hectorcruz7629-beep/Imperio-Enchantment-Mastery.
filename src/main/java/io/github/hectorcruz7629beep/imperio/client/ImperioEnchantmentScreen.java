@@ -28,6 +28,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 /** Data-driven branching mastery tree. Node unlocks are always validated by the server. */
 public final class ImperioEnchantmentScreen extends Screen {
@@ -73,6 +75,8 @@ public final class ImperioEnchantmentScreen extends Screen {
     private int scaleX;
     private int scaleY;
     private int infoWidth;
+    private int minGridX;
+    private int infoScrollOffset;
 
     public ImperioEnchantmentScreen(ItemStack heldItem) {
         super(Component.translatable("screen.imperio_enchantment_mastery.title"));
@@ -201,10 +205,11 @@ public final class ImperioEnchantmentScreen extends Screen {
         drawInfoPanel(graphics, nodes);
 
         graphics.enableScissor(graphX + 1, graphY + 1, graphX + graphWidth - 1, graphY + graphHeight - 1);
-        drawChoiceGroupFrames(graphics, nodes);
+        drawRootConnections(graphics, tree, nodes);
         drawConnections(graphics, tree, nodes);
         drawBranchLabels(graphics, tree, nodes);
         drawNodes(graphics, nodes, mouseX, mouseY);
+        drawCentralItem(graphics);
         graphics.disableScissor();
 
         drawFooter(graphics);
@@ -212,12 +217,12 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void calculateLayout() {
-        panelWidth = Math.min(940, Math.max(320, width - 16));
-        panelHeight = Math.min(520, Math.max(230, height - 16));
+        panelWidth = Math.min(1080, Math.max(320, width - 16));
+        panelHeight = Math.min(560, Math.max(230, height - 16));
         panelX = (width - panelWidth) / 2;
         panelY = (height - panelHeight) / 2;
 
-        infoWidth = Math.min(242, Math.max(174, panelWidth / 3));
+        infoWidth = Math.min(286, Math.max(178, panelWidth / 3));
         infoX = panelX + panelWidth - infoWidth - 10;
         graphX = panelX + 12;
         graphY = panelY + 48;
@@ -227,24 +232,33 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphCenterX = graphX + graphWidth / 2;
         graphCenterY = graphY + graphHeight / 2;
 
-        int maxGridX = 4;
-        int maxGridY = 3;
-        JsonObject tree = getTreeDocument();
-        JsonArray nodes = getNodes(tree);
+        int minX = 0;
+        int maxX = 0;
+        int maxY = 0;
+        JsonArray nodes = getNodes(getTreeDocument());
+        boolean found = false;
         for (JsonElement element : nodes) {
-            if (!element.isJsonObject() || !element.getAsJsonObject().has("position")) {
-                continue;
-            }
+            if (!element.isJsonObject() || !element.getAsJsonObject().has("position")) continue;
             JsonObject pos = element.getAsJsonObject().getAsJsonObject("position");
-            maxGridX = Math.max(maxGridX, Math.abs(pos.get("x").getAsInt()));
-            maxGridY = Math.max(maxGridY, Math.abs(pos.get("y").getAsInt()));
+            int x = pos.get("x").getAsInt();
+            int y = pos.get("y").getAsInt();
+            if (!found) {
+                minX = x;
+                maxX = x;
+                found = true;
+            } else {
+                minX = Math.min(minX, x);
+                maxX = Math.max(maxX, x);
+            }
+            maxY = Math.max(maxY, Math.abs(y));
         }
+        minGridX = minX;
 
-        int horizontalFit = Math.max(16, (graphWidth - NODE_SIZE - 24) / Math.max(1, maxGridX * 2));
-        int verticalFit = Math.max(16, (graphHeight - NODE_SIZE - 42) / Math.max(1, maxGridY * 2));
-        int uniformScale = Math.max(16, Math.min(48, Math.min(horizontalFit, verticalFit)));
-        scaleX = uniformScale;
-        scaleY = uniformScale;
+        int columns = Math.max(1, maxX - minX);
+        int horizontalFit = Math.max(16, (graphWidth - 54 - NODE_SIZE - 12) / columns);
+        int verticalFit = Math.max(16, (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
+        scaleX = Math.max(16, Math.min(66, horizontalFit));
+        scaleY = Math.max(16, Math.min(48, verticalFit));
     }
 
     private void drawMapGrid(GuiGraphics graphics) {
@@ -260,20 +274,50 @@ public final class ImperioEnchantmentScreen extends Screen {
     private Map<ResourceLocation, int[]> buildPositions(JsonArray nodes) {
         Map<ResourceLocation, int[]> positions = new HashMap<>();
         for (JsonElement element : nodes) {
-            if (!element.isJsonObject()) {
-                continue;
-            }
+            if (!element.isJsonObject()) continue;
             JsonObject node = element.getAsJsonObject();
             ResourceLocation id = nodeId(node);
-            if (id == null || !node.has("position") || !node.get("position").isJsonObject()) {
-                continue;
-            }
+            if (id == null || !node.has("position") || !node.get("position").isJsonObject()) continue;
             JsonObject position = node.getAsJsonObject("position");
             int x = position.get("x").getAsInt();
             int y = position.get("y").getAsInt();
-            positions.put(id, new int[]{graphCenterX + x * scaleX, graphCenterY + y * scaleY});
+            int screenX = graphX + 48 + (x - minGridX) * scaleX;
+            int screenY = graphCenterY + y * scaleY;
+            positions.put(id, new int[]{screenX, screenY});
         }
         return positions;
+    }
+
+    private void drawRootConnections(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
+        JsonArray connections = tree.has("connections") && tree.get("connections").isJsonArray()
+                ? tree.getAsJsonArray("connections") : new JsonArray();
+        Set<ResourceLocation> targets = new HashSet<>();
+        for (JsonElement element : connections) {
+            if (element.isJsonObject() && element.getAsJsonObject().has("to")) {
+                ResourceLocation target = ResourceLocation.tryParse(
+                        element.getAsJsonObject().get("to").getAsString());
+                if (target != null) targets.add(target);
+            }
+        }
+
+        Map<ResourceLocation, int[]> positions = buildPositions(nodes);
+        int hubX = graphX + 18;
+        int hubY = graphCenterY;
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject()) continue;
+            JsonObject node = element.getAsJsonObject();
+            ResourceLocation id = nodeId(node);
+            if (id == null || targets.contains(id)) continue;
+            int[] point = positions.get(id);
+            if (point == null) continue;
+
+            boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
+            int color = connectorColor(unlocked ? "active" : "copper");
+            int branchX = Math.max(hubX + 14, point[0] - NODE_SIZE / 2 - 8);
+            drawWireHorizontal(graphics, hubX + 12, branchX, hubY, color);
+            drawWireVertical(graphics, branchX, hubY, point[1], color);
+            drawWireHorizontal(graphics, branchX, point[0] - NODE_SIZE / 2, point[1], color);
+        }
     }
 
     private void drawChoiceGroupFrames(GuiGraphics graphics, JsonArray nodes) {
@@ -370,45 +414,20 @@ public final class ImperioEnchantmentScreen extends Screen {
         int left = Math.min(x0, x1);
         int right = Math.max(x0, x1);
         if (right <= left) return;
-        graphics.fill(left, y - 3, right, y + 4, 0xFF0D0C0A);
-        graphics.fill(left, y - 1, right, y + 2, color);
+        graphics.fill(left, y - 1, right, y + 2, 0xFF0D0C0A);
+        graphics.fill(left, y, right, y + 1, color);
     }
 
     private void drawWireVertical(GuiGraphics graphics, int x, int y0, int y1, int color) {
         int top = Math.min(y0, y1);
         int bottom = Math.max(y0, y1);
         if (bottom <= top) return;
-        graphics.fill(x - 3, top, x + 4, bottom, 0xFF0D0C0A);
-        graphics.fill(x - 1, top, x + 2, bottom, color);
-    }
-
-    private void drawArrowHead(GuiGraphics graphics, int x, int y, boolean horizontal, int direction, int color) {
-        if (horizontal && direction > 0) {
-            graphics.fill(x - 5, y - 5, x - 3, y + 6, color);
-            graphics.fill(x - 3, y - 5, x + 1, y - 3, color);
-            graphics.fill(x - 3, y + 3, x + 1, y + 5, color);
-        } else if (horizontal) {
-            graphics.fill(x + 3, y - 5, x + 5, y + 6, color);
-            graphics.fill(x - 1, y - 5, x + 3, y - 3, color);
-            graphics.fill(x - 1, y + 3, x + 3, y + 5, color);
-        } else if (direction > 0) {
-            graphics.fill(x - 5, y - 5, x + 6, y - 3, color);
-            graphics.fill(x - 5, y - 3, x - 3, y + 1, color);
-            graphics.fill(x + 3, y - 3, x + 5, y + 1, color);
-        } else {
-            graphics.fill(x - 5, y + 3, x + 6, y + 5, color);
-            graphics.fill(x - 5, y - 1, x - 3, y + 3, color);
-            graphics.fill(x + 3, y - 1, x + 5, y + 3, color);
-        }
+        graphics.fill(x - 1, top, x + 2, bottom, 0xFF0D0C0A);
+        graphics.fill(x, top, x + 1, bottom, color);
     }
 
     private void drawBranchConnection(
-            GuiGraphics graphics,
-            int x0,
-            int y0,
-            int x1,
-            int y1,
-            String state
+            GuiGraphics graphics, int x0, int y0, int x1, int y1, String state
     ) {
         int color = connectorColor(state);
         int dx = x1 - x0;
@@ -423,7 +442,6 @@ public final class ImperioEnchantmentScreen extends Screen {
             drawWireHorizontal(graphics, startX, middleX, y0, color);
             drawWireVertical(graphics, middleX, y0, y1, color);
             drawWireHorizontal(graphics, middleX, endX, y1, color);
-            drawArrowHead(graphics, endX, y1, true, direction, color);
         } else {
             int direction = dy >= 0 ? 1 : -1;
             int startY = y0 + direction * (NODE_SIZE / 2);
@@ -432,7 +450,25 @@ public final class ImperioEnchantmentScreen extends Screen {
             drawWireVertical(graphics, x0, startY, middleY, color);
             drawWireHorizontal(graphics, x0, x1, middleY, color);
             drawWireVertical(graphics, x1, middleY, endY, color);
-            drawArrowHead(graphics, x1, endY, false, direction, color);
+        }
+    }
+
+    private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
+        if (!tree.has("branches") || !tree.get("branches").isJsonArray()) return;
+        Map<ResourceLocation, int[]> positions = buildPositions(nodes);
+        for (JsonElement element : tree.getAsJsonArray("branches")) {
+            if (!element.isJsonObject()) continue;
+            JsonObject branch = element.getAsJsonObject();
+            if (!branch.has("root") || !branch.has("title")) continue;
+            ResourceLocation root = ResourceLocation.tryParse(branch.get("root").getAsString());
+            int[] point = positions.get(root);
+            if (point == null) continue;
+            Component label = Component.translatable(branch.get("title").getAsString());
+            int labelWidth = Math.min(graphWidth - 8, font.width(label));
+            int x = Math.max(graphX + 4, Math.min(graphX + graphWidth - labelWidth - 4,
+                    point[0] - labelWidth / 2));
+            int y = Math.max(graphY + 3, point[1] - NODE_SIZE / 2 - 13);
+            graphics.drawString(font, label, x, y, 0xFFB7A17D, false);
         }
     }
 
@@ -465,9 +501,24 @@ public final class ImperioEnchantmentScreen extends Screen {
         return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
     }
 
+    private void fillCircle(GuiGraphics graphics, int centerX, int centerY, int radius, int color) {
+        for (int row = -radius; row <= radius; row++) {
+            int halfWidth = (int) Math.floor(Math.sqrt(radius * radius - row * row));
+            graphics.fill(centerX - halfWidth, centerY + row,
+                    centerX + halfWidth + 1, centerY + row + 1, color);
+        }
+    }
+
+    private boolean isPointOnNode(double mouseX, double mouseY, int centerX, int centerY) {
+        double dx = mouseX - centerX;
+        double dy = mouseY - centerY;
+        int radius = NODE_SIZE / 2 + 2;
+        return dx * dx + dy * dy <= radius * radius;
+    }
+
     private void drawNodes(GuiGraphics graphics, JsonArray nodes, int mouseX, int mouseY) {
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
-        int labelWidth = Math.max(46, Math.min(82, Math.round(scaleX * 1.7F)));
+        int labelWidth = Math.max(62, Math.min(118, Math.round(scaleX * 1.8F)));
 
         for (JsonElement element : nodes) {
             if (!element.isJsonObject()) continue;
@@ -477,21 +528,16 @@ public final class ImperioEnchantmentScreen extends Screen {
             if (point == null) continue;
 
             boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
-            String reason = getUnlockBlockReason(node);
             boolean selected = id.equals(selectedNodeId);
-            boolean hovered = Math.abs(mouseX - point[0]) <= NODE_SIZE / 2
-                    && Math.abs(mouseY - point[1]) <= NODE_SIZE / 2;
+            boolean hovered = isPointOnNode(mouseX, mouseY, point[0], point[1]);
             int frameColor = selected || hovered ? 0xFFE6C17A
                     : unlocked ? 0xFF76A985 : rarityColor(node);
             int fillColor = selected ? 0xFF51412C : (unlocked ? 0xFF293B30 : 0xFF292723);
-            int x = point[0] - NODE_SIZE / 2;
-            int y = point[1] - NODE_SIZE / 2;
 
-            graphics.fill(x - 2, y - 2, x + NODE_SIZE + 2, y + NODE_SIZE + 2, 0xFF0D0C0A);
-            graphics.fill(x - 1, y - 1, x + NODE_SIZE + 1, y + NODE_SIZE + 1, frameColor);
-            graphics.fill(x + 2, y + 2, x + NODE_SIZE - 2, y + NODE_SIZE - 2, fillColor);
-            drawBorder(graphics, x + 2, y + 2, NODE_SIZE - 4, NODE_SIZE - 4,
-                    selected ? 0xFFFFE1A1 : (unlocked ? 0xFF8FC49A : 0xFF625B50));
+            fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 + 3, 0xFF0D0C0A);
+            fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 + 1, frameColor);
+            fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 - 2, fillColor);
+            fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 - 5, 0xFF1B1916);
 
             boolean iconDrawn = false;
             if (node.has("icon")) {
@@ -501,14 +547,12 @@ public final class ImperioEnchantmentScreen extends Screen {
                     iconDrawn = true;
                 }
             }
-            if (!iconDrawn) {
-                graphics.renderItem(new ItemStack(Items.ENCHANTED_BOOK), point[0] - 8, point[1] - 8);
-            }
+            if (!iconDrawn) graphics.renderItem(new ItemStack(Items.ENCHANTED_BOOK), point[0] - 8, point[1] - 8);
 
             if ("exclusive".equals(node.get("kind").getAsString())) {
-                graphics.fill(x + NODE_SIZE - 7, y + 3, x + NODE_SIZE - 3, y + 7, 0xFFE4B96D);
+                graphics.fill(point[0] + 8, point[1] - 12, point[0] + 12, point[1] - 8, 0xFFE4B96D);
             } else if ("special".equals(node.get("kind").getAsString())) {
-                graphics.fill(x + NODE_SIZE - 8, y + 3, x + NODE_SIZE - 3, y + 8, 0xFFFFD56A);
+                graphics.fill(point[0] + 7, point[1] - 13, point[0] + 13, point[1] - 7, 0xFFFFD56A);
             }
 
             if (selected || hovered) {
@@ -517,9 +561,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                 int visibleLines = Math.min(2, titleLines.size());
                 int labelHeight = Math.max(10, visibleLines * 8 + 2);
                 int labelY = point[1] - NODE_SIZE / 2 - labelHeight - 5;
-                if (labelY < graphY + 3) {
-                    labelY = point[1] + NODE_SIZE / 2 + 4;
-                }
+                if (labelY < graphY + 3) labelY = point[1] + NODE_SIZE / 2 + 4;
                 int labelX = point[0] - labelWidth / 2;
                 labelX = Math.max(graphX + 3, Math.min(graphX + graphWidth - labelWidth - 3, labelX));
                 graphics.fill(labelX - 3, labelY - 2, labelX + labelWidth + 3,
@@ -542,8 +584,9 @@ public final class ImperioEnchantmentScreen extends Screen {
                     int allowed = ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId);
                     int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
                     int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
-                    graphics.drawString(font, Math.max(actual, allowed) + "/" + maximum,
-                            x + 2, y + NODE_SIZE - 8, 0xFFE8D8B7, false);
+                    graphics.fill(point[0] - 10, point[1] + 8, point[0] + 10, point[1] + 16, 0xE50D0C0A);
+                    graphics.drawCenteredString(font, Math.max(actual, allowed) + "/" + maximum,
+                            point[0], point[1] + 8, 0xFFE8D8B7);
                 }
             }
         }
@@ -561,50 +604,57 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void drawCentralItem(GuiGraphics graphics) {
-        int size = 64;
-        int x = graphCenterX - size / 2;
-        int y = graphCenterY - size / 2;
-        blitTexture(graphics, GUI_HUB_SHADOW, x - 4, y - 4, 72, 72, 96, 96);
-        blitTexture(graphics, GUI_HUB_RING, x - 8, y - 8, 80, 80, 128, 128);
-        blitTexture(graphics, GUI_HUB_SOCKET, x, y, size, size, 64, 64);
-
+        int centerX = graphX + 18;
+        int centerY = graphCenterY;
+        fillCircle(graphics, centerX, centerY, 18, 0xFF0D0C0A);
+        fillCircle(graphics, centerX, centerY, 16, 0xFFB18A52);
+        fillCircle(graphics, centerX, centerY, 13, 0xFF29251F);
         ItemStack display = getHeldItem().isEmpty() ? new ItemStack(Items.BOOK) : getHeldItem();
-        graphics.renderItem(display, graphCenterX - 8, graphCenterY - 8);
-        graphics.renderItemDecorations(font, display, graphCenterX - 8, graphCenterY - 8);
+        graphics.renderItem(display, centerX - 8, centerY - 8);
+        graphics.renderItemDecorations(font, display, centerX - 8, centerY - 8);
     }
 
     private void drawInfoPanel(GuiGraphics graphics, JsonArray nodes) {
-        int detailHeight = panelHeight - 62;
-        blitTexture(graphics, GUI_DETAILS, infoX, panelY + 32, infoWidth, detailHeight, 128, 256);
+        int top = panelY + 32;
+        int bottom = panelY + panelHeight - 30;
+        graphics.fill(infoX, top, infoX + infoWidth, bottom, PANEL_BACKGROUND);
+        graphics.fill(infoX + 2, top + 2, infoX + infoWidth - 2, top + 27, PANEL_HEADER);
+        drawBorder(graphics, infoX, top, infoWidth, bottom - top, BORDER);
 
-        int x = infoX + 10;
-        int y = panelY + 44;
-        int textWidth = infoWidth - 28;
+        int x = infoX + 12;
+        int textWidth = infoWidth - 24;
         graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.details"),
-                x, y, MAIN_TEXT, false);
-        y += 18;
+                x, top + 9, MAIN_TEXT, false);
 
         JsonObject node = findNode(nodes, selectedNodeId);
+        int contentTop = top + 34;
+        int buttonY = panelY + panelHeight - 58;
+        int contentBottom = buttonY - 8;
+        graphics.enableScissor(infoX + 5, contentTop, infoX + infoWidth - 5, contentBottom);
+        int y = contentTop + 3 - infoScrollOffset;
+
         if (node == null) {
             drawWrapped(graphics, Component.translatable("screen.imperio_enchantment_mastery.no_nodes"),
                     x, y, textWidth, MUTED_TEXT);
+            graphics.disableScissor();
             return;
         }
 
         Component titleText = Component.translatable(node.get("title").getAsString());
         Component description = Component.translatable(node.get("description").getAsString());
-        y = drawWrapped(graphics, titleText, x, y, textWidth, MAIN_TEXT) + 5;
+        y = drawWrapped(graphics, titleText, x, y, textWidth, 0xFFE6C17A) + 4;
         y = drawWrapped(graphics, description, x, y, textWidth, MUTED_TEXT) + 8;
 
-        String rarity = node.has("rarity") ? node.get("rarity").getAsString() : node.get("kind").getAsString();
+        boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
+        String rarity = node.has("rarity") ? node.get("rarity").getAsString()
+                : (node.has("kind") ? node.get("kind").getAsString() : "common");
         graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.rarity"),
                 x, y, MUTED_TEXT, false);
         graphics.drawString(font,
                 Component.translatable("screen.imperio_enchantment_mastery.rarity." + rarity),
-                x + 44, y, rarityColor(node), false);
+                x + 48, y, rarityColor(node), false);
         y += 16;
 
-        boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), nodeId(node));
         if (node.has("enchantment")) {
             ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
             Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
@@ -613,57 +663,115 @@ public final class ImperioEnchantmentScreen extends Screen {
                 int allowedLevel = ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId);
                 int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
                 int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
-                graphics.drawString(font,
-                        Component.translatable("screen.imperio_enchantment_mastery.rank",
-                                Math.max(allowedLevel, actualLevel), maximum),
-                        x, y, MAIN_TEXT, false);
+                y += 2;
+                graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.rank",
+                        Math.max(allowedLevel, actualLevel), maximum), x, y, MAIN_TEXT, false);
                 y += 13;
-                graphics.drawString(font,
-                        Component.translatable("screen.imperio_enchantment_mastery.applied_rank", actualLevel),
-                        x, y, MUTED_TEXT, false);
+                graphics.drawString(font, Component.translatable(
+                        "screen.imperio_enchantment_mastery.applied_rank", actualLevel), x, y, MUTED_TEXT, false);
                 y += 17;
             }
-        } else if (unlocked) {
-            graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.milestone_complete"),
+        } else {
+            graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.milestone"),
+                    x, y, unlocked ? 0xFF9BC7A5 : MUTED_TEXT, false);
+            y += 16;
+        }
+
+        y = drawNodeRequirements(graphics, node, nodes, x, y, textWidth) + 5;
+
+        JsonArray materials = getCurrentMaterialCost(node);
+        if (!materials.isEmpty()) {
+            graphics.drawString(font, Component.translatable(unlocked
+                    ? "screen.imperio_enchantment_mastery.next_upgrade_cost"
+                    : "screen.imperio_enchantment_mastery.unlock_cost"), x, y, 0xFFE0C18B, false);
+            y += 13;
+            y = drawMaterialCosts(graphics, materials, x, y, textWidth) + 5;
+        } else if (unlocked && node.has("enchantment")) {
+            graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.max_rank"),
                     x, y, 0xFF9BC7A5, false);
-            y += 17;
+            y += 16;
+        }
+
+        if (unlocked && node.has("enchantment")) {
+            JsonArray applicationMaterials = getNextBookApplicationCost(node);
+            if (!applicationMaterials.isEmpty()) {
+                graphics.drawString(font,
+                        Component.translatable("screen.imperio_enchantment_mastery.book_cost"),
+                        x, y, 0xFFE0C18B, false);
+                y += 13;
+                y = drawMaterialCosts(graphics, applicationMaterials, x, y, textWidth) + 4;
+            }
         }
 
         String reason = getUnlockBlockReason(node);
-        JsonArray materials = getCurrentMaterialCost(node);
-        boolean hasMaterials = reason == null || !"materials".equals(reason);
-        if (!materials.isEmpty()) {
-            graphics.drawString(font,
-                    Component.translatable(unlocked
-                            ? "screen.imperio_enchantment_mastery.next_upgrade_cost"
-                            : "screen.imperio_enchantment_mastery.unlock_cost"),
-                    x, y, MUTED_TEXT, false);
-            y += 13;
-            y = drawMaterialCosts(graphics, materials, x, y, textWidth);
-        }
-
-        JsonArray applicationMaterials = getNextBookApplicationCost(node);
-        if (!applicationMaterials.isEmpty() && y < panelY + panelHeight - 118) {
-            graphics.drawString(font,
-                    Component.translatable("screen.imperio_enchantment_mastery.book_cost"),
-                    x, y + 2, MUTED_TEXT, false);
-            y = drawMaterialCosts(graphics, applicationMaterials, x, y + 15, textWidth);
-        }
-
-        if (unlocked && reason == null) {
-            drawWrapped(graphics,
-                    Component.translatable("screen.imperio_enchantment_mastery.node_unlocked"),
-                    x, y + 2, textWidth, 0xFF9BC7A5);
-        } else if (reason != null) {
-            drawWrapped(graphics,
-                    Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
-                    x, y + 2, textWidth, 0xFFD58E83);
+        if (reason == null) {
+            drawWrapped(graphics, Component.translatable(unlocked
+                    ? "screen.imperio_enchantment_mastery.node_unlocked"
+                    : "screen.imperio_enchantment_mastery.node_available"),
+                    x, y, textWidth, 0xFF9BC7A5);
         } else {
             drawWrapped(graphics,
-                    Component.translatable("screen.imperio_enchantment_mastery.node_available"),
-                    x, y + 2, textWidth, 0xFF9BC7A5);
+                    Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
+                    x, y, textWidth, 0xFFD58E83);
         }
-        drawUnlockButton(graphics, reason == null, unlocked, node);
+        graphics.disableScissor();
+        drawUnlockButton(graphics, reason == null, unlocked, node, reason);
+    }
+
+    private int drawNodeRequirements(
+            GuiGraphics graphics, JsonObject node, JsonArray nodes, int x, int y, int width
+    ) {
+        if (!node.has("requirements") || !node.get("requirements").isJsonArray()
+                || node.getAsJsonArray("requirements").isEmpty()) return y;
+
+        graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.requirements"),
+                x, y, 0xFFE0C18B, false);
+        y += 13;
+        ItemStack held = getHeldItem();
+        for (JsonElement element : node.getAsJsonArray("requirements")) {
+            if (!element.isJsonObject()) continue;
+            JsonObject requirement = element.getAsJsonObject();
+            String type = requirement.has("type") ? requirement.get("type").getAsString() : "";
+            String label;
+            boolean met = true;
+
+            if ("node_unlocked".equals(type)) {
+                ResourceLocation requiredId = ResourceLocation.tryParse(requirement.get("node").getAsString());
+                JsonObject requiredNode = findNode(nodes, requiredId);
+                label = requiredNode == null ? requirement.get("node").getAsString()
+                        : Component.translatable(requiredNode.get("title").getAsString()).getString();
+                met = requiredId != null && ItemMasteryData.hasUnlockedNode(held, requiredId);
+            } else if ("node_unlocked_any".equals(type)) {
+                JsonArray alternatives = requirement.getAsJsonArray("nodes");
+                List<String> labels = new ArrayList<>();
+                met = false;
+                for (JsonElement alternative : alternatives) {
+                    ResourceLocation requiredId = ResourceLocation.tryParse(alternative.getAsString());
+                    JsonObject requiredNode = findNode(nodes, requiredId);
+                    if (requiredNode != null) {
+                        labels.add(Component.translatable(requiredNode.get("title").getAsString()).getString());
+                    }
+                    if (requiredId != null && ItemMasteryData.hasUnlockedNode(held, requiredId)) met = true;
+                }
+                label = String.join(" / ", labels);
+            } else if ("item_tag".equals(type)) {
+                ResourceLocation tagId = ResourceLocation.tryParse(requirement.get("tag").getAsString());
+                label = Component.translatable("screen.imperio_enchantment_mastery.req_equipment").getString();
+                met = tagId != null && held.is(TagKey.create(Registries.ITEM, tagId));
+            } else if ("player_level".equals(type)) {
+                int level = requirement.has("level") ? requirement.get("level").getAsInt() : 0;
+                label = Component.translatable("screen.imperio_enchantment_mastery.req_level", level).getString();
+                Minecraft minecraft = Minecraft.getInstance();
+                met = minecraft.player != null && minecraft.player.experienceLevel >= level;
+            } else {
+                label = Component.translatable("screen.imperio_enchantment_mastery.req_special").getString();
+            }
+
+            String prefix = met ? "✓ " : "• ";
+            Component line = Component.literal(prefix + label);
+            y = drawWrapped(graphics, line, x + 2, y, width - 2, met ? 0xFF9BC7A5 : 0xFFB7AC99) + 1;
+        }
+        return y;
     }
 
     private int drawMaterialCosts(GuiGraphics graphics, JsonArray materials, int x, int y, int textWidth) {
@@ -760,23 +868,29 @@ public final class ImperioEnchantmentScreen extends Screen {
         return MaterialCosts.defaultUpgradeCost(targetLevel);
     }
 
-    private void drawUnlockButton(GuiGraphics graphics, boolean available, boolean unlocked, JsonObject node) {
+    private void drawUnlockButton(
+            GuiGraphics graphics, boolean available, boolean unlocked, JsonObject node, String reason
+    ) {
         int x = infoX + 10;
         int y = panelY + panelHeight - 58;
-        int w = infoWidth - 30;
+        int w = infoWidth - 20;
         int h = 22;
-        int background = unlocked ? 0xFF354139 : (available ? 0xFF554832 : 0xFF302D28);
+        int background = available
+                ? (unlocked ? 0xFF354139 : 0xFF554832)
+                : 0xFF302D28;
         graphics.fill(x, y, x + w, y + h, background);
         graphics.fill(x + 2, y + 2, x + w - 2, y + 3, available ? 0xFFE1C18B : 0xFF625B50);
         graphics.fill(x + 2, y + h - 3, x + w - 2, y + h - 2, 0xFF161411);
         drawBorder(graphics, x, y, w, h, available ? 0xFFB8A477 : BORDER);
+
         boolean milestoneComplete = unlocked && !node.has("enchantment");
-        Component label = milestoneComplete
-                ? Component.translatable("screen.imperio_enchantment_mastery.milestone_complete")
-                : Component.translatable(unlocked
-                    ? "screen.imperio_enchantment_mastery.upgrade"
-                    : "screen.imperio_enchantment_mastery.unlock");
-        graphics.drawCenteredString(font, label, x + w / 2, y + 7,
+        String key = milestoneComplete ? "screen.imperio_enchantment_mastery.milestone_complete"
+                : "maxed".equals(reason) ? "screen.imperio_enchantment_mastery.max_rank"
+                : "materials".equals(reason) ? "screen.imperio_enchantment_mastery.missing_materials"
+                : reason != null ? "screen.imperio_enchantment_mastery.locked"
+                : unlocked ? "screen.imperio_enchantment_mastery.upgrade"
+                : "screen.imperio_enchantment_mastery.unlock";
+        graphics.drawCenteredString(font, Component.translatable(key), x + w / 2, y + 7,
                 available ? MAIN_TEXT : MUTED_TEXT);
     }
 
@@ -1009,15 +1123,27 @@ public final class ImperioEnchantmentScreen extends Screen {
         if (tree != null) {
             for (Map.Entry<ResourceLocation, int[]> entry : buildPositions(getNodes(tree)).entrySet()) {
                 int[] point = entry.getValue();
-                if (Math.abs(mouseX - point[0]) <= NODE_SIZE / 2
-                        && Math.abs(mouseY - point[1]) <= NODE_SIZE / 2) {
+                if (isPointOnNode(mouseX, mouseY, point[0], point[1])) {
                     selectedNodeId = entry.getKey();
+                    infoScrollOffset = 0;
                     return true;
                 }
             }
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        calculateLayout();
+        if (mouseX >= infoX && mouseX <= infoX + infoWidth
+                && mouseY >= panelY + 32 && mouseY <= panelY + panelHeight - 30) {
+            infoScrollOffset = Math.max(0, Math.min(320,
+                    infoScrollOffset + (delta > 0 ? -18 : 18)));
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, delta);
     }
 
     @Override
