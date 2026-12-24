@@ -446,7 +446,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
 
             Component titleText = Component.translatable(node.get("title").getAsString());
-            List<Component> titleLines = font.split(titleText, labelWidth - 6);
+            var titleLines = font.split(titleText, labelWidth - 6);
             int visibleLines = Math.min(2, titleLines.size());
             int labelY = point[1] + NODE_SIZE / 2 + 3;
             int labelHeight = Math.max(10, visibleLines * 8 + 2);
