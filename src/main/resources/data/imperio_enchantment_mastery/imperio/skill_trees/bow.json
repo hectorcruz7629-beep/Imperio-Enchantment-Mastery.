@@ -144,10 +144,6 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:bow/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -490,8 +486,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": -3,
-        "y": 3
+        "x": -1,
+        "y": -4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_infinity.title",
@@ -516,6 +512,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/bows"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:infinity",
@@ -604,16 +604,20 @@
       "to": "imperio_enchantment_mastery:bow/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:bow/ench_mending",
-      "to": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
-    },
-    {
       "from": "imperio_enchantment_mastery:bow/ench_power",
       "to": "imperio_enchantment_mastery:bow/ench_punch"
     },
     {
       "from": "imperio_enchantment_mastery:bow/ench_punch",
       "to": "imperio_enchantment_mastery:bow/ench_flame"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:bow/ench_infinity"
     }
   ],
   "branches": [
