@@ -15,12 +15,17 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Loads data/<namespace>/imperio/skill_trees/*.json from enabled datapacks.
@@ -29,7 +34,6 @@ import java.util.Set;
 public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
-    private static final Set<String> CATEGORIES = Set.of("sword", "trident", "armor", "bow", "crossbow", "elytra", "tool");
     private static final Set<String> NODE_KINDS = Set.of("normal", "exclusive", "special");
     private static final Set<String> REQUIREMENT_TYPES = Set.of(
             "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
@@ -137,11 +141,7 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
         }
 
         String category = requiredString(root, "category");
-        if (!CATEGORIES.contains(category)) {
-            throw new JsonParseException(
-                    "Unknown category '" + category + "'. Expected one of " + CATEGORIES + "."
-            );
-        }
+        // Category labels are data-driven. ItemProfiles maps equipment to a tree.
 
         JsonArray nodeArray = requiredArray(root, "nodes");
         if (nodeArray.isEmpty()) {
@@ -434,4 +434,103 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
         }
         return id;
     }
+
+    /** Datapack-driven mapping from registered equipment to any loaded skill tree. */
+    public static final class ItemProfiles extends SimpleJsonResourceReloadListener {
+        private static volatile List<Profile> profiles = List.of();
+
+        public ItemProfiles() {
+            super(GSON, "imperio/item_profiles");
+        }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> resources, ResourceManager manager,
+                             ProfilerFiller profiler) {
+            List<Profile> loaded = new ArrayList<>();
+            for (Map.Entry<ResourceLocation, JsonElement> entry : resources.entrySet()) {
+                try {
+                    JsonObject json = entry.getValue().getAsJsonObject();
+                    ResourceLocation id = requiredId(json, "id");
+                    ResourceLocation tree = requiredId(json, "tree");
+                    if (!id.equals(entry.getKey())) {
+                        throw new JsonParseException("Profile id must match its resource location.");
+                    }
+                    List<ResourceLocation> items = readIds(json, "items");
+                    List<ResourceLocation> tags = readIds(json, "item_tags");
+                    if (items.isEmpty() && tags.isEmpty()) {
+                        throw new JsonParseException("Profile needs at least one item or item tag.");
+                    }
+                    for (ResourceLocation item : items) {
+                        if (ForgeRegistries.ITEMS.getValue(item) == null) {
+                            throw new JsonParseException("Unknown item " + item);
+                        }
+                    }
+                    int priority = json.has("priority") ? requiredInt(json, "priority") : 0;
+                    loaded.add(new Profile(id, tree, items, tags, priority));
+                } catch (RuntimeException ex) {
+                    LOGGER.error("[Imperio] Invalid item profile '{}': {}", entry.getKey(), ex.getMessage());
+                }
+            }
+            loaded.sort(Comparator.comparingInt(Profile::priority).reversed()
+                    .thenComparing(p -> p.id().toString()));
+            profiles = List.copyOf(loaded);
+            LOGGER.info("[Imperio] Loaded {} datapack item profile(s).", profiles.size());
+        }
+
+        public static ResourceLocation getTreeId(ItemStack stack) {
+            if (stack == null || stack.isEmpty()) return null;
+            ResourceLocation item = ForgeRegistries.ITEMS.getKey(stack.getItem());
+            for (Profile profile : profiles) {
+                if (item != null && profile.items().contains(item)) return profile.tree();
+                for (ResourceLocation tag : profile.tags()) {
+                    if (stack.is(TagKey.create(Registries.ITEM, tag))) return profile.tree();
+                }
+            }
+            String category = EquipmentTags.getTreeCategory(stack);
+            return category == null ? null : new ResourceLocation("imperio_enchantment_mastery", category);
+        }
+
+        private static List<ResourceLocation> readIds(JsonObject json, String key) {
+            if (!json.has(key)) return List.of();
+            if (!json.get(key).isJsonArray()) throw new JsonParseException("'" + key + "' must be an array.");
+            List<ResourceLocation> ids = new ArrayList<>();
+            Set<ResourceLocation> seen = new HashSet<>();
+            for (JsonElement value : json.getAsJsonArray(key)) {
+                if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) {
+                    throw new JsonParseException("'" + key + "' entries must be resource IDs.");
+                }
+                ResourceLocation id = ResourceLocation.tryParse(value.getAsString());
+                if (id == null || !seen.add(id)) throw new JsonParseException("Invalid or duplicate ID in " + key);
+                ids.add(id);
+            }
+            return List.copyOf(ids);
+        }
+
+        private static ResourceLocation requiredId(JsonObject json, String key) {
+            if (!json.has(key) || !json.get(key).isJsonPrimitive()
+                    || !json.getAsJsonPrimitive(key).isString()) {
+                throw new JsonParseException("Missing resource ID '" + key + "'.");
+            }
+            ResourceLocation id = ResourceLocation.tryParse(json.get(key).getAsString());
+            if (id == null) throw new JsonParseException("Invalid resource ID '" + key + "'.");
+            return id;
+        }
+
+        private static int requiredInt(JsonObject json, String key) {
+            if (!json.has(key) || !json.get(key).isJsonPrimitive()
+                    || !json.getAsJsonPrimitive(key).isNumber()) {
+                throw new JsonParseException("Invalid integer '" + key + "'.");
+            }
+            return json.get(key).getAsInt();
+        }
+
+        public record Profile(ResourceLocation id, ResourceLocation tree,
+                              List<ResourceLocation> items, List<ResourceLocation> tags, int priority) {
+            public Profile {
+                items = List.copyOf(items);
+                tags = List.copyOf(tags);
+            }
+        }
+    }
+
 }
