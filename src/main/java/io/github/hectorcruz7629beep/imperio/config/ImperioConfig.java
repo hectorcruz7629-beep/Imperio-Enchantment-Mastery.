@@ -30,6 +30,7 @@ public final class ImperioConfig {
         public final ForgeConfigSpec.DoubleValue toolXpPerBlock;
         public final ForgeConfigSpec.DoubleValue armorXpPerDamage;
         public final ForgeConfigSpec.DoubleValue fishingXpPerCatch;
+        public final ForgeConfigSpec.DoubleValue totemXpPerUse;
         public final ForgeConfigSpec.BooleanValue datapackSkillTreesEnabled;
         public final ForgeConfigSpec.BooleanValue tagBasedEquipmentEnabled;
 
@@ -62,6 +63,9 @@ public final class ImperioConfig {
             fishingXpPerCatch = builder
                     .comment("Base mastery XP awarded when a tagged fishing rod retrieves a catch.")
                     .defineInRange("fishingXpPerCatch", 1.0D, 0.0D, 10000.0D);
+            totemXpPerUse = builder
+                    .comment("Base mastery XP awarded when a Totem of Undying is consumed.")
+                    .defineInRange("totemXpPerUse", 25.0D, 0.0D, 10000.0D);
             builder.pop();
 
             builder.push("content");
