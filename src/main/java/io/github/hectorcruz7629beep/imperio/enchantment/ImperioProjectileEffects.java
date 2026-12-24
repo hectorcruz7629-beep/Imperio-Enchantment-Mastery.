@@ -177,6 +177,11 @@ public final class ImperioProjectileEffects {
             if (wingHunter > 0 && (target.isFallFlying() || !target.onGround())) {
                 damage *= 1.0F + 0.08F * wingHunter;
             }
+            ItemStack wings = shooter.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            int skyArcher = level(wings, "sky_archer");
+            if (skyArcher > 0 && shooter.isFallFlying()) {
+                damage *= 1.0F + 0.08F * skyArcher;
+            }
 
             int knockdown = level(shot, "knockdown");
             if (knockdown > 0 && !target.onGround()) {
