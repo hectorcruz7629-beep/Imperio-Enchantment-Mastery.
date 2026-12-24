@@ -299,9 +299,9 @@
   "node.imperio_enchantment_mastery.sword.ench_looting.title": "Saqueo",
   "node.imperio_enchantment_mastery.sword.ench_looting.description": "Aumenta la cantidad y la probabilidad de obtener botín de las criaturas derrotadas.",
   "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.title": "Eco del Vacío",
-  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.description": "Desbloquea Eco del Vacío para este objeto. Los rangos superiores primero deben desbloquearse en el árbol y después aplicarse con un libro encantado en el yunque.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.description": "Cada tercer golpe seguido contra el mismo enemigo inflige un 25% más de daño.",
   "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.title": "Marca del Verdugo",
-  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.description": "Desbloquea Marca del Verdugo para este objeto. Los rangos superiores primero deben desbloquearse en el árbol y después aplicarse con un libro encantado en el yunque.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.description": "Inflige un 25% más de daño a enemigos con 25% de salud o menos.",
   "node.imperio_enchantment_mastery.sword.ench_smite.title": "Castigo",
   "node.imperio_enchantment_mastery.sword.ench_smite.description": "Aumenta el daño contra zombis, esqueletos y otras criaturas no muertas.",
   "node.imperio_enchantment_mastery.sword.ench_bane_of_arthropods.title": "Aniquilación de artrópodos",
@@ -499,5 +499,8 @@
   "message.imperio_enchantment_mastery.remove.dependents": "Primero retira los encantamientos de los nodos posteriores que dependen de este.",
   "message.imperio_enchantment_mastery.unlock.incompatible_existing": "Este objeto ya tiene un encantamiento incompatible. Retíralo primero para desbloquear esta rama.",
   "screen.imperio_enchantment_mastery.block.incompatible_existing": "Retira primero el encantamiento incompatible de este objeto.",
-  "screen.imperio_enchantment_mastery.block.incompatible_item": "Este encantamiento no se puede aplicar a este objeto."
+  "screen.imperio_enchantment_mastery.block.incompatible_item": "Este encantamiento no se puede aplicar a este objeto.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.effect_description": "Los golpes consecutivos con esta arma contra el mismo objetivo se acumulan. El tercer golpe activa una resonancia que aumenta el daño de ese impacto un 25%. Si cambias de objetivo o pasan más de 4 segundos sin golpear, la secuencia se reinicia.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.effect_description": "Cuando el objetivo tiene 25% o menos de su salud máxima antes de recibir el golpe, el ataque inflige 25% más de daño. Solo se activa con un golpe directo realizado con el arma que llevas en la mano principal.",
+  "screen.imperio_enchantment_mastery.effect_description": "Efecto del encantamiento"
 }
