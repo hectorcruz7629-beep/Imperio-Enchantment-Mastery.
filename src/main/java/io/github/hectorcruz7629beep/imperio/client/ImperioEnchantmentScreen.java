@@ -261,7 +261,7 @@ public final class ImperioEnchantmentScreen extends Screen {
                 (graphWidth - 58 - NODE_SIZE / 2 - 24) / columns);
         int verticalFit = Math.max(30,
                 (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
-        scaleX = Math.max(36, Math.min(52, horizontalFit));
+        scaleX = Math.max(40, Math.min(52, horizontalFit));
         scaleY = Math.max(36, Math.min(38, verticalFit));
     }
 
@@ -307,7 +307,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
         int hubX = graphX + 18;
         int hubY = graphCenterY;
-        int trunkX = graphX + 41;
+        int trunkX = graphX + 38;
         for (JsonElement element : nodes) {
             if (!element.isJsonObject()) continue;
             JsonObject node = element.getAsJsonObject();
@@ -475,11 +475,18 @@ public final class ImperioEnchantmentScreen extends Screen {
         return collisions;
     }
 
-    private void drawPathSegment(
-            GuiGraphics graphics, int x0, int y0, int x1, int y1, int color
-    ) {
-        if (y0 == y1) drawWireHorizontal(graphics, x0, x1, y0, color);
-        else if (x0 == x1) drawWireVertical(graphics, x0, y0, y1, color);
+    private void drawVerticalArrowHead(GuiGraphics graphics, int x, int y, int direction, int color) {
+        if (direction > 0) {
+            graphics.fill(x - 1, y - 7, x + 2, y + 1, color);
+            graphics.fill(x - 4, y - 3, x + 5, y - 1, color);
+            graphics.fill(x - 3, y - 1, x + 4, y + 1, color);
+            graphics.fill(x - 2, y + 1, x + 3, y + 3, color);
+        } else {
+            graphics.fill(x - 1, y - 1, x + 2, y + 7, color);
+            graphics.fill(x - 4, y + 1, x + 5, y + 3, color);
+            graphics.fill(x - 3, y - 1, x + 4, y + 1, color);
+            graphics.fill(x - 2, y - 3, x + 3, y - 1, color);
+        }
     }
 
     private void drawBranchConnection(
@@ -493,14 +500,14 @@ public final class ImperioEnchantmentScreen extends Screen {
         int endX = x1 - NODE_SIZE / 2 - 5;
         if (endX <= startX + 4) return;
 
-        // First try a compact one-elbow route. Pick the lane with the fewest
-        // nodes in its path instead of drawing wires through other skills.
+        // Prefer a short orthogonal elbow when it is clear of every other
+        // node. Otherwise find an open horizontal corridor and enter the
+        // target vertically, with the arrow aligned to that final segment.
         int bestLaneX = startX + (endX - startX) / 2;
         int bestXCollisions = Integer.MAX_VALUE;
         for (double fraction : new double[]{0.30, 0.50, 0.70}) {
             int laneX = startX + (int) Math.round((endX - startX) * fraction);
-            int collisions = countPathIntersections(startX, y0, laneX, y0,
-                    positions, fromId, toId)
+            int collisions = countPathIntersections(startX, y0, laneX, y0, positions, fromId, toId)
                     + countPathIntersections(laneX, y0, laneX, y1, positions, fromId, toId)
                     + countPathIntersections(laneX, y1, endX, y1, positions, fromId, toId);
             if (collisions < bestXCollisions) {
@@ -509,44 +516,45 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
 
-        // If the direct elbow would cross another node, route through the
-        // clearest horizontal corridor and enter the target from its left.
-        boolean useHorizontalCorridor = bestXCollisions > 0;
-        int corridorY = graphCenterY;
-        int bestYCorrisions = Integer.MAX_VALUE;
-        if (useHorizontalCorridor) {
-            int approachX = endX - 8;
-            int midpointY = (y0 + y1) / 2;
-            for (int candidateY = graphY + 8; candidateY <= graphY + graphHeight - 8; candidateY += 4) {
-                int collisions = countPathIntersections(startX, y0, startX, candidateY,
-                        positions, fromId, toId)
-                        + countPathIntersections(startX, candidateY, approachX, candidateY,
-                        positions, fromId, toId)
-                        + countPathIntersections(approachX, candidateY, approachX, y1,
-                        positions, fromId, toId)
-                        + countPathIntersections(approachX, y1, endX, y1,
-                        positions, fromId, toId);
-                if (collisions < bestYCorrisions
-                        || (collisions == bestYCorrisions
-                        && Math.abs(candidateY - midpointY) < Math.abs(corridorY - midpointY))) {
-                    bestYCorrisions = collisions;
-                    corridorY = candidateY;
-                }
+        if (bestXCollisions == 0) {
+            drawWireHorizontal(graphics, startX, bestLaneX, y0, color);
+            drawWireVertical(graphics, bestLaneX, y0, y1, color);
+            drawWireHorizontal(graphics, bestLaneX, endX, y1, color);
+            drawArrowHead(graphics, endX, y1, color);
+            return;
+        }
+
+        int bestY = graphCenterY;
+        int bestYCollisions = Integer.MAX_VALUE;
+        int bestDistance = Integer.MAX_VALUE;
+        int targetDirection = 0;
+        int targetEdgeY = y1;
+        for (int candidateY = graphY + 8; candidateY <= graphY + graphHeight - 8; candidateY += 4) {
+            int direction = candidateY < y1 ? 1 : -1;
+            int edgeY = y1 - direction * (NODE_SIZE / 2 + 5);
+            int collisions = countPathIntersections(startX, y0, startX, candidateY,
+                    positions, fromId, toId)
+                    + countPathIntersections(startX, candidateY, x1, candidateY,
+                    positions, fromId, toId)
+                    + countPathIntersections(x1, candidateY, x1, edgeY,
+                    positions, fromId, toId);
+            int distance = Math.abs(candidateY - (y0 + y1) / 2);
+            if (collisions < bestYCollisions
+                    || (collisions == bestYCollisions && distance < bestDistance)) {
+                bestYCollisions = collisions;
+                bestDistance = distance;
+                bestY = candidateY;
+                targetDirection = direction;
+                targetEdgeY = edgeY;
             }
         }
 
-        if (useHorizontalCorridor && bestYCorrisions < bestXCollisions) {
-            int approachX = endX - 8;
-            drawPathSegment(graphics, startX, y0, startX, corridorY, color);
-            drawPathSegment(graphics, startX, corridorY, approachX, corridorY, color);
-            drawPathSegment(graphics, approachX, corridorY, approachX, y1, color);
-            drawPathSegment(graphics, approachX, y1, endX, y1, color);
-        } else {
-            drawPathSegment(graphics, startX, y0, bestLaneX, y0, color);
-            drawPathSegment(graphics, bestLaneX, y0, bestLaneX, y1, color);
-            drawPathSegment(graphics, bestLaneX, y1, endX, y1, color);
-        }
-        drawArrowHead(graphics, endX, y1, color);
+        // If no completely clear corridor exists, the best-scoring corridor
+        // is still preferable to a line drawn directly through enchantment nodes.
+        drawWireVertical(graphics, startX, y0, bestY, color);
+        drawWireHorizontal(graphics, startX, x1, bestY, color);
+        drawWireVertical(graphics, x1, bestY, targetEdgeY, color);
+        drawVerticalArrowHead(graphics, x1, targetEdgeY, targetDirection, color);
     }
 
     private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
