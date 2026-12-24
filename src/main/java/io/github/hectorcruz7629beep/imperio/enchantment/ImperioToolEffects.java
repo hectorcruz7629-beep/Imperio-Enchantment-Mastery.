@@ -19,6 +19,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -28,8 +31,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.projectile.FishingHook;
-import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -39,7 +40,6 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -222,6 +222,15 @@ public final class ImperioToolEffects {
         }
     }
 
+    private static ItemStack cropYield(BlockState state) {
+        Block block = state.getBlock();
+        if (block == Blocks.WHEAT) return new ItemStack(Items.WHEAT);
+        if (block == Blocks.CARROTS) return new ItemStack(Items.CARROT);
+        if (block == Blocks.POTATOES) return new ItemStack(Items.POTATO);
+        if (block == Blocks.BEETROOTS) return new ItemStack(Items.BEETROOT);
+        return ItemStack.EMPTY;
+    }
+
     private static ItemStack cropSeed(BlockState state) {
         Block block = state.getBlock();
         if (block == Blocks.WHEAT) return new ItemStack(Items.WHEAT_SEEDS);
@@ -267,6 +276,8 @@ public final class ImperioToolEffects {
 
         int condemned = level(tool, "condemned_pickaxe");
         if (condemned > 0) speed *= 1.0F + 0.15F * condemned;
+        int devouring = level(tool, "devouring_pick");
+        if (devouring > 0 && event.getState().is(ORES)) speed *= 1.0F + 0.12F * devouring;
 
         int minersVein = level(tool, "miners_vein");
         if (minersVein > 0 && event.getState().is(ORES)) speed *= 1.0F + 0.05F * minersVein;
@@ -393,7 +404,7 @@ public final class ImperioToolEffects {
         }
 
         if (has(tool, "condemned_pickaxe") && player.getHealth() > 1.0F
-                && tool.getItem() instanceof net.minecraft.world.item.PickaxeItem) {
+                && (tool.getItem() instanceof PickaxeItem || tool.is(EquipmentTags.PICKAXES))) {
             player.hurt(player.damageSources().magic(),
                     Math.min(player.getHealth() - 1.0F, 0.25F * level(tool, "condemned_pickaxe")));
         }
@@ -411,6 +422,15 @@ public final class ImperioToolEffects {
         if (has(tool, "living_sap") && state.is(BlockTags.LOGS)) {
             player.getFoodData().setSaturation(Math.min(20.0F,
                     player.getFoodData().getSaturationLevel() + 0.15F * level(tool, "living_sap")));
+        }
+
+        int devouringPick = level(tool, "devouring_pick");
+        if (devouringPick > 0 && state.is(ORES)) damageTool(player, tool, devouringPick);
+        if (has(tool, "harvest_tithe") && state.getBlock() instanceof CropBlock
+                && ((CropBlock) state.getBlock()).isMaxAge(state)
+                && player.getRandom().nextFloat() < 0.10F * level(tool, "harvest_tithe")) {
+            ItemStack extraCrop = cropYield(state);
+            if (!extraCrop.isEmpty()) dropBonus(level, pos, extraCrop);
         }
 
         if (has(tool, "war_woodcutter") && state.is(BlockTags.LOGS)) {
@@ -570,7 +590,7 @@ public final class ImperioToolEffects {
         ItemStack tool = player.getMainHandItem();
         int stoneHearing = level(tool, "stone_hearing");
         if (stoneHearing <= 0 || !player.isShiftKeyDown()
-                || !(tool.getItem() instanceof net.minecraft.world.item.PickaxeItem)) return;
+                || !((tool.getItem() instanceof PickaxeItem || tool.is(EquipmentTags.PICKAXES)))) return;
         long now = player.level().getGameTime();
         long last = player.getPersistentData().getLong("imperio_stone_hearing_tick");
         if (now - last < 40L || !(player.level() instanceof ServerLevel serverLevel)) return;
