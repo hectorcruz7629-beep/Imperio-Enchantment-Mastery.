@@ -21,7 +21,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 2
           }
         ],
@@ -45,7 +45,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 1
             }
           ],
@@ -59,7 +59,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -75,7 +75,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 1
             }
           ],
@@ -89,7 +89,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -103,7 +103,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -129,11 +129,11 @@
             "count": 6
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 4
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 2
           },
           {
@@ -166,11 +166,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -200,15 +200,15 @@
             "count": 8
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 5
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 3
           },
           {
-            "item": "minecraft:redstone",
+            "item": "minecraft:honeycomb",
             "count": 1
           },
           {
@@ -241,15 +241,15 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
-              "item": "minecraft:redstone",
+              "item": "minecraft:honeycomb",
               "count": 1
             },
             {
@@ -279,7 +279,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 2
           }
         ],
@@ -303,7 +303,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 1
             }
           ],
@@ -317,7 +317,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -331,7 +331,7 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -345,7 +345,7 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             }
           ],
@@ -361,7 +361,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 1
             }
           ],
@@ -375,7 +375,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -389,7 +389,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -403,7 +403,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -417,7 +417,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             }
           ],
@@ -443,11 +443,11 @@
             "count": 4
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 3
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 1
           }
         ],
@@ -479,11 +479,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             }
           ],
@@ -497,11 +497,11 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             }
           ],
@@ -517,7 +517,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -531,7 +531,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             }
           ],
@@ -545,7 +545,7 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             }
           ],
@@ -572,11 +572,11 @@
             "count": 4
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 3
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 1
           }
         ],
@@ -605,7 +605,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             }
           ],
@@ -632,11 +632,11 @@
             "count": 6
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 4
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 2
           },
           {
@@ -664,11 +664,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -686,11 +686,11 @@
               "count": 6
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 5
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -708,11 +708,11 @@
               "count": 7
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 6
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -734,11 +734,11 @@
               "count": 9
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 7
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 3
             },
             {
@@ -762,11 +762,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -784,11 +784,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -806,11 +806,11 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -828,11 +828,11 @@
               "count": 6
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -850,11 +850,11 @@
               "count": 7
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 5
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 3
             },
             {
@@ -885,11 +885,11 @@
             "count": 6
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 4
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 2
           },
           {
@@ -917,11 +917,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -939,11 +939,11 @@
               "count": 6
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 5
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -961,11 +961,11 @@
               "count": 7
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 6
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -987,11 +987,11 @@
               "count": 9
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 7
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 3
             },
             {
@@ -1015,11 +1015,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -1037,11 +1037,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1059,11 +1059,11 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1081,11 +1081,11 @@
               "count": 6
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1103,11 +1103,11 @@
               "count": 7
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 5
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 3
             },
             {
@@ -1138,11 +1138,11 @@
             "count": 6
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:oak_sapling",
             "count": 4
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:stick",
             "count": 2
           },
           {
@@ -1170,11 +1170,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -1192,11 +1192,11 @@
               "count": 6
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 5
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1214,11 +1214,11 @@
               "count": 7
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 6
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1240,11 +1240,11 @@
               "count": 9
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 7
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 3
             },
             {
@@ -1268,11 +1268,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 1
             },
             {
@@ -1290,11 +1290,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1312,11 +1312,11 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1334,11 +1334,11 @@
               "count": 6
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 4
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 2
             },
             {
@@ -1356,11 +1356,11 @@
               "count": 7
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:oak_sapling",
               "count": 5
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:stick",
               "count": 3
             },
             {

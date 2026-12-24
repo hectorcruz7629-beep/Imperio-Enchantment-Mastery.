@@ -21,7 +21,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:string",
             "count": 2
           }
         ],
@@ -45,7 +45,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 1
             }
           ],
@@ -59,7 +59,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -75,7 +75,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 1
             }
           ],
@@ -89,7 +89,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -103,7 +103,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -129,11 +129,11 @@
             "count": 6
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:string",
             "count": 4
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:white_wool",
             "count": 2
           },
           {
@@ -166,11 +166,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:white_wool",
               "count": 1
             },
             {
@@ -200,15 +200,15 @@
             "count": 8
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:string",
             "count": 5
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:white_wool",
             "count": 3
           },
           {
-            "item": "minecraft:redstone",
+            "item": "minecraft:honeycomb",
             "count": 1
           },
           {
@@ -241,15 +241,15 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:white_wool",
               "count": 2
             },
             {
-              "item": "minecraft:redstone",
+              "item": "minecraft:honeycomb",
               "count": 1
             },
             {
@@ -279,7 +279,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:string",
             "count": 2
           }
         ],
@@ -307,7 +307,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 1
             }
           ],
@@ -321,7 +321,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -335,7 +335,7 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -349,7 +349,7 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 3
             }
           ],
@@ -365,7 +365,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 1
             }
           ],
@@ -379,7 +379,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -393,7 +393,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -407,7 +407,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 2
             }
           ],
@@ -421,7 +421,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:string",
               "count": 3
             }
           ],

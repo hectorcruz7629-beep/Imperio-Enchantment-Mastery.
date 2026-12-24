@@ -21,7 +21,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 2
           }
         ],
@@ -45,7 +45,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -59,7 +59,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -73,7 +73,7 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -87,7 +87,7 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -103,7 +103,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -117,7 +117,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -131,7 +131,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -145,7 +145,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -159,7 +159,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -186,7 +186,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 2
           }
         ],
@@ -218,7 +218,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -232,7 +232,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -248,7 +248,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -262,7 +262,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -276,7 +276,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -302,11 +302,11 @@
             "count": 4
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 3
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:flint",
             "count": 1
           }
         ],
@@ -334,11 +334,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:flint",
               "count": 1
             }
           ],
@@ -354,7 +354,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -368,7 +368,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -474,7 +474,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 2
           }
         ],
@@ -502,7 +502,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -516,7 +516,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -532,7 +532,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -546,7 +546,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -560,7 +560,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -764,7 +764,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 2
           }
         ],
@@ -788,7 +788,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -802,7 +802,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -816,7 +816,7 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -830,7 +830,7 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -846,7 +846,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -860,7 +860,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -874,7 +874,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -888,7 +888,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -902,7 +902,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -929,7 +929,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 2
           }
         ],
@@ -953,7 +953,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -967,7 +967,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -981,7 +981,7 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -995,7 +995,7 @@
               "count": 5
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -1011,7 +1011,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -1025,7 +1025,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -1039,7 +1039,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -1053,7 +1053,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -1067,7 +1067,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             }
           ],
@@ -1094,7 +1094,7 @@
             "count": 3
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 2
           }
         ],
@@ -1118,7 +1118,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -1132,7 +1132,7 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -1148,7 +1148,7 @@
               "count": 1
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 1
             }
           ],
@@ -1162,7 +1162,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -1176,7 +1176,7 @@
               "count": 2
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             }
           ],
@@ -1202,11 +1202,11 @@
             "count": 6
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 4
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:flint",
             "count": 2
           },
           {
@@ -1235,11 +1235,11 @@
               "count": 3
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 2
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:flint",
               "count": 1
             },
             {
@@ -1269,11 +1269,11 @@
             "count": 8
           },
           {
-            "item": "minecraft:coal",
+            "item": "minecraft:iron_ingot",
             "count": 5
           },
           {
-            "item": "minecraft:raw_iron",
+            "item": "minecraft:flint",
             "count": 3
           },
           {
@@ -1306,11 +1306,11 @@
               "count": 4
             },
             {
-              "item": "minecraft:coal",
+              "item": "minecraft:iron_ingot",
               "count": 3
             },
             {
-              "item": "minecraft:raw_iron",
+              "item": "minecraft:flint",
               "count": 2
             },
             {
