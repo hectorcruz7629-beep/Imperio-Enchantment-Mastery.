@@ -5,18 +5,22 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -253,10 +257,101 @@ public final class ImperioTridentEffects {
             }
         }
 
+        int harborFog = level(snapshot, "harbor_fog");
+        if (harborFog > 0) {
+            for (LivingEntity other : target.level().getEntitiesOfClass(
+                    LivingEntity.class, target.getBoundingBox().inflate(3.0D + harborFog),
+                    candidate -> candidate != target && candidate != attacker && candidate.isAlive())) {
+                other.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 25 + 10 * harborFog, 0));
+                other.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25 + 10 * harborFog, 0));
+            }
+        }
+
+        int lightningRod = level(snapshot, "lightning_rod");
+        if (lightningRod > 0) {
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(attacker.level());
+            if (bolt != null) {
+                bolt.moveTo(target.getX(), target.getY(), target.getZ());
+                attacker.level().addFreshEntity(bolt);
+            }
+        }
+
         int light = level(snapshot, "penitent_light");
         if (light > 0 && target.getMobType() == MobType.UNDEAD) damage *= 1.0F + 0.08F * light;
 
         event.setAmount(Math.max(0.0F, damage));
+    }
+
+    @SubscribeEvent
+    public static void onTridentBlockImpact(ProjectileImpactEvent event) {
+        if (event.getProjectile().level().isClientSide
+                || !(event.getProjectile() instanceof ThrownTrident trident)
+                || !(trident.getOwner() instanceof Player player)
+                || !(event.getRayTraceResult() instanceof net.minecraft.world.phys.BlockHitResult)) return;
+        CompoundTag snapshot = trident.getPersistentData().getCompound(PROJECTILE);
+        if (snapshot.isEmpty()) return;
+        Vec3 location = event.getRayTraceResult().getLocation();
+
+        int lightningRod = level(snapshot, "lightning_rod");
+        if (lightningRod > 0) {
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(player.level());
+            if (bolt != null) {
+                bolt.moveTo(location.x, location.y, location.z);
+                player.level().addFreshEntity(bolt);
+            }
+        }
+
+        int returnPearl = level(snapshot, "return_pearl");
+        if (returnPearl > 0 && player.distanceToSqr(location) <= 48.0D * 48.0D) {
+            player.teleportTo(location.x, location.y + 1.0D, location.z);
+            player.fallDistance = 0.0F;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onTridentMelee(LivingHurtEvent event) {
+        if (event.getEntity().level().isClientSide
+                || !(event.getSource().getEntity() instanceof Player player)
+                || event.getSource().getDirectEntity() != player) return;
+        ItemStack held = player.getMainHandItem();
+        if (!(held.getItem() instanceof TridentItem)) return;
+        int sweep = EnchantmentHelper.getItemEnchantmentLevel(
+                ModEnchantments.get("tide_sweep"), held);
+        if (sweep > 0) splashDamage(player, event.getEntity(), event.getAmount() * (0.10F * sweep), 2.0D + sweep);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTridentTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        Player player = event.player;
+        ItemStack held = player.getMainHandItem();
+        if (!(held.getItem() instanceof TridentItem)) held = player.getOffhandItem();
+        if (!(held.getItem() instanceof TridentItem)) return;
+        long now = player.level().getGameTime();
+
+        int abyssHeir = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("abyss_heir"), held);
+        if (abyssHeir > 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false));
+            if (player.isOnFire() && now % 20L == 0L) {
+                player.hurt(player.damageSources().onFire(), 0.5F * abyssHeir);
+            }
+        }
+
+        int dolphinLeap = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("dolphin_leap"), held);
+        CompoundTag state = player.getPersistentData().getCompound("imperio_dolphin_leap");
+        boolean wasWet = state.getBoolean("was_wet");
+        boolean wet = player.isInWater();
+        if (dolphinLeap > 0 && wasWet && !wet && !player.onGround()) {
+            player.setDeltaMovement(player.getDeltaMovement().add(0.0D, 0.25D * dolphinLeap, 0.0D));
+            player.hurtMarked = true;
+        }
+        state.putBoolean("was_wet", wet);
+        player.getPersistentData().put("imperio_dolphin_leap", state);
+
+        int captainsAnchor = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("captains_anchor"), held);
+        if (captainsAnchor > 0 && player.isSprinting()) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20, 0, true, false));
+        }
     }
 
     @SubscribeEvent
