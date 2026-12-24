@@ -437,7 +437,9 @@ public final class AutomaticEnchantmentCatalog {
     }
 
     private static String classifyCatalogBranch(String category, ResourceLocation id, Enchantment enchantment) {
-        if ("curios".equals(category) || enchantment.isCurse()) {
+        // Curios accessories are deliberately a curse-only progression path.
+        // Equipment-bound curses on ordinary items still belong to their semantic family branch.
+        if ("curios".equals(category)) {
             return "curses";
         }
 
@@ -461,12 +463,12 @@ public final class AutomaticEnchantmentCatalog {
                 if ("offense".equals(generic)) return "hunt";
             }
             case "armor" -> {
-                if (hasAny(path, "speed", "swift", "jump", "weightless", "step", "fall", "walker",
+                if (hasAny(path, "speed", "swift", "jump", "weightless", "density", "step", "fall", "walker",
                         "grace", "mobility", "panic")) return "movement";
-                if (hasAny(path, "vision", "night", "stealth", "eye", "sentinel", "detect", "sight")) return "perception";
-                if (hasAny(path, "thorn", "reflect", "retaliat", "revenge", "zeus", "electric", "electrified")) return "reprisal";
+                if (hasAny(path, "vision", "night", "insomnia", "stealth", "eye", "sentinel", "detect", "sight")) return "perception";
+                if (hasAny(path, "thorn", "reflect", "retaliat", "revenge", "zeus", "scorch", "electric", "electrified")) return "reprisal";
                 if (hasAny(path, "heal", "regen", "vital", "bless", "antidote", "cure", "restore",
-                        "mending", "heart", "panic", "solar")) return "resistance";
+                        "mending", "heart", "panic", "solar", "aquaphobia", "boiling", "frostbite")) return "resistance";
                 if ("defense".equals(generic)) return "fortress";
             }
             case "bow" -> {
@@ -515,7 +517,7 @@ public final class AutomaticEnchantmentCatalog {
             }
             case "pickaxe" -> {
                 if (hasAny(path, "mine", "ore", "vein", "stone", "obsidian", "fervor", "smelt", "rock",
-                        "breaker", "mining", "excavat")) return "mining";
+                        "breaker", "mining", "excavat", "reach")) return "mining";
                 return "utility";
             }
             case "shovel" -> {
@@ -536,7 +538,7 @@ public final class AutomaticEnchantmentCatalog {
             }
         }
 
-        if ("curses".equals(generic)) return "curses";
+        if (enchantment.isCurse() || "curses".equals(generic)) return "curses";
         return "general";
     }
 
