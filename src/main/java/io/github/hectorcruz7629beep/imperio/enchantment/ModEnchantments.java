@@ -2,6 +2,7 @@ package io.github.hectorcruz7629beep.imperio.enchantment;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
+import io.github.hectorcruz7629beep.imperio.progression.SkillTreeReloadListener;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
@@ -416,10 +417,11 @@ public final class ModEnchantments {
         public boolean canEnchant(ItemStack stack) {
             if (stack == null || stack.isEmpty()) return false;
             return switch (profile) {
-                case SWORD_AXE -> EquipmentTags.isSword(stack) || EquipmentTags.isAxe(stack);
-                case SWORD -> EquipmentTags.isSword(stack);
-                case AXE -> EquipmentTags.isAxe(stack);
-                case ARMOR -> isArmor(stack);
+                case SWORD_AXE -> EquipmentTags.isSword(stack) || EquipmentTags.isAxe(stack)
+                        || matchesProfileTree(stack, "sword") || matchesProfileTree(stack, "axe");
+                case SWORD -> EquipmentTags.isSword(stack) || matchesProfileTree(stack, "sword");
+                case AXE -> EquipmentTags.isAxe(stack) || matchesProfileTree(stack, "axe");
+                case ARMOR -> isArmor(stack) || matchesProfileTree(stack, "armor");
                 case HELMET -> stack.is(EquipmentTags.HELMETS)
                         || stack.getItem() instanceof ArmorItem armor
                         && armor.getEquipmentSlot() == EquipmentSlot.HEAD;
@@ -433,19 +435,29 @@ public final class ModEnchantments {
                         || stack.getItem() instanceof ArmorItem armor
                         && armor.getEquipmentSlot() == EquipmentSlot.FEET;
                 case SHIELD -> stack.is(EquipmentTags.SHIELDS) || stack.getItem() instanceof ShieldItem;
-                case BOW -> stack.is(EquipmentTags.BOWS) || stack.getItem() instanceof BowItem;
-                case CROSSBOW -> stack.is(EquipmentTags.CROSSBOWS) || stack.getItem() instanceof CrossbowItem;
-                case TRIDENT -> stack.is(EquipmentTags.TRIDENTS) || stack.getItem() instanceof TridentItem;
-                case ELYTRA -> stack.is(EquipmentTags.ELYTRA) || stack.getItem() instanceof ElytraItem;
-                case PICKAXE -> stack.is(EquipmentTags.PICKAXES) || stack.getItem() instanceof PickaxeItem;
-                case SHOVEL -> stack.is(EquipmentTags.SHOVELS) || stack.getItem() instanceof ShovelItem;
-                case PICKAXE_SHOVEL -> stack.is(EquipmentTags.PICKAXES) || stack.getItem() instanceof PickaxeItem
-                        || stack.is(EquipmentTags.SHOVELS) || stack.getItem() instanceof ShovelItem;
-                case HOE -> stack.is(EquipmentTags.HOES) || stack.getItem() instanceof HoeItem;
-                case FISHING_ROD -> stack.is(EquipmentTags.FISHING_RODS) || stack.getItem() instanceof FishingRodItem;
-                case SHEARS -> stack.is(EquipmentTags.SHEARS) || stack.getItem() instanceof ShearsItem;
-                case TOOLS -> EquipmentTags.isTool(stack);
+                case BOW -> stack.is(EquipmentTags.BOWS) || stack.getItem() instanceof BowItem
+                        || matchesProfileTree(stack, "bow");
+                case CROSSBOW -> stack.is(EquipmentTags.CROSSBOWS) || stack.getItem() instanceof CrossbowItem
+                        || matchesProfileTree(stack, "crossbow");
+                case TRIDENT -> stack.is(EquipmentTags.TRIDENTS) || stack.getItem() instanceof TridentItem
+                        || matchesProfileTree(stack, "trident");
+                case ELYTRA -> stack.is(EquipmentTags.ELYTRA) || stack.getItem() instanceof ElytraItem
+                        || matchesProfileTree(stack, "elytra");
+                case PICKAXE -> EquipmentTags.isPickaxe(stack) || matchesProfileTree(stack, "pickaxe");
+                case SHOVEL -> EquipmentTags.isShovel(stack) || matchesProfileTree(stack, "shovel");
+                case PICKAXE_SHOVEL -> EquipmentTags.isPickaxe(stack) || EquipmentTags.isShovel(stack)
+                        || matchesProfileTree(stack, "pickaxe") || matchesProfileTree(stack, "shovel");
+                case HOE -> EquipmentTags.isHoe(stack) || matchesProfileTree(stack, "hoe");
+                case FISHING_ROD -> stack.is(EquipmentTags.FISHING_RODS) || stack.getItem() instanceof FishingRodItem
+                        || matchesProfileTree(stack, "fishing_rod");
+                case SHEARS -> EquipmentTags.isShears(stack) || matchesProfileTree(stack, "shears");
+                case TOOLS -> EquipmentTags.isTool(stack) || matchesProfileTree(stack, "tool");
             };
+        }
+
+        private static boolean matchesProfileTree(ItemStack stack, String treePath) {
+            ResourceLocation tree = SkillTreeReloadListener.ItemProfiles.getTreeId(stack);
+            return tree != null && treePath.equals(tree.getPath());
         }
 
         @Override

@@ -195,6 +195,30 @@ public final class EquipmentTags {
                 || stack.getItem() instanceof AxeItem);
     }
 
+    public static boolean isPickaxe(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && (stack.is(PICKAXES) || stack.is(FORGE_PICKAXES)))
+                || stack.getItem() instanceof PickaxeItem);
+    }
+
+    public static boolean isShovel(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && (stack.is(SHOVELS) || stack.is(FORGE_SHOVELS)))
+                || stack.getItem() instanceof ShovelItem);
+    }
+
+    public static boolean isHoe(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && (stack.is(HOES) || stack.is(FORGE_HOES)))
+                || stack.getItem() instanceof HoeItem);
+    }
+
+    public static boolean isShears(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && (stack.is(SHEARS) || stack.is(FORGE_SHEARS)))
+                || stack.getItem() instanceof ShearsItem);
+    }
+
     public static boolean isMasteryEligible(ItemStack stack) {
         return isMeleeWeapon(stack) || isRangedWeapon(stack) || isTool(stack) || isArmor(stack);
     }
