@@ -3,6 +3,8 @@ package io.github.hectorcruz7629beep.imperio.enchantment;
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
@@ -532,6 +535,53 @@ public final class ImperioProjectileEffects {
         shooter.setDeltaMovement(shooter.getDeltaMovement().add(pull.scale(strength)));
         shooter.fallDistance = 0.0F;
         shooter.hurtMarked = true;
+    }
+
+    @SubscribeEvent
+    public static void onCrossbowKill(LivingDeathEvent event) {
+        if (event.getEntity().level().isClientSide
+                || !(event.getSource().getDirectEntity() instanceof AbstractArrow projectile)
+                || !(projectile.getOwner() instanceof Player shooter)) return;
+
+        CompoundTag shot = projectile.getPersistentData().getCompound(PROJECTILE_DATA);
+        if (!"crossbow".equals(shot.getString("family"))) return;
+        int rank = level(shot, "executioner_reload");
+        if (rank <= 0 || shooter.getRandom().nextFloat() >= Math.min(1.0F, 0.40F + 0.20F * rank)) return;
+
+        ItemStack crossbow = shooter.getMainHandItem();
+        if (!(crossbow.getItem() instanceof CrossbowItem)) crossbow = shooter.getOffhandItem();
+        if (!(crossbow.getItem() instanceof CrossbowItem crossbowItem) || CrossbowItem.isCharged(crossbow)) return;
+
+        CompoundTag crossbowTag = crossbow.getOrCreateTag();
+        ListTag chargedProjectiles = crossbowTag.getList("ChargedProjectiles", Tag.TAG_COMPOUND);
+        if (!chargedProjectiles.isEmpty()) return;
+
+        ItemStack ammunition = ItemStack.EMPTY;
+        for (ItemStack candidate : shooter.getInventory().items) {
+            if (!candidate.isEmpty() && crossbowItem.getAllSupportedProjectiles().test(candidate)) {
+                ammunition = candidate;
+                break;
+            }
+        }
+        if (ammunition.isEmpty()) {
+            for (ItemStack candidate : shooter.getInventory().offhand) {
+                if (!candidate.isEmpty() && crossbowItem.getAllSupportedProjectiles().test(candidate)) {
+                    ammunition = candidate;
+                    break;
+                }
+            }
+        }
+        if (ammunition.isEmpty() && !shooter.getAbilities().instabuild) return;
+
+        ItemStack loadedProjectile = ammunition.isEmpty()
+                ? new ItemStack(Items.ARROW) : ammunition.copyWithCount(1);
+        if (!shooter.getAbilities().instabuild) ammunition.shrink(1);
+
+        chargedProjectiles.add(loadedProjectile.save(new CompoundTag()));
+        crossbowTag.put("ChargedProjectiles", chargedProjectiles);
+        CrossbowItem.setCharged(crossbow, true);
+        shooter.getInventory().setChanged();
+        shooter.containerMenu.broadcastChanges();
     }
 
     private static void applyBleed(LivingEntity target, Player shooter, int level) {
