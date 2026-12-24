@@ -188,7 +188,7 @@
       "rarity": "common",
       "position": {
         "x": -1,
-        "y": -2
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_sweeping.title",
@@ -211,8 +211,12 @@
           "tag": "imperio_enchantment_mastery:weapons/sword_weapons"
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/ench_sharpness"
+          "type": "node_unlocked_any",
+          "nodes": [
+            "imperio_enchantment_mastery:sword/ench_sharpness",
+            "imperio_enchantment_mastery:sword/ench_smite",
+            "imperio_enchantment_mastery:sword/ench_bane_of_arthropods"
+          ]
         }
       ],
       "enchantment": "minecraft:sweeping",
@@ -302,7 +306,7 @@
       "rarity": "uncommon",
       "position": {
         "x": 1,
-        "y": -2
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.sword.ench_knockback.title",
@@ -1225,7 +1229,7 @@
       "requirements": [
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/ench_mending"
+          "node": "imperio_enchantment_mastery:sword/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -1285,10 +1289,6 @@
           "node": "imperio_enchantment_mastery:sword/ench_looting"
         },
         {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
-        },
-        {
           "type": "node_unlocked_any",
           "nodes": [
             "imperio_enchantment_mastery:sword/ench_knockback",
@@ -1303,10 +1303,6 @@
     {
       "from": "imperio_enchantment_mastery:sword/ench_unbreaking",
       "to": "imperio_enchantment_mastery:sword/ench_mending"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/ench_mending",
-      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
     },
     {
       "from": "imperio_enchantment_mastery:sword/ench_sharpness",
@@ -1347,6 +1343,18 @@
     {
       "from": "imperio_enchantment_mastery:sword/ench_smite",
       "to": "imperio_enchantment_mastery:sword/ascension"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ench_smite",
+      "to": "imperio_enchantment_mastery:sword/ench_sweeping"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ench_bane_of_arthropods",
+      "to": "imperio_enchantment_mastery:sword/ench_sweeping"
     }
   ],
   "branches": [
@@ -1369,6 +1377,11 @@
       "id": "sword_branch_4",
       "root": "imperio_enchantment_mastery:sword/ench_fire_aspect",
       "title": "branch.imperio_enchantment_mastery.sword.ignition"
+    },
+    {
+      "id": "sword_curse_branch",
+      "root": "imperio_enchantment_mastery:sword/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.sword.curses"
     }
   ]
 }
