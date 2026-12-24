@@ -3918,7 +3918,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_patient_edge",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 6,
@@ -4025,8 +4025,7 @@
             }
           ]
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:axe/combat_rhythm"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_warrior_breath",
