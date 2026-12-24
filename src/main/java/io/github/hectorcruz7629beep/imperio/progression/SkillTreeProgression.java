@@ -84,7 +84,17 @@ public final class SkillTreeProgression {
 
             ItemMasteryData.unlockNode(stack, nodeId);
             if (enchantmentId != null) {
-                ItemMasteryData.setEnchantmentCap(stack, enchantmentId, initialLevel);
+                // Loot and dungeon equipment may already carry this enchantment.
+                // Adopt its real rank as the starting point, but never above this
+                // node's configured/apotheosis-supported maximum. The node itself
+                // still has to be unlocked through the normal prerequisite chain.
+                int configuredMaximum = node.has("max_level")
+                        ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+                int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
+                int existingLevel = net.minecraft.world.item.enchantment.EnchantmentHelper
+                        .getItemEnchantmentLevel(enchantment, stack);
+                int inheritedRank = Math.min(Math.max(initialLevel, existingLevel), maximum);
+                ItemMasteryData.setEnchantmentCap(stack, enchantmentId, inheritedRank);
             }
             player.getInventory().setChanged();
             if ("exclusive".equals(kind) || "special".equals(kind)) {
@@ -234,6 +244,53 @@ public final class SkillTreeProgression {
 
         player.getInventory().setChanged();
         return "message.imperio_enchantment_mastery.table.success";
+    }
+
+    /**
+     * Removes only the enchantment represented by the selected node. Existing
+     * tree unlocks and earned ranks are intentionally preserved, so removing
+     * an enchantment never erases the player's progression.
+     */
+    public static String removeEnchantment(ServerPlayer player, ResourceLocation treeId, ResourceLocation nodeId) {
+        if (player == null) {
+            return "message.imperio_enchantment_mastery.remove.failed";
+        }
+
+        ItemStack stack = player.getMainHandItem();
+        if (stack.isEmpty() || stack.getCount() != 1) {
+            return "message.imperio_enchantment_mastery.unlock.invalid_item";
+        }
+
+        ResourceLocation selectedTree = SkillTreeReloadListener.ItemProfiles.getTreeId(stack);
+        if (selectedTree == null || !treeId.equals(selectedTree)) {
+            return "message.imperio_enchantment_mastery.unlock.wrong_tree";
+        }
+
+        SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
+        JsonObject node = tree == null ? null : tree.nodes().get(nodeId);
+        if (node == null || !node.has("enchantment")) {
+            return "message.imperio_enchantment_mastery.table.invalid_node";
+        }
+
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null
+                ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        if (enchantment == null) {
+            return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
+        }
+
+        java.util.Map<Enchantment, Integer> enchantments =
+                new java.util.HashMap<>(net.minecraft.world.item.enchantment.EnchantmentHelper
+                        .getEnchantments(stack));
+        if (!enchantments.containsKey(enchantment)) {
+            return "message.imperio_enchantment_mastery.remove.not_applied";
+        }
+
+        enchantments.remove(enchantment);
+        net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(enchantments, stack);
+        player.getInventory().setChanged();
+        player.containerMenu.broadcastChanges();
+        return "message.imperio_enchantment_mastery.remove.success";
     }
 
     public static JsonArray getUpgradeCost(JsonObject node, int targetLevel) {
