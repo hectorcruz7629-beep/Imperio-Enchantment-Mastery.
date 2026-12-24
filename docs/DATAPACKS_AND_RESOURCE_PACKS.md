@@ -211,10 +211,19 @@ A datapack can describe costs, rank ceilings, requirements and presentation. It 
 
 Run `python tools/validate_content.py` before distributing a datapack. The validator checks both legacy schema version 1 and material-based schema version 2, resource IDs, rank costs, item costs, node references and choice groups.
 
-## 10. Optional cursed branches
+## 10. Cursed sacrifices and superior branches
 
-Vanishing and Binding are optional risk choices, not mandatory progression gates. The built-in Vanishing Curse node branches from the durability foundation (Unbreaking) and never acts as a prerequisite for a stronger enchantment or milestone. Its effect is purely negative by design: the item disappears on death instead of dropping, which can be useful when deliberately denying an opponent the item in PvP or for challenge-oriented builds.
+Curses are not decorative end nodes. In selected equipment trees, they are deliberate sacrifices that must be accepted before a powerful follow-up enchantment becomes available. The Vanishing Curse makes the item disappear when its holder dies instead of dropping it. The drawback is real and must be stated clearly in the node description.
 
-Binding Curse appears only in the armor tree. It is grouped with the cursed route and requires the basic durability foundation, but it does not unlock a defensive bonus. It prevents the worn armor piece from being removed until death or item breakage. The tree labels these nodes as curses so the player can distinguish a deliberate drawback from a power upgrade.
+Built-in examples:
+- **Sword:** Unbreaking → Mending → Vanishing Curse → Ascension. The curse is part of the commitment required for the legendary sword specializations.
+- **Axe, pickaxe, shovel, hoe and generic tools:** Efficiency and Vanishing Curse are both required for Fortune. Silk Touch remains the alternative to Fortune and does not require the curse.
+- **Bow:** Vanishing Curse is required for Infinity; Infinity remains mutually exclusive with Mending.
+- **Crossbow:** Quick Charge and Vanishing Curse are required for Multishot.
+- **Trident:** Loyalty and Vanishing Curse are required for Channeling.
+- **Armor:** Vanishing Curse opens the Swift Sneak route; Binding Curse opens the Thorns retaliation route.
+- **Elytra:** Unbreaking → Vanishing Curse → Mending.
+- **Shears:** Vanishing Curse opens Efficiency.
+- **Fishing rod:** Vanishing Curse opens Luck of the Sea, followed by Lure.
 
-Datapacks should keep cursed nodes on optional side branches. Do not make a curse a prerequisite for a combat, defense, mobility or mastery reward. If an add-on introduces another curse, describe its drawback explicitly in the node description and keep its route separate from beneficial progression.
+Binding Curse remains an explicit drawback: it prevents removing the worn armor piece until death or item breakage. These curse requirements are intentional progression costs, not accidental gates. Do not add a curse to an unrelated branch merely to make that branch harder; every curse should have a clear thematic relationship to the superior reward it unlocks. The node detail panel should show the curse effect and all required preceding nodes.
