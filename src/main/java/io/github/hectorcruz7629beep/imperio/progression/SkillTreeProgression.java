@@ -53,7 +53,7 @@ public final class SkillTreeProgression {
         if (node.has("enchantment") && enchantment == null) {
             return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
         }
-        if (enchantment != null && !enchantment.canEnchant(stack)) {
+        if (enchantment != null && !canApplyToItem(enchantment, stack)) {
             return "message.imperio_enchantment_mastery.table.incompatible";
         }
 
@@ -223,7 +223,7 @@ public final class SkillTreeProgression {
         // Imperio's table is a custom application station, not vanilla's
         // random-enchantment roll. Treasure enchantments such as Mending and
         // Swift Sneak are valid here when the enchantment itself accepts the item.
-        if (!enchantment.canEnchant(stack)) {
+        if (!canApplyToItem(enchantment, stack)) {
             return "message.imperio_enchantment_mastery.table.incompatible";
         }
 
@@ -329,6 +329,12 @@ public final class SkillTreeProgression {
         player.getInventory().setChanged();
         player.containerMenu.broadcastChanges();
         return "message.imperio_enchantment_mastery.remove.success";
+    }
+
+    private static boolean canApplyToItem(Enchantment enchantment, ItemStack stack) {
+        // Respect both the enchantment category and Forge's item-specific
+        // override so modded equipment can explicitly opt into an enchantment.
+        return enchantment.canEnchant(stack) || stack.canApplyAtEnchantingTable(enchantment);
     }
 
     private static boolean hasUnlockedDependentNode(
