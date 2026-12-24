@@ -206,8 +206,10 @@ public final class SkillTreeProgression {
             return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
         }
 
-        if (!enchantment.canEnchant(stack) || !enchantment.canApplyAtEnchantingTable(stack)
-                || !stack.canApplyAtEnchantingTable(enchantment)) {
+        // Imperio's table is a custom application station, not vanilla's
+        // random-enchantment roll. Treasure enchantments such as Mending and
+        // Swift Sneak are valid here when the enchantment itself accepts the item.
+        if (!enchantment.canEnchant(stack)) {
             return "message.imperio_enchantment_mastery.table.incompatible";
         }
 
@@ -215,7 +217,7 @@ public final class SkillTreeProgression {
                 new java.util.HashMap<>(net.minecraft.world.item.enchantment.EnchantmentHelper
                         .getEnchantments(stack));
         for (Enchantment existing : currentEnchantments.keySet()) {
-            if (!enchantment.isCompatibleWith(existing)) {
+            if (!enchantment.isCompatibleWith(existing) || !existing.isCompatibleWith(enchantment)) {
                 return "message.imperio_enchantment_mastery.table.incompatible";
             }
         }
