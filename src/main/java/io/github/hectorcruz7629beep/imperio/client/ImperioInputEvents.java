@@ -7,6 +7,7 @@ import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ElytraItem;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.api.distmarker.Dist;
@@ -37,6 +38,15 @@ public final class ImperioInputEvents {
             if (!(wings.getItem() instanceof ElytraItem) && !wings.is(EquipmentTags.ELYTRA)) continue;
             if (EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("second_jump"), wings) <= 0) continue;
             ImperioNetwork.requestSecondJump();
+        }
+
+        while (ImperioKeyBindings.DODGE.consumeClick()) {
+            var player = minecraft.player;
+            ItemStack held = player.getMainHandItem();
+            if (!(held.getItem() instanceof CrossbowItem)) held = player.getOffhandItem();
+            if (!(held.getItem() instanceof CrossbowItem)) continue;
+            if (EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("tactical_reload"), held) <= 0) continue;
+            ImperioNetwork.requestTacticalReload();
         }
     }
 }
