@@ -10,6 +10,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +27,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * First gameplay batch for Imperio's catalogue.
@@ -39,6 +42,8 @@ public final class ImperioCatalogEffects {
     private static final String DATA = "imperio_catalog_effects";
     private static final String RECUSION_GUARD = "imperio_catalog_secondary_hit";
     private static final String MARTYR_GUARD = "imperio_martyr_transfer";
+    private static final UUID CROW_DANCE_MODIFIER =
+            UUID.fromString("2c1f71a3-0d93-4f44-aab5-65d90a9b7d12");
 
     private ImperioCatalogEffects() {
     }
@@ -200,6 +205,17 @@ public final class ImperioCatalogEffects {
             }
             streak = Math.min(5, streak + 1);
             damage *= 1.0F + 0.02F * crowDance * (streak - 1);
+            AttributeInstance attackSpeed = attacker.getAttribute(Attributes.ATTACK_SPEED);
+            if (attackSpeed != null) {
+                attackSpeed.removeModifier(CROW_DANCE_MODIFIER);
+                attackSpeed.addTransientModifier(new AttributeModifier(
+                        CROW_DANCE_MODIFIER,
+                        "Imperio: Danza de Cuervos",
+                        0.04D * crowDance * streak,
+                        AttributeModifier.Operation.MULTIPLY_BASE
+                ));
+                state.putLong("crow_dance_speed_until", now + 40L);
+            }
             state.putInt("crow_dance_streak", streak);
             state.putString("crow_dance_target", targetId);
             state.putLong("crow_dance_tick", now);
@@ -341,7 +357,9 @@ public final class ImperioCatalogEffects {
         }
 
         int seismicWave = level(weapon, "seismic_wave");
-        if (seismicWave > 0 && attacker.fallDistance >= 2.5F) {
+        if (seismicWave > 0 && attacker.fallDistance >= 2.5F
+                && now - state.getLong("seismic_wave_tick") >= 40L) {
+            state.putLong("seismic_wave_tick", now);
             List<LivingEntity> nearby = target.level().getEntitiesOfClass(
                     LivingEntity.class, target.getBoundingBox().inflate(2.5D),
                     entity -> entity != target && entity != attacker && entity.isAlive()
@@ -439,6 +457,8 @@ public final class ImperioCatalogEffects {
         int warriorBreath = 0; // Weapon enchantments are handled on kill, not here.
         state.putLong("last_damage_tick", now);
         state.putFloat("last_damage_amount", event.getAmount());
+        state.putLong("blood_debt_tick", now);
+        state.putFloat("blood_debt_damage", Math.min(100.0F, event.getAmount()));
         save(player, state);
         event.setAmount(Math.max(0.0F, damage));
     }
@@ -471,6 +491,9 @@ public final class ImperioCatalogEffects {
         LivingEntity victim = event.getEntity();
 
         if (victim instanceof Player player) {
+            CompoundTag deathState = data(player);
+            deathState.putInt("weapon_hunger_kills", 0);
+            save(player, deathState);
             int lastBreath = armorLevel(player, "last_breath");
             CompoundTag state = data(player);
             long now = player.level().getGameTime();
@@ -544,6 +567,12 @@ public final class ImperioCatalogEffects {
         }
 
         CompoundTag state = data(player);
+        if (state.getLong("crow_dance_speed_until") > 0L
+                && now > state.getLong("crow_dance_speed_until")) {
+            AttributeInstance attackSpeed = player.getAttribute(Attributes.ATTACK_SPEED);
+            if (attackSpeed != null) attackSpeed.removeModifier(CROW_DANCE_MODIFIER);
+            state.remove("crow_dance_speed_until");
+        }
         int pilgrim = armorLevel(player, "pilgrim");
         if (pilgrim > 0 && now - state.getLong("last_combat_tick") > 100L) {
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 30, 0, true, false));
