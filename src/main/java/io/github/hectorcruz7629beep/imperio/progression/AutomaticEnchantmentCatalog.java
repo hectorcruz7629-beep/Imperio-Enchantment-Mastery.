@@ -264,14 +264,14 @@ public final class AutomaticEnchantmentCatalog {
 
     private static int vanillaMaximum(String path, int fallback) {
         return switch (path) {
+            case "sharpness", "smite", "bane_of_arthropods", "efficiency", "power", "impaling" -> 5;
             case "protection", "fire_protection", "blast_protection", "projectile_protection",
-                    "feather_falling", "sharpness", "smite", "bane_of_arthropods",
-                    "efficiency", "power" -> 5;
+                    "feather_falling" -> 4;
             case "respiration", "thorns", "depth_strider", "soul_speed", "swift_sneak",
                     "looting", "sweeping_edge", "fortune", "unbreaking", "luck_of_the_sea",
                     "lure", "loyalty", "impaling" -> 3;
-            case "knockback", "fire_aspect", "punch", "frost_walker", "riptide",
-                    "quick_charge" -> 2;
+            case "knockback", "fire_aspect", "punch", "frost_walker" -> 2;
+            case "quick_charge", "riptide" -> 3;
             case "aqua_affinity", "silk_touch", "binding_curse", "vanishing_curse",
                     "mending", "flame", "infinity", "channeling", "multishot" -> 1;
             case "piercing" -> 4;
@@ -446,6 +446,7 @@ public final class AutomaticEnchantmentCatalog {
 
         switch (category) {
             case "sword", "axe" -> {
+                if ("axe".equals(category) && hasAny(path, "lumber", "wood", "tree", "felling", "chainsaw", "saw", "carpenter")) return "logging";
                 if (hasAny(path, "blood", "lifesteal", "life_steal", "leech", "drain", "sacrifice",
                         "pain_cycle", "bloodthirst", "hunger", "soul_steal")) return "blood";
                 if (hasAny(path, "stun", "paraly", "slow", "snare", "root", "bind", "trap", "shackle",
@@ -517,9 +518,6 @@ public final class AutomaticEnchantmentCatalog {
                         "breaker", "mining", "excavat")) return "mining";
                 return "utility";
             }
-            case "axe" -> {
-                if (hasAny(path, "lumber", "wood", "tree", "felling", "chainsaw", "saw", "carpenter")) return "logging";
-            }
             case "shovel" -> {
                 if (hasAny(path, "dig", "buried", "crypt", "grave", "sieve", "excav", "collapse", "earth")) return "digging";
                 return "utility";
@@ -549,12 +547,13 @@ public final class AutomaticEnchantmentCatalog {
                 continue;
             }
             ItemStack stack = new ItemStack(item);
-            String category = EquipmentTags.getTreeCategory(stack);
+            ResourceLocation profileTree = SkillTreeReloadListener.ItemProfiles.getTreeId(stack);
+            String category = profileTree != null
+                    && ImperioEnchantmentMastery.MOD_ID.equals(profileTree.getNamespace())
+                    ? profileTree.getPath()
+                    : EquipmentTags.getTreeCategory(stack);
             if (category != null) {
                 result.computeIfAbsent(category, ignored -> new ArrayList<>()).add(stack);
-            }
-            if ("curios".equals(category) && EquipmentTags.isCuriosItem(stack)) {
-                result.computeIfAbsent("curios", ignored -> new ArrayList<>()).add(stack);
             }
         }
         return result;
