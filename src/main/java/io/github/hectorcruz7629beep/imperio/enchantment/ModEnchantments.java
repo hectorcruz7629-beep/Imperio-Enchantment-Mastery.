@@ -39,7 +39,7 @@ public final class ModEnchantments {
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, ImperioEnchantmentMastery.MOD_ID);
 
     public static final Map<String, RegistryObject<Enchantment>> ALL = new LinkedHashMap<>();
-    public static final int CATALOG_ENTRY_COUNT = 231;
+    public static final int CATALOG_ENTRY_COUNT = 243;
 
     private static final String[] CATALOG = {
             "blood_debt|3|SWORD_AXE|false",
@@ -273,6 +273,18 @@ public final class ModEnchantments {
             "ravenous_axe|3|AXE|true",
             "void_echo|1|SWORD_AXE|false",
             "executioners_mark|1|SWORD_AXE|false",
+            "convergence_crimson_harvester|1|SWORD_AXE|false",
+            "convergence_resonant_break|1|SWORD|false",
+            "convergence_colossus_hunter|1|SWORD_AXE|false",
+            "convergence_living_bastion|1|CHEST|false",
+            "convergence_phantom_counter|1|CHEST|false",
+            "convergence_execution_point|1|BOW|false",
+            "convergence_thorn_prison|1|BOW|false",
+            "convergence_titan_destroyer|1|CROSSBOW|false",
+            "convergence_abyssal_vortex|1|TRIDENT|false",
+            "convergence_current_mastery|1|ELYTRA|false",
+            "convergence_igneous_prospector|1|PICKAXE|false",
+            "convergence_forest_keeper|1|AXE|false",
     };
 
     public static final RegistryObject<Enchantment> VOID_ECHO;
@@ -302,7 +314,7 @@ public final class ModEnchantments {
     ) {
         RegistryObject<Enchantment> registered = REGISTRY.register(
                 id,
-                () -> new ImperioCatalogEnchantment(maximumLevel, profile, curse)
+                () -> new ImperioCatalogEnchantment(id, maximumLevel, profile, curse)
         );
         ALL.put(id, registered);
         return registered;
@@ -340,13 +352,36 @@ public final class ModEnchantments {
         TOOLS
     }
 
+    private static final Map<String, java.util.Set<String>> EXCLUSIVE_PARTNERS = Map.ofEntries(
+            Map.entry("lone_executioner", java.util.Set.of("horde_reaper")),
+            Map.entry("horde_reaper", java.util.Set.of("lone_executioner")),
+            Map.entry("latent_ember", java.util.Set.of("grave_frost", "crypt_venom")),
+            Map.entry("grave_frost", java.util.Set.of("latent_ember", "crypt_venom")),
+            Map.entry("crypt_venom", java.util.Set.of("latent_ember", "grave_frost")),
+            Map.entry("patient_edge", java.util.Set.of("crow_dance")),
+            Map.entry("crow_dance", java.util.Set.of("patient_edge")),
+            Map.entry("colossus_cuirass", java.util.Set.of("phantom_step")),
+            Map.entry("phantom_step", java.util.Set.of("colossus_cuirass")),
+            Map.entry("deadly_patience", java.util.Set.of("light_string")),
+            Map.entry("light_string", java.util.Set.of("deadly_patience")),
+            Map.entry("overload", java.util.Set.of("tactical_reload")),
+            Map.entry("tactical_reload", java.util.Set.of("overload")),
+            Map.entry("burning_trail", java.util.Set.of("frozen_trail", "toxic_trail")),
+            Map.entry("frozen_trail", java.util.Set.of("burning_trail", "toxic_trail")),
+            Map.entry("toxic_trail", java.util.Set.of("burning_trail", "frozen_trail")),
+            Map.entry("aerial_dodge", java.util.Set.of("gargoyle_pact")),
+            Map.entry("gargoyle_pact", java.util.Set.of("aerial_dodge"))
+    );
+
     private static final class ImperioCatalogEnchantment extends Enchantment {
+        private final String id;
         private final int maximumLevel;
         private final Profile profile;
         private final boolean curse;
 
-        private ImperioCatalogEnchantment(int maximumLevel, Profile profile, boolean curse) {
+        private ImperioCatalogEnchantment(String id, int maximumLevel, Profile profile, boolean curse) {
             super(Rarity.VERY_RARE, EnchantmentCategory.BREAKABLE, equipmentSlots(profile));
+            this.id = id;
             this.maximumLevel = Math.max(1, maximumLevel);
             this.profile = profile;
             this.curse = curse;
@@ -391,6 +426,16 @@ public final class ModEnchantments {
                 case SHEARS -> stack.is(EquipmentTags.SHEARS) || stack.getItem() instanceof ShearsItem;
                 case TOOLS -> EquipmentTags.isTool(stack);
             };
+        }
+
+        @Override
+        public boolean isCompatibleWith(Enchantment other) {
+            net.minecraft.resources.ResourceLocation otherId = ForgeRegistries.ENCHANTMENTS.getKey(other);
+            if (otherId != null && EXCLUSIVE_PARTNERS.getOrDefault(id, java.util.Set.of())
+                    .contains(otherId.getPath())) {
+                return false;
+            }
+            return super.isCompatibleWith(other);
         }
 
         @Override
