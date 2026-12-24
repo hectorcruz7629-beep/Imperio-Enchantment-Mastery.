@@ -76,7 +76,19 @@ public final class ImperioEnchantmentScreen extends Screen {
     private int scaleY;
     private int infoWidth;
     private int minGridX;
+    private int maxGridX;
+    private int maxGridY;
     private int infoScrollOffset;
+
+    // The skill-tree canvas has its own zoom and camera offset. The details
+    // panel keeps its independent text scroll.
+    private float treeZoom = 1.0F;
+    private float treePanX;
+    private float treePanY;
+    private boolean draggingTree;
+    private boolean draggingTreeScrollbar;
+    private double lastDragX;
+    private double lastDragY;
 
     public ImperioEnchantmentScreen(ItemStack heldItem) {
         super(Component.translatable("screen.imperio_enchantment_mastery.title"));
@@ -182,6 +194,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.fill(graphX, graphY, graphX + graphWidth, graphY + graphHeight, 0xFF1A1916);
         drawBorder(graphics, graphX, graphY, graphWidth, graphHeight, 0xFF51483B);
         drawMapGrid(graphics);
+        drawTreeControls(graphics);
 
         if (tree == null) {
             ResourceLocation treeId = getTreeId();
@@ -195,6 +208,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             graphics.drawCenteredString(font, Component.translatable(messageKey),
                     graphCenterX, graphCenterY, MUTED_TEXT);
             drawInfoPanel(graphics, new JsonArray());
+            drawTreeScrollbar(graphics);
             drawFooter(graphics);
             super.render(graphics, mouseX, mouseY, partialTick);
             return;
@@ -204,13 +218,15 @@ public final class ImperioEnchantmentScreen extends Screen {
         ensureSelectedNode(nodes);
         drawInfoPanel(graphics, nodes);
 
-        graphics.enableScissor(graphX + 1, graphY + 1, graphX + graphWidth - 1, graphY + graphHeight - 1);
+        graphics.enableScissor(graphX + 1, graphY + 1, graphX + graphWidth - 10, graphY + graphHeight - 1);
         drawRootConnections(graphics, tree, nodes);
         drawConnections(graphics, tree, nodes);
         drawBranchLabels(graphics, tree, nodes);
         drawNodes(graphics, nodes, mouseX, mouseY);
         drawCentralItem(graphics);
         graphics.disableScissor();
+        drawTreeScrollbar(graphics);
+        drawTreeControls(graphics);
 
         drawFooter(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
@@ -263,6 +279,9 @@ public final class ImperioEnchantmentScreen extends Screen {
                 (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
         scaleX = Math.max(40, Math.min(52, horizontalFit));
         scaleY = Math.max(36, Math.min(38, verticalFit));
+        maxGridX = maxX;
+        maxGridY = maxY;
+        clampTreePan();
     }
 
     private void drawMapGrid(GuiGraphics graphics) {
@@ -285,8 +304,10 @@ public final class ImperioEnchantmentScreen extends Screen {
             JsonObject position = node.getAsJsonObject("position");
             int x = position.get("x").getAsInt();
             int y = position.get("y").getAsInt();
-            int screenX = graphX + 58 + (x - minGridX) * scaleX;
-            int screenY = graphCenterY + y * scaleY;
+            int screenX = graphX + 58
+                    + Math.round((x - minGridX) * scaleX * treeZoom + treePanX);
+            int screenY = graphCenterY
+                    + Math.round(y * scaleY * treeZoom + treePanY);
             positions.put(id, new int[]{screenX, screenY});
         }
         return positions;
@@ -326,7 +347,9 @@ public final class ImperioEnchantmentScreen extends Screen {
             drawWireHorizontal(graphics, startX, laneX, hubY, color);
             drawWireVertical(graphics, laneX, hubY, point[1], color);
             drawWireHorizontal(graphics, laneX, endX, point[1], color);
-            drawArrowHead(graphics, endX, point[1], color);
+            drawJunction(graphics, laneX, hubY, color);
+            drawJunction(graphics, laneX, point[1], color);
+            drawJunction(graphics, endX, point[1], color);
         }
     }
 
@@ -425,16 +448,22 @@ public final class ImperioEnchantmentScreen extends Screen {
         int left = Math.min(x0, x1);
         int right = Math.max(x0, x1);
         if (right <= left) return;
-        graphics.fill(left, y - 2, right, y + 3, 0xFF0D0C0A);
-        graphics.fill(left, y - 1, right, y + 2, color);
+        graphics.fill(left, y - 1, right, y + 2, 0xFF0D0C0A);
+        graphics.fill(left, y, right, y + 1, color);
     }
 
     private void drawWireVertical(GuiGraphics graphics, int x, int y0, int y1, int color) {
         int top = Math.min(y0, y1);
         int bottom = Math.max(y0, y1);
         if (bottom <= top) return;
-        graphics.fill(x - 2, top, x + 3, bottom, 0xFF0D0C0A);
-        graphics.fill(x - 1, top, x + 2, bottom, color);
+        graphics.fill(x - 1, top, x + 2, bottom, 0xFF0D0C0A);
+        graphics.fill(x, top, x + 1, bottom, color);
+    }
+
+    /** Small sockets make every elbow and branch junction explicit. */
+    private void drawJunction(GuiGraphics graphics, int x, int y, int color) {
+        fillCircle(graphics, x, y, 2, 0xFF0D0C0A);
+        fillCircle(graphics, x, y, 1, color);
     }
 
     /** A clear right-facing arrow marks the direction in which mastery advances. */
@@ -520,7 +549,9 @@ public final class ImperioEnchantmentScreen extends Screen {
             drawWireHorizontal(graphics, startX, bestLaneX, y0, color);
             drawWireVertical(graphics, bestLaneX, y0, y1, color);
             drawWireHorizontal(graphics, bestLaneX, endX, y1, color);
-            drawArrowHead(graphics, endX, y1, color);
+            drawJunction(graphics, bestLaneX, y0, color);
+            drawJunction(graphics, bestLaneX, y1, color);
+            drawJunction(graphics, endX, y1, color);
             return;
         }
 
@@ -554,7 +585,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         drawWireVertical(graphics, startX, y0, bestY, color);
         drawWireHorizontal(graphics, startX, x1, bestY, color);
         drawWireVertical(graphics, x1, bestY, targetEdgeY, color);
-        drawVerticalArrowHead(graphics, x1, targetEdgeY, targetDirection, color);
+        drawJunction(graphics, startX, bestY, color);
+        drawJunction(graphics, x1, bestY, color);
+        drawJunction(graphics, x1, targetEdgeY, color);
     }
 
     private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
@@ -777,17 +810,6 @@ public final class ImperioEnchantmentScreen extends Screen {
             y += 16;
         }
 
-        if (unlocked && node.has("enchantment")) {
-            JsonArray applicationMaterials = getNextBookApplicationCost(node);
-            if (!applicationMaterials.isEmpty()) {
-                graphics.drawString(font,
-                        Component.translatable("screen.imperio_enchantment_mastery.book_cost"),
-                        x, y, 0xFFE0C18B, false);
-                y += 13;
-                y = drawMaterialCosts(graphics, applicationMaterials, x, y, textWidth) + 4;
-            }
-        }
-
         String reason = getUnlockBlockReason(node);
         if (reason == null) {
             drawWrapped(graphics, Component.translatable(unlocked
@@ -921,36 +943,6 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
         return MaterialCosts.defaultUpgradeCost(nextLevel);
-    }
-
-    private JsonArray getNextBookApplicationCost(JsonObject node) {
-        if (!node.has("enchantment")) {
-            return new JsonArray();
-        }
-        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
-        Enchantment enchantment = enchantmentId == null ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
-        if (enchantment == null) {
-            return new JsonArray();
-        }
-        int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
-        int targetLevel = actualLevel <= 0 ? 1 : actualLevel + 1;
-        int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-        int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
-        if (targetLevel > maximum) {
-            return new JsonArray();
-        }
-        if (node.has("application_costs") && node.get("application_costs").isJsonArray()) {
-            for (JsonElement element : node.getAsJsonArray("application_costs")) {
-                if (element.isJsonObject()) {
-                    JsonObject entry = element.getAsJsonObject();
-                    if (entry.has("level") && entry.get("level").getAsInt() == targetLevel
-                            && entry.has("materials") && entry.get("materials").isJsonArray()) {
-                        return entry.getAsJsonArray("materials");
-                    }
-                }
-            }
-        }
-        return MaterialCosts.defaultUpgradeCost(targetLevel);
     }
 
     private void drawUnlockButton(
@@ -1110,6 +1102,113 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
     }
 
+    private int getTreeMaxPanY() {
+        int halfContent = Math.round(maxGridY * scaleY * treeZoom) + NODE_SIZE / 2 + 12;
+        return Math.max(0, halfContent - graphHeight / 2);
+    }
+
+    private int getTreeMaxPanX() {
+        int rightMost = graphX + 58
+                + Math.round((maxGridX - minGridX) * scaleX * treeZoom)
+                + NODE_SIZE / 2 + 8;
+        return Math.max(0, rightMost - (graphX + graphWidth - 12));
+    }
+
+    private void clampTreePan() {
+        int maxY = getTreeMaxPanY();
+        int maxX = getTreeMaxPanX();
+        treePanY = Math.max(-maxY, Math.min(maxY, treePanY));
+        treePanX = Math.max(-maxX, Math.min(0.0F, treePanX));
+    }
+
+    private void zoomTreeAt(float factor, double anchorX, double anchorY) {
+        float oldZoom = treeZoom;
+        float newZoom = Math.max(0.55F, Math.min(2.25F, oldZoom * factor));
+        if (Math.abs(newZoom - oldZoom) < 0.001F) return;
+
+        float ratio = newZoom / oldZoom;
+        float originX = graphX + 58.0F;
+        treePanX = (float) (anchorX - originX
+                - (anchorX - originX - treePanX) * ratio);
+        treePanY = (float) (anchorY - graphCenterY
+                - (anchorY - graphCenterY - treePanY) * ratio);
+        treeZoom = newZoom;
+        clampTreePan();
+    }
+
+    private int treeZoomControlsX() {
+        return graphX + graphWidth - 75;
+    }
+
+    private int treeZoomControlsY() {
+        return graphY + 5;
+    }
+
+    private void drawTreeControls(GuiGraphics graphics) {
+        int x = treeZoomControlsX();
+        int y = treeZoomControlsY();
+        int percent = Math.round(treeZoom * 100.0F);
+        drawButtonBox(graphics, x, y, 18, 15);
+        graphics.drawCenteredString(font, "−", x + 9, y + 3, MAIN_TEXT);
+        graphics.fill(x + 20, y, x + 51, y + 15, 0xE51A1814);
+        drawBorder(graphics, x + 20, y, 31, 15, BORDER);
+        graphics.drawCenteredString(font, percent + "%", x + 35, y + 4, MAIN_TEXT);
+        drawButtonBox(graphics, x + 53, y, 18, 15);
+        graphics.drawCenteredString(font, "+", x + 62, y + 3, MAIN_TEXT);
+    }
+
+    private void drawButtonBox(GuiGraphics graphics, int x, int y, int w, int h) {
+        graphics.fill(x, y, x + w, y + h, 0xE52C2821);
+        drawBorder(graphics, x, y, w, h, BORDER);
+    }
+
+    private int treeScrollbarTrackTop() {
+        return graphY + 25;
+    }
+
+    private int treeScrollbarTrackBottom() {
+        return graphY + graphHeight - 8;
+    }
+
+    private int treeScrollbarThumbHeight() {
+        int trackHeight = Math.max(1, treeScrollbarTrackBottom() - treeScrollbarTrackTop());
+        int maxPan = getTreeMaxPanY();
+        if (maxPan <= 0) return trackHeight;
+        return Math.min(trackHeight, Math.max(22,
+                trackHeight * graphHeight / Math.max(1, graphHeight + maxPan * 2)));
+    }
+
+    private int treeScrollbarThumbTop() {
+        int top = treeScrollbarTrackTop();
+        int trackHeight = Math.max(1, treeScrollbarTrackBottom() - top);
+        int thumbHeight = treeScrollbarThumbHeight();
+        int travel = Math.max(0, trackHeight - thumbHeight);
+        int maxPan = getTreeMaxPanY();
+        float progress = maxPan <= 0 ? 0.0F
+                : (maxPan - treePanY) / (2.0F * maxPan);
+        return top + Math.round(travel * Math.max(0.0F, Math.min(1.0F, progress)));
+    }
+
+    private void drawTreeScrollbar(GuiGraphics graphics) {
+        int maxPan = getTreeMaxPanY();
+        if (maxPan <= 0) return;
+        int x = graphX + graphWidth - 8;
+        int top = treeScrollbarTrackTop();
+        int bottom = treeScrollbarTrackBottom();
+        graphics.fill(x, top, x + 4, bottom, 0xFF100F0D);
+        graphics.fill(x + 1, top, x + 3, bottom, 0xFF494237);
+        int thumbTop = treeScrollbarThumbTop();
+        int thumbHeight = treeScrollbarThumbHeight();
+        graphics.fill(x - 1, thumbTop, x + 5, thumbTop + thumbHeight, 0xFF171511);
+        graphics.fill(x, thumbTop + 1, x + 4, thumbTop + thumbHeight - 1, 0xFFB18A52);
+        graphics.fill(x + 1, thumbTop + 2, x + 3, thumbTop + thumbHeight - 2, 0xFFD8B77D);
+    }
+
+    private boolean isInsideTreeViewport(double mouseX, double mouseY) {
+        return mouseX >= graphX && mouseX < graphX + graphWidth - 9
+                && mouseY >= graphY && mouseY < graphY + graphHeight;
+    }
+
     private void drawFooter(GuiGraphics graphics) {
         int y = panelY + panelHeight - 18;
         graphics.fill(panelX + 3, panelY + panelHeight - 28,
@@ -1179,6 +1278,44 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
 
         calculateLayout();
+
+        int zoomX = treeZoomControlsX();
+        int zoomY = treeZoomControlsY();
+        if (mouseY >= zoomY && mouseY <= zoomY + 15
+                && mouseX >= zoomX && mouseX <= zoomX + 71) {
+            if (mouseX < zoomX + 19) {
+                zoomTreeAt(0.88F, graphCenterX, graphCenterY);
+            } else if (mouseX >= zoomX + 52) {
+                zoomTreeAt(1.14F, graphCenterX, graphCenterY);
+            } else {
+                treeZoom = 1.0F;
+                treePanX = 0.0F;
+                treePanY = 0.0F;
+                clampTreePan();
+            }
+            return true;
+        }
+
+        int scrollbarX = graphX + graphWidth - 10;
+        if (getTreeMaxPanY() > 0 && mouseX >= scrollbarX
+                && mouseX <= graphX + graphWidth
+                && mouseY >= treeScrollbarTrackTop()
+                && mouseY <= treeScrollbarTrackBottom()) {
+            int thumbTop = treeScrollbarThumbTop();
+            int thumbBottom = thumbTop + treeScrollbarThumbHeight();
+            if (mouseY >= thumbTop && mouseY <= thumbBottom) {
+                draggingTreeScrollbar = true;
+                lastDragY = mouseY;
+            } else {
+                float page = graphHeight * 0.72F;
+                treePanY += mouseY < thumbTop ? page : -page;
+                clampTreePan();
+                draggingTreeScrollbar = true;
+                lastDragY = mouseY;
+            }
+            return true;
+        }
+
         int footerY = panelY + panelHeight - 18;
         int closeX = panelX + panelWidth - 66;
         if (mouseX >= closeX && mouseX <= closeX + 54
@@ -1216,7 +1353,43 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
 
+        if (isInsideTreeViewport(mouseX, mouseY)) {
+            draggingTree = true;
+            lastDragX = mouseX;
+            lastDragY = mouseY;
+            return true;
+        }
+
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (button == 0 && draggingTreeScrollbar) {
+            int travel = Math.max(1,
+                    (treeScrollbarTrackBottom() - treeScrollbarTrackTop()) - treeScrollbarThumbHeight());
+            int maxPan = getTreeMaxPanY();
+            treePanY -= (float) (dragY * (2.0F * maxPan / travel));
+            clampTreePan();
+            return true;
+        }
+        if (button == 0 && draggingTree) {
+            treePanX += (float) dragX;
+            treePanY += (float) dragY;
+            clampTreePan();
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (button == 0 && (draggingTree || draggingTreeScrollbar)) {
+            draggingTree = false;
+            draggingTreeScrollbar = false;
+            return true;
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
@@ -1226,6 +1399,15 @@ public final class ImperioEnchantmentScreen extends Screen {
                 && mouseY >= panelY + 32 && mouseY <= panelY + panelHeight - 30) {
             infoScrollOffset = Math.max(0, Math.min(480,
                     infoScrollOffset + (delta > 0 ? -18 : 18)));
+            return true;
+        }
+        if (isInsideTreeViewport(mouseX, mouseY)) {
+            if (mouseX >= graphX + graphWidth - 20) {
+                treePanY += (float) (delta * 28.0F);
+                clampTreePan();
+            } else {
+                zoomTreeAt(delta > 0 ? 1.12F : 0.89F, mouseX, mouseY);
+            }
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, delta);
