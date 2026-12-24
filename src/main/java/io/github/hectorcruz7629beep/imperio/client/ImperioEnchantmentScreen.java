@@ -1355,7 +1355,6 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         if (isInsideTreeViewport(mouseX, mouseY)) {
             draggingTree = true;
-            lastDragY = mouseY;
             return true;
         }
 
