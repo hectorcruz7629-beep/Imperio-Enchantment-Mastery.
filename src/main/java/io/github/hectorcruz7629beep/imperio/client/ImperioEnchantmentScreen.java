@@ -635,7 +635,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
         int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId));
         int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-        int maximum = ApotheosisSupport.getMaxLevel(enchantment);
+        int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
         int nextLevel = currentLevel + 1;
         if (nextLevel > maximum) {
             return new JsonArray();
@@ -721,7 +721,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack);
             int currentLevel = Math.max(actualLevel, ItemMasteryData.getEnchantmentCap(stack, enchantmentId));
             int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
-            int maximum = ApotheosisSupport.getMaxLevel(enchantment);
+            int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
             if (currentLevel >= maximum) {
                 return "maxed";
             }
