@@ -192,6 +192,16 @@ public final class ImperioToolEffects {
         try {
             for (BlockPos pos : ordered) {
                 if (canBreak(player, level, pos, player.getMainHandItem())) {
+                    ItemStack tool = player.getMainHandItem();
+                    BlockState state = level.getBlockState(pos);
+                    int condemned = level(tool, "condemned_pickaxe");
+                    if (condemned > 0 && state.is(ORES) && player.getHealth() > 1.0F) {
+                        player.hurt(player.damageSources().magic(),
+                                Math.min(player.getHealth() - 1.0F, 0.25F * condemned));
+                    }
+                    int devouring = level(tool, "devouring_pick");
+                    if (devouring > 0 && state.is(ORES)) damageTool(player, tool, devouring);
+                    if (has(tool, "cursed_greed")) damageTool(player, tool, 2);
                     level.destroyBlock(pos, true, player);
                 }
             }
@@ -349,6 +359,11 @@ public final class ImperioToolEffects {
             if (tree.size() > 1 && breakMany(level, player, tree)) {
                 event.setCanceled(true);
                 tryReplantTree(level, player, pos);
+                int warWoodcutter = level(tool, "war_woodcutter");
+                if (warWoodcutter > 0) {
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.ABSORPTION, 80, 0));
+                }
                 int livingSap = level(tool, "living_sap");
                 if (livingSap > 0) {
                     player.getFoodData().setSaturation(Math.min(20.0F,
@@ -558,9 +573,9 @@ public final class ImperioToolEffects {
             if (recipe.isPresent()) {
                 ItemStack result = recipe.get().assemble(container, level.registryAccess());
                 if (!result.isEmpty()) {
-                    int countMultiplier = 1 + level(tool, "convergence_igneous_prospector");
+                    // The convergence joins vein extraction with smelting; it must not duplicate drops.
                     result.setCount(Math.min(result.getMaxStackSize(),
-                            result.getCount() * itemEntity.getItem().getCount() * countMultiplier));
+                            result.getCount() * itemEntity.getItem().getCount()));
                     itemEntity.setItem(result);
                 }
             }
