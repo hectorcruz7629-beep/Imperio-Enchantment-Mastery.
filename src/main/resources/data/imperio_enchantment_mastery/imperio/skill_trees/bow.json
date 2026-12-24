@@ -621,15 +621,15 @@
     },
     {
       "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
-    },
-    {
-      "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
       "to": "imperio_enchantment_mastery:bow/ench_infinity"
     },
     {
       "from": "imperio_enchantment_mastery:bow/ench_vanishing_curse",
       "to": "imperio_enchantment_mastery:bow/ench_infinity"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
     }
   ],
   "branches": [
