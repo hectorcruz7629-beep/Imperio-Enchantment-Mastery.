@@ -1601,6 +1601,15 @@
   "enchantment.imperio_enchantment_mastery.convergence_phantom_counter": "Contraataque Espectral",
   "enchantment.imperio_enchantment_mastery.convergence_execution_point": "Punto de Ejecución",
   "enchantment.imperio_enchantment_mastery.convergence_thorn_prison": "Prisión de Espinas",
-  "enchantment.imperio_enchantment_mastery.convergence_igneous_prospector": "Prospector Ígneo",
-  "enchantment.imperio_enchantment_mastery.convergence_forest_keeper": "Guardabosques"
+  "enchantment.imperio_enchantment_mastery.convergence_igneous_prospector": "Igneous Prospector",
+  "enchantment.imperio_enchantment_mastery.convergence_forest_keeper": "Guardabosques",
+  "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.title": "Blood Flight",
+  "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.description": "Allows aerial bursts at the cost of health.",
+  "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.effect_description": "Each burst consumes a small amount of health and triggers a cooldown. Burst strength improves with rank; the cost can never directly kill the wearer.",
+  "enchantment.imperio_enchantment_mastery.blood_flight": "Blood Flight",
+  "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.title": "Igneous Prospector",
+  "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.description": "Connected ores are mined and smelted without duplicating drops.",
+  "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.effect_description": "Requires Miner's Vein and Inner Forge. Connected ore is mined as a vein and its output is smelted exactly once.",
+  "branch.imperio_enchantment_mastery.elytra.catalog_blood_flight": "Blood pact",
+  "branch.imperio_enchantment_mastery.pickaxe.catalog_convergences": "Convergences"
 }
