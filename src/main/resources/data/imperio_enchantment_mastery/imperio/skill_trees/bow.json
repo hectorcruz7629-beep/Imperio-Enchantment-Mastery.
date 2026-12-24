@@ -144,6 +144,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:weapons/ranged_weapons"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -635,6 +639,11 @@
       "id": "bow_branch_3",
       "root": "imperio_enchantment_mastery:bow/ench_infinity",
       "title": "branch.imperio_enchantment_mastery.bow.endless_quiver"
+    },
+    {
+      "id": "bow_curse_branch",
+      "root": "imperio_enchantment_mastery:bow/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.bow.curses"
     }
   ]
 }
