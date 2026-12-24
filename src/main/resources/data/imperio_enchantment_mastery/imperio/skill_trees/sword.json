@@ -4255,7 +4255,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_lone_executioner",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 10,
@@ -4376,12 +4376,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/target_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_horde_reaper",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 11,
@@ -4502,8 +4501,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/target_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_penitent_light",
@@ -4882,7 +4880,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_patient_edge",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 6,
@@ -4999,12 +4997,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/combat_rhythm"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_crow_dance",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 7,
@@ -5121,8 +5118,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/combat_rhythm"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_oblivion_backstab",
@@ -5497,7 +5493,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_latent_ember",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 6,
@@ -5614,12 +5610,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/elemental_oath"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_grave_frost",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 7,
@@ -5736,12 +5731,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/elemental_oath"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:sword/catalog_crypt_venom",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 8,
@@ -5857,271 +5851,6 @@
             }
           ],
           "experience_levels": 3
-        }
-      ],
-      "choice_group": "imperio_enchantment_mastery:sword/elemental_oath"
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/catalog_convergence_crimson_harvester",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 10,
-        "y": 4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.catalog_convergence_crimson_harvester.title",
-      "description": "node.imperio_enchantment_mastery.sword.catalog_convergence_crimson_harvester.description",
-      "effect_description": "node.imperio_enchantment_mastery.sword.catalog_convergence_crimson_harvester.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:rotten_flesh",
-            "count": 11
-          },
-          {
-            "item": "minecraft:redstone",
-            "count": 8
-          },
-          {
-            "item": "minecraft:ghast_tear",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/swords"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/catalog_crimson_bleed"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/catalog_sentence"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_crimson_harvester",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:rotten_flesh",
-              "count": 7
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ghast_tear",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/catalog_convergence_resonant_break",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 11,
-        "y": 5.2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.title",
-      "description": "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.description",
-      "effect_description": "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:iron_ingot",
-            "count": 11
-          },
-          {
-            "item": "minecraft:flint",
-            "count": 8
-          },
-          {
-            "item": "minecraft:redstone",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/swords"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/catalog_stancebreaker"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/catalog_executioners_echo"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_resonant_break",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:iron_ingot",
-              "count": 7
-            },
-            {
-              "item": "minecraft:flint",
-              "count": 4
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:sword/catalog_convergence_colossus_hunter",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 12,
-        "y": 6.4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.sword.catalog_convergence_colossus_hunter.title",
-      "description": "node.imperio_enchantment_mastery.sword.catalog_convergence_colossus_hunter.description",
-      "effect_description": "node.imperio_enchantment_mastery.sword.catalog_convergence_colossus_hunter.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:iron_ingot",
-            "count": 11
-          },
-          {
-            "item": "minecraft:flint",
-            "count": 8
-          },
-          {
-            "item": "minecraft:redstone",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/swords"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/catalog_hunter_mark"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/catalog_titan_hunter"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_colossus_hunter",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:iron_ingot",
-              "count": 7
-            },
-            {
-              "item": "minecraft:flint",
-              "count": 4
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
         }
       ]
     }
@@ -6270,30 +5999,6 @@
     {
       "from": "imperio_enchantment_mastery:sword/catalog_warrior_breath",
       "to": "imperio_enchantment_mastery:sword/catalog_duelist_step"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/catalog_crimson_bleed",
-      "to": "imperio_enchantment_mastery:sword/catalog_convergence_crimson_harvester"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/catalog_sentence",
-      "to": "imperio_enchantment_mastery:sword/catalog_convergence_crimson_harvester"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/catalog_stancebreaker",
-      "to": "imperio_enchantment_mastery:sword/catalog_convergence_resonant_break"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/catalog_executioners_echo",
-      "to": "imperio_enchantment_mastery:sword/catalog_convergence_resonant_break"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/catalog_hunter_mark",
-      "to": "imperio_enchantment_mastery:sword/catalog_convergence_colossus_hunter"
-    },
-    {
-      "from": "imperio_enchantment_mastery:sword/catalog_titan_hunter",
-      "to": "imperio_enchantment_mastery:sword/catalog_convergence_colossus_hunter"
     }
   ],
   "branches": [
@@ -6346,11 +6051,6 @@
       "id": "catalog_elemental",
       "root": "imperio_enchantment_mastery:sword/catalog_latent_ember",
       "title": "branch.imperio_enchantment_mastery.sword.catalog_elemental"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:sword/catalog_convergence_crimson_harvester",
-      "title": "branch.imperio_enchantment_mastery.sword.catalog_convergences"
     }
   ]
 }
