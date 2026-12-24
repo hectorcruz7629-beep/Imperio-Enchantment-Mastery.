@@ -106,7 +106,7 @@ The server reload listener reads:
 
 For example, `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as resource ID `imperio_addon:sword`; its JSON `id` must match.
 
-Schema version 2 supports one node per enchantment, named branches and explicit directional connections. The `category` field is a free-form non-empty label. Built-in trees use `sword`, `axe`, `pickaxe`, `shovel`, `hoe`, `shears`, `fishing_rod`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and the legacy `tool` fallback, while add-ons can define any other category and map equipment to it with an item profile. A node defines the first permitted rank, the maximum rank, prerequisites, and material costs for unlocking and improving that rank. Unlocking a node does not apply the enchantment by itself; a real enchanted book applies it at the anvil after mastery is earned.
+Schema version 2 supports one node per enchantment, named branches and explicit directional connections. The `category` field is a free-form non-empty label. Built-in trees use `sword`, `axe`, `pickaxe`, `shovel`, `hoe`, `shears`, `fishing_rod`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and the legacy `tool` fallback, while add-ons can define any other category and map equipment to it with an item profile. A node defines the first permitted rank, the maximum rank, prerequisites, and material costs for unlocking and improving that rank. Unlocking a node does not apply the enchantment by itself: the table action applies its first permitted rank, and an enchanted book at the anvil applies a later rank only after it has been earned.
 
 ```json
 {
@@ -159,7 +159,7 @@ Fields:
 
 Each material entry contains a registered item ID and a positive count. If an Apotheosis-configured rank has no explicit datapack cost, Imperio uses its fallback exploration-material cost. Datapacks should define explicit costs when an add-on needs a different economy.
 
-Progression is sequential when a node requires `node_unlocked`: unlock the preceding node first. Clicking an already unlocked enchantment node improves that enchantment's permitted rank; it does not unlock a second copy of the same enchantment. Nodes in the same `choice_group` are mutually exclusive and must be presented as alternatives, not as prerequisites for one another. Use `node_unlocked_any` when a later node should accept any one of several valid branch endings.
+Progression is sequential when a node requires `node_unlocked`: unlock the preceding node first. After the first rank has actually been applied at the enchanting table, clicking an already unlocked enchantment node improves that item's permitted rank; it does not apply another copy of the enchantment. Nodes in the same `choice_group` are mutually exclusive and must be presented as alternatives, not as prerequisites for one another. Use `node_unlocked_any` when a later node should accept any one of several valid branch endings.
 
 The legacy schema version 1 remains readable for existing add-on datapacks, but its old mastery XP/level costs do not define new material progression. New trees should use version 2.
 
