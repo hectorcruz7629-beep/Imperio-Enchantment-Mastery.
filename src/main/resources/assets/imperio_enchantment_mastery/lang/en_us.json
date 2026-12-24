@@ -1744,5 +1744,8 @@
   "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.description": "The third hit against a target with broken posture repeats part of its damage.",
   "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.effect_description": "Requires Stancebreaker and Executioner's Echo. When the target builds enough pressure, the third hit repeats part of the damage.",
   "key.imperio_enchantment_mastery.second_jump": "Elytra Second Jump",
-  "key.imperio_enchantment_mastery.dodge": "Dodge (Tactical Reload)"
+  "key.imperio_enchantment_mastery.dodge": "Dodge (Tactical Reload)",
+  "node.imperio_enchantment_mastery.crossbow.ench_unbreaking.title": "Unbreaking",
+  "node.imperio_enchantment_mastery.crossbow.ench_mending.title": "Mending",
+  "node.imperio_enchantment_mastery.crossbow.ench_vanishing_curse.title": "Curse of Vanishing"
 }
