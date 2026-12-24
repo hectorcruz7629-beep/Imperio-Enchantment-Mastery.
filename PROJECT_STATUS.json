@@ -27,7 +27,12 @@
     "Anvil book-application material checks while retaining vanilla enchanted books",
     "Configurable enchanted-book scarcity in global loot and master-level librarian trade restriction",
     "Datapack-defined equipment profiles that map exact item IDs or item tags to arbitrary tree IDs",
-    "Enchanting-table replacement screen with graph branches, segmented connectors, node rarity frames and details panel"
+    "Enchanting-table replacement screen with graph branches, segmented connectors, node rarity frames and details panel",
+    "Mastery GUI redesigned as a pixel-art stone/copper map with explicit directional arrows, rarity/state node cards and exclusive-choice group frames",
+    "Separate built-in item mastery families and skill trees for axes, pickaxes, shovels, hoes, shears and fishing rods",
+    "Generic tool compatibility tree no longer exposes fishing-rod or axe-only combat enchantments",
+    "Sequential prerequisite validation with node_unlocked_any alternative branch support",
+    "Configured enchantment rank caps respected by server upgrades and client UI"
   ],
   "planned_not_implemented": [
     "Runtime resource-pack icon rendering",
@@ -48,6 +53,9 @@
     "minecraft_client_test": "not run",
     "branching_sword_tree_build": "success",
     "restored_full_progression_build": "success",
-    "custom_item_profiles_build": "success"
+    "custom_item_profiles_build": "success",
+    "repaired_tool_families": "success",
+    "sequential_branch_validation": "success",
+    "latest_repair_build": "pending"
   }
 }
