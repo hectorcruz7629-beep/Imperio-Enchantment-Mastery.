@@ -21,11 +21,18 @@ public final class ImperioKeyBindings {
             "key.categories.movement"
     );
 
+    public static final KeyMapping DODGE = new KeyMapping(
+            "key.imperio_enchantment_mastery.dodge",
+            GLFW.GLFW_KEY_LEFT_ALT,
+            "key.categories.movement"
+    );
+
     private ImperioKeyBindings() {
     }
 
     @SubscribeEvent
     public static void register(RegisterKeyMappingsEvent event) {
         event.register(SECOND_JUMP);
+        event.register(DODGE);
     }
 }
