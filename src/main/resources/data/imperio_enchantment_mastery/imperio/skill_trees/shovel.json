@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/ench_mending"
+          "node": "imperio_enchantment_mastery:tool/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -581,16 +581,16 @@
       "to": "imperio_enchantment_mastery:tool/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:tool/ench_mending",
-      "to": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
-    },
-    {
       "from": "imperio_enchantment_mastery:tool/ench_efficiency",
       "to": "imperio_enchantment_mastery:tool/ench_fortune"
     },
     {
       "from": "imperio_enchantment_mastery:tool/ench_efficiency",
       "to": "imperio_enchantment_mastery:tool/ench_silk_touch"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
     }
   ],
   "branches": [
@@ -603,6 +603,11 @@
       "id": "shovel_branch_2",
       "root": "imperio_enchantment_mastery:tool/ench_efficiency",
       "title": "branch.imperio_enchantment_mastery.shovel.excavation"
+    },
+    {
+      "id": "shovel_curse_branch",
+      "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.shovel.curses"
     }
   ]
 }
