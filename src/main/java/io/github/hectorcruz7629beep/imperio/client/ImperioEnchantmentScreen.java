@@ -740,8 +740,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             return new JsonArray();
         }
         int actualLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, getHeldItem());
-        int allowedLevel = ItemMasteryData.getEnchantmentCap(getHeldItem(), enchantmentId);
-        int targetLevel = Math.max(actualLevel, allowedLevel) + 1;
+        int targetLevel = actualLevel <= 0 ? 1 : actualLevel + 1;
         int configuredMaximum = node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
         int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
         if (targetLevel > maximum) {
