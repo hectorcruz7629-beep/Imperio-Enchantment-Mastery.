@@ -55,12 +55,23 @@ public final class AutomaticEnchantmentCatalog {
             Map<ResourceLocation, SkillTreeDefinition> source,
             ResourceManager resourceManager
     ) {
-        Map<ResourceLocation, SkillTreeDefinition> enriched = new HashMap<>(source);
+        Map<ResourceLocation, SkillTreeDefinition> trees = new LinkedHashMap<>(source);
         Map<String, List<ItemStack>> equipmentByCategory = discoverEquipment();
-        List<Override> overrides = loadOverrides(resourceManager);
-        int totalAdded = 0;
 
-        for (Map.Entry<ResourceLocation, SkillTreeDefinition> entry : source.entrySet()) {
+        // Curios-only items do not inherit a vanilla equipment class. Give them a
+        // runtime tree only when an actual registered curse can be applied to one.
+        ResourceLocation curiosTreeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, "curios");
+        if (!equipmentByCategory.getOrDefault("curios", List.of()).isEmpty()
+                && !trees.containsKey(curiosTreeId)) {
+            trees.put(curiosTreeId, createEmptyCuriosTree(curiosTreeId));
+        }
+
+        List<Override> overrides = loadOverrides(resourceManager);
+        Map<ResourceLocation, SkillTreeDefinition> enriched = new HashMap<>(source);
+        int totalAdded = 0;
+        int apotheosisLevelsExtended = 0;
+
+        for (Map.Entry<ResourceLocation, SkillTreeDefinition> entry : trees.entrySet()) {
             ResourceLocation treeId = entry.getKey();
             SkillTreeDefinition tree = entry.getValue();
             if (!ImperioEnchantmentMastery.MOD_ID.equals(treeId.getNamespace())) {
@@ -73,15 +84,16 @@ public final class AutomaticEnchantmentCatalog {
             }
 
             JsonObject document = tree.document();
-            JsonArray nodes = getOrCreateArray(document, "nodes");
-            Set<ResourceLocation> alreadyPresent = collectEnchantmentIds(nodes);
-            List<Enchantment> discovered = discoverEnchantments(compatibleEquipment, alreadyPresent);
-            if (discovered.isEmpty()) {
-                continue;
+            boolean apotheosisChanged = applyApotheosisOvercapCosts(document);
+            if (apotheosisChanged) {
+                apotheosisLevelsExtended++;
             }
 
-            float minimumX = findBound(nodes, "x", true, 0.0F);
-            float maximumY = findBound(nodes, "y", false, 0.0F);
+            JsonArray nodes = getOrCreateArray(document, "nodes");
+            Set<ResourceLocation> alreadyPresent = collectEnchantmentIds(nodes);
+            List<Enchantment> discovered = discoverEnchantments(
+                    tree.category(), compatibleEquipment, alreadyPresent
+            );
             Map<String, List<JsonObject>> byBranch = new TreeMap<>(Comparator
                     .comparingInt(AutomaticEnchantmentCatalog::branchOrder)
                     .thenComparing(value -> value));
@@ -92,15 +104,23 @@ public final class AutomaticEnchantmentCatalog {
                     continue;
                 }
 
-                String branch = classifyBranch(enchantmentId, enchantment);
-                JsonObject node = createNode(treeId, enchantmentId, enchantment, branch);
+                String branchKey = classifyCatalogBranch(tree.category(), enchantmentId, enchantment);
+                JsonObject node = createNode(treeId, enchantmentId, enchantment, branchKey);
                 applyOverrides(node, enchantmentId, tree.category(), overrides);
                 String finalBranch = node.has("branch")
-                        ? node.get("branch").getAsString() : branch;
+                        ? normalizeBranchKey(node.get("branch").getAsString()) : branchKey;
                 byBranch.computeIfAbsent(finalBranch, ignored -> new ArrayList<>()).add(node);
             }
 
             if (byBranch.isEmpty()) {
+                if (apotheosisChanged) {
+                    try {
+                        enriched.put(treeId, SkillTreeReloadListener.parseTree(treeId, document));
+                    } catch (RuntimeException exception) {
+                        LOGGER.error("[Imperio] Could not extend Apotheosis levels for tree '{}': {}",
+                                treeId, exception.getMessage());
+                    }
+                }
                 continue;
             }
 
@@ -108,11 +128,20 @@ public final class AutomaticEnchantmentCatalog {
             JsonArray connections = getOrCreateArray(document, "connections");
             Set<String> existingBranchIds = collectBranchIds(branches);
             int branchRow = 0;
+            float minimumX = findBound(nodes, "x", true, 0.0F);
+            float maximumY = findBound(nodes, "y", false, 0.0F);
 
             for (Map.Entry<String, List<JsonObject>> branchEntry : byBranch.entrySet()) {
-                String branch = branchEntry.getKey();
+                String branchKey = branchEntry.getKey();
                 List<JsonObject> branchNodes = branchEntry.getValue();
                 branchNodes.sort(Comparator.comparing(node -> node.get("enchantment").getAsString()));
+
+                if (appendToExistingBranch(treeId, branchKey, branchNodes, nodes, branches, connections)) {
+                    continue;
+                }
+
+                // Unknown effects and datapack-defined branch overrides retain a
+                // safe fallback branch instead of being assigned a guessed effect.
                 int rowCount = Math.max(1, (branchNodes.size() + MAX_COLUMNS_PER_BRANCH - 1)
                         / MAX_COLUMNS_PER_BRANCH);
                 float branchY = maximumY + 5.0F + branchRow * 3.2F;
@@ -125,23 +154,20 @@ public final class AutomaticEnchantmentCatalog {
                     nodes.add(node);
 
                     if (index > 0) {
-                        JsonObject connection = new JsonObject();
-                        connection.addProperty("from", branchNodes.get(index - 1).get("id").getAsString());
-                        connection.addProperty("to", node.get("id").getAsString());
-                        connections.add(connection);
+                        addConnection(connections,
+                                branchNodes.get(index - 1).get("id").getAsString(),
+                                node.get("id").getAsString());
                     }
                 }
 
-                JsonObject first = branchNodes.get(0);
-                String root = first.get("id").getAsString();
-                String branchId = "auto_" + safePath(branch);
+                String branchId = "auto_" + safePath(branchKey);
                 if (existingBranchIds.add(branchId)) {
                     JsonObject branchDefinition = new JsonObject();
                     branchDefinition.addProperty("id", branchId);
-                    branchDefinition.addProperty("root", root);
-                    String titleKey = first.has("branch_title")
-                            ? first.get("branch_title").getAsString()
-                            : "branch.imperio_enchantment_mastery.automatic." + safePath(branch);
+                    branchDefinition.addProperty("root", branchNodes.get(0).get("id").getAsString());
+                    String titleKey = branchNodes.get(0).has("branch_title")
+                            ? branchNodes.get(0).get("branch_title").getAsString()
+                            : "branch.imperio_enchantment_mastery.automatic." + safePath(branchKey);
                     branchDefinition.addProperty("title", titleKey);
                     branches.add(branchDefinition);
                 }
@@ -174,7 +200,346 @@ public final class AutomaticEnchantmentCatalog {
         } else {
             LOGGER.info("[Imperio] Automatic catalog found no additional external enchantments for loaded trees.");
         }
+        if (apotheosisLevelsExtended > 0) {
+            LOGGER.info("[Imperio] Apotheosis raised the effective vanilla enchantment cap in {} tree(s); over-cap ranks received exponential progression costs.",
+                    apotheosisLevelsExtended);
+        }
         return Map.copyOf(enriched);
+    }
+
+    private static SkillTreeDefinition createEmptyCuriosTree(ResourceLocation treeId) {
+        JsonObject document = new JsonObject();
+        document.addProperty("schema_version", 2);
+        document.addProperty("id", treeId.toString());
+        document.addProperty("category", "curios");
+        document.add("nodes", new JsonArray());
+        document.add("connections", new JsonArray());
+        document.add("branches", new JsonArray());
+        return new SkillTreeDefinition(treeId, "curios", Map.of(), List.of(), 0, 0, document);
+    }
+
+    private static boolean applyApotheosisOvercapCosts(JsonObject document) {
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("apotheosis")
+                || !document.has("nodes") || !document.get("nodes").isJsonArray()) {
+            return false;
+        }
+
+        boolean changed = false;
+        for (JsonElement element : document.getAsJsonArray("nodes")) {
+            if (!element.isJsonObject()) {
+                continue;
+            }
+            JsonObject node = element.getAsJsonObject();
+            if (!node.has("enchantment") || !node.has("max_level")) {
+                continue;
+            }
+            ResourceLocation id = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+            if (id == null || !"minecraft".equals(id.getNamespace())) {
+                continue;
+            }
+
+            Enchantment enchantment = ForgeRegistries.ENCHANTMENTS.getValue(id);
+            if (enchantment == null) {
+                continue;
+            }
+
+            int declaredMaximum = Math.max(1, node.get("max_level").getAsInt());
+            int vanillaMaximum = vanillaMaximum(id.getPath(), declaredMaximum);
+            int effectiveMaximum = Math.max(declaredMaximum, enchantment.getMaxLevel());
+            if (effectiveMaximum <= vanillaMaximum) {
+                continue;
+            }
+
+            if (effectiveMaximum != declaredMaximum) {
+                node.addProperty("max_level", effectiveMaximum);
+                changed = true;
+            }
+
+            replaceOvercapRankCosts(node, "upgrade_costs", vanillaMaximum, effectiveMaximum);
+            replaceOvercapRankCosts(node, "application_costs", vanillaMaximum, effectiveMaximum);
+            changed = true;
+        }
+        return changed;
+    }
+
+    private static int vanillaMaximum(String path, int fallback) {
+        return switch (path) {
+            case "protection", "fire_protection", "blast_protection", "projectile_protection",
+                    "feather_falling", "sharpness", "smite", "bane_of_arthropods",
+                    "efficiency", "power" -> 5;
+            case "respiration", "thorns", "depth_strider", "soul_speed", "swift_sneak",
+                    "looting", "sweeping_edge", "fortune", "unbreaking", "luck_of_the_sea",
+                    "lure", "loyalty", "impaling" -> 3;
+            case "knockback", "fire_aspect", "punch", "frost_walker", "riptide",
+                    "quick_charge" -> 2;
+            case "aqua_affinity", "silk_touch", "binding_curse", "vanishing_curse",
+                    "mending", "flame", "infinity", "channeling", "multishot" -> 1;
+            case "piercing" -> 4;
+            default -> fallback;
+        };
+    }
+
+    private static void replaceOvercapRankCosts(
+            JsonObject node, String listKey, int vanillaMaximum, int effectiveMaximum
+    ) {
+        JsonArray existing = node.has(listKey) && node.get(listKey).isJsonArray()
+                ? node.getAsJsonArray(listKey) : new JsonArray();
+        JsonArray rebuilt = new JsonArray();
+        for (JsonElement element : existing) {
+            if (!element.isJsonObject()) {
+                rebuilt.add(element.deepCopy());
+                continue;
+            }
+            JsonObject rank = element.getAsJsonObject();
+            int level = rank.has("level") ? rank.get("level").getAsInt() : 0;
+            if (level <= vanillaMaximum || level > effectiveMaximum) {
+                rebuilt.add(rank.deepCopy());
+            }
+        }
+
+        for (int level = vanillaMaximum + 1; level <= effectiveMaximum; level++) {
+            rebuilt.add(createApotheosisOvercapCost(level, vanillaMaximum));
+        }
+        node.add(listKey, rebuilt);
+    }
+
+    private static JsonObject createApotheosisOvercapCost(int level, int vanillaMaximum) {
+        int overcap = Math.max(1, level - vanillaMaximum);
+        long scale = 1L << Math.min(9, overcap - 1);
+        JsonObject entry = new JsonObject();
+        entry.addProperty("level", level);
+        JsonArray materials = new JsonArray();
+        addMaterial(materials, "minecraft:lapis_lazuli", boundedCount(16L * scale));
+        addMaterial(materials, "minecraft:amethyst_shard", boundedCount(8L * scale));
+        addMaterial(materials, "minecraft:echo_shard", boundedCount(scale));
+        addMaterial(materials, "minecraft:netherite_ingot", boundedCount(scale));
+        if (overcap >= 2) {
+            addMaterial(materials, "minecraft:nether_star", boundedCount(Math.max(1L, scale / 2L)));
+        }
+        if (overcap >= 3) {
+            addMaterial(materials, "minecraft:dragon_breath", boundedCount(Math.max(1L, scale / 2L)));
+        }
+        entry.add("materials", materials);
+        entry.addProperty("experience_levels", boundedCount(24L * scale));
+        return entry;
+    }
+
+    private static int boundedCount(long value) {
+        return (int) Math.max(1L, Math.min(64000L, value));
+    }
+
+    private static boolean appendToExistingBranch(
+            ResourceLocation treeId,
+            String rawBranchKey,
+            List<JsonObject> additions,
+            JsonArray nodes,
+            JsonArray branches,
+            JsonArray connections
+    ) {
+        String branchKey = normalizeBranchKey(rawBranchKey);
+        JsonObject targetBranch = null;
+        for (JsonElement element : branches) {
+            if (!element.isJsonObject()) {
+                continue;
+            }
+            JsonObject candidate = element.getAsJsonObject();
+            String candidateId = candidate.has("id") ? candidate.get("id").getAsString() : "";
+            String title = candidate.has("title") ? candidate.get("title").getAsString() : "";
+            if ("curses".equals(branchKey)) {
+                if (candidateId.contains("curse_branch") && title.endsWith(".curses")) {
+                    targetBranch = candidate;
+                    break;
+                }
+                if (targetBranch == null && title.endsWith(".curses")) {
+                    targetBranch = candidate;
+                }
+            } else if (candidateId.equals("catalog_" + branchKey)) {
+                targetBranch = candidate;
+                break;
+            }
+        }
+        if (targetBranch == null || !targetBranch.has("root")) {
+            return false;
+        }
+
+        String rootId = targetBranch.get("root").getAsString();
+        JsonObject tail = findNode(nodes, rootId);
+        if (tail == null) {
+            return false;
+        }
+
+        String nodePrefix = treeId.getNamespace() + ":" + treeId.getPath() + "/catalog_" + branchKey + "_";
+        float tailY = nodeY(tail, 0.0F);
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject()) {
+                continue;
+            }
+            JsonObject candidate = element.getAsJsonObject();
+            String candidateId = candidate.has("id") ? candidate.get("id").getAsString() : "";
+            if (candidateId.startsWith(nodePrefix)) {
+                float candidateY = nodeY(candidate, tailY);
+                if (candidateY >= tailY) {
+                    tailY = candidateY;
+                    tail = candidate;
+                }
+            }
+        }
+
+        JsonObject tailPosition = tail.has("position") && tail.get("position").isJsonObject()
+                ? tail.getAsJsonObject("position") : new JsonObject();
+        float x = tailPosition.has("x") ? tailPosition.get("x").getAsFloat() : 0.0F;
+        float y = tailPosition.has("y") ? tailPosition.get("y").getAsFloat() : 0.0F;
+        String previousId = tail.get("id").getAsString();
+
+        for (int index = 0; index < additions.size(); index++) {
+            JsonObject node = additions.get(index);
+            JsonObject position = node.getAsJsonObject("position");
+            position.addProperty("x", x);
+            position.addProperty("y", y + 2.35F * (index + 1));
+            nodes.add(node);
+            String nodeId = node.get("id").getAsString();
+            addConnection(connections, previousId, nodeId);
+            previousId = nodeId;
+        }
+        return true;
+    }
+
+    private static JsonObject findNode(JsonArray nodes, String nodeId) {
+        for (JsonElement element : nodes) {
+            if (element.isJsonObject()) {
+                JsonObject node = element.getAsJsonObject();
+                if (node.has("id") && nodeId.equals(node.get("id").getAsString())) {
+                    return node;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static float nodeY(JsonObject node, float fallback) {
+        if (node.has("position") && node.get("position").isJsonObject()
+                && node.getAsJsonObject("position").has("y")) {
+            return node.getAsJsonObject("position").get("y").getAsFloat();
+        }
+        return fallback;
+    }
+
+    private static void addConnection(JsonArray connections, String from, String to) {
+        JsonObject connection = new JsonObject();
+        connection.addProperty("from", from);
+        connection.addProperty("to", to);
+        connections.add(connection);
+    }
+
+    private static String normalizeBranchKey(String branch) {
+        String normalized = safePath(branch);
+        return normalized.startsWith("catalog_") ? normalized.substring("catalog_".length()) : normalized;
+    }
+
+    private static String classifyCatalogBranch(String category, ResourceLocation id, Enchantment enchantment) {
+        if ("curios".equals(category) || enchantment.isCurse()) {
+            return "curses";
+        }
+
+        String path = id.getPath().toLowerCase(java.util.Locale.ROOT);
+        String generic = classifyBranch(id, enchantment);
+
+        switch (category) {
+            case "sword", "axe" -> {
+                if (hasAny(path, "blood", "lifesteal", "life_steal", "leech", "drain", "sacrifice",
+                        "pain_cycle", "bloodthirst", "hunger", "soul_steal")) return "blood";
+                if (hasAny(path, "stun", "paraly", "slow", "snare", "root", "bind", "trap", "shackle",
+                        "silence", "stagger", "knockback", "floating", "levitat", "disarm", "discord",
+                        "transposition", "anchor")) return "rupture";
+                if (hasAny(path, "hunter", "reaper", "death", "kill", "execute", "dungeon", "scaveng",
+                        "revenant", "undead", "looting", "dungeoneer", "guard", "slayer")) return "hunt";
+                if (hasAny(path, "swift", "speed", "critical", "crit", "quick", "rapid", "reach",
+                        "first_strike", "attack_speed", "combo", "patient")) return "rhythm";
+                if (hasAny(path, "flame", "fire", "frost", "ice", "venom", "poison", "lightning",
+                        "thunder", "aqua", "water", "chaos", "element")) return "elemental";
+                if ("offense".equals(generic)) return "hunt";
+            }
+            case "armor" -> {
+                if (hasAny(path, "speed", "swift", "jump", "weightless", "step", "fall", "walker",
+                        "grace", "mobility", "panic")) return "movement";
+                if (hasAny(path, "vision", "night", "stealth", "eye", "sentinel", "detect", "sight")) return "perception";
+                if (hasAny(path, "thorn", "reflect", "retaliat", "revenge", "zeus", "electric", "electrified")) return "reprisal";
+                if (hasAny(path, "heal", "regen", "vital", "bless", "antidote", "cure", "restore",
+                        "mending", "heart", "panic", "solar")) return "resistance";
+                if ("defense".equals(generic)) return "fortress";
+            }
+            case "bow" -> {
+                if (hasAny(path, "precision", "snip", "headshot", "power", "true_shot", "homing",
+                        "hawk", "distance", "range", "accuracy", "watchman")) return "aim";
+                if (hasAny(path, "anchor", "paraly", "float", "levitat", "transposition", "chain",
+                        "pull", "silence", "snare", "root")) return "control";
+                if (hasAny(path, "explode", "deton", "shatter", "burst", "multi", "ricochet",
+                        "bounce", "volley", "rain", "projectile")) return "volley";
+                if (hasAny(path, "quick_draw", "swift", "rapid", "reload", "chamber", "infinity",
+                        "quiver", "loyal", "return", "tempo")) return "tempo";
+                if (hasAny(path, "conduction", "lightning", "torch", "flame", "fire", "ice", "frost",
+                        "venom", "poison", "electric", "element", "arrow")) return "elemental";
+                if ("offense".equals(generic)) return "aim";
+            }
+            case "crossbow" -> {
+                if (hasAny(path, "pierce", "perfor", "armor_break", "hunter", "first_bolt",
+                        "final_bolt", "true_shot", "penetr")) return "penetration";
+                if (hasAny(path, "explode", "shrapnel", "burst", "charge", "rune", "galvan",
+                        "chamber", "ammo", "incandescent", "crescendo")) return "ammo";
+                if (hasAny(path, "chain", "silence", "shackle", "soporific", "levitat",
+                        "transposition", "paraly", "grapple")) return "control";
+                if (hasAny(path, "quick", "reload", "teleport", "reposition", "tactical",
+                        "return", "recamber")) return "reload";
+                if (hasAny(path, "banner", "parapet", "roulette", "support", "saving", "defense")) return "support";
+                if ("offense".equals(generic)) return "penetration";
+            }
+            case "trident" -> {
+                if (hasAny(path, "abyss", "whirlpool", "water", "tide", "briny", "geyser", "marea")) return "abyss";
+                if (hasAny(path, "drowned", "hunter", "sea", "monster", "harpoon", "fishing", "angler")) return "hunt";
+                if (hasAny(path, "return", "teleport", "impulse", "rush", "throw", "dash", "jump", "mobility")) return "return";
+                if (hasAny(path, "anchor", "gill", "blessing", "wall", "phalanx", "guard", "defense")) return "defense";
+                if (hasAny(path, "storm", "lightning", "fog", "coral", "sting", "frost", "siren",
+                        "electric", "venom", "poison")) return "storm";
+                if ("offense".equals(generic)) return "hunt";
+            }
+            case "elytra" -> {
+                if (hasAny(path, "durability", "landing", "folded", "shield", "refuge", "bone", "gargoyle",
+                        "safety", "protection")) return "safety";
+                if (hasAny(path, "updraft", "boost", "dodge", "wind", "glide", "turn", "jump",
+                        "flight", "speed", "maneuver")) return "maneuver";
+                if (hasAny(path, "dive", "impact", "claw", "archer", "war", "aerial", "combat")) return "aerial_combat";
+                if (hasAny(path, "trail", "ember", "frost", "toxic", "burn", "fire", "ice", "poison")) return "trails";
+                if (hasAny(path, "silent", "night", "dawn", "eye", "vision", "perception")) return "perception";
+                if ("offense".equals(generic)) return "aerial_combat";
+            }
+            case "pickaxe" -> {
+                if (hasAny(path, "mine", "ore", "vein", "stone", "obsidian", "fervor", "smelt", "rock",
+                        "breaker", "mining", "excavat")) return "mining";
+                return "utility";
+            }
+            case "axe" -> {
+                if (hasAny(path, "lumber", "wood", "tree", "felling", "chainsaw", "saw", "carpenter")) return "logging";
+            }
+            case "shovel" -> {
+                if (hasAny(path, "dig", "buried", "crypt", "grave", "sieve", "excav", "collapse", "earth")) return "digging";
+                return "utility";
+            }
+            case "hoe" -> {
+                if (hasAny(path, "farm", "harvest", "plant", "grow", "soil", "crop", "green", "growth", "nature")) return "farming";
+                return "utility";
+            }
+            case "shears" -> {
+                if (hasAny(path, "shear", "wool", "herb", "gather", "collect", "harvest")) return "shearing";
+                return "utility";
+            }
+            case "fishing_rod" -> {
+                if (hasAny(path, "fish", "hook", "lure", "catch", "angler", "fisher", "harpoon")) return "fishing";
+                return "utility";
+            }
+        }
+
+        if ("curses".equals(generic)) return "curses";
+        return "general";
     }
 
     private static Map<String, List<ItemStack>> discoverEquipment() {
@@ -188,11 +553,15 @@ public final class AutomaticEnchantmentCatalog {
             if (category != null) {
                 result.computeIfAbsent(category, ignored -> new ArrayList<>()).add(stack);
             }
+            if ("curios".equals(category) && EquipmentTags.isCuriosItem(stack)) {
+                result.computeIfAbsent("curios", ignored -> new ArrayList<>()).add(stack);
+            }
         }
         return result;
     }
 
     private static List<Enchantment> discoverEnchantments(
+            String category,
             List<ItemStack> equipment,
             Set<ResourceLocation> alreadyPresent
     ) {
@@ -202,7 +571,12 @@ public final class AutomaticEnchantmentCatalog {
             if (enchantmentId == null
                     || "minecraft".equals(enchantmentId.getNamespace())
                     || ImperioEnchantmentMastery.MOD_ID.equals(enchantmentId.getNamespace())
-                    || alreadyPresent.contains(enchantmentId)) {
+                    || alreadyPresent.contains(enchantmentId)
+                    // Explicit user exclusion: Random Enchants 2 Instant Death never enters Imperio.
+                    || "instant_death".equals(enchantmentId.getPath())
+                    // Curios-only profiles are intentionally limited to curses, including
+                    // Enigmatic Legacy's Curse of Eternal Binding.
+                    || ("curios".equals(category) && !enchantment.isCurse())) {
                 continue;
             }
 
