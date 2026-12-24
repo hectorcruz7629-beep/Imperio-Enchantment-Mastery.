@@ -52,3 +52,27 @@ Una vez finalizada la fase vanilla, el catálogo podrá descubrir encantamientos
 | Cataclysm, Mowzie's Mobs, BOMD y otros jefes | Seguimiento de encuentro y recompensas | Fase posterior |
 
 **Importante:** “Fase posterior” significa no implementado ni probado.
+
+
+## Clasificación de equipo de otros mods
+
+La resolución del árbol sigue este orden:
+
+1. **Perfil de datapack por ID o tag:** regla explícita y prioritaria; permite asignar cualquier objeto a cualquier árbol cargado.
+2. **Tags de Imperio y tags comunes de Forge:** incluyen `forge:tools/swords`, `forge:tools/axes`, `forge:tools/pickaxes`, `forge:tools/shovels`, `forge:tools/hoes` y `forge:tools/shears`.
+3. **Clases vanilla:** último recurso para objetos que heredan las clases de Minecraft.
+
+Una espada externa que pertenezca a `forge:tools/swords` o a `imperio_enchantment_mastery:weapons/swords` recibe el árbol `sword`. Los perfiles por ID/tag permiten resolver armas que no publican tags estándar o requieren una familia distinta. Los perfiles tienen prioridad sobre la detección general para permitir excepciones.
+
+Ejemplo de perfil:
+
+```json
+{
+  "id": "my_addon:greatsword_profile",
+  "tree": "imperio_enchantment_mastery:sword",
+  "item_tags": ["my_addon:greatswords"],
+  "priority": 100
+}
+```
+
+La clasificación no anula las reglas de compatibilidad: la aplicación del encantamiento sigue validando la categoría del encantamiento y el hook de la mesa del propio objeto. Mods con armas especiales o sistemas de combate propios todavía pueden necesitar un adaptador opcional.

@@ -47,6 +47,14 @@ public final class EquipmentTags {
     public static final TagKey<Item> SHEARS = create("tools/shears");
     public static final TagKey<Item> FISHING_RODS = create("tools/fishing_rods");
 
+    // Common Forge tags provide a safe classification fallback for modded gear.
+    public static final TagKey<Item> FORGE_SWORDS = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/swords"));
+    public static final TagKey<Item> FORGE_AXES = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/axes"));
+    public static final TagKey<Item> FORGE_PICKAXES = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/pickaxes"));
+    public static final TagKey<Item> FORGE_SHOVELS = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/shovels"));
+    public static final TagKey<Item> FORGE_HOES = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/hoes"));
+    public static final TagKey<Item> FORGE_SHEARS = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/shears"));
+
     private EquipmentTags() {
     }
 
@@ -65,8 +73,9 @@ public final class EquipmentTags {
         if (stack == null || stack.isEmpty()) {
             return false;
         }
-        return (tagsEnabled() && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS)
-                || stack.is(TRIDENTS) || stack.is(AXES)))
+        return (tagsEnabled() && (stack.is(SWORDS) || stack.is(FORGE_SWORDS)
+                || stack.is(HEAVY_WEAPONS) || stack.is(TRIDENTS)
+                || stack.is(AXES) || stack.is(FORGE_AXES)))
                 || stack.getItem() instanceof SwordItem
                 || stack.getItem() instanceof AxeItem
                 || stack.getItem() instanceof TridentItem;
@@ -91,8 +100,10 @@ public final class EquipmentTags {
         if (stack == null || stack.isEmpty()) {
             return false;
         }
-        return (tagsEnabled() && (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS)
-                || stack.is(HOES) || stack.is(SHEARS) || stack.is(FISHING_RODS)))
+        return (tagsEnabled() && (stack.is(PICKAXES) || stack.is(FORGE_PICKAXES)
+                || stack.is(AXES) || stack.is(FORGE_AXES) || stack.is(SHOVELS)
+                || stack.is(FORGE_SHOVELS) || stack.is(HOES) || stack.is(FORGE_HOES)
+                || stack.is(SHEARS) || stack.is(FORGE_SHEARS) || stack.is(FISHING_RODS)))
                 || stack.getItem() instanceof PickaxeItem
                 || stack.getItem() instanceof AxeItem
                 || stack.getItem() instanceof ShovelItem
@@ -130,23 +141,23 @@ public final class EquipmentTags {
         if ((tagsEnabled() && stack.is(BOWS)) || stack.getItem() instanceof BowItem) {
             return "bow";
         }
-        if ((tagsEnabled() && stack.is(AXES)) || stack.getItem() instanceof AxeItem) {
+        if ((tagsEnabled() && (stack.is(AXES) || stack.is(FORGE_AXES))) || stack.getItem() instanceof AxeItem) {
             return "axe";
         }
-        if ((tagsEnabled() && stack.is(SWORDS)) || stack.getItem() instanceof SwordItem) {
+        if ((tagsEnabled() && (stack.is(SWORDS) || stack.is(FORGE_SWORDS))) || stack.getItem() instanceof SwordItem) {
             return "sword";
         }
 
-        if ((tagsEnabled() && stack.is(PICKAXES)) || stack.getItem() instanceof PickaxeItem) {
+        if ((tagsEnabled() && (stack.is(PICKAXES) || stack.is(FORGE_PICKAXES))) || stack.getItem() instanceof PickaxeItem) {
             return "pickaxe";
         }
-        if ((tagsEnabled() && stack.is(SHOVELS)) || stack.getItem() instanceof ShovelItem) {
+        if ((tagsEnabled() && (stack.is(SHOVELS) || stack.is(FORGE_SHOVELS))) || stack.getItem() instanceof ShovelItem) {
             return "shovel";
         }
-        if ((tagsEnabled() && stack.is(HOES)) || stack.getItem() instanceof HoeItem) {
+        if ((tagsEnabled() && (stack.is(HOES) || stack.is(FORGE_HOES))) || stack.getItem() instanceof HoeItem) {
             return "hoe";
         }
-        if ((tagsEnabled() && stack.is(SHEARS)) || stack.getItem() instanceof ShearsItem) {
+        if ((tagsEnabled() && (stack.is(SHEARS) || stack.is(FORGE_SHEARS))) || stack.getItem() instanceof ShearsItem) {
             return "shears";
         }
         if ((tagsEnabled() && stack.is(FISHING_RODS)) || stack.getItem() instanceof FishingRodItem) {
@@ -170,6 +181,18 @@ public final class EquipmentTags {
             return "sword";
         }
         return null;
+    }
+
+    public static boolean isSword(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && (stack.is(SWORDS) || stack.is(FORGE_SWORDS)))
+                || stack.getItem() instanceof SwordItem);
+    }
+
+    public static boolean isAxe(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && ((tagsEnabled() && (stack.is(AXES) || stack.is(FORGE_AXES)))
+                || stack.getItem() instanceof AxeItem);
     }
 
     public static boolean isMasteryEligible(ItemStack stack) {

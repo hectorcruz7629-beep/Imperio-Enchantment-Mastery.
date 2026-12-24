@@ -229,6 +229,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.fill(graphX, graphY, graphX + graphWidth, graphY + graphHeight, 0xFF1A1916);
         drawBorder(graphics, graphX, graphY, graphWidth, graphHeight, 0xFF51483B);
         drawMapGrid(graphics);
+        drawStatusLegend(graphics);
         drawTreeControls(graphics);
 
         if (tree == null) {
@@ -474,8 +475,8 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     private int connectorColor(String state) {
         return switch (state) {
-            case "active" -> 0xFF7EBA91;
-            case "copper" -> 0xFFD0A05E;
+            case "active" -> 0xFFD8B54F;
+            case "copper" -> 0xFFE58C3E;
             default -> 0xFF5A554B;
         };
     }
@@ -683,13 +684,20 @@ public final class ImperioEnchantmentScreen extends Screen {
             int[] point = positions.get(id);
             if (point == null) continue;
 
+            if (point[0] < graphX - NODE_SIZE || point[0] > graphX + graphWidth + NODE_SIZE
+                    || point[1] < graphY - NODE_SIZE || point[1] > graphY + graphHeight + NODE_SIZE) continue;
+
             boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
+            boolean applied = hasSelectedEnchantmentApplied(node);
             boolean selected = id.equals(selectedNodeId);
             boolean hovered = isPointOnNode(mouseX, mouseY, point[0], point[1]);
-            int frameColor = selected || hovered ? 0xFFE6C17A
-                    : unlocked ? 0xFF76A985 : rarityColor(node);
-            int fillColor = selected ? 0xFF51412C : (unlocked ? 0xFF293B30 : 0xFF292723);
+            String visualState = getNodeVisualState(node);
+            int frameColor = nodeStateColor(visualState);
+            int fillColor = nodeStateFill(visualState);
 
+            if (selected || hovered) {
+                fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 + 5, 0xFFE8D9B8);
+            }
             fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 + 3, 0xFF0D0C0A);
             fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 + 1, frameColor);
             fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 - 2, fillColor);
@@ -730,6 +738,13 @@ public final class ImperioEnchantmentScreen extends Screen {
                     graphics.drawCenteredString(font, titleLines.get(line), labelX + labelWidth / 2,
                             labelY + line * 8, MAIN_TEXT);
                 }
+            }
+
+            if (applied || unlocked) {
+                graphics.fill(point[0] + 8, point[1] - 13, point[0] + 15, point[1] - 6,
+                        applied ? 0xFFFFD65A : 0xFFE6B35B);
+                graphics.drawCenteredString(font, applied ? "✓" : "•",
+                        point[0] + 11, point[1] - 12, 0xFF241C10);
             }
 
             if (unlocked && node.has("enchantment")) {
@@ -875,15 +890,19 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
 
         String reason = getUnlockBlockReason(node);
+        String visualState = getNodeVisualState(node);
         if (reason == null) {
-            y = drawWrapped(graphics, Component.translatable(unlocked
-                    ? "screen.imperio_enchantment_mastery.node_unlocked"
-                    : "screen.imperio_enchantment_mastery.node_available"),
-                    x, y, textWidth, 0xFF9BC7A5) + 5;
+            String stateKey = unlocked
+                    ? (hasSelectedEnchantmentApplied(node)
+                        ? "screen.imperio_enchantment_mastery.node_applied"
+                        : "screen.imperio_enchantment_mastery.node_unlocked")
+                    : "screen.imperio_enchantment_mastery.node_available";
+            y = drawWrapped(graphics, Component.translatable(stateKey),
+                    x, y, textWidth, nodeStateColor(visualState)) + 5;
         } else {
             y = drawWrapped(graphics,
                     Component.translatable("screen.imperio_enchantment_mastery.block." + reason),
-                    x, y, textWidth, 0xFFD58E83) + 3;
+                    x, y, textWidth, nodeStateColor(visualState)) + 3;
             if (blockingEnchantmentName != null) {
                 Component detail = Component.translatable(
                         "screen.imperio_enchantment_mastery.block."
@@ -908,9 +927,18 @@ public final class ImperioEnchantmentScreen extends Screen {
                     Component.translatable("screen.imperio_enchantment_mastery.effect_description"),
                     x, y, 0xFFE0C18B, false);
             y += 13;
-            y = drawWrapped(graphics,
-                    Component.translatable(node.get("effect_description").getAsString()),
-                    x, y, textWidth, MAIN_TEXT) + 4;
+            Component effectText = Component.translatable(node.get("effect_description").getAsString());
+            for (String effectLine : effectText.getString().split("\\n")) {
+                String trimmed = effectLine.stripLeading();
+                int effectColor = trimmed.startsWith("✚") ? 0xFF9FD7A4
+                        : trimmed.startsWith("−") ? 0xFFE18A80
+                        : trimmed.startsWith("◷") || trimmed.startsWith("◎")
+                        || trimmed.startsWith("⚔") || trimmed.startsWith("◆")
+                        ? 0xFFE0C18B : MAIN_TEXT;
+                y = drawWrapped(graphics, Component.literal(effectLine),
+                        x, y, textWidth, effectColor) + 2;
+            }
+            y += 2;
         }
 
         infoContentHeight = Math.max(0, y + infoScrollOffset - (contentTop + 3));
@@ -1175,13 +1203,11 @@ public final class ImperioEnchantmentScreen extends Screen {
         int y = panelY + panelHeight - 65;
         int w = infoWidth - 20;
         int h = 18;
-        int background = available
-                ? (unlocked ? 0xFF354139 : 0xFF554832)
-                : 0xFF302D28;
-        graphics.fill(x, y, x + w, y + h, background);
-        graphics.fill(x + 2, y + 2, x + w - 2, y + 3, available ? 0xFFE1C18B : 0xFF625B50);
+        String visualState = getNodeVisualState(node);
+        graphics.fill(x, y, x + w, y + h, nodeStateFill(visualState));
+        graphics.fill(x + 2, y + 2, x + w - 2, y + 3, nodeStateColor(visualState));
         graphics.fill(x + 2, y + h - 3, x + w - 2, y + h - 2, 0xFF161411);
-        drawBorder(graphics, x, y, w, h, available ? 0xFFB8A477 : BORDER);
+        drawBorder(graphics, x, y, w, h, nodeStateColor(visualState));
 
         boolean milestoneComplete = unlocked && !node.has("enchantment");
         String key = milestoneComplete ? "screen.imperio_enchantment_mastery.milestone_complete"
@@ -1321,6 +1347,58 @@ public final class ImperioEnchantmentScreen extends Screen {
             return "experience";
         }
         return null;
+    }
+
+    private String getNodeVisualState(JsonObject node) {
+        if (node == null) return "locked";
+        ResourceLocation id = nodeId(node);
+        if (id != null && ItemMasteryData.hasUnlockedNode(getHeldItem(), id)) return "acquired";
+
+        String reason = getUnlockBlockReason(node);
+        if (reason == null) return "available";
+        return switch (reason) {
+            case "incompatible_item", "incompatible_existing", "choice_locked" -> "incompatible";
+            default -> "locked";
+        };
+    }
+
+    private int nodeStateColor(String state) {
+        return switch (state) {
+            case "acquired" -> 0xFFFFD65A;
+            case "available" -> 0xFFFFA34A;
+            case "incompatible" -> 0xFFE05A52;
+            default -> 0xFF85878B;
+        };
+    }
+
+    private int nodeStateFill(String state) {
+        return switch (state) {
+            case "acquired" -> 0xFF55451F;
+            case "available" -> 0xFF57371F;
+            case "incompatible" -> 0xFF542522;
+            default -> 0xFF323230;
+        };
+    }
+
+    private void drawStatusLegend(GuiGraphics graphics) {
+        if (graphWidth < 260 || graphHeight < 90) return;
+        int x = graphX + 7;
+        int y = graphY + graphHeight - 36;
+        graphics.fill(x, y, x + 246, y + 30, 0xE5100F0D);
+        drawBorder(graphics, x, y, 246, 30, 0xFF51483B);
+        drawLegendEntry(graphics, x + 7, y + 6, "acquired",
+                "screen.imperio_enchantment_mastery.legend.acquired");
+        drawLegendEntry(graphics, x + 129, y + 6, "available",
+                "screen.imperio_enchantment_mastery.legend.available");
+        drawLegendEntry(graphics, x + 7, y + 18, "locked",
+                "screen.imperio_enchantment_mastery.legend.locked");
+        drawLegendEntry(graphics, x + 129, y + 18, "incompatible",
+                "screen.imperio_enchantment_mastery.legend.incompatible");
+    }
+
+    private void drawLegendEntry(GuiGraphics graphics, int x, int y, String state, String key) {
+        graphics.fill(x, y + 1, x + 6, y + 7, nodeStateColor(state));
+        graphics.drawString(font, Component.translatable(key), x + 10, y, 0xFFE0D8CA, false);
     }
 
     private int rarityColor(JsonObject node) {

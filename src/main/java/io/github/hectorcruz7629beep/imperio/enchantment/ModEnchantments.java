@@ -416,9 +416,9 @@ public final class ModEnchantments {
         public boolean canEnchant(ItemStack stack) {
             if (stack == null || stack.isEmpty()) return false;
             return switch (profile) {
-                case SWORD_AXE -> isSword(stack) || isAxe(stack);
-                case SWORD -> isSword(stack);
-                case AXE -> isAxe(stack);
+                case SWORD_AXE -> EquipmentTags.isSword(stack) || EquipmentTags.isAxe(stack);
+                case SWORD -> EquipmentTags.isSword(stack);
+                case AXE -> EquipmentTags.isAxe(stack);
                 case ARMOR -> isArmor(stack);
                 case HELMET -> stack.is(EquipmentTags.HELMETS)
                         || stack.getItem() instanceof ArmorItem armor
@@ -466,14 +466,6 @@ public final class ModEnchantments {
         @Override
         public boolean isCurse() {
             return curse;
-        }
-
-        private static boolean isSword(ItemStack stack) {
-            return stack.is(EquipmentTags.SWORDS) || stack.getItem() instanceof SwordItem;
-        }
-
-        private static boolean isAxe(ItemStack stack) {
-            return stack.is(EquipmentTags.AXES) || stack.getItem() instanceof AxeItem;
         }
 
         private static boolean isArmor(ItemStack stack) {
