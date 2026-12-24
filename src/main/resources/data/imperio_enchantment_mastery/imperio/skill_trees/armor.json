@@ -175,8 +175,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": 4,
-        "y": 1
+        "x": 0,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_vanishing_curse.title",
@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:armor/ench_unbreaking"
+          "node": "imperio_enchantment_mastery:armor/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -1471,6 +1471,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/leggings"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
         }
       ],
       "enchantment": "minecraft:swift_sneak",
@@ -1560,7 +1564,7 @@
       "rarity": "rare",
       "position": {
         "x": 2,
-        "y": -1
+        "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_thorns.title",
@@ -1585,6 +1589,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_binding_curse"
         }
       ],
       "enchantment": "minecraft:thorns",
@@ -1673,8 +1681,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": 2,
-        "y": 1
+        "x": 0,
+        "y": 4
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.armor.ench_binding_curse.title",
@@ -1754,6 +1762,18 @@
     {
       "from": "imperio_enchantment_mastery:armor/ench_unbreaking",
       "to": "imperio_enchantment_mastery:armor/ench_binding_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/ench_mending",
+      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:armor/ench_swift_sneak"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/ench_binding_curse",
+      "to": "imperio_enchantment_mastery:armor/ench_thorns"
     }
   ],
   "branches": [
@@ -1790,6 +1810,11 @@
     {
       "id": "armor_branch_7",
       "root": "imperio_enchantment_mastery:armor/ench_binding_curse",
+      "title": "branch.imperio_enchantment_mastery.armor.curses"
+    },
+    {
+      "id": "armor_curse_branch",
+      "root": "imperio_enchantment_mastery:armor/ench_vanishing_curse",
       "title": "branch.imperio_enchantment_mastery.armor.curses"
     }
   ]
