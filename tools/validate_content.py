@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9/._-]+$")
 ALLOWED_NODE_KINDS = {"normal", "exclusive", "special"}
 ALLOWED_REQUIREMENTS = {
-    "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
+    "node_unlocked", "node_unlocked_any", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
 }
 ALLOWED_EFFECTS = {
     "unlock_enchantment", "attribute_modifier", "unlock_tree", "ability", "damage_modifier"
@@ -238,6 +238,14 @@ def validate_tree(path: Path, data: Any) -> None:
                     error(path, f"{prefix}.requirements[{req_index}] has unsupported type")
                 elif req.get("type") == "item_tag" and not is_resource_id(req.get("tag")):
                     error(path, f"{prefix}.requirements[{req_index}].tag must be a resource ID")
+                elif req.get("type") == "node_unlocked" and not is_resource_id(req.get("node")):
+                    error(path, f"{prefix}.requirements[{req_index}].node must be a resource ID")
+                elif req.get("type") == "node_unlocked_any":
+                    alternatives = req.get("nodes")
+                    if not isinstance(alternatives, list) or not alternatives:
+                        error(path, f"{prefix}.requirements[{req_index}].nodes must be a non-empty array")
+                    elif any(not is_resource_id(node_id) for node_id in alternatives):
+                        error(path, f"{prefix}.requirements[{req_index}].nodes must contain resource IDs")
 
         effects = node.get("effects", [])
         if not isinstance(effects, list):
@@ -273,14 +281,21 @@ def validate_tree(path: Path, data: Any) -> None:
 
     for node_id, node in node_by_id.items():
         for req_index, requirement in enumerate(node.get("requirements", [])):
-            if not isinstance(requirement, dict) or requirement.get("type") != "node_unlocked":
+            if not isinstance(requirement, dict):
                 continue
-            required_node = requirement.get("node")
-            if not is_resource_id(required_node) or required_node not in node_by_id:
-                error(
-                    path,
-                    f"node '{node_id}' requirement[{req_index}] references missing node '{required_node}'",
-                )
+            requirement_type = requirement.get("type")
+            if requirement_type == "node_unlocked":
+                required_nodes = [requirement.get("node")]
+            elif requirement_type == "node_unlocked_any":
+                required_nodes = requirement.get("nodes", [])
+            else:
+                continue
+            for required_node in required_nodes:
+                if not is_resource_id(required_node) or required_node not in node_by_id:
+                    error(
+                        path,
+                        f"node '{node_id}' requirement[{req_index}] references missing node '{required_node}'",
+                    )
 
     for group, counts in choice_kinds.items():
         if counts["exclusive"] and counts["special"]:
