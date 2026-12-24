@@ -9,7 +9,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Small, versioned channel for tree previews and server-authoritative node unlocks. */
 public final class ImperioNetwork {
-    private static final String PROTOCOL = "4";
+    private static final String PROTOCOL = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, "main"),
             () -> PROTOCOL,
@@ -62,10 +62,22 @@ public final class ImperioNetwork {
                 RemoveEnchantmentPacket::decode,
                 RemoveEnchantmentPacket::handle
         );
+
+        CHANNEL.registerMessage(
+                5,
+                SecondJumpPacket.class,
+                SecondJumpPacket::encode,
+                SecondJumpPacket::decode,
+                SecondJumpPacket::handle
+        );
     }
 
     public static void requestTreeData() {
         CHANNEL.sendToServer(new RequestTreeDataPacket());
+    }
+
+    public static void requestSecondJump() {
+        CHANNEL.sendToServer(new SecondJumpPacket());
     }
 
     public static void requestUnlock(ResourceLocation treeId, ResourceLocation nodeId) {
