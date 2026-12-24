@@ -83,6 +83,10 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private ResourceLocation getTreeId() {
+        ResourceLocation serverSelectedTree = SkillTreeClientCache.getActiveTreeId();
+        if (serverSelectedTree != null) {
+            return serverSelectedTree;
+        }
         String category = EquipmentTags.getTreeCategory(getHeldItem());
         return category == null ? null : new ResourceLocation("imperio_enchantment_mastery", category);
     }
