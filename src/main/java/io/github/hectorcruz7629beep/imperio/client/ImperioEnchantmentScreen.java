@@ -31,7 +31,7 @@ import java.util.Map;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Data-driven branching mastery tree. Node unlocks are always validated by the server. */
+/** Data-driven enchantment skill tree. The held item is the root; nodes represent enchantments and each branch shows its actual unlock path. Node unlocks are always validated by the server. */
 public final class ImperioEnchantmentScreen extends Screen {
     private static final int PANEL_BACKGROUND = 0xFF191817;
     private static final int PANEL_INNER = 0xFF24211D;
