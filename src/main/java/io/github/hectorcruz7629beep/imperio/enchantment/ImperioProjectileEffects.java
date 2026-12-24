@@ -22,6 +22,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
@@ -99,6 +100,17 @@ public final class ImperioProjectileEffects {
             family = "bow";
         } else {
             return;
+        }
+        if ("bow".equals(family)) {
+            int lightString = level(weapon, "light_string");
+            int thornString = level(weapon, "thorn_string");
+            if (lightString > 0 || thornString > 0) {
+                event.setCharge(event.getCharge() + 2 * lightString + 2 * thornString);
+            }
+            if (thornString > 0) {
+                weapon.hurtAndBreak(thornString, shooter,
+                        entity -> entity.broadcastBreakEvent(shooter.getUsedItemHand()));
+            }
         }
         shooter.getPersistentData().put(PENDING_SHOT,
                 captureShot(weapon, shooter, family, event.getCharge()));
@@ -326,6 +338,11 @@ public final class ImperioProjectileEffects {
         }
 
         if (crossbow) {
+            int siegeScope = level(shot, "siege_scope");
+            if (siegeScope > 0 && shot.getBoolean("sneaking")) {
+                damage *= 1.0F + 0.07F * siegeScope;
+            }
+
             int piercing = level(shot, "armor_piercing_bolt");
             if (piercing > 0 && target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) != null) {
                 damage *= 1.0F + Math.min(0.30F,
@@ -371,6 +388,18 @@ public final class ImperioProjectileEffects {
             int explosive = level(shot, "explosive_bolt");
             if (explosive > 0) {
                 areaDamage(shooter, target, damage * (0.18F + 0.05F * explosive), 2.0D + explosive);
+            }
+
+            int brimstoneChamber = level(shot, "brimstone_chamber");
+            if (brimstoneChamber > 0) {
+                target.setSecondsOnFire(3 + 2 * brimstoneChamber);
+                double radius = 2.0D + 0.6D * brimstoneChamber;
+                areaDamage(shooter, target, damage * (0.10F + 0.04F * brimstoneChamber), radius);
+                for (LivingEntity nearby : target.level().getEntitiesOfClass(
+                        LivingEntity.class, target.getBoundingBox().inflate(radius),
+                        entity -> entity != target && entity != shooter && entity.isAlive())) {
+                    nearby.setSecondsOnFire(2 + brimstoneChamber);
+                }
             }
 
             int overload = level(shot, "overload");
@@ -482,6 +511,27 @@ public final class ImperioProjectileEffects {
         }
 
         event.setAmount(Math.max(0.0F, damage));
+    }
+
+    @SubscribeEvent
+    public static void onCrossbowBlockImpact(ProjectileImpactEvent event) {
+        if (event.getProjectile().level().isClientSide
+                || !(event.getProjectile() instanceof AbstractArrow projectile)
+                || !(projectile.getOwner() instanceof Player shooter)
+                || !(event.getRayTraceResult() instanceof net.minecraft.world.phys.BlockHitResult)) return;
+
+        CompoundTag shot = projectile.getPersistentData().getCompound(PROJECTILE_DATA);
+        if (shot.isEmpty() || !"crossbow".equals(shot.getString("family"))) return;
+        int climberHook = level(shot, "climber_hook");
+        if (climberHook <= 0) return;
+
+        Vec3 anchor = event.getRayTraceResult().getLocation();
+        if (shooter.distanceToSqr(anchor) > 64.0D * 64.0D) return;
+        Vec3 pull = anchor.subtract(shooter.position()).normalize();
+        double strength = Math.min(0.65D, 0.22D + 0.12D * climberHook);
+        shooter.setDeltaMovement(shooter.getDeltaMovement().add(pull.scale(strength)));
+        shooter.fallDistance = 0.0F;
+        shooter.hurtMarked = true;
     }
 
     private static void applyBleed(LivingEntity target, Player shooter, int level) {
