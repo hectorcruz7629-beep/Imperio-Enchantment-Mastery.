@@ -14,6 +14,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.living.LivingUseTotemEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
@@ -44,6 +45,16 @@ public final class ItemMasteryEvents {
                 if (EquipmentTags.isArmor(piece)) ItemMasteryData.addExperience(piece, xp);
             }
         }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onTotemUsed(LivingUseTotemEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer)
+                || event.getTotem().isEmpty()) return;
+        ItemMasteryData.addExperience(
+                event.getTotem(),
+                ImperioConfig.COMMON.totemXpPerUse.get()
+        );
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
