@@ -39,7 +39,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private static final int BORDER = 0xFF756B5B;
     private static final int MUTED_TEXT = 0xFFB7AC99;
     private static final int MAIN_TEXT = 0xFFE9E1D3;
-    private static final int NODE_SIZE = 34;
+    private static final int NODE_SIZE = 30;
     private static final ResourceLocation GUI_PANEL = new ResourceLocation("imperio", "textures/gui/enchantment_tree/tree_panel.png");
     private static final ResourceLocation GUI_MAP = new ResourceLocation("imperio", "textures/gui/enchantment_tree/map_background.png");
     private static final ResourceLocation GUI_HEADER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/header.png");
@@ -217,17 +217,19 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void calculateLayout() {
-        panelWidth = Math.min(1080, Math.max(320, width - 16));
-        panelHeight = Math.min(560, Math.max(230, height - 16));
+        // Leave a little breathing room around the whole window instead of
+        // filling almost the entire game viewport.
+        panelWidth = Math.min(980, Math.max(320, width - 40));
+        panelHeight = Math.min(520, Math.max(230, height - 40));
         panelX = (width - panelWidth) / 2;
         panelY = (height - panelHeight) / 2;
 
-        infoWidth = Math.min(286, Math.max(178, panelWidth / 3));
+        infoWidth = Math.min(258, Math.max(176, panelWidth / 3));
         infoX = panelX + panelWidth - infoWidth - 10;
         graphX = panelX + 12;
-        graphY = panelY + 48;
+        graphY = panelY + 46;
         graphWidth = infoX - graphX - 10;
-        graphHeight = panelHeight - 82;
+        graphHeight = panelHeight - 78;
 
         graphCenterX = graphX + graphWidth / 2;
         graphCenterY = graphY + graphHeight / 2;
@@ -255,10 +257,12 @@ public final class ImperioEnchantmentScreen extends Screen {
         minGridX = minX;
 
         int columns = Math.max(1, maxX - minX);
-        int horizontalFit = Math.max(16, (graphWidth - 54 - NODE_SIZE - 12) / columns);
-        int verticalFit = Math.max(16, (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
-        scaleX = Math.max(16, Math.min(66, horizontalFit));
-        scaleY = Math.max(16, Math.min(48, verticalFit));
+        int horizontalFit = Math.max(32,
+                (graphWidth - 58 - NODE_SIZE / 2 - 24) / columns);
+        int verticalFit = Math.max(30,
+                (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
+        scaleX = Math.max(32, Math.min(52, horizontalFit));
+        scaleY = Math.max(30, Math.min(38, verticalFit));
     }
 
     private void drawMapGrid(GuiGraphics graphics) {
@@ -281,7 +285,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             JsonObject position = node.getAsJsonObject("position");
             int x = position.get("x").getAsInt();
             int y = position.get("y").getAsInt();
-            int screenX = graphX + 48 + (x - minGridX) * scaleX;
+            int screenX = graphX + 58 + (x - minGridX) * scaleX;
             int screenY = graphCenterY + y * scaleY;
             positions.put(id, new int[]{screenX, screenY});
         }
@@ -303,6 +307,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         Map<ResourceLocation, int[]> positions = buildPositions(nodes);
         int hubX = graphX + 18;
         int hubY = graphCenterY;
+        int trunkX = graphX + 41;
         for (JsonElement element : nodes) {
             if (!element.isJsonObject()) continue;
             JsonObject node = element.getAsJsonObject();
@@ -313,10 +318,15 @@ public final class ImperioEnchantmentScreen extends Screen {
 
             boolean unlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), id);
             int color = connectorColor(unlocked ? "active" : "copper");
-            int branchX = Math.max(hubX + 14, point[0] - NODE_SIZE / 2 - 8);
-            drawWireHorizontal(graphics, hubX + 12, branchX, hubY, color);
-            drawWireVertical(graphics, branchX, hubY, point[1], color);
-            drawWireHorizontal(graphics, branchX, point[0] - NODE_SIZE / 2, point[1], color);
+            int startX = hubX + 17;
+            int endX = point[0] - NODE_SIZE / 2 - 4;
+            if (endX <= startX) continue;
+
+            int laneX = Math.min(trunkX, endX - 2);
+            drawWireHorizontal(graphics, startX, laneX, hubY, color);
+            drawWireVertical(graphics, laneX, hubY, point[1], color);
+            drawWireHorizontal(graphics, laneX, endX, point[1], color);
+            drawArrowHead(graphics, endX, point[1], color);
         }
     }
 
@@ -414,43 +424,44 @@ public final class ImperioEnchantmentScreen extends Screen {
         int left = Math.min(x0, x1);
         int right = Math.max(x0, x1);
         if (right <= left) return;
-        graphics.fill(left, y - 1, right, y + 2, 0xFF0D0C0A);
-        graphics.fill(left, y, right, y + 1, color);
+        graphics.fill(left, y - 2, right, y + 3, 0xFF0D0C0A);
+        graphics.fill(left, y - 1, right, y + 2, color);
     }
 
     private void drawWireVertical(GuiGraphics graphics, int x, int y0, int y1, int color) {
         int top = Math.min(y0, y1);
         int bottom = Math.max(y0, y1);
         if (bottom <= top) return;
-        graphics.fill(x - 1, top, x + 2, bottom, 0xFF0D0C0A);
-        graphics.fill(x, top, x + 1, bottom, color);
+        graphics.fill(x - 2, top, x + 3, bottom, 0xFF0D0C0A);
+        graphics.fill(x - 1, top, x + 2, bottom, color);
+    }
+
+    /** A clear right-facing arrow marks the direction in which mastery advances. */
+    private void drawArrowHead(GuiGraphics graphics, int x, int y, int color) {
+        graphics.fill(x - 7, y - 1, x + 1, y + 2, color);
+        graphics.fill(x - 3, y - 4, x - 1, y + 5, color);
+        graphics.fill(x - 1, y - 3, x + 1, y + 4, color);
+        graphics.fill(x + 1, y - 2, x + 3, y + 3, color);
     }
 
     private void drawBranchConnection(
             GuiGraphics graphics, int x0, int y0, int x1, int y1, String state
     ) {
         int color = connectorColor(state);
-        int dx = x1 - x0;
-        int dy = y1 - y0;
-        if (dx == 0 && dy == 0) return;
+        if (x1 <= x0) return; // Every prerequisite route must advance toward the right.
 
-        if (Math.abs(dx) >= Math.abs(dy)) {
-            int direction = dx >= 0 ? 1 : -1;
-            int startX = x0 + direction * (NODE_SIZE / 2);
-            int endX = x1 - direction * (NODE_SIZE / 2);
-            int middleX = startX + (endX - startX) / 2;
-            drawWireHorizontal(graphics, startX, middleX, y0, color);
-            drawWireVertical(graphics, middleX, y0, y1, color);
-            drawWireHorizontal(graphics, middleX, endX, y1, color);
-        } else {
-            int direction = dy >= 0 ? 1 : -1;
-            int startY = y0 + direction * (NODE_SIZE / 2);
-            int endY = y1 - direction * (NODE_SIZE / 2);
-            int middleY = startY + (endY - startY) / 2;
-            drawWireVertical(graphics, x0, startY, middleY, color);
-            drawWireHorizontal(graphics, x0, x1, middleY, color);
-            drawWireVertical(graphics, x1, middleY, endY, color);
-        }
+        int startX = x0 + NODE_SIZE / 2 + 2;
+        int endX = x1 - NODE_SIZE / 2 - 5;
+        if (endX <= startX) return;
+
+        // Route each dependency as a readable three-part path: out, turn, enter.
+        // This keeps the connector outside both circular nodes and makes its
+        // direction unmistakable even where several branches converge.
+        int laneX = startX + Math.max(8, (endX - startX) / 2);
+        drawWireHorizontal(graphics, startX, laneX, y0, color);
+        drawWireVertical(graphics, laneX, y0, y1, color);
+        drawWireHorizontal(graphics, laneX, endX, y1, color);
+        drawArrowHead(graphics, endX, y1, color);
     }
 
     private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
@@ -582,9 +593,9 @@ public final class ImperioEnchantmentScreen extends Screen {
     private void drawCentralItem(GuiGraphics graphics) {
         int centerX = graphX + 18;
         int centerY = graphCenterY;
-        fillCircle(graphics, centerX, centerY, 18, 0xFF0D0C0A);
-        fillCircle(graphics, centerX, centerY, 16, 0xFFB18A52);
-        fillCircle(graphics, centerX, centerY, 13, 0xFF29251F);
+        fillCircle(graphics, centerX, centerY, 16, 0xFF0D0C0A);
+        fillCircle(graphics, centerX, centerY, 14, 0xFFB18A52);
+        fillCircle(graphics, centerX, centerY, 11, 0xFF29251F);
         ItemStack display = getHeldItem().isEmpty() ? new ItemStack(Items.BOOK) : getHeldItem();
         graphics.renderItem(display, centerX - 8, centerY - 8);
         graphics.renderItemDecorations(font, display, centerX - 8, centerY - 8);
