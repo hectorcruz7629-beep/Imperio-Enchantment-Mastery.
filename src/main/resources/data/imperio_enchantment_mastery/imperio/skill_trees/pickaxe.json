@@ -2281,90 +2281,6 @@
           "experience_levels": 5
         }
       ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:pickaxe/catalog_convergence_igneous_prospector",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": 12,
-        "y": 0
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.title",
-      "description": "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.description",
-      "effect_description": "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 8
-          },
-          {
-            "item": "minecraft:blaze_powder",
-            "count": 5
-          },
-          {
-            "item": "minecraft:magma_cream",
-            "count": 3
-          },
-          {
-            "item": "minecraft:fire_charge",
-            "count": 1
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 2
-          }
-        ],
-        "experience_levels": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/pickaxes"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:pickaxe/catalog_miners_vein"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:pickaxe/catalog_inner_forge"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_igneous_prospector",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:blaze_powder",
-              "count": 3
-            },
-            {
-              "item": "minecraft:magma_cream",
-              "count": 2
-            },
-            {
-              "item": "minecraft:fire_charge",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        }
-      ]
     }
   ],
   "connections": [
@@ -2431,14 +2347,6 @@
     {
       "from": "imperio_enchantment_mastery:pickaxe/catalog_soul_pocket",
       "to": "imperio_enchantment_mastery:pickaxe/catalog_cursed_greed"
-    },
-    {
-      "from": "imperio_enchantment_mastery:pickaxe/catalog_miners_vein",
-      "to": "imperio_enchantment_mastery:pickaxe/catalog_convergence_igneous_prospector"
-    },
-    {
-      "from": "imperio_enchantment_mastery:pickaxe/catalog_inner_forge",
-      "to": "imperio_enchantment_mastery:pickaxe/catalog_convergence_igneous_prospector"
     }
   ],
   "branches": [
@@ -2466,11 +2374,6 @@
       "id": "catalog_utility",
       "root": "imperio_enchantment_mastery:pickaxe/catalog_grateful_steel",
       "title": "branch.imperio_enchantment_mastery.pickaxe.catalog_utility"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:pickaxe/catalog_convergence_igneous_prospector",
-      "title": "branch.imperio_enchantment_mastery.pickaxe.catalog_convergences"
     }
   ]
 }
