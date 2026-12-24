@@ -1769,5 +1769,6 @@
   "branch.imperio_enchantment_mastery.automatic.mobility": "Mobility — automatic discovery",
   "branch.imperio_enchantment_mastery.automatic.utility": "Utility — automatic discovery",
   "branch.imperio_enchantment_mastery.automatic.curses": "Curses — automatic discovery",
-  "branch.imperio_enchantment_mastery.automatic.general": "Other enchantments — automatic discovery"
+  "branch.imperio_enchantment_mastery.automatic.general": "Other enchantments — automatic discovery",
+  "tree.imperio_enchantment_mastery.curios.title": "Curios — Cursed Accessories"
 }
