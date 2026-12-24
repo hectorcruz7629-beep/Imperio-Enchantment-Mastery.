@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/ench_mending"
+          "node": "imperio_enchantment_mastery:tool/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -412,7 +412,7 @@
       "to": "imperio_enchantment_mastery:tool/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:tool/ench_mending",
+      "from": "imperio_enchantment_mastery:tool/ench_unbreaking",
       "to": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
     }
   ],
@@ -426,6 +426,11 @@
       "id": "shears_branch_2",
       "root": "imperio_enchantment_mastery:tool/ench_efficiency",
       "title": "branch.imperio_enchantment_mastery.shears.cutting"
+    },
+    {
+      "id": "shears_curse_branch",
+      "root": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.shears.curses"
     }
   ]
 }
