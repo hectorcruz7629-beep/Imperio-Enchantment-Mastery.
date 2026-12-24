@@ -36,7 +36,7 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
     private static final Gson GSON = new GsonBuilder().create();
     private static final Set<String> NODE_KINDS = Set.of("normal", "exclusive", "special");
     private static final Set<String> REQUIREMENT_TYPES = Set.of(
-            "node_unlocked", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
+            "node_unlocked", "node_unlocked_any", "boss_defeated", "item", "item_tag", "player_level", "world_flag"
     );
     private static final Set<String> EFFECT_TYPES = Set.of(
             "unlock_enchantment", "attribute_modifier", "unlock_tree", "ability", "damage_modifier"
@@ -113,15 +113,31 @@ public final class SkillTreeReloadListener extends SimpleJsonResourceReloadListe
 
             for (int index = 0; index < requirements.size(); index++) {
                 JsonObject requirement = requirements.get(index).getAsJsonObject();
-                if (!"node_unlocked".equals(requiredString(requirement, "type"))) {
-                    continue;
-                }
-
-                ResourceLocation requiredNode = requiredId(requirement, "node");
-                if (!nodes.containsKey(requiredNode)) {
-                    throw new JsonParseException(
-                            "Node '" + entry.getKey() + "' requires missing node '" + requiredNode + "'."
-                    );
+                String requirementType = requiredString(requirement, "type");
+                if ("node_unlocked".equals(requirementType)) {
+                    ResourceLocation requiredNode = requiredId(requirement, "node");
+                    if (!nodes.containsKey(requiredNode)) {
+                        throw new JsonParseException(
+                                "Node '" + entry.getKey() + "' requires missing node '" + requiredNode + "'."
+                        );
+                    }
+                } else if ("node_unlocked_any".equals(requirementType)) {
+                    JsonArray alternatives = requiredArray(requirement, "nodes");
+                    if (alternatives.isEmpty()) {
+                        throw new JsonParseException(
+                                "Node '" + entry.getKey() + "' has an empty node_unlocked_any requirement."
+                        );
+                    }
+                    for (int alternativeIndex = 0; alternativeIndex < alternatives.size(); alternativeIndex++) {
+                        JsonElement alternative = alternatives.get(alternativeIndex);
+                        ResourceLocation requiredNode = ResourceLocation.tryParse(alternative.getAsString());
+                        if (requiredNode == null || !nodes.containsKey(requiredNode)) {
+                            throw new JsonParseException(
+                                    "Node '" + entry.getKey() + "' references missing alternative node '"
+                                            + alternative + "'."
+                            );
+                        }
+                    }
                 }
             }
         }
