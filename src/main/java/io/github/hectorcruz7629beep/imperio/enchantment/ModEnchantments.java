@@ -398,6 +398,7 @@ public final class ModEnchantments {
             pair("mo_enchants:lifesteal", "minecraft:fire_aspect"),
             pair("mo_enchants:venomfang", "minecraft:fire_aspect"),
             pair("mo_enchants:panic", "mo_enchants:swiftness"),
+            pair("mo_enchants:panic", "minecraft:soul_speed"),
             pair("mo_enchants:reach", "mo_enchants:smelting_touch"),
             pair("mo_enchants:reach", "minecraft:fortune"),
             pair("mo_enchants:reach", "minecraft:silk_touch"),
