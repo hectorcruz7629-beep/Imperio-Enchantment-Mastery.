@@ -37,10 +37,10 @@ public final class RequestTreeDataPacket {
                 return;
             }
 
-            String category = EquipmentTags.getTreeCategory(player.getMainHandItem());
-            if (category == null) {
+            ResourceLocation treeId = SkillTreeReloadListener.ItemProfiles.getTreeId(player.getMainHandItem());
+            if (treeId == null) {
                 ImperioEnchantmentMastery.LOGGER.warn(
-                        "[Imperio] Tree request rejected: unsupported held item '{}'.",
+                        "[Imperio] Tree request rejected: no datapack profile or built-in family for item '{}'.",
                         player.getMainHandItem()
                 );
                 ImperioNetwork.sendTreeStatus(
@@ -51,7 +51,7 @@ public final class RequestTreeDataPacket {
                 return;
             }
 
-            ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
+            String category = treeId.getPath();
             ResourceLocation heldItemId = ForgeRegistries.ITEMS.getKey(player.getMainHandItem().getItem());
             ImperioEnchantmentMastery.LOGGER.info(
                     "[Imperio] Tree request from {}: heldItem={}, category={}, treeId={}, cachedTrees={}.",
@@ -73,7 +73,7 @@ public final class RequestTreeDataPacket {
                     SkillTreeReloadListener.getLoadedTrees().keySet()
             );
 
-            tree = loadFallbackTree(player, treeId, category);
+            tree = loadFallbackTree(player, treeId);
             if (tree == null) {
                 ImperioEnchantmentMastery.LOGGER.error(
                         "[Imperio] Tree '{}' could not be loaded from the reload cache, server ResourceManager, or mod JAR.",
@@ -90,12 +90,11 @@ public final class RequestTreeDataPacket {
 
     private static SkillTreeDefinition loadFallbackTree(
             ServerPlayer player,
-            ResourceLocation treeId,
-            String category
+            ResourceLocation treeId
     ) {
         ResourceLocation resourceId = new ResourceLocation(
-                ImperioEnchantmentMastery.MOD_ID,
-                "imperio/skill_trees/" + category + ".json"
+                treeId.getNamespace(),
+                "imperio/skill_trees/" + treeId.getPath() + ".json"
         );
 
         // First respect the active server data-pack stack, including user overrides.
@@ -130,14 +129,14 @@ public final class RequestTreeDataPacket {
         // Resolve the resource through Forge's own mod-file abstraction. This is
         // more reliable than relying on a class-relative resource lookup in SecureJar.
         try {
-            var modFileInfo = ModList.get().getModFileById(ImperioEnchantmentMastery.MOD_ID);
+            var modFileInfo = ModList.get().getModFileById(treeId.getNamespace());
             if (modFileInfo != null) {
                 Path bundledPath = modFileInfo.getFile().findResource(
                         "data",
-                        ImperioEnchantmentMastery.MOD_ID,
+                        treeId.getNamespace(),
                         "imperio",
                         "skill_trees",
-                        category + ".json"
+                        treeId.getPath() + ".json"
                 );
 
                 if (Files.isRegularFile(bundledPath)) {
@@ -176,8 +175,8 @@ public final class RequestTreeDataPacket {
 
         // Final class-loader fallback. Keep it separate so its failure is visible
         // after the more explicit Forge ModFile lookup above.
-        String classpathPath = "/data/" + ImperioEnchantmentMastery.MOD_ID
-                + "/imperio/skill_trees/" + category + ".json";
+        String classpathPath = "/data/" + treeId.getNamespace()
+                + "/imperio/skill_trees/" + treeId.getPath() + ".json";
         try (InputStream stream = ImperioEnchantmentMastery.class.getResourceAsStream(classpathPath)) {
             if (stream == null) {
                 ImperioEnchantmentMastery.LOGGER.error(
