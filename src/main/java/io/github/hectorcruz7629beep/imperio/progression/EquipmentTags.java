@@ -175,12 +175,24 @@ public final class EquipmentTags {
             return "armor";
         }
 
+        // Curios accessories are a separate equipment family. They are resolved
+        // only after ordinary gear so armor-like items keep their armor tree.
+        if (isCuriosItem(stack)) {
+            return "curios";
+        }
+
         // Backward-compatible catch-all for modded heavy tools that have not
         // declared a more specific datapack item profile or tag.
         if (tagsEnabled() && stack.is(HEAVY_WEAPONS)) {
             return "sword";
         }
         return null;
+    }
+
+    /** True for an item registered in any Curios equipment-slot item tag. */
+    public static boolean isCuriosItem(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && stack.getTags().anyMatch(tag -> "curios".equals(tag.location().getNamespace()));
     }
 
     public static boolean isSword(ItemStack stack) {
@@ -220,6 +232,7 @@ public final class EquipmentTags {
     }
 
     public static boolean isMasteryEligible(ItemStack stack) {
-        return isMeleeWeapon(stack) || isRangedWeapon(stack) || isTool(stack) || isArmor(stack);
+        return isMeleeWeapon(stack) || isRangedWeapon(stack) || isTool(stack)
+                || isArmor(stack) || isCuriosItem(stack);
     }
 }
