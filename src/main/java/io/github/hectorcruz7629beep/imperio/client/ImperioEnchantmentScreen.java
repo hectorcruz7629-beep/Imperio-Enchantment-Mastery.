@@ -665,18 +665,21 @@ public final class ImperioEnchantmentScreen extends Screen {
         // If a horizontal link has to dodge another node, enter the target
         // from above or below at its exact center rather than at its left rim.
         int middleY = y0;
-        int bestLaneY = middleY - 8;
+        int bestLaneY = middleY - 36;
         int bestYCollisions = Integer.MAX_VALUE;
         int bestDistance = Integer.MAX_VALUE;
         int targetDirection = 1;
         int targetTipY = y1 - (NODE_RADIUS + 2);
         int arrowBaseY = targetTipY - 5;
-        for (int offset : new int[]{-36, -24, -12, 12, 24, 36}) {
+        for (int offset : new int[]{-56, -44, -32, 32, 44, 56}) {
             int candidateY = middleY + offset;
             if (candidateY < graphY + 8 || candidateY > graphY + graphHeight - 8) continue;
             int direction = candidateY < y1 ? 1 : -1;
             int candidateTipY = y1 - direction * (NODE_RADIUS + 2);
             int candidateBaseY = candidateTipY - direction * 5;
+            // The route must approach the arrowhead from its base side. A
+            // lane inside the arrowhead would make the line look misdirected.
+            if (direction * (candidateBaseY - candidateY) <= 1) continue;
             int collisions = countPathIntersections(startX, y0, startX, candidateY,
                     positions, fromId, toId)
                     + countPathIntersections(startX, candidateY, x1, candidateY,
