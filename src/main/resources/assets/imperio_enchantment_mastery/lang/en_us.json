@@ -496,5 +496,7 @@
   "message.imperio_enchantment_mastery.remove.success": "Enchantment removed. Its node and ranks have been reset; you can unlock it again from the beginning.",
   "message.imperio_enchantment_mastery.remove.not_applied": "This item does not have that enchantment applied.",
   "message.imperio_enchantment_mastery.remove.failed": "The enchantment could not be removed.",
-  "message.imperio_enchantment_mastery.remove.dependents": "Remove the enchantments from later nodes that depend on this one first."
+  "message.imperio_enchantment_mastery.remove.dependents": "Remove the enchantments from later nodes that depend on this one first.",
+  "message.imperio_enchantment_mastery.unlock.incompatible_existing": "This item already has an incompatible enchantment. Remove it first to unlock this branch.",
+  "screen.imperio_enchantment_mastery.block.incompatible_existing": "Remove the incompatible enchantment from this item first."
 }
