@@ -2574,7 +2574,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:crossbow/catalog_overload",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "epic",
       "position": {
         "x": 13,
@@ -2755,8 +2755,7 @@
           ],
           "experience_levels": 5
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:crossbow/reload_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:crossbow/catalog_impact_echo",
@@ -3809,7 +3808,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:crossbow/catalog_tactical_reload",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 7,
@@ -3930,8 +3929,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:crossbow/reload_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:crossbow/catalog_executioner_reload",
@@ -4661,94 +4659,6 @@
           "experience_levels": 3
         }
       ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:crossbow/catalog_convergence_titan_destroyer",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 10,
-        "y": -1.5
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.crossbow.catalog_convergence_titan_destroyer.title",
-      "description": "node.imperio_enchantment_mastery.crossbow.catalog_convergence_titan_destroyer.description",
-      "effect_description": "node.imperio_enchantment_mastery.crossbow.catalog_convergence_titan_destroyer.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:arrow",
-            "count": 11
-          },
-          {
-            "item": "minecraft:feather",
-            "count": 8
-          },
-          {
-            "item": "minecraft:gunpowder",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/crossbows"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:crossbow/catalog_boss_hunter"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:crossbow/catalog_armor_piercing_bolt"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_titan_destroyer",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:arrow",
-              "count": 7
-            },
-            {
-              "item": "minecraft:feather",
-              "count": 4
-            },
-            {
-              "item": "minecraft:gunpowder",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
     }
   ],
   "connections": [
@@ -4875,14 +4785,6 @@
     {
       "from": "imperio_enchantment_mastery:crossbow/catalog_condemned_roulette",
       "to": "imperio_enchantment_mastery:crossbow/catalog_armorer_saver"
-    },
-    {
-      "from": "imperio_enchantment_mastery:crossbow/catalog_boss_hunter",
-      "to": "imperio_enchantment_mastery:crossbow/catalog_convergence_titan_destroyer"
-    },
-    {
-      "from": "imperio_enchantment_mastery:crossbow/catalog_armor_piercing_bolt",
-      "to": "imperio_enchantment_mastery:crossbow/catalog_convergence_titan_destroyer"
     }
   ],
   "branches": [
@@ -4925,11 +4827,6 @@
       "id": "catalog_support",
       "root": "imperio_enchantment_mastery:crossbow/catalog_banner",
       "title": "branch.imperio_enchantment_mastery.crossbow.catalog_support"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:crossbow/catalog_convergence_titan_destroyer",
-      "title": "branch.imperio_enchantment_mastery.crossbow.catalog_convergences"
     }
   ]
 }
