@@ -337,123 +337,296 @@ public final class ImperioEnchantmentScreen extends Screen {
     private int dot=6, preview=1, limit=1, browseY=-100;
     private ResourceLocation browsing;
     private double unit;
-    private int mass(ResourceLocation k, Map<ResourceLocation,List<ResourceLocation>> kids){
-        int n=0;
-        for(var child:kids.get(k)) n+=mass(child,kids);
-        return Math.max(1,n);
-    }
-    private void spread(ResourceLocation k,Map<ResourceLocation,List<ResourceLocation>> kids,double a,double b,int depth){
-        double angle=(a+b)/2;
-        if(depth>0)chart.put(k,new double[]{depth,angle});
-        double step=(b-a)/mass(k,kids);
-        for(var child:kids.get(k)){
-            double end=a+step*mass(child,kids);
-            spread(child,kids,a,end,depth+1);
-            a=end;
-        }
-    }
+    private static final String[] FULL={"Sangre y sacrificio", "Ruptura y combos", "Caza y ejecución", "Ritmo y maestría", "Juramentos elementales", "Fortaleza y absorción", "Recuperación y resistencia", "Movimiento y agotamiento", "Represalia y pactos", "Percepción y sigilo", "Precisión y distancia", "Control y captura", "Volúmenes y rebotes", "Ritmo, movilidad y sustento", "Munición elemental", "Penetración y asedio", "Munición de asedio", "Control y captura", "Movilidad y recarga", "Apoyo y protección", "Dominio del abismo", "Caza marina", "Retorno y movilidad", "Defensa y dominio", "Tormenta y elementos", "Durabilidad y seguridad", "Velocidad y maniobra", "Combate aéreo", "Estelas elementales", "Sigilo y percepción", "Minería y vetas", "Tala y madera", "Excavación y hallazgos", "Agricultura y cosecha", "Pesca y recolección", "Maldiciones", "Dominio", "Otros"};
+    private static final String[] TITLES={"Sangre", "Daño y combos", "Ejecución", "Ritmo", "Elementos", "Fortaleza", "Resistencia", "Movimiento", "Represalia", "Sigilo", "Precisión", "Control", "Rebotes", "Ritmo", "Elementos", "Asedio", "Munición", "Captura", "Recarga", "Apoyo", "Abismo", "Caza marina", "Retorno", "Defensa", "Tormenta", "Seguridad", "Maniobra", "Combate aéreo", "Estelas", "Sigilo", "Minería", "Tala", "Excavación", "Cultivos", "Recolección", "Maldiciones", "Dominio", "Otros"};
+    private static final int[] COLORS={0xffe78989,0xffffbc73,0xff87d8ae,0xff89bcff,0xffc59bf6,0xff79d9de,0xffd2c293};
+    private int ink(int k){return k==35?0xffc18aa9:COLORS[k%7];}
+    private int theme(JsonObject n){
+        return switch((getTreeId()==null?"":getTreeId().getPath())+"|"+nodeId(n)){
+            case "fishing_rod|imperio_enchantment_mastery:tool/ench_unbreaking","fishing_rod|imperio_enchantment_mastery:tool/ench_mending","shears|imperio_enchantment_mastery:tool/ench_unbreaking","shears|imperio_enchantment_mastery:tool/ench_mending","hoe|imperio_enchantment_mastery:tool/ench_unbreaking","hoe|imperio_enchantment_mastery:tool/ench_mending","tool|imperio_enchantment_mastery:tool/ench_unbreaking","tool|imperio_enchantment_mastery:tool/ench_mending","shovel|imperio_enchantment_mastery:tool/ench_unbreaking","shovel|imperio_enchantment_mastery:tool/ench_mending","sword|imperio_enchantment_mastery:sword/ascension","pickaxe|imperio_enchantment_mastery:tool/ench_unbreaking","pickaxe|imperio_enchantment_mastery:tool/ench_mending" -> 36;
+case "fishing_rod|imperio_enchantment_mastery:tool/ench_vanishing_curse","bow|imperio_enchantment_mastery:bow/ench_vanishing_curse","shears|imperio_enchantment_mastery:tool/ench_vanishing_curse","hoe|imperio_enchantment_mastery:tool/ench_vanishing_curse","tool|imperio_enchantment_mastery:tool/ench_vanishing_curse","armor|imperio_enchantment_mastery:armor/ench_vanishing_curse","armor|imperio_enchantment_mastery:armor/ench_binding_curse","crossbow|imperio_enchantment_mastery:crossbow/ench_vanishing_curse","trident|imperio_enchantment_mastery:trident/ench_vanishing_curse","shovel|imperio_enchantment_mastery:tool/ench_vanishing_curse","sword|imperio_enchantment_mastery:sword/ench_vanishing_curse","pickaxe|imperio_enchantment_mastery:tool/ench_vanishing_curse","axe|imperio_enchantment_mastery:tool/ench_vanishing_curse","elytra|imperio_enchantment_mastery:elytra/ench_vanishing_curse" -> 35;
+case "fishing_rod|imperio_enchantment_mastery:tool/ench_luck_of_the_sea","fishing_rod|imperio_enchantment_mastery:tool/ench_lure","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_void_fisher","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_hunter_hook","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_drowned_patience","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_grateful_steel","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_bonfire_temper","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_soul_pocket","fishing_rod|imperio_enchantment_mastery:fishing_rod/catalog_cursed_greed","shears|imperio_enchantment_mastery:tool/ench_efficiency","shears|imperio_enchantment_mastery:shears/catalog_generous_shearing","shears|imperio_enchantment_mastery:shears/catalog_herbalist_hand","shears|imperio_enchantment_mastery:shears/catalog_grateful_steel","shears|imperio_enchantment_mastery:shears/catalog_bonfire_temper","shears|imperio_enchantment_mastery:shears/catalog_soul_pocket","shears|imperio_enchantment_mastery:shears/catalog_cursed_greed","hoe|imperio_enchantment_mastery:hoe/catalog_grateful_steel","hoe|imperio_enchantment_mastery:hoe/catalog_bonfire_temper","hoe|imperio_enchantment_mastery:hoe/catalog_soul_pocket","hoe|imperio_enchantment_mastery:hoe/catalog_cursed_greed","tool|imperio_enchantment_mastery:tool/catalog_grateful_steel","tool|imperio_enchantment_mastery:tool/catalog_bonfire_temper","tool|imperio_enchantment_mastery:tool/catalog_soul_pocket","tool|imperio_enchantment_mastery:tool/catalog_cursed_greed","shovel|imperio_enchantment_mastery:shovel/catalog_grateful_steel","shovel|imperio_enchantment_mastery:shovel/catalog_bonfire_temper","shovel|imperio_enchantment_mastery:shovel/catalog_soul_pocket","shovel|imperio_enchantment_mastery:shovel/catalog_cursed_greed","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_grateful_steel","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_bonfire_temper","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_soul_pocket","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_cursed_greed","axe|imperio_enchantment_mastery:axe/catalog_grateful_steel","axe|imperio_enchantment_mastery:axe/catalog_bonfire_temper","axe|imperio_enchantment_mastery:axe/catalog_soul_pocket","axe|imperio_enchantment_mastery:axe/catalog_cursed_greed" -> 34;
+case "bow|imperio_enchantment_mastery:bow/ench_unbreaking","bow|imperio_enchantment_mastery:bow/ench_infinity","bow|imperio_enchantment_mastery:bow/ench_mending","bow|imperio_enchantment_mastery:bow/catalog_light_string","bow|imperio_enchantment_mastery:bow/catalog_retreat","bow|imperio_enchantment_mastery:bow/catalog_breath_thief","bow|imperio_enchantment_mastery:bow/catalog_leech","bow|imperio_enchantment_mastery:bow/catalog_lantern","bow|imperio_enchantment_mastery:bow/catalog_loyal_quiver","bow|imperio_enchantment_mastery:bow/catalog_lifeblood_arrow","bow|imperio_enchantment_mastery:bow/catalog_archer_offering","bow|imperio_enchantment_mastery:bow/catalog_thorn_string" -> 13;
+case "bow|imperio_enchantment_mastery:bow/ench_power","bow|imperio_enchantment_mastery:bow/catalog_watchman_shot","bow|imperio_enchantment_mastery:bow/catalog_held_breath","bow|imperio_enchantment_mastery:bow/catalog_hawkeye","bow|imperio_enchantment_mastery:bow/catalog_headshot","bow|imperio_enchantment_mastery:bow/catalog_deadly_patience","bow|imperio_enchantment_mastery:bow/catalog_heavy_arrow","bow|imperio_enchantment_mastery:bow/catalog_cursed_eye","bow|imperio_enchantment_mastery:bow/catalog_convergence_execution_point" -> 10;
+case "bow|imperio_enchantment_mastery:bow/ench_punch","bow|imperio_enchantment_mastery:bow/catalog_anchor_arrow","bow|imperio_enchantment_mastery:bow/catalog_wing_hunter","bow|imperio_enchantment_mastery:bow/catalog_knockdown","bow|imperio_enchantment_mastery:bow/catalog_vine_snare","bow|imperio_enchantment_mastery:bow/catalog_decoy","bow|imperio_enchantment_mastery:bow/catalog_distant_stagger","bow|imperio_enchantment_mastery:bow/catalog_convergence_thorn_prison" -> 11;
+case "bow|imperio_enchantment_mastery:bow/ench_flame","bow|imperio_enchantment_mastery:bow/catalog_blood_arrow","bow|imperio_enchantment_mastery:bow/catalog_ember_tip","bow|imperio_enchantment_mastery:bow/catalog_winter_tip","bow|imperio_enchantment_mastery:bow/catalog_rotten_tip","bow|imperio_enchantment_mastery:bow/catalog_dawn_arrow","bow|imperio_enchantment_mastery:bow/catalog_thunderstring" -> 14;
+case "bow|imperio_enchantment_mastery:bow/catalog_rain_of_judgment","bow|imperio_enchantment_mastery:bow/catalog_twin_shadow","bow|imperio_enchantment_mastery:bow/catalog_archer_streak","bow|imperio_enchantment_mastery:bow/catalog_ricochet_arrow" -> 12;
+case "hoe|imperio_enchantment_mastery:tool/ench_efficiency","hoe|imperio_enchantment_mastery:hoe/catalog_field_reaper","hoe|imperio_enchantment_mastery:hoe/catalog_eternal_planting","hoe|imperio_enchantment_mastery:hoe/catalog_blessed_soil","hoe|imperio_enchantment_mastery:hoe/catalog_harvest_tithe" -> 33;
+case "hoe|imperio_enchantment_mastery:tool/ench_fortune","hoe|imperio_enchantment_mastery:tool/ench_silk_touch","tool|imperio_enchantment_mastery:tool/ench_fortune","tool|imperio_enchantment_mastery:tool/ench_silk_touch","shovel|imperio_enchantment_mastery:tool/ench_efficiency","shovel|imperio_enchantment_mastery:tool/ench_fortune","shovel|imperio_enchantment_mastery:tool/ench_silk_touch","shovel|imperio_enchantment_mastery:shovel/catalog_gravedigger","shovel|imperio_enchantment_mastery:shovel/catalog_pilgrim_path","shovel|imperio_enchantment_mastery:shovel/catalog_ash_sieve","shovel|imperio_enchantment_mastery:shovel/catalog_no_collapse","pickaxe|imperio_enchantment_mastery:tool/ench_fortune","pickaxe|imperio_enchantment_mastery:tool/ench_silk_touch","axe|imperio_enchantment_mastery:tool/ench_fortune","axe|imperio_enchantment_mastery:tool/ench_silk_touch" -> 32;
+case "tool|imperio_enchantment_mastery:tool/ench_efficiency","shovel|imperio_enchantment_mastery:shovel/catalog_crypt_digger","pickaxe|imperio_enchantment_mastery:tool/ench_efficiency","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_miners_vein","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_crypt_digger","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_inner_forge","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_stone_hearing","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_abyssal_breaker","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_mine_pulse","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_abyss_warning","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_condemned_pickaxe","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_devouring_pick","pickaxe|imperio_enchantment_mastery:pickaxe/catalog_convergence_igneous_prospector" -> 30;
+case "armor|imperio_enchantment_mastery:armor/ench_unbreaking","armor|imperio_enchantment_mastery:armor/ench_mending","armor|imperio_enchantment_mastery:armor/ench_respiration","armor|imperio_enchantment_mastery:armor/ench_aqua_affinity","armor|imperio_enchantment_mastery:armor/catalog_bonfire_heart","armor|imperio_enchantment_mastery:armor/catalog_spell_seal","armor|imperio_enchantment_mastery:armor/catalog_cold_blood","armor|imperio_enchantment_mastery:armor/catalog_living_antidote","armor|imperio_enchantment_mastery:armor/catalog_cauterized_flesh","armor|imperio_enchantment_mastery:armor/catalog_calm_mind","armor|imperio_enchantment_mastery:armor/catalog_overflowing_chalice" -> 6;
+case "armor|imperio_enchantment_mastery:armor/ench_protection","armor|imperio_enchantment_mastery:armor/ench_fire_protection","armor|imperio_enchantment_mastery:armor/ench_blast_protection","armor|imperio_enchantment_mastery:armor/ench_projectile_protection","armor|imperio_enchantment_mastery:armor/catalog_ash_skin","armor|imperio_enchantment_mastery:armor/catalog_iron_will","armor|imperio_enchantment_mastery:armor/catalog_last_breath","armor|imperio_enchantment_mastery:armor/catalog_bulwark","armor|imperio_enchantment_mastery:armor/catalog_steadfast_roots","armor|imperio_enchantment_mastery:armor/catalog_threshold_guardian","armor|imperio_enchantment_mastery:armor/catalog_hollow_multitude","armor|imperio_enchantment_mastery:armor/catalog_unbreakable_knee","armor|imperio_enchantment_mastery:armor/catalog_colossus_cuirass","armor|imperio_enchantment_mastery:armor/catalog_perfect_guard","armor|imperio_enchantment_mastery:armor/catalog_sentinel_yoke","armor|imperio_enchantment_mastery:armor/catalog_convergence_living_bastion" -> 5;
+case "armor|imperio_enchantment_mastery:armor/ench_feather_falling","armor|imperio_enchantment_mastery:armor/ench_depth_strider","armor|imperio_enchantment_mastery:armor/ench_frost_walker","armor|imperio_enchantment_mastery:armor/ench_soul_speed","armor|imperio_enchantment_mastery:armor/catalog_anchor_greaves","armor|imperio_enchantment_mastery:armor/catalog_second_wind","armor|imperio_enchantment_mastery:armor/catalog_knight_lung","armor|imperio_enchantment_mastery:armor/catalog_phantom_step","armor|imperio_enchantment_mastery:armor/catalog_pilgrim","armor|imperio_enchantment_mastery:armor/catalog_stalker_boots","armor|imperio_enchantment_mastery:armor/catalog_meteor_fall","armor|imperio_enchantment_mastery:armor/catalog_pilgrim_shackles" -> 7;
+case "armor|imperio_enchantment_mastery:armor/ench_swift_sneak","armor|imperio_enchantment_mastery:armor/catalog_wanderer_mantle","armor|imperio_enchantment_mastery:armor/catalog_watchful_eye","armor|imperio_enchantment_mastery:armor/catalog_crypt_vision","armor|imperio_enchantment_mastery:armor/catalog_augur_helm" -> 9;
+case "armor|imperio_enchantment_mastery:armor/ench_thorns","armor|imperio_enchantment_mastery:armor/catalog_blood_thorns","armor|imperio_enchantment_mastery:armor/catalog_contained_rage","armor|imperio_enchantment_mastery:armor/catalog_penance_aura","armor|imperio_enchantment_mastery:armor/catalog_soul_shield","armor|imperio_enchantment_mastery:armor/catalog_martyr_burden","armor|imperio_enchantment_mastery:armor/catalog_hungry_armor","armor|imperio_enchantment_mastery:armor/catalog_crimson_oath","armor|imperio_enchantment_mastery:armor/catalog_oath_weight","armor|imperio_enchantment_mastery:armor/catalog_convergence_phantom_counter" -> 8;
+case "crossbow|imperio_enchantment_mastery:crossbow/ench_quick_charge","crossbow|imperio_enchantment_mastery:crossbow/catalog_climber_hook","crossbow|imperio_enchantment_mastery:crossbow/catalog_tactical_reload","crossbow|imperio_enchantment_mastery:crossbow/catalog_executioner_reload","crossbow|imperio_enchantment_mastery:crossbow/catalog_blood_bolt" -> 18;
+case "crossbow|imperio_enchantment_mastery:crossbow/ench_piercing","crossbow|imperio_enchantment_mastery:crossbow/catalog_armor_piercing_bolt","crossbow|imperio_enchantment_mastery:crossbow/catalog_first_bolt","crossbow|imperio_enchantment_mastery:crossbow/catalog_final_bolt","crossbow|imperio_enchantment_mastery:crossbow/catalog_boss_hunter","crossbow|imperio_enchantment_mastery:crossbow/catalog_corrosion","crossbow|imperio_enchantment_mastery:crossbow/catalog_siege_scope","crossbow|imperio_enchantment_mastery:crossbow/catalog_vertical_judgment","crossbow|imperio_enchantment_mastery:crossbow/catalog_convergence_titan_destroyer" -> 15;
+case "crossbow|imperio_enchantment_mastery:crossbow/ench_multishot","crossbow|imperio_enchantment_mastery:crossbow/catalog_explosive_bolt","crossbow|imperio_enchantment_mastery:crossbow/catalog_shrapnel","crossbow|imperio_enchantment_mastery:crossbow/catalog_triple_burst","crossbow|imperio_enchantment_mastery:crossbow/catalog_fire_mouth","crossbow|imperio_enchantment_mastery:crossbow/catalog_galvanic_charge","crossbow|imperio_enchantment_mastery:crossbow/catalog_runic_bolt","crossbow|imperio_enchantment_mastery:crossbow/catalog_brutal_recoil","crossbow|imperio_enchantment_mastery:crossbow/catalog_overload","crossbow|imperio_enchantment_mastery:crossbow/catalog_impact_echo","crossbow|imperio_enchantment_mastery:crossbow/catalog_brimstone_chamber" -> 16;
+case "crossbow|imperio_enchantment_mastery:crossbow/ench_unbreaking","crossbow|imperio_enchantment_mastery:crossbow/ench_mending","crossbow|imperio_enchantment_mastery:crossbow/catalog_banner","crossbow|imperio_enchantment_mastery:crossbow/catalog_parapet","crossbow|imperio_enchantment_mastery:crossbow/catalog_condemned_roulette","crossbow|imperio_enchantment_mastery:crossbow/catalog_armorer_saver" -> 19;
+case "crossbow|imperio_enchantment_mastery:crossbow/catalog_chain_harpoon","crossbow|imperio_enchantment_mastery:crossbow/catalog_stake_nail","crossbow|imperio_enchantment_mastery:crossbow/catalog_silence","crossbow|imperio_enchantment_mastery:crossbow/catalog_shackle","crossbow|imperio_enchantment_mastery:crossbow/catalog_soporific","crossbow|imperio_enchantment_mastery:crossbow/catalog_stock_strike" -> 17;
+case "trident|imperio_enchantment_mastery:trident/ench_unbreaking","trident|imperio_enchantment_mastery:trident/ench_mending","trident|imperio_enchantment_mastery:trident/catalog_captains_anchor","trident|imperio_enchantment_mastery:trident/catalog_war_gills","trident|imperio_enchantment_mastery:trident/catalog_shipwreck_blessing","trident|imperio_enchantment_mastery:trident/catalog_water_wall","trident|imperio_enchantment_mastery:trident/catalog_phalanx" -> 23;
+case "trident|imperio_enchantment_mastery:trident/ench_impaling","trident|imperio_enchantment_mastery:trident/catalog_drowned_spear","trident|imperio_enchantment_mastery:trident/catalog_deep_pressure","trident|imperio_enchantment_mastery:trident/catalog_sea_monster_hunter","trident|imperio_enchantment_mastery:trident/catalog_drowned_vow","trident|imperio_enchantment_mastery:trident/catalog_salty_thirst","trident|imperio_enchantment_mastery:trident/catalog_abyss_heir" -> 21;
+case "trident|imperio_enchantment_mastery:trident/ench_loyalty","trident|imperio_enchantment_mastery:trident/ench_riptide","trident|imperio_enchantment_mastery:trident/catalog_return_pearl","trident|imperio_enchantment_mastery:trident/catalog_cutting_return","trident|imperio_enchantment_mastery:trident/catalog_leviathan_rush","trident|imperio_enchantment_mastery:trident/catalog_dancing_spear","trident|imperio_enchantment_mastery:trident/catalog_charged_throw","trident|imperio_enchantment_mastery:trident/catalog_dolphin_leap" -> 22;
+case "trident|imperio_enchantment_mastery:trident/ench_channeling","trident|imperio_enchantment_mastery:trident/catalog_storm_eye","trident|imperio_enchantment_mastery:trident/catalog_lightning_rod","trident|imperio_enchantment_mastery:trident/catalog_harbor_fog","trident|imperio_enchantment_mastery:trident/catalog_coral_edge","trident|imperio_enchantment_mastery:trident/catalog_medusa_sting","trident|imperio_enchantment_mastery:trident/catalog_pit_frost","trident|imperio_enchantment_mastery:trident/catalog_siren_song" -> 24;
+case "trident|imperio_enchantment_mastery:trident/catalog_black_tide","trident|imperio_enchantment_mastery:trident/catalog_abyssal_whirlpool","trident|imperio_enchantment_mastery:trident/catalog_briny_chain","trident|imperio_enchantment_mastery:trident/catalog_geyser","trident|imperio_enchantment_mastery:trident/catalog_harpooner","trident|imperio_enchantment_mastery:trident/catalog_tide_sweep","trident|imperio_enchantment_mastery:trident/catalog_pit_salt","trident|imperio_enchantment_mastery:trident/catalog_abyssal_debt","trident|imperio_enchantment_mastery:trident/catalog_convergence_abyssal_vortex" -> 20;
+case "sword|imperio_enchantment_mastery:sword/ench_sharpness","sword|imperio_enchantment_mastery:sword/ench_sweeping","sword|imperio_enchantment_mastery:sword/ench_knockback","sword|imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_void_echo","sword|imperio_enchantment_mastery:sword/catalog_brittle_steel","sword|imperio_enchantment_mastery:sword/catalog_stancebreaker","sword|imperio_enchantment_mastery:sword/catalog_executioners_echo","sword|imperio_enchantment_mastery:sword/catalog_counteredge","sword|imperio_enchantment_mastery:sword/catalog_seismic_wave","sword|imperio_enchantment_mastery:sword/catalog_convergence_resonant_break","axe|imperio_enchantment_mastery:tool/ench_sharpness","axe|imperio_enchantment_mastery:axe/catalog_brittle_steel","axe|imperio_enchantment_mastery:axe/catalog_stancebreaker","axe|imperio_enchantment_mastery:axe/catalog_counteredge","axe|imperio_enchantment_mastery:axe/catalog_armor_breaker","axe|imperio_enchantment_mastery:axe/catalog_seismic_wave" -> 1;
+case "sword|imperio_enchantment_mastery:sword/ench_fire_aspect","sword|imperio_enchantment_mastery:sword/catalog_penitent_light","sword|imperio_enchantment_mastery:sword/catalog_shadow_threshold","sword|imperio_enchantment_mastery:sword/catalog_latent_ember","sword|imperio_enchantment_mastery:sword/catalog_grave_frost","sword|imperio_enchantment_mastery:sword/catalog_crypt_venom","axe|imperio_enchantment_mastery:axe/catalog_penitent_light","axe|imperio_enchantment_mastery:axe/catalog_shadow_threshold","axe|imperio_enchantment_mastery:axe/catalog_latent_ember","axe|imperio_enchantment_mastery:axe/catalog_grave_frost","axe|imperio_enchantment_mastery:axe/catalog_crypt_venom" -> 4;
+case "sword|imperio_enchantment_mastery:sword/ench_looting","sword|imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_executioners_mark","sword|imperio_enchantment_mastery:sword/ench_smite","sword|imperio_enchantment_mastery:sword/ench_bane_of_arthropods","sword|imperio_enchantment_mastery:sword/catalog_funeral_bell","sword|imperio_enchantment_mastery:sword/catalog_hunter_mark","sword|imperio_enchantment_mastery:sword/catalog_titan_hunter","sword|imperio_enchantment_mastery:sword/catalog_sentence","sword|imperio_enchantment_mastery:sword/catalog_lone_executioner","sword|imperio_enchantment_mastery:sword/catalog_horde_reaper","sword|imperio_enchantment_mastery:sword/catalog_soul_harvest","sword|imperio_enchantment_mastery:sword/catalog_convergence_colossus_hunter","axe|imperio_enchantment_mastery:tool/ench_smite","axe|imperio_enchantment_mastery:tool/ench_bane_of_arthropods","axe|imperio_enchantment_mastery:axe/catalog_funeral_bell","axe|imperio_enchantment_mastery:axe/catalog_hunter_mark","axe|imperio_enchantment_mastery:axe/catalog_titan_hunter","axe|imperio_enchantment_mastery:axe/catalog_sentence","axe|imperio_enchantment_mastery:axe/catalog_lone_executioner","axe|imperio_enchantment_mastery:axe/catalog_horde_reaper","axe|imperio_enchantment_mastery:axe/catalog_soul_harvest","axe|imperio_enchantment_mastery:axe/catalog_convergence_colossus_hunter" -> 2;
+case "sword|imperio_enchantment_mastery:sword/ench_unbreaking","sword|imperio_enchantment_mastery:sword/ench_mending","sword|imperio_enchantment_mastery:sword/catalog_patient_edge","sword|imperio_enchantment_mastery:sword/catalog_crow_dance","sword|imperio_enchantment_mastery:sword/catalog_oblivion_backstab","sword|imperio_enchantment_mastery:sword/catalog_warrior_breath","sword|imperio_enchantment_mastery:sword/catalog_duelist_step","axe|imperio_enchantment_mastery:tool/ench_unbreaking","axe|imperio_enchantment_mastery:tool/ench_mending","axe|imperio_enchantment_mastery:axe/catalog_giant_weight","axe|imperio_enchantment_mastery:axe/catalog_patient_edge","axe|imperio_enchantment_mastery:axe/catalog_warrior_breath","axe|imperio_enchantment_mastery:axe/catalog_duelist_step" -> 3;
+case "sword|imperio_enchantment_mastery:sword/catalog_blood_debt","sword|imperio_enchantment_mastery:sword/catalog_hollow_oath","sword|imperio_enchantment_mastery:sword/catalog_weapon_hunger","sword|imperio_enchantment_mastery:sword/catalog_crimson_bleed","sword|imperio_enchantment_mastery:sword/catalog_vital_offering","sword|imperio_enchantment_mastery:sword/catalog_crystal_edge","sword|imperio_enchantment_mastery:sword/catalog_last_oath","sword|imperio_enchantment_mastery:sword/catalog_debtor_edge","sword|imperio_enchantment_mastery:sword/catalog_butcher_oath","sword|imperio_enchantment_mastery:sword/catalog_convergence_crimson_harvester","axe|imperio_enchantment_mastery:axe/catalog_blood_debt","axe|imperio_enchantment_mastery:axe/catalog_hollow_oath","axe|imperio_enchantment_mastery:axe/catalog_weapon_hunger","axe|imperio_enchantment_mastery:axe/catalog_crimson_bleed","axe|imperio_enchantment_mastery:axe/catalog_vital_offering","axe|imperio_enchantment_mastery:axe/catalog_last_oath","axe|imperio_enchantment_mastery:axe/catalog_debtor_edge","axe|imperio_enchantment_mastery:axe/catalog_butcher_oath","axe|imperio_enchantment_mastery:axe/catalog_convergence_crimson_harvester" -> 0;
+case "axe|imperio_enchantment_mastery:tool/ench_efficiency","axe|imperio_enchantment_mastery:axe/catalog_ancient_felling","axe|imperio_enchantment_mastery:axe/catalog_living_sap","axe|imperio_enchantment_mastery:axe/catalog_faithful_sapling","axe|imperio_enchantment_mastery:axe/catalog_war_woodcutter","axe|imperio_enchantment_mastery:axe/catalog_wandering_carpenter","axe|imperio_enchantment_mastery:axe/catalog_ravenous_axe","axe|imperio_enchantment_mastery:axe/catalog_convergence_forest_keeper" -> 31;
+case "elytra|imperio_enchantment_mastery:elytra/ench_unbreaking","elytra|imperio_enchantment_mastery:elytra/ench_mending","elytra|imperio_enchantment_mastery:elytra/catalog_raven_wings","elytra|imperio_enchantment_mastery:elytra/catalog_lead_feathers","elytra|imperio_enchantment_mastery:elytra/catalog_soft_landing","elytra|imperio_enchantment_mastery:elytra/catalog_folded_mantle","elytra|imperio_enchantment_mastery:elytra/catalog_wind_shield","elytra|imperio_enchantment_mastery:elytra/catalog_feather_shelter","elytra|imperio_enchantment_mastery:elytra/catalog_bone_wings","elytra|imperio_enchantment_mastery:elytra/catalog_gargoyle_pact" -> 25;
+case "elytra|imperio_enchantment_mastery:elytra/catalog_updraft","elytra|imperio_enchantment_mastery:elytra/catalog_ash_boost","elytra|imperio_enchantment_mastery:elytra/catalog_aerial_dodge","elytra|imperio_enchantment_mastery:elytra/catalog_storm_tail","elytra|imperio_enchantment_mastery:elytra/catalog_endless_glide","elytra|imperio_enchantment_mastery:elytra/catalog_tight_turn","elytra|imperio_enchantment_mastery:elytra/catalog_second_jump","elytra|imperio_enchantment_mastery:elytra/catalog_dying_escape","elytra|imperio_enchantment_mastery:elytra/catalog_convergence_current_mastery","elytra|imperio_enchantment_mastery:elytra/catalog_blood_flight" -> 26;
+case "elytra|imperio_enchantment_mastery:elytra/catalog_ash_wings","elytra|imperio_enchantment_mastery:elytra/catalog_burning_trail","elytra|imperio_enchantment_mastery:elytra/catalog_frozen_trail","elytra|imperio_enchantment_mastery:elytra/catalog_toxic_trail","elytra|imperio_enchantment_mastery:elytra/catalog_icarus" -> 28;
+case "elytra|imperio_enchantment_mastery:elytra/catalog_hawk_dive","elytra|imperio_enchantment_mastery:elytra/catalog_falling_impact","elytra|imperio_enchantment_mastery:elytra/catalog_vulture_claw","elytra|imperio_enchantment_mastery:elytra/catalog_sky_archer","elytra|imperio_enchantment_mastery:elytra/catalog_war_wings" -> 27;
+case "elytra|imperio_enchantment_mastery:elytra/catalog_silent_flight","elytra|imperio_enchantment_mastery:elytra/catalog_night_child","elytra|imperio_enchantment_mastery:elytra/catalog_dawn_angel","elytra|imperio_enchantment_mastery:elytra/catalog_eagle_eye" -> 29;
+            default -> switch(n.get("title").getAsString()){
+                case "Ciclo de dolor" -> 0;
+case "Robo de vida (Extra)" -> 0;
+case "Robo de vida (Mo')" -> 0;
+case "Robo de vida verdadero" -> 0;
+case "Sed de sangre" -> 0;
+case "Segador de almas" -> 0;
+case "Desarme" -> 1;
+case "Flotación" -> 1;
+case "Parálisis" -> 1;
+case "Salto maldito" -> 1;
+case "Azote de saqueadores" -> 2;
+case "Carroñero" -> 2;
+case "Cazador" -> 2;
+case "Conocimiento de las eras" -> 2;
+case "Discordia" -> 2;
+case "Expedicionario de mazmorras" -> 2;
+case "Golpe guardián" -> 2;
+case "Hoja del pescador" -> 2;
+case "Magnético" -> 2;
+case "Remate definitivo" -> 2;
+case "Renacido" -> 2;
+case "Alcance (Extra)" -> 3;
+case "Frenesí" -> 3;
+case "Golpe crítico" -> 3;
+case "Primer golpe" -> 3;
+case "Rapidez (Extra)" -> 3;
+case "Resonador enigma" -> 3;
+case "Rápido" -> 3;
+case "Aspecto congelante" -> 4;
+case "Aspecto de hielo" -> 4;
+case "Colmillo venenoso" -> 4;
+case "Golpe caótico" -> 4;
+case "Relámpago" -> 4;
+case "Tajo acuoso" -> 4;
+case "Abrazo etéreo" -> 5;
+case "Resistente" -> 5;
+case "Sobrescudo" -> 5;
+case "Vitalidad" -> 5;
+case "Bendición del ángel" -> 6;
+case "Electrificado" -> 6;
+case "Eterno" -> 6;
+case "Protección ígnea" -> 6;
+case "Pánico" -> 6;
+case "Reparación vital" -> 6;
+case "Solar" -> 6;
+case "Barajada dimensional" -> 7;
+case "Caminante de magma" -> 7;
+case "Caminante infernal" -> 7;
+case "Gracia salvadora" -> 7;
+case "Ingrávido" -> 7;
+case "Pisada estable" -> 7;
+case "Rapidez (Mo')" -> 7;
+case "Defensas reflectantes" -> 8;
+case "Espinas ardientes" -> 8;
+case "Espinas congelantes" -> 8;
+case "Espinas de hielo" -> 8;
+case "Furia del berserker" -> 8;
+case "Golpe de escudo" -> 8;
+case "Rechazo" -> 8;
+case "Reflejo" -> 8;
+case "Santuario zen" -> 9;
+case "Visión espectral" -> 9;
+case "Visión nocturna" -> 9;
+case "Buscador" -> 10;
+case "Disparo resonante" -> 10;
+case "Tiro verdadero" -> 10;
+case "Levitación" -> 11;
+case "Detonación" -> 12;
+case "Explosivo" -> 12;
+case "Quebravidrios" -> 12;
+case "Rebote" -> 12;
+case "Carcaj infinito" -> 13;
+case "Disparo sombrío" -> 13;
+case "Regreso a la recámara" -> 13;
+case "Antorchas" -> 14;
+case "Conducción" -> 14;
+case "Disparo electrificante" -> 14;
+case "Escarcha" -> 14;
+case "Bloqueo de objetivo" -> 15;
+case "Crescendo de virotes" -> 16;
+case "Incandescente" -> 16;
+case "Sobrecarga" -> 16;
+case "Disparo levitante" -> 17;
+case "Transposición" -> 17;
+case "Recarga rápida (Random)" -> 18;
+case "Teletransporte" -> 18;
+case "Pesca con arpón" -> 21;
+case "Protección cinética" -> 25;
+case "Amante de la piedra" -> 30;
+case "Atado a la piedra" -> 30;
+case "Bendición de la tierra" -> 30;
+case "Fervor del minero" -> 30;
+case "Reparación pétrea" -> 30;
+case "Rompeobsidiana" -> 30;
+case "Toque fundidor" -> 30;
+case "Leñador (Random)" -> 31;
+case "Motosierra" -> 31;
+case "Alcance minero" -> 32;
+case "Azar" -> 32;
+case "Catalizador de experiencia" -> 32;
+case "Minado igualado" -> 32;
+case "Bendición de la naturaleza" -> 33;
+case "Cosecha a distancia" -> 33;
+case "Pulgar verde" -> 33;
+case "Tentación" -> 33;
+case "Aberración cromática" -> 34;
+case "Despojo" -> 34;
+case "Explotación laboral" -> 34;
+case "Garfio" -> 34;
+case "Suero de crecimiento" -> 34;
+case "Maldición de Zeus †" -> 35;
+case "Maldición de abrasamiento †" -> 35;
+case "Maldición de ceguera †" -> 35;
+case "Maldición de congelación †" -> 35;
+case "Maldición de daño propio †" -> 35;
+case "Maldición de debilidad †" -> 35;
+case "Maldición de densidad †" -> 35;
+case "Maldición de desgaste †" -> 35;
+case "Maldición de ebullición †" -> 35;
+case "Maldición de fobia acuática †" -> 35;
+case "Maldición de incompatibilidad †" -> 35;
+case "Maldición de insomnio †" -> 35;
+case "Maldición de las sombras †" -> 35;
+case "Maldición de lentitud †" -> 35;
+case "Maldición de manos torpes †" -> 35;
+case "Maldición de marchitamiento †" -> 35;
+case "Maldición de náusea †" -> 35;
+case "Maldición de rotura †" -> 35;
+case "Maldición de sacrificio †" -> 35;
+case "Maldición de sombras persistentes †" -> 35;
+case "Maldición de torpeza †" -> 35;
+case "Maldición del no muerto †" -> 35;
+case "Maldición del reino oscuro †" -> 35;
 
+                default -> 37;
+            };
+        };
+    }
+    private final Map<ResourceLocation,Integer> themeIds=new HashMap<>();
+    private final Map<Integer,Double> angles=new java.util.LinkedHashMap<>();
+    private double range,xScale,yScale;
+    private int order(JsonObject node,Map<ResourceLocation,Integer> depths){
+        int rank=0;
+        if(node.has("requirements"))for(var entry:node.getAsJsonArray("requirements")){
+            var r=entry.getAsJsonObject();
+            if(r.has("node"))rank=Math.max(rank,1+depths.getOrDefault(ResourceLocation.tryParse(r.get("node").getAsString()),0));
+            if(r.has("nodes"))rank=Math.max(rank,1);
+        }
+        return rank;
+    }
     private Map<ResourceLocation,int[]> buildPositions(JsonArray nodes){
         StringBuilder key=new StringBuilder();
-        for(var e:nodes) key.append(nodeId(e.getAsJsonObject())).append(';');
+        for(var e:nodes)key.append(nodeId(e.getAsJsonObject())).append(';');
         if(!signature.contentEquals(key)){
-            signature=key.toString();
-            chart.clear(); parentOf.clear();
-            Map<ResourceLocation,List<ResourceLocation>> kids=new java.util.LinkedHashMap<>();
-            kids.put(null,new ArrayList<>());
-            for(var e:nodes) kids.put(nodeId(e.getAsJsonObject()),new ArrayList<>());
+            signature=key.toString();chart.clear();parentOf.clear();angles.clear();themeIds.clear();
+            Map<Integer,List<ResourceLocation>> groups=new java.util.TreeMap<>();
+            Map<ResourceLocation,Integer> depths=new HashMap<>();
             for(var e:nodes){
-                var node=e.getAsJsonObject();
-                var id=nodeId(node);
-                if(!node.has("requirements"))continue;
-                for(var req:node.getAsJsonArray("requirements")){
-                    var r=req.getAsJsonObject();
-                    if(!r.has("node") && (!r.has("nodes")||r.getAsJsonArray("nodes").isEmpty()))continue;
-                    var p=ResourceLocation.tryParse((r.has("node")?r.get("node"):r.getAsJsonArray("nodes").get(0)).getAsString());
-                    if(p==null||!kids.containsKey(p))continue;
-                    var test=p;
-                    while(test!=null&&!test.equals(id))test=parentOf.get(test);
-                    if(test==null){parentOf.put(id,p);break;}
+                var n=e.getAsJsonObject();var id=nodeId(n);int k=theme(n);
+                themeIds.put(id,k);
+                if(!groups.containsKey(k))groups.put(k,new ArrayList<>());
+                groups.get(k).add(id);
+                depths.put(id,0);
+            }
+            for(int pass=0;pass<nodes.size();pass++){
+                boolean change=false;
+                for(var e:nodes){
+                    var n=e.getAsJsonObject();var id=nodeId(n);int v=order(n,depths);
+                    if(depths.put(id,v)!=v)change=true;
+                }
+                if(!change)break;
+            }
+            range=2;int sector=0;
+            double arc=Math.PI*2/Math.max(1,groups.size());
+            for(var entry:groups.entrySet()){
+                var list=entry.getValue();
+                list.sort(java.util.Comparator.comparingInt(depths::get));
+                double axis=-Math.PI/2+sector++*arc;
+                angles.put(entry.getKey(),axis);
+                int start=0,last=0,count=0;
+                for(int row=0;start<list.size();row++){
+                    double radius=Math.max(1.56,1.14/arc)+row*1.25;
+                    range=Math.max(range,radius);
+                    int size=Math.min(list.size()-start,row==0?1:Math.min(row+1,Math.max(1,(int)(radius*arc*.79))));
+                    for(int i=0;i<size;i++){
+                        double a=axis+((i+.5)/size-.5)*Math.min(arc*.82,2.1);
+                        var id=list.get(start+i);
+                        chart.put(id,new double[]{radius*Math.cos(a),radius*Math.sin(a)});
+                        if(row>0)parentOf.put(id,list.get(last+(int)((i+.5)*count/size)));
+                    }
+                    last=start;count=size;start+=size;
                 }
             }
-            for(var k:kids.keySet())if(k!=null)kids.get(parentOf.get(k)).add(k);
-            spread(null,kids,-Math.PI,Math.PI,0);
-            Map<Integer,List<double[]>> rings=new java.util.TreeMap<>();
-            for(var v:chart.values()){
-                int d=(int)v[0];
-                if(!rings.containsKey(d))rings.put(d,new ArrayList<>());
-                rings.get(d).add(v);
-            }
-            double radius=0;
-            for(var ring:rings.values()){
-                radius=Math.max(radius==0?2.2:radius+1.55,ring.size()*1.22/(2*Math.PI));
-                double gap=1.14/radius, last=-Math.PI-gap/2;
-                for(int i=0;i<ring.size();i++){
-                    var v=ring.get(i);
-                    double angle=Math.max(last+gap,Math.min(v[1],Math.PI-gap*(ring.size()-i-.5)));
-                    v[0]=radius*Math.cos(angle);v[1]=radius*Math.sin(angle);
-                    last=angle;
-                }
-            }
-            treePanX=treePanY=0; treeZoom=1;
+            treePanX=treePanY=0;treeZoom=1;
         }
-        double extent=1;
-        for(var v:chart.values())extent=Math.max(extent,Math.hypot(v[0],v[1]));
-        double sy=Math.max(1,graphHeight/2-23)*treeZoom/extent;
-        double sx=Math.min(sy*1.25,Math.max(1,graphWidth/2-24)*treeZoom/extent);
-        sy=Math.min(sy,sx);
         var out=new java.util.LinkedHashMap<ResourceLocation,int[]>();
-        unit=Math.min(sx,sy);
-        for(var entry:chart.entrySet()){
-            var v=entry.getValue();
-            int x=graphCenterX+Math.round(treePanX)+(int)Math.round(v[0]*sx);
-            int y=graphCenterY+Math.round(treePanY)+(int)Math.round(v[1]*sy);
-
-            out.put(entry.getKey(),new int[]{x,y});
+        yScale=Math.max(1,graphHeight/2-24)*treeZoom/range;
+        xScale=Math.min(yScale*1.42,Math.max(1,graphWidth/2-45)*treeZoom/range);
+        unit=yScale=Math.min(xScale,yScale);
+        dot=Math.max(2,Math.min(17,(int)(unit*.37)));
+        for(var e:chart.entrySet()){
+            var v=e.getValue();
+            out.put(e.getKey(),new int[]{graphCenterX+Math.round(treePanX)+(int)Math.round(v[0]*xScale),graphCenterY+Math.round(treePanY)+(int)Math.round(v[1]*yScale)});
         }
-        dot=Math.max(2,Math.min(17,(int)(unit*.39)));
         return out;
     }
-
     private void constellation(GuiGraphics g,JsonArray nodes){
         var map=buildPositions(nodes);
-        var path=new java.util.HashSet<ResourceLocation>();
-        for(var k=selectedNodeId;k!=null;k=parentOf.get(k)) path.add(k);
-        int[] core={graphCenterX+Math.round(treePanX),graphCenterY+Math.round(treePanY)};
-        int prevX=0,prevY=0;
-        double radius=Double.MAX_VALUE,extent=1;
-        for(var v:chart.values()){double r=Math.hypot(v[0],v[1]);radius=Math.min(r,radius);extent=Math.max(r,extent);}
-        if(chart.isEmpty())return;
-        double rx=Math.min(Math.max(1,graphHeight/2-23)*1.25,Math.max(1,graphWidth/2-24))*treeZoom*radius/extent;
-        double ry=unit*radius;
-        for(int a=0;a<=120;a++){
-            double theta=Math.PI*a/60;
-            int x=core[0]+(int)Math.round(rx*Math.cos(theta)),y=core[1]+(int)Math.round(ry*Math.sin(theta));
-            if(a>0)drawLine(g,prevX,prevY,x,y,0xff385d82);
-            prevX=x;prevY=y;
+        Set<ResourceLocation> needs=new HashSet<>();
+        var chosen=findNode(nodes,selectedNodeId);
+        if(chosen!=null && chosen.has("requirements"))for(var e:chosen.getAsJsonArray("requirements")){
+            var r=e.getAsJsonObject();
+            if(r.has("node"))needs.add(ResourceLocation.tryParse(r.get("node").getAsString()));
+            if(r.has("nodes"))for(var alt:r.getAsJsonArray("nodes"))needs.add(ResourceLocation.tryParse(alt.getAsString()));
         }
-        int i=0;
+        var path=new HashSet<ResourceLocation>();
+        for(var k=selectedNodeId;k!=null;k=parentOf.get(k))path.add(k);
+        int cx=graphCenterX+Math.round(treePanX),cy=graphCenterY+Math.round(treePanY);
+        int[] core={cx,cy};int i=0;
         for(var e:map.entrySet()){
-            int[] p=map.getOrDefault(parentOf.get(e.getKey()),core), q=e.getValue();
-            boolean lit=path.contains(e.getKey());
-            if(p==core&&!lit)continue;
-            double a=Math.atan2((p[1]-core[1])/ry,(p[0]-core[0])/rx);
-            double b=Math.atan2((q[1]-core[1])/ry,(q[0]-core[0])/rx);
-            double delta=Math.atan2(Math.sin(b-a),Math.cos(b-a));
-            double r1=Math.hypot((p[0]-core[0])/rx,(p[1]-core[1])/ry);
-            double r2=Math.hypot((q[0]-core[0])/rx,(q[1]-core[1])/ry);
+            var id=e.getKey();var parent=parentOf.get(id);
+            int[] p=map.getOrDefault(parent,core),q=e.getValue();
+            if(needs.contains(id))fillCircle(g,q[0],q[1],dot+2,0xff77f5ee);
+            boolean lit=path.contains(id);
+            int color=lit?0xffffd46e:ink(themeIds.get(id));
+            double angle=angles.get(themeIds.get(id));
+            double bend=parent==null?0:unit*.38;
             int x=p[0],y=p[1];
-            int spark=(int)(((System.currentTimeMillis()+397L*i)%2400)/150)+1;
-            for(int step=1;step<=16;step++){
-                double t=step/16.0,r=r1+(r2-r1)*t;
-                double angle=p==core?b:a+delta*t*t*(3-2*t);
-                int xx=step==16?q[0]:core[0]+(int)Math.round(rx*r*Math.cos(angle));
-                int yy=step==16?q[1]:core[1]+(int)Math.round(ry*r*Math.sin(angle));
-                drawLine(g,x,y,xx,yy,lit?0xffffd282:0xff5989b7);
-                if(step==spark && (lit || i%8==0))fillCircle(g,xx,yy,lit?2:1,lit?0xffffefab:0xffacf1ff);
+            int spark=(int)((System.currentTimeMillis()+397L*i)%2160/180)+1;
+            for(int j=1;j<=12;j++){
+                double t=j/12.0,u=1-t,h=t*t*(3-2*t),f=3*t*u*(u-t)*bend;
+                int xx=(int)Math.round(p[0]+h*(q[0]-p[0])+f*Math.cos(angle));
+                int yy=(int)Math.round(p[1]+h*(q[1]-p[1])+f*Math.sin(angle));
+                drawLine(g,x,y,xx,yy,color);
+                if(j==spark&&(lit||i%9==0))fillCircle(g,xx,yy,lit?2:1,lit?0xffffefab:0xffacf1ff);
                 x=xx;y=yy;
             }
             i++;
+        }
+        for(var e:angles.entrySet()){
+            int x=cx+(int)Math.round((range*xScale+22)*Math.cos(e.getValue()));
+            int y=cy+(int)Math.round((range*yScale+14)*Math.sin(e.getValue()));
+            String label=TITLES[e.getKey()];
+            int w=font.width(label)/2+4;
+            g.fill(x-w,y-6,x+w,y+6,0xee0a1829);
+            g.drawCenteredString(font,label,x,y-4,ink(e.getKey()));
         }
     }
 
@@ -963,7 +1136,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private void drawCentralItem(GuiGraphics graphics) {
         int centerX = graphCenterX+Math.round(treePanX);
         int centerY = graphCenterY+Math.round(treePanY);
-        if(unit<17){fillCircle(graphics,centerX,centerY,7,0xffffce71);return;}
+        if(unit<20){fillCircle(graphics,centerX,centerY,7,0xffffce71);return;}
         fillCircle(graphics, centerX, centerY, 16, 0xFF0D0C0A);
         fillCircle(graphics, centerX, centerY, 14, 0xFFB18A52);
         fillCircle(graphics, centerX, centerY, 11, 0xFF29251F);
@@ -1049,6 +1222,8 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         Component titleText = Component.translatable(node.get("title").getAsString());
         Component description = Component.translatable(node.get("description").getAsString());
+        int family=theme(node);
+        y=drawWrapped(graphics,Component.literal("Rama · "+FULL[family]),x,y,textWidth,ink(family))+4;
         y = drawWrapped(graphics, titleText, x, y, textWidth, 0xFFE6C17A) + 4;
         y = drawWrapped(graphics, description, x, y, textWidth, MUTED_TEXT) + 8;
 
