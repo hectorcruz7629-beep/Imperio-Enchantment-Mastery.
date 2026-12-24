@@ -39,8 +39,8 @@ public final class RequestTreeDataPacket {
 
             ResourceLocation treeId = SkillTreeReloadListener.ItemProfiles.getTreeId(player.getMainHandItem());
             if (treeId == null) {
-                ImperioEnchantmentMastery.LOGGER.warn(
-                        "[Imperio] Tree request rejected: no datapack profile or built-in family for item '{}'.",
+                ImperioEnchantmentMastery.LOGGER.debug(
+                        "[Imperio] No skill tree for held item '{}'; the vanilla enchanting screen remains available.",
                         player.getMainHandItem()
                 );
                 ImperioNetwork.sendTreeStatus(
