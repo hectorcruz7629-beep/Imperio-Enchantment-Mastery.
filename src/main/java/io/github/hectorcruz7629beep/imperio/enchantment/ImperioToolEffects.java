@@ -360,6 +360,10 @@ public final class ImperioToolEffects {
             if (tree.size() > 1 && breakMany(level, player, tree)) {
                 event.setCanceled(true);
                 tryReplantTree(level, player, pos);
+                if (has(tool, "convergence_forest_keeper")) {
+                    ItemStack bonusLog = new ItemStack(state.getBlock().asItem());
+                    if (!bonusLog.isEmpty()) dropBonus(level, pos, bonusLog);
+                }
                 int warWoodcutter = level(tool, "war_woodcutter");
                 if (warWoodcutter > 0) {
                     player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
@@ -375,8 +379,12 @@ public final class ImperioToolEffects {
                     dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
                 }
                 if (has(tool, "ravenous_axe")) {
-                    damageTool(player, tool, 1 + level(tool, "ravenous_axe"));
-                    player.getFoodData().addExhaustion(0.12F * level(tool, "ravenous_axe"));
+                    int ravenousRank = level(tool, "ravenous_axe");
+                    if (player.getRandom().nextFloat() < 0.08F * ravenousRank) {
+                        dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
+                    }
+                    damageTool(player, tool, 1 + ravenousRank);
+                    player.getFoodData().addExhaustion(0.12F * ravenousRank);
                 }
                 return;
             }
@@ -434,8 +442,12 @@ public final class ImperioToolEffects {
         }
 
         if (has(tool, "ravenous_axe") && state.is(BlockTags.LOGS)) {
+            int ravenousRank = level(tool, "ravenous_axe");
+            if (player.getRandom().nextFloat() < 0.08F * ravenousRank) {
+                dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
+            }
             damageTool(player, tool, 2);
-            player.getFoodData().addExhaustion(0.10F * level(tool, "ravenous_axe"));
+            player.getFoodData().addExhaustion(0.10F * ravenousRank);
         }
 
         if (has(tool, "wandering_carpenter") && state.is(BlockTags.LOGS)
@@ -486,7 +498,7 @@ public final class ImperioToolEffects {
 
         if (has(tool, "cursed_greed")) {
             int greed = level(tool, "cursed_greed");
-            if (player.getRandom().nextFloat() < 0.06F + 0.04F * greed) {
+            if (player.getRandom().nextFloat() < 0.10F + 0.08F * greed) {
                 dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
             }
             // The pact triples wear: vanilla applies one durability point, Imperio adds two more.
