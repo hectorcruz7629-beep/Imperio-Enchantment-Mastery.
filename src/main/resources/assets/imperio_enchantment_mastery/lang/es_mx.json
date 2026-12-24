@@ -496,5 +496,7 @@
   "message.imperio_enchantment_mastery.remove.success": "Encantamiento retirado. Su nodo y sus rangos se reiniciaron; puedes volver a desbloquearlo desde el principio.",
   "message.imperio_enchantment_mastery.remove.not_applied": "El objeto no tiene aplicado ese encantamiento.",
   "message.imperio_enchantment_mastery.remove.failed": "No se pudo retirar ese encantamiento.",
-  "message.imperio_enchantment_mastery.remove.dependents": "Primero retira los encantamientos de los nodos posteriores que dependen de este."
+  "message.imperio_enchantment_mastery.remove.dependents": "Primero retira los encantamientos de los nodos posteriores que dependen de este.",
+  "message.imperio_enchantment_mastery.unlock.incompatible_existing": "Este objeto ya tiene un encantamiento incompatible. Retíralo primero para desbloquear esta rama.",
+  "screen.imperio_enchantment_mastery.block.incompatible_existing": "Retira primero el encantamiento incompatible de este objeto."
 }
