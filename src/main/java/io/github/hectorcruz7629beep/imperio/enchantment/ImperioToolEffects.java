@@ -213,7 +213,7 @@ public final class ImperioToolEffects {
 
     private static void tryReplantTree(ServerLevel level, Player player, BlockPos base) {
         ItemStack tool = player.getMainHandItem();
-        if (!has(tool, "faithful_sapling")) return;
+        if (!has(tool, "faithful_sapling") && !has(tool, "convergence_forest_keeper")) return;
         BlockPos plantPos = base.immutable();
         if (!level.getBlockState(plantPos).isAir()) return;
         BlockPos soilPos = plantPos.below();
