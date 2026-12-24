@@ -8,6 +8,7 @@ import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,6 +43,7 @@ public final class AutomaticEnchantmentCatalog {
             "offense", "defense", "control", "mobility", "utility", "curses", "general"
     );
     private static final int MAX_COLUMNS_PER_BRANCH = 5;
+    private static final int MAX_EXPLICIT_UPGRADE_COSTS = 12;
 
     private AutomaticEnchantmentCatalog() {
     }
@@ -271,7 +273,9 @@ public final class AutomaticEnchantmentCatalog {
             case "epic", "legendary" -> 8;
             default -> 2;
         };
-        for (int level = 2; level <= maximum; level++) {
+        // Higher ranks retain their true maximum; MaterialCosts supplies the fallback formula
+        // beyond this compact, explicit section so unusual mods cannot inflate the sync payload.
+        for (int level = 2; level <= Math.min(maximum, MAX_EXPLICIT_UPGRADE_COSTS); level++) {
             JsonObject entry = new JsonObject();
             entry.addProperty("level", level);
             JsonArray materials = new JsonArray();
@@ -296,13 +300,23 @@ public final class AutomaticEnchantmentCatalog {
         if (enchantment.isCurse()) {
             return "epic";
         }
-        if (enchantment.isTreasureOnly() || enchantment.getMaxLevel() >= 7) {
+        if (enchantment.isTreasureOnly()) {
             return "rare";
         }
-        if (enchantment.getMaxLevel() >= 4) {
-            return "uncommon";
-        }
-        return "common";
+        return switch (enchantment.getRarity()) {
+            case VERY_RARE -> "epic";
+            case RARE -> "rare";
+            case UNCOMMON -> "uncommon";
+            default -> {
+                if (enchantment.getMaxLevel() >= 7) {
+                    yield "rare";
+                }
+                if (enchantment.getMaxLevel() >= 4) {
+                    yield "uncommon";
+                }
+                yield "common";
+            }
+        };
     }
 
     /**
@@ -314,6 +328,22 @@ public final class AutomaticEnchantmentCatalog {
         if (enchantment.isCurse()) {
             return "curses";
         }
+
+        // Some enchantments expose their direct damage bonus through Minecraft's
+        // Enchantment API. Probe each mob type at the registered maximum rank.
+        // This detects functional damage bonuses even when the registry ID is opaque.
+        try {
+            int level = Math.max(1, enchantment.getMaxLevel());
+            for (MobType mobType : MobType.values()) {
+                if (enchantment.getDamageBonus(level, mobType) > 0.0F) {
+                    return "offense";
+                }
+            }
+        } catch (RuntimeException exception) {
+            LOGGER.debug("[Imperio] Could not inspect direct damage metadata for '{}': {}",
+                    id, exception.getMessage());
+        }
+
         String path = id.getPath().toLowerCase(java.util.Locale.ROOT);
         if (hasAny(path, "protection", "resistance", "ward", "shield", "guard", "armor",
                 "health", "vital", "regen", "healing", "thorn", "fortify", "block", "deflect", "parry")) {
@@ -393,14 +423,29 @@ public final class AutomaticEnchantmentCatalog {
             JsonObject data = override.data();
             copyIfPresent(data, node, "branch");
             copyIfPresent(data, node, "branch_title");
+
+            boolean rarityChanged = data.has("rarity");
+            boolean rankRangeChanged = data.has("max_level") || data.has("initial_level");
             copyIfPresent(data, node, "rarity");
             copyIfPresent(data, node, "title");
             copyIfPresent(data, node, "description");
             copyIfPresent(data, node, "icon");
             copyIfPresent(data, node, "max_level");
             copyIfPresent(data, node, "initial_level");
-            copyIfPresent(data, node, "cost");
-            copyIfPresent(data, node, "upgrade_costs");
+
+            String effectiveRarity = node.has("rarity") ? node.get("rarity").getAsString() : "common";
+            int effectiveMaximum = node.has("max_level")
+                    ? Math.max(1, node.get("max_level").getAsInt()) : 1;
+            if (data.has("cost")) {
+                copyIfPresent(data, node, "cost");
+            } else if (rarityChanged) {
+                node.add("cost", createUnlockCost(effectiveRarity));
+            }
+            if (data.has("upgrade_costs")) {
+                copyIfPresent(data, node, "upgrade_costs");
+            } else if (rarityChanged || rankRangeChanged) {
+                node.add("upgrade_costs", createUpgradeCosts(effectiveRarity, effectiveMaximum));
+            }
             copyIfPresent(data, node, "requirements");
         }
     }
