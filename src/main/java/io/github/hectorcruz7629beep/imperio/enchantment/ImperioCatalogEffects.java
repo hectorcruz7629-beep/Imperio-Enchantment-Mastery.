@@ -1,0 +1,556 @@
+package io.github.hectorcruz7629beep.imperio.enchantment;
+
+import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHealEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.List;
+
+/**
+ * First gameplay batch for Imperio's catalogue.
+ *
+ * This class intentionally implements reusable server-side combat, defense,
+ * food-saturation and pact mechanics. Enchantments whose behavior depends on
+ * arrows, crossbows, tridents, elytra, mining, farming or fishing are handled
+ * by their own follow-up event systems.
+ */
+@Mod.EventBusSubscriber(modid = ImperioEnchantmentMastery.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class ImperioCatalogEffects {
+    private static final String DATA = "imperio_catalog_effects";
+    private static final String RECUSION_GUARD = "imperio_catalog_secondary_hit";
+    private static final String MARTYR_GUARD = "imperio_martyr_transfer";
+
+    private ImperioCatalogEffects() {
+    }
+
+    private static int level(ItemStack stack, String id) {
+        Enchantment enchantment = ModEnchantments.get(id);
+        return enchantment == null || stack.isEmpty()
+                ? 0 : EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack);
+    }
+
+    private static int armorLevel(Player player, String id) {
+        int maximum = 0;
+        for (ItemStack piece : player.getArmorSlots()) {
+            maximum = Math.max(maximum, level(piece, id));
+        }
+        return maximum;
+    }
+
+    private static CompoundTag data(Entity entity) {
+        return entity.getPersistentData().getCompound(DATA);
+    }
+
+    private static void save(Entity entity, CompoundTag tag) {
+        entity.getPersistentData().put(DATA, tag);
+    }
+
+    private static boolean isBossLike(LivingEntity target) {
+        // Vanilla has no universal boss marker across mods. The health threshold
+        // is a safe fallback; integrations can refine this through datapacks later.
+        return target.getMaxHealth() >= 100.0F;
+    }
+
+    private static int nearbyEnemies(LivingEntity center, double radius) {
+        return center.level().getEntitiesOfClass(
+                LivingEntity.class,
+                center.getBoundingBox().inflate(radius),
+                entity -> entity != center && entity.isAlive() && entity instanceof Enemy
+        ).size();
+    }
+
+    private static void addMagicDamage(Player attacker, LivingEntity target, float amount) {
+        if (amount <= 0.0F || !target.isAlive()) return;
+        target.hurt(attacker.damageSources().magic(), amount);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (event.getEntity().level().isClientSide || event.getAmount() <= 0.0F) return;
+
+        LivingEntity victim = event.getEntity();
+        if (event.getSource().getEntity() instanceof Player attacker
+                && event.getSource().getDirectEntity() == attacker) {
+            applyMeleeEffects(event, attacker, victim);
+        }
+
+        if (victim instanceof Player player) {
+            applyArmorEffects(event, player);
+        }
+    }
+
+    private static void applyMeleeEffects(LivingHurtEvent event, Player attacker, LivingEntity target) {
+        ItemStack weapon = attacker.getMainHandItem();
+        if (weapon.isEmpty()) return;
+
+        CompoundTag state = data(attacker);
+        long now = attacker.level().getGameTime();
+        String targetId = target.getStringUUID();
+        float damage = event.getAmount();
+
+        int bloodDebt = level(weapon, "blood_debt");
+        if (bloodDebt > 0) {
+            long lastDamageTick = state.getLong("blood_debt_tick");
+            float recentDamage = state.getFloat("blood_debt_damage");
+            if (now - lastDamageTick <= 100L && recentDamage > 0.0F) {
+                float restore = Math.min(recentDamage * (0.12F * bloodDebt), 1.5F * bloodDebt);
+                attacker.heal(restore);
+                state.putFloat("blood_debt_damage", Math.max(0.0F, recentDamage - restore * 2.0F));
+            }
+        }
+
+        int hollowOath = level(weapon, "hollow_oath");
+        if (hollowOath > 0 && attacker.getHealth() <= attacker.getMaxHealth() * 0.30F) {
+            damage *= 1.0F + 0.08F * hollowOath;
+        }
+
+        int hunterMark = level(weapon, "hunter_mark");
+        if (hunterMark > 0) {
+            String markedTarget = state.getString("hunter_mark_target");
+            long markExpires = state.getLong("hunter_mark_expires");
+            if (targetId.equals(markedTarget) && now <= markExpires) {
+                damage *= 1.0F + 0.06F * hunterMark;
+            }
+            state.putString("hunter_mark_target", targetId);
+            state.putLong("hunter_mark_expires", now + 100L);
+        }
+
+        int titanHunter = level(weapon, "titan_hunter");
+        if (titanHunter > 0 && target.getMaxHealth() >= 80.0F) {
+            damage *= 1.0F + 0.035F * titanHunter;
+        }
+
+        int loneExecutioner = level(weapon, "lone_executioner");
+        if (loneExecutioner > 0 && nearbyEnemies(target, 8.0D) == 0) {
+            damage *= 1.0F + 0.05F * loneExecutioner;
+        }
+
+        int hordeReaper = level(weapon, "horde_reaper");
+        if (hordeReaper > 0) {
+            int enemies = Math.min(6, nearbyEnemies(target, 8.0D));
+            if (enemies > 0) damage *= 1.0F + 0.025F * hordeReaper * enemies;
+        }
+
+        int penitentLight = level(weapon, "penitent_light");
+        if (penitentLight > 0 && target.getMobType() == MobType.UNDEAD) {
+            damage *= 1.0F + 0.08F * penitentLight;
+        }
+
+        int shadowThreshold = level(weapon, "shadow_threshold");
+        if (shadowThreshold > 0
+                && target.level().getMaxLocalRawBrightness(target.blockPosition()) <= 4) {
+            damage *= 1.0F + 0.05F * shadowThreshold;
+        }
+
+        int backstab = level(weapon, "oblivion_backstab");
+        if (backstab > 0) {
+            net.minecraft.world.phys.Vec3 toAttacker = attacker.position().subtract(target.position()).normalize();
+            if (target.getLookAngle().dot(toAttacker) < -0.35D) {
+                damage *= 1.0F + 0.12F * backstab;
+            }
+        }
+
+        int armorBreaker = level(weapon, "armor_breaker");
+        if (armorBreaker > 0 && target.getAttribute(Attributes.ARMOR) != null) {
+            double armor = target.getAttributeValue(Attributes.ARMOR);
+            if (armor > 0.0D) {
+                damage *= 1.0F + Math.min(0.24F, (float) (armor * 0.004D * armorBreaker));
+            }
+        }
+
+        int sentence = level(weapon, "sentence");
+        if (sentence > 0 && !isBossLike(target)
+                && target.getHealth() <= target.getMaxHealth() * 0.15F) {
+            damage *= 1.0F + 0.15F * sentence;
+        }
+
+        int patientEdge = level(weapon, "patient_edge");
+        if (patientEdge > 0) {
+            long previous = state.getLong("patient_edge_tick");
+            if (previous == 0L || now - previous >= 60L) {
+                damage *= 1.0F + 0.12F * patientEdge;
+            }
+        }
+
+        int crowDance = level(weapon, "crow_dance");
+        if (crowDance > 0) {
+            int streak = state.getInt("crow_dance_streak");
+            if (!targetId.equals(state.getString("crow_dance_target")) || now - state.getLong("crow_dance_tick") > 40L) {
+                streak = 0;
+            }
+            streak = Math.min(5, streak + 1);
+            damage *= 1.0F + 0.02F * crowDance * (streak - 1);
+            state.putInt("crow_dance_streak", streak);
+            state.putString("crow_dance_target", targetId);
+            state.putLong("crow_dance_tick", now);
+        }
+
+        int duelistStep = level(weapon, "duelist_step");
+        if (duelistStep > 0 && state.getLong("phantom_ready_until") >= now) {
+            damage *= 1.0F + 0.10F * duelistStep;
+            state.remove("phantom_ready_until");
+        }
+
+        int counteredge = level(weapon, "counteredge");
+        if (counteredge > 0 && state.getLong("counteredge_ready_until") >= now) {
+            damage *= 1.0F + 0.12F * counteredge;
+            state.remove("counteredge_ready_until");
+        }
+
+        int giantWeight = level(weapon, "giant_weight");
+        if (giantWeight > 0) {
+            damage *= 1.0F + 0.08F * giantWeight;
+            target.knockback(0.20D * giantWeight,
+                    attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
+        }
+
+        int crystalEdge = level(weapon, "crystal_edge");
+        if (crystalEdge > 0) {
+            damage *= 1.0F + 0.18F * crystalEdge;
+            weapon.hurtAndBreak(3 * crystalEdge, attacker,
+                    entity -> entity.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
+        }
+
+        int vitalOffering = level(weapon, "vital_offering");
+        if (vitalOffering > 0 && attacker.getHealth() > 1.0F) {
+            float cost = Math.min(attacker.getHealth() - 1.0F, 0.5F * vitalOffering);
+            if (cost > 0.0F) {
+                attacker.hurt(attacker.damageSources().magic(), cost);
+                damage *= 1.0F + 0.12F * vitalOffering;
+            }
+        }
+
+        int weaponHunger = level(weapon, "weapon_hunger");
+        if (weaponHunger > 0) {
+            int kills = state.getInt("weapon_hunger_kills");
+            damage *= 1.0F + Math.min(0.25F, kills * 0.005F * weaponHunger);
+        }
+
+        int stancebreaker = level(weapon, "stancebreaker");
+        if (stancebreaker > 0) {
+            int hits = state.getInt("stancebreaker_hits");
+            if (!targetId.equals(state.getString("stancebreaker_target")) || now - state.getLong("stancebreaker_tick") > 60L) {
+                hits = 0;
+            }
+            hits++;
+            if (hits >= 4) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                        isBossLike(target) ? 12 : 35, 0));
+                hits = 0;
+            }
+            state.putInt("stancebreaker_hits", hits);
+            state.putString("stancebreaker_target", targetId);
+            state.putLong("stancebreaker_tick", now);
+        }
+
+        int executionersEcho = level(weapon, "executioners_echo");
+        if (executionersEcho > 0) {
+            int hits = state.getInt("executioners_echo_hits");
+            if (!targetId.equals(state.getString("executioners_echo_target")) || now - state.getLong("executioners_echo_tick") > 60L) {
+                hits = 0;
+            }
+            hits++;
+            if (hits >= 3 && !state.getBoolean(RECUSION_GUARD)) {
+                float echoDamage = damage * (0.15F * executionersEcho);
+                state.putBoolean(RECUSION_GUARD, true);
+                save(attacker, state);
+                addMagicDamage(attacker, target, echoDamage);
+                state = data(attacker);
+                state.remove(RECUSION_GUARD);
+                hits = 0;
+            }
+            state.putInt("executioners_echo_hits", hits);
+            state.putString("executioners_echo_target", targetId);
+            state.putLong("executioners_echo_tick", now);
+        }
+
+        int latentEmber = level(weapon, "latent_ember");
+        if (latentEmber > 0) {
+            int hits = state.getInt("latent_ember_hits");
+            if (!targetId.equals(state.getString("latent_ember_target")) || now - state.getLong("latent_ember_tick") > 80L) hits = 0;
+            hits++;
+            if (hits >= 5) {
+                target.setSecondsOnFire(2 + latentEmber);
+                hits = 0;
+            }
+            state.putInt("latent_ember_hits", hits);
+            state.putString("latent_ember_target", targetId);
+            state.putLong("latent_ember_tick", now);
+        }
+
+        int graveFrost = level(weapon, "grave_frost");
+        if (graveFrost > 0) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 + 10 * graveFrost,
+                    Math.min(1, (graveFrost - 1) / 2)));
+        }
+
+        int cryptVenom = level(weapon, "crypt_venom");
+        if (cryptVenom > 0) {
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 30 + 15 * cryptVenom,
+                    cryptVenom >= 3 ? 1 : 0));
+        }
+
+        int crimsonBleed = level(weapon, "crimson_bleed");
+        if (crimsonBleed > 0 && target.getMaxHealth() > 0.0F) {
+            int stacks = state.getInt("crimson_bleed_" + targetId);
+            stacks = Math.min(4, stacks + 1);
+            if (stacks >= 4) {
+                float bleed = Math.min(target.getMaxHealth() * 0.08F, target.getMaxHealth() * 0.015F * crimsonBleed);
+                addMagicDamage(attacker, target, bleed);
+                stacks = 0;
+            }
+            state.putInt("crimson_bleed_" + targetId, stacks);
+        }
+
+        int funeralBell = level(weapon, "funeral_bell");
+        if (funeralBell > 0 && target.getMaxHealth() >= 80.0F) {
+            int hits = state.getInt("funeral_bell_" + targetId) + 1;
+            if (hits >= 10) {
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 100, 0));
+                hits = 0;
+            }
+            state.putInt("funeral_bell_" + targetId, hits);
+        }
+
+        int lastOath = level(weapon, "last_oath");
+        if (lastOath > 0 && attacker.getHealth() <= 2.0F
+                && now - state.getLong("last_oath_used") >= 1200L) {
+            damage *= 2.0F;
+            state.putLong("last_oath_used", now);
+        }
+
+        int seismicWave = level(weapon, "seismic_wave");
+        if (seismicWave > 0 && attacker.fallDistance >= 2.5F) {
+            List<LivingEntity> nearby = target.level().getEntitiesOfClass(
+                    LivingEntity.class, target.getBoundingBox().inflate(2.5D),
+                    entity -> entity != target && entity != attacker && entity.isAlive()
+            );
+            float splash = damage * (0.08F * seismicWave);
+            for (LivingEntity other : nearby) addMagicDamage(attacker, other, splash);
+        }
+
+        state.putLong("patient_edge_tick", now);
+        state.putLong("last_combat_tick", now);
+        save(attacker, state);
+        event.setAmount(damage);
+    }
+
+    private static void applyArmorEffects(LivingHurtEvent event, Player player) {
+        CompoundTag state = data(player);
+        long now = player.level().getGameTime();
+        float damage = event.getAmount();
+
+        int phantom = armorLevel(player, "phantom_step");
+        if (phantom > 0 && state.getLong("phantom_step_ready") <= now) {
+            float maxAvoidance = phantom == 1 ? 0.35F : phantom == 2 ? 0.65F : 1.0F;
+            float avoidance = 0.05F + player.getRandom().nextFloat() * (maxAvoidance - 0.05F);
+            damage *= 1.0F - avoidance;
+            state.putLong("phantom_step_ready", now + 30L);
+            if (avoidance >= 0.85F) state.putLong("phantom_ready_until", now + 60L);
+        }
+
+        int ashSkin = armorLevel(player, "ash_skin");
+        if (ashSkin > 0 && state.getLong("ash_skin_ready") <= now) {
+            damage *= 1.0F - 0.04F * ashSkin;
+            state.putLong("ash_skin_ready", now + 40L);
+        }
+
+        int spellSeal = armorLevel(player, "spell_seal");
+        if (spellSeal > 0 && event.getSource().isMagic()) {
+            damage *= 1.0F - 0.04F * spellSeal;
+        }
+
+        int thresholdGuardian = armorLevel(player, "threshold_guardian");
+        if (thresholdGuardian > 0 && event.getSource().getEntity() instanceof LivingEntity source
+                && isBossLike(source)) {
+            damage *= 1.0F - 0.03F * thresholdGuardian;
+        }
+
+        int multitude = armorLevel(player, "hollow_multitude");
+        if (multitude > 0) {
+            int enemies = Math.min(6, nearbyEnemies(player, 6.0D));
+            damage *= 1.0F - Math.min(0.30F, 0.025F * multitude * enemies);
+        }
+
+        int steadfast = armorLevel(player, "steadfast_roots");
+        if (steadfast > 0 && (event.getSource().isFall() || event.getSource().isExplosion())) {
+            damage *= 1.0F - 0.10F * steadfast;
+        }
+
+        int bloodThorns = armorLevel(player, "blood_thorns");
+        if (bloodThorns > 0 && event.getSource().getEntity() instanceof LivingEntity attacker
+                && attacker != player) {
+            damage *= 1.0F + 0.04F * bloodThorns;
+            attacker.hurt(player.damageSources().magic(), 0.5F * bloodThorns);
+        }
+
+        int hungryArmor = armorLevel(player, "hungry_armor");
+        if (hungryArmor > 0) damage *= 1.0F - 0.015F * hungryArmor;
+
+        int oathWeight = armorLevel(player, "oath_weight");
+        if (oathWeight > 0) damage *= 1.0F - 0.025F * oathWeight;
+
+        int pilgrimShackles = armorLevel(player, "pilgrim_shackles");
+        if (pilgrimShackles > 0) damage *= 1.0F - 0.025F * pilgrimShackles;
+
+        int containedRage = armorLevel(player, "contained_rage");
+        if (containedRage > 0) {
+            state.putLong("contained_rage_ready_until", now + 60L);
+        }
+
+        int martyrBurden = armorLevel(player, "martyr_burden");
+        if (martyrBurden > 0 && !player.getPersistentData().getBoolean(MARTYR_GUARD)) {
+            Player protector = player.level().getEntitiesOfClass(
+                    Player.class, player.getBoundingBox().inflate(8.0D),
+                    candidate -> candidate != player && candidate.isAlive()
+                            && armorLevel(candidate, "martyr_burden") > 0
+            ).stream().findFirst().orElse(null);
+            if (protector != null) {
+                int protectorLevel = armorLevel(protector, "martyr_burden");
+                float transferred = damage * (0.08F * protectorLevel);
+                damage -= transferred;
+                protector.getPersistentData().putBoolean(MARTYR_GUARD, true);
+                protector.hurt(protector.damageSources().magic(), transferred);
+                protector.getPersistentData().remove(MARTYR_GUARD);
+            }
+        }
+
+        int warriorBreath = 0; // Weapon enchantments are handled on kill, not here.
+        state.putLong("last_damage_tick", now);
+        state.putFloat("last_damage_amount", event.getAmount());
+        save(player, state);
+        event.setAmount(Math.max(0.0F, damage));
+    }
+
+    @SubscribeEvent
+    public static void onShieldBlock(ShieldBlockEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof Player player)) return;
+        ItemStack shield = event.getEntity().getUseItem();
+        int guard = level(shield, "perfect_guard");
+        if (guard > 0 && event.getDamageSource().getEntity() instanceof LivingEntity attacker) {
+            attacker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15 + 5 * guard, 0));
+        }
+        if (event.getBlockedDamage() > 0.0F) {
+            CompoundTag state = data(player);
+            state.putLong("counteredge_ready_until", player.level().getGameTime() + 50L);
+            save(player, state);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingHeal(LivingHealEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof Player player)) return;
+        int chalice = armorLevel(player, "overflowing_chalice");
+        if (chalice > 0) event.setAmount(event.getAmount() * (1.0F + 0.08F * chalice));
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity().level().isClientSide) return;
+        LivingEntity victim = event.getEntity();
+
+        if (victim instanceof Player player) {
+            int lastBreath = armorLevel(player, "last_breath");
+            CompoundTag state = data(player);
+            long now = player.level().getGameTime();
+            if (lastBreath > 0 && state.getLong("last_breath_ready") <= now) {
+                event.setCanceled(true);
+                player.setHealth(1.0F);
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
+                state.putLong("last_breath_ready", now + 24000L);
+                save(player, state);
+                return;
+            }
+        }
+
+        if (event.getSource().getEntity() instanceof Player killer) {
+            ItemStack weapon = killer.getMainHandItem();
+            CompoundTag state = data(killer);
+            int soulHarvest = level(weapon, "soul_harvest");
+            if (soulHarvest > 0) killer.giveExperiencePoints(1 + soulHarvest * 2);
+            int breath = level(weapon, "warrior_breath");
+            if (breath > 0) {
+                float saturation = killer.getFoodData().getSaturationLevel();
+                killer.getFoodData().setSaturation(Math.min(20.0F, saturation + 0.5F * breath));
+            }
+            if (level(weapon, "weapon_hunger") > 0) {
+                state.putInt("weapon_hunger_kills", state.getInt("weapon_hunger_kills") + 1);
+            }
+            int shield = armorLevel(killer, "soul_shield");
+            if (shield > 0) killer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, Math.min(2, shield - 1)));
+            save(killer, state);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        Player player = event.player;
+        long now = player.level().getGameTime();
+        if (now % 20L != 0L) return;
+
+        int hungryArmor = armorLevel(player, "hungry_armor");
+        int oathWeight = armorLevel(player, "oath_weight");
+        int pilgrimShackles = armorLevel(player, "pilgrim_shackles");
+        int knightLung = armorLevel(player, "knight_lung");
+        int secondWind = armorLevel(player, "second_wind");
+
+        if (knightLung > 0) {
+            float exhaustion = player.getFoodData().getExhaustionLevel();
+            player.getFoodData().setExhaustion(Math.max(0.0F, exhaustion - 0.04F * knightLung));
+        }
+        if (secondWind > 0 && player.getFoodData().getSaturationLevel() <= 0.0F) {
+            float exhaustion = player.getFoodData().getExhaustionLevel();
+            player.getFoodData().setExhaustion(Math.max(0.0F, exhaustion - 0.08F * secondWind));
+        }
+        if (hungryArmor > 0) player.getFoodData().addExhaustion(0.10F * hungryArmor);
+        if (oathWeight > 0) player.getFoodData().addExhaustion(0.05F * oathWeight);
+        if (pilgrimShackles > 0) player.getFoodData().addExhaustion(0.03F * pilgrimShackles);
+
+        int penance = armorLevel(player, "penance_aura");
+        if (penance > 0) {
+            List<LivingEntity> undead = player.level().getEntitiesOfClass(
+                    LivingEntity.class, player.getBoundingBox().inflate(4.0D),
+                    entity -> entity != player && entity.isAlive() && entity.getMobType() == MobType.UNDEAD
+            );
+            for (LivingEntity enemy : undead) enemy.hurt(player.damageSources().magic(), 0.5F * penance);
+        }
+
+        int cryptVision = armorLevel(player, "crypt_vision");
+        if (cryptVision > 0 && player.getHealth() <= player.getMaxHealth() * 0.30F) {
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60, 0, true, false));
+        }
+
+        CompoundTag state = data(player);
+        int pilgrim = armorLevel(player, "pilgrim");
+        if (pilgrim > 0 && now - state.getLong("last_combat_tick") > 100L) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 30, 0, true, false));
+        }
+        int stalker = armorLevel(player, "stalker_boots");
+        if (stalker > 0 && player.isShiftKeyDown()) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 30, Math.min(1, stalker - 1), true, false));
+        }
+        save(player, state);
+    }
+}
