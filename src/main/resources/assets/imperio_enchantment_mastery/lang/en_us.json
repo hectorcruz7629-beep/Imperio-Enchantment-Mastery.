@@ -491,5 +491,9 @@
   "screen.imperio_enchantment_mastery.enchant_at_table": "Enchant at Table",
   "screen.imperio_enchantment_mastery.ready_for_table": "Node unlocked: you can now apply this enchantment at the table.",
   "screen.imperio_enchantment_mastery.table_cost": "Table cost: 1 lapis lazuli and 1 experience level.",
-  "screen.imperio_enchantment_mastery.block.rank_locked": "Unlock the first rank of this enchantment before applying it."
+  "screen.imperio_enchantment_mastery.block.rank_locked": "Unlock the first rank of this enchantment before applying it.",
+  "screen.imperio_enchantment_mastery.remove_enchantment": "Remove enchantment",
+  "message.imperio_enchantment_mastery.remove.success": "Enchantment removed. Skill-tree progress and unlocked ranks were preserved.",
+  "message.imperio_enchantment_mastery.remove.not_applied": "This item does not have that enchantment applied.",
+  "message.imperio_enchantment_mastery.remove.failed": "The enchantment could not be removed."
 }
