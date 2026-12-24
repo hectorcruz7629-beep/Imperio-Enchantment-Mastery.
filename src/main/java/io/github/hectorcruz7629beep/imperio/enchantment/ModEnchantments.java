@@ -1,44 +1,396 @@
 package io.github.hectorcruz7629beep.imperio.enchantment;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
+import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ElytraItem;
+import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShearsItem;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.eventbus.api.IEventBus;
 
-/** Original Imperio enchantments reserved for late-tree specializations. */
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Registered catalogue of Imperio enchantments.
+ *
+ * The registry defines identity, maximum rank, compatible equipment profile and
+ * curse status. Actual gameplay effects are handled by the dedicated event
+ * systems; registering an enchantment does not by itself implement its effect.
+ */
 public final class ModEnchantments {
     public static final DeferredRegister<Enchantment> REGISTRY =
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, ImperioEnchantmentMastery.MOD_ID);
 
-    public static final RegistryObject<Enchantment> VOID_ECHO = REGISTRY.register(
-            "void_echo",
-            () -> new ImperioSpecialEnchantment(Enchantment.Rarity.VERY_RARE)
-    );
+    public static final Map<String, RegistryObject<Enchantment>> ALL = new LinkedHashMap<>();
+    public static final int CATALOG_ENTRY_COUNT = 231;
 
-    public static final RegistryObject<Enchantment> EXECUTIONERS_MARK = REGISTRY.register(
-            "executioners_mark",
-            () -> new ImperioSpecialEnchantment(Enchantment.Rarity.VERY_RARE)
-    );
+    private static final String[] CATALOG = {
+            "blood_debt|3|SWORD_AXE|false",
+            "hollow_oath|3|SWORD_AXE|false",
+            "stancebreaker|4|SWORD_AXE|false",
+            "executioners_echo|3|SWORD|false",
+            "weapon_hunger|5|SWORD_AXE|true",
+            "funeral_bell|1|SWORD_AXE|false",
+            "patient_edge|3|SWORD_AXE|false",
+            "crow_dance|3|SWORD|false",
+            "sentence|3|SWORD_AXE|false",
+            "latent_ember|3|SWORD_AXE|false",
+            "grave_frost|3|SWORD_AXE|false",
+            "crypt_venom|3|SWORD_AXE|false",
+            "crimson_bleed|4|SWORD_AXE|false",
+            "titan_hunter|5|SWORD_AXE|false",
+            "lone_executioner|3|SWORD_AXE|false",
+            "horde_reaper|3|SWORD_AXE|false",
+            "penitent_light|3|SWORD_AXE|false",
+            "shadow_threshold|3|SWORD_AXE|false",
+            "oblivion_backstab|3|SWORD|false",
+            "giant_weight|3|AXE|true",
+            "crystal_edge|3|SWORD|true",
+            "vital_offering|3|SWORD_AXE|true",
+            "soul_harvest|3|SWORD_AXE|false",
+            "warrior_breath|3|SWORD_AXE|false",
+            "counteredge|3|SWORD_AXE|false",
+            "duelist_step|3|SWORD_AXE|false",
+            "hunter_mark|2|SWORD_AXE|false",
+            "armor_breaker|4|AXE|false",
+            "seismic_wave|3|SWORD_AXE|false",
+            "last_oath|1|SWORD_AXE|true",
+            "ash_skin|4|ARMOR|false",
+            "iron_will|3|CHEST|false",
+            "last_breath|1|CHEST|false",
+            "bonfire_heart|3|CHEST|false",
+            "wanderer_mantle|3|CHEST|false",
+            "blood_thorns|3|CHEST|true",
+            "knight_lung|4|ARMOR|false",
+            "second_wind|3|ARMOR|false",
+            "bulwark|3|CHEST|false",
+            "phantom_step|3|BOOTS|false",
+            "pilgrim|3|BOOTS|false",
+            "steadfast_roots|2|BOOTS|false",
+            "spell_seal|4|CHEST|false",
+            "cold_blood|3|LEGS|false",
+            "living_antidote|3|LEGS|false",
+            "cauterized_flesh|3|CHEST|false",
+            "calm_mind|3|HELMET|false",
+            "threshold_guardian|3|CHEST|false",
+            "hollow_multitude|3|CHEST|false",
+            "contained_rage|3|CHEST|false",
+            "penance_aura|3|CHEST|false",
+            "soul_shield|3|CHEST|false",
+            "unbreakable_knee|3|LEGS|false",
+            "watchful_eye|1|HELMET|false",
+            "crypt_vision|1|HELMET|false",
+            "stalker_boots|3|BOOTS|false",
+            "meteor_fall|3|BOOTS|false",
+            "overflowing_chalice|3|CHEST|false",
+            "martyr_burden|3|CHEST|true",
+            "hungry_armor|3|ARMOR|true",
+            "colossus_cuirass|4|CHEST|false",
+            "augur_helm|2|HELMET|false",
+            "perfect_guard|3|SHIELD|false",
+            "anchor_greaves|3|LEGS|false",
+            "watchman_shot|5|BOW|false",
+            "held_breath|3|BOW|false",
+            "anchor_arrow|3|BOW|false",
+            "rain_of_judgment|3|BOW|false",
+            "hawkeye|2|BOW|false",
+            "light_string|3|BOW|false",
+            "wing_hunter|4|BOW|false",
+            "knockdown|3|BOW|false",
+            "blood_arrow|3|BOW|false",
+            "ember_tip|3|BOW|false",
+            "winter_tip|3|BOW|false",
+            "rotten_tip|3|BOW|false",
+            "dawn_arrow|3|BOW|false",
+            "twin_shadow|2|BOW|false",
+            "archer_streak|5|BOW|false",
+            "headshot|3|BOW|false",
+            "retreat|3|BOW|false",
+            "thunderstring|3|BOW|false",
+            "ricochet_arrow|3|BOW|false",
+            "vine_snare|2|BOW|false",
+            "breath_thief|3|BOW|false",
+            "leech|3|BOW|false",
+            "decoy|2|BOW|false",
+            "lantern|1|BOW|false",
+            "loyal_quiver|3|BOW|false",
+            "distant_stagger|3|BOW|false",
+            "deadly_patience|3|BOW|false",
+            "heavy_arrow|3|BOW|true",
+            "lifeblood_arrow|3|BOW|true",
+            "cursed_eye|3|BOW|true",
+            "armor_piercing_bolt|4|CROSSBOW|false",
+            "explosive_bolt|3|CROSSBOW|false",
+            "chain_harpoon|3|CROSSBOW|false",
+            "climber_hook|2|CROSSBOW|false",
+            "stake_nail|2|CROSSBOW|false",
+            "shrapnel|3|CROSSBOW|false",
+            "triple_burst|3|CROSSBOW|false",
+            "tactical_reload|3|CROSSBOW|false",
+            "executioner_reload|3|CROSSBOW|false",
+            "first_bolt|3|CROSSBOW|false",
+            "final_bolt|3|CROSSBOW|false",
+            "boss_hunter|4|CROSSBOW|false",
+            "fire_mouth|3|CROSSBOW|false",
+            "galvanic_charge|3|CROSSBOW|false",
+            "runic_bolt|3|CROSSBOW|false",
+            "silence|2|CROSSBOW|false",
+            "shackle|3|CROSSBOW|false",
+            "corrosion|3|CROSSBOW|false",
+            "soporific|2|CROSSBOW|false",
+            "banner|2|CROSSBOW|false",
+            "stock_strike|3|CROSSBOW|false",
+            "parapet|3|CROSSBOW|false",
+            "siege_scope|3|CROSSBOW|false",
+            "brutal_recoil|3|CROSSBOW|true",
+            "overload|3|CROSSBOW|true",
+            "blood_bolt|3|CROSSBOW|true",
+            "condemned_roulette|1|CROSSBOW|true",
+            "impact_echo|3|CROSSBOW|false",
+            "armorer_saver|3|CROSSBOW|false",
+            "vertical_judgment|3|CROSSBOW|false",
+            "black_tide|3|TRIDENT|false",
+            "abyssal_whirlpool|3|TRIDENT|false",
+            "drowned_spear|3|TRIDENT|false",
+            "briny_chain|3|TRIDENT|false",
+            "geyser|3|TRIDENT|false",
+            "return_pearl|2|TRIDENT|false",
+            "cutting_return|3|TRIDENT|false",
+            "captains_anchor|3|TRIDENT|false",
+            "leviathan_rush|3|TRIDENT|false",
+            "dancing_spear|3|TRIDENT|false",
+            "war_gills|3|TRIDENT|false",
+            "shipwreck_blessing|3|TRIDENT|false",
+            "storm_eye|3|TRIDENT|false",
+            "lightning_rod|2|TRIDENT|false",
+            "harbor_fog|2|TRIDENT|false",
+            "coral_edge|3|TRIDENT|false",
+            "medusa_sting|3|TRIDENT|false",
+            "pit_frost|3|TRIDENT|false",
+            "deep_pressure|4|TRIDENT|false",
+            "sea_monster_hunter|5|TRIDENT|false",
+            "harpooner|3|TRIDENT|false",
+            "water_wall|2|TRIDENT|false",
+            "charged_throw|3|TRIDENT|false",
+            "dolphin_leap|2|TRIDENT|false",
+            "phalanx|3|TRIDENT|false",
+            "tide_sweep|3|TRIDENT|false",
+            "drowned_vow|3|TRIDENT|true",
+            "salty_thirst|3|TRIDENT|true",
+            "siren_song|2|TRIDENT|true",
+            "abyss_heir|1|TRIDENT|true",
+            "raven_wings|3|ELYTRA|false",
+            "updraft|3|ELYTRA|false",
+            "ash_boost|3|ELYTRA|false",
+            "aerial_dodge|3|ELYTRA|false",
+            "hawk_dive|4|ELYTRA|false",
+            "falling_impact|3|ELYTRA|false",
+            "lead_feathers|3|ELYTRA|false",
+            "soft_landing|3|ELYTRA|false",
+            "silent_flight|2|ELYTRA|false",
+            "folded_mantle|3|ELYTRA|false",
+            "wind_shield|3|ELYTRA|false",
+            "burning_trail|3|ELYTRA|false",
+            "frozen_trail|3|ELYTRA|false",
+            "toxic_trail|3|ELYTRA|false",
+            "storm_tail|3|ELYTRA|false",
+            "night_child|3|ELYTRA|false",
+            "dawn_angel|3|ELYTRA|false",
+            "endless_glide|3|ELYTRA|false",
+            "tight_turn|3|ELYTRA|false",
+            "eagle_eye|2|ELYTRA|false",
+            "vulture_claw|2|ELYTRA|false",
+            "sky_archer|3|ELYTRA|false",
+            "second_jump|1|ELYTRA|false",
+            "feather_shelter|1|ELYTRA|false",
+            "dying_escape|3|ELYTRA|false",
+            "war_wings|3|ELYTRA|false",
+            "icarus|3|ELYTRA|true",
+            "bone_wings|3|ELYTRA|true",
+            "gargoyle_pact|2|ELYTRA|true",
+            "blood_flight|3|ELYTRA|true",
+            "miners_vein|3|PICKAXE|false",
+            "crypt_digger|3|PICKAXE_SHOVEL|false",
+            "inner_forge|1|PICKAXE|false",
+            "stone_hearing|3|PICKAXE|false",
+            "abyssal_breaker|3|PICKAXE|false",
+            "mine_pulse|3|PICKAXE|false",
+            "abyss_warning|2|PICKAXE|false",
+            "ancient_felling|3|AXE|false",
+            "living_sap|3|AXE|false",
+            "faithful_sapling|1|AXE|false",
+            "war_woodcutter|3|AXE|false",
+            "wandering_carpenter|3|AXE|false",
+            "gravedigger|3|SHOVEL|false",
+            "pilgrim_path|2|SHOVEL|false",
+            "ash_sieve|3|SHOVEL|false",
+            "no_collapse|1|SHOVEL|false",
+            "field_reaper|3|HOE|false",
+            "eternal_planting|1|HOE|false",
+            "blessed_soil|3|HOE|false",
+            "harvest_tithe|3|HOE|false",
+            "void_fisher|3|FISHING_ROD|false",
+            "hunter_hook|2|FISHING_ROD|false",
+            "drowned_patience|3|FISHING_ROD|false",
+            "generous_shearing|3|SHEARS|false",
+            "herbalist_hand|3|SHEARS|false",
+            "grateful_steel|3|TOOLS|false",
+            "bonfire_temper|3|TOOLS|false",
+            "soul_pocket|2|TOOLS|false",
+            "cursed_greed|3|TOOLS|true",
+            "condemned_pickaxe|3|PICKAXE|true",
+            "crimson_oath|3|CHEST|true",
+            "oath_weight|3|ARMOR|true",
+            "sentinel_yoke|2|HELMET|true",
+            "pilgrim_shackles|3|BOOTS|true",
+            "debtor_edge|3|SWORD_AXE|true",
+            "butcher_oath|3|SWORD_AXE|true",
+            "brittle_steel|3|SWORD_AXE|true",
+            "archer_offering|3|BOW|true",
+            "thorn_string|3|BOW|true",
+            "brimstone_chamber|3|CROSSBOW|true",
+            "abyssal_debt|3|TRIDENT|true",
+            "pit_salt|3|TRIDENT|true",
+            "ash_wings|3|ELYTRA|true",
+            "devouring_pick|3|PICKAXE|true",
+            "ravenous_axe|3|AXE|true",
+            "void_echo|1|SWORD_AXE|false",
+            "executioners_mark|1|SWORD_AXE|false",
+    };
+
+    public static final RegistryObject<Enchantment> VOID_ECHO;
+    public static final RegistryObject<Enchantment> EXECUTIONERS_MARK;
+
+    static {
+        for (String definition : CATALOG) {
+            String[] fields = definition.split("\\|");
+            if (fields.length != 4) {
+                throw new IllegalStateException("Invalid Imperio enchantment definition: " + definition);
+            }
+            String id = fields[0];
+            int maximumLevel = Integer.parseInt(fields[1]);
+            Profile profile = Profile.valueOf(fields[2]);
+            boolean curse = Boolean.parseBoolean(fields[3]);
+            registerEnchantment(id, maximumLevel, profile, curse);
+        }
+        VOID_ECHO = ALL.get("void_echo");
+        EXECUTIONERS_MARK = ALL.get("executioners_mark");
+    }
 
     private ModEnchantments() {
+    }
+
+    private static RegistryObject<Enchantment> registerEnchantment(
+            String id, int maximumLevel, Profile profile, boolean curse
+    ) {
+        RegistryObject<Enchantment> registered = REGISTRY.register(
+                id,
+                () -> new ImperioCatalogEnchantment(maximumLevel, profile, curse)
+        );
+        ALL.put(id, registered);
+        return registered;
+    }
+
+    public static Enchantment get(String id) {
+        RegistryObject<Enchantment> registered = ALL.get(id);
+        return registered == null ? null : registered.get();
     }
 
     public static void register(IEventBus modEventBus) {
         REGISTRY.register(modEventBus);
     }
 
-    private static final class ImperioSpecialEnchantment extends Enchantment {
-        private ImperioSpecialEnchantment(Rarity rarity) {
-            super(rarity, EnchantmentCategory.WEAPON, new EquipmentSlot[]{EquipmentSlot.MAINHAND});
+    private enum Profile {
+        SWORD_AXE,
+        SWORD,
+        AXE,
+        ARMOR,
+        HELMET,
+        CHEST,
+        LEGS,
+        BOOTS,
+        SHIELD,
+        BOW,
+        CROSSBOW,
+        TRIDENT,
+        ELYTRA,
+        PICKAXE,
+        SHOVEL,
+        PICKAXE_SHOVEL,
+        HOE,
+        FISHING_ROD,
+        SHEARS,
+        TOOLS
+    }
+
+    private static final class ImperioCatalogEnchantment extends Enchantment {
+        private final int maximumLevel;
+        private final Profile profile;
+        private final boolean curse;
+
+        private ImperioCatalogEnchantment(int maximumLevel, Profile profile, boolean curse) {
+            super(Rarity.VERY_RARE, EnchantmentCategory.BREAKABLE, equipmentSlots(profile));
+            this.maximumLevel = Math.max(1, maximumLevel);
+            this.profile = profile;
+            this.curse = curse;
         }
 
         @Override
         public int getMaxLevel() {
-            return 1;
+            return maximumLevel;
+        }
+
+        @Override
+        public boolean canEnchant(ItemStack stack) {
+            if (stack == null || stack.isEmpty()) return false;
+            return switch (profile) {
+                case SWORD_AXE -> isSword(stack) || isAxe(stack);
+                case SWORD -> isSword(stack);
+                case AXE -> isAxe(stack);
+                case ARMOR -> isArmor(stack);
+                case HELMET -> stack.is(EquipmentTags.HELMETS)
+                        || stack.getItem() instanceof ArmorItem armor
+                        && armor.getEquipmentSlot() == EquipmentSlot.HEAD;
+                case CHEST -> stack.is(EquipmentTags.CHESTPLATES)
+                        || stack.getItem() instanceof ArmorItem armor
+                        && armor.getEquipmentSlot() == EquipmentSlot.CHEST;
+                case LEGS -> stack.is(EquipmentTags.LEGGINGS)
+                        || stack.getItem() instanceof ArmorItem armor
+                        && armor.getEquipmentSlot() == EquipmentSlot.LEGS;
+                case BOOTS -> stack.is(EquipmentTags.BOOTS)
+                        || stack.getItem() instanceof ArmorItem armor
+                        && armor.getEquipmentSlot() == EquipmentSlot.FEET;
+                case SHIELD -> stack.is(EquipmentTags.SHIELDS) || stack.getItem() instanceof ShieldItem;
+                case BOW -> stack.is(EquipmentTags.BOWS) || stack.getItem() instanceof BowItem;
+                case CROSSBOW -> stack.is(EquipmentTags.CROSSBOWS) || stack.getItem() instanceof CrossbowItem;
+                case TRIDENT -> stack.is(EquipmentTags.TRIDENTS) || stack.getItem() instanceof TridentItem;
+                case ELYTRA -> stack.is(EquipmentTags.ELYTRA) || stack.getItem() instanceof ElytraItem;
+                case PICKAXE -> stack.is(EquipmentTags.PICKAXES) || stack.getItem() instanceof PickaxeItem;
+                case SHOVEL -> stack.is(EquipmentTags.SHOVELS) || stack.getItem() instanceof ShovelItem;
+                case PICKAXE_SHOVEL -> stack.is(EquipmentTags.PICKAXES) || stack.getItem() instanceof PickaxeItem
+                        || stack.is(EquipmentTags.SHOVELS) || stack.getItem() instanceof ShovelItem;
+                case HOE -> stack.is(EquipmentTags.HOES) || stack.getItem() instanceof HoeItem;
+                case FISHING_ROD -> stack.is(EquipmentTags.FISHING_RODS) || stack.getItem() instanceof FishingRodItem;
+                case SHEARS -> stack.is(EquipmentTags.SHEARS) || stack.getItem() instanceof ShearsItem;
+                case TOOLS -> EquipmentTags.isTool(stack);
+            };
         }
 
         @Override
@@ -48,12 +400,46 @@ public final class ModEnchantments {
 
         @Override
         public boolean isDiscoverable() {
-            return true;
+            return false;
         }
 
         @Override
         public boolean isTradeable() {
-            return true;
+            return false;
+        }
+
+        @Override
+        public boolean isCurse() {
+            return curse;
+        }
+
+        private static boolean isSword(ItemStack stack) {
+            return stack.is(EquipmentTags.SWORDS) || stack.getItem() instanceof SwordItem;
+        }
+
+        private static boolean isAxe(ItemStack stack) {
+            return stack.is(EquipmentTags.AXES) || stack.getItem() instanceof AxeItem;
+        }
+
+        private static boolean isArmor(ItemStack stack) {
+            return stack.getItem() instanceof ArmorItem || stack.getItem() instanceof ShieldItem
+                    || stack.is(EquipmentTags.HELMETS) || stack.is(EquipmentTags.CHESTPLATES)
+                    || stack.is(EquipmentTags.LEGGINGS) || stack.is(EquipmentTags.BOOTS)
+                    || stack.is(EquipmentTags.SHIELDS);
+        }
+
+        private static EquipmentSlot[] equipmentSlots(Profile profile) {
+            return switch (profile) {
+                case HELMET -> new EquipmentSlot[]{EquipmentSlot.HEAD};
+                case CHEST, ELYTRA -> new EquipmentSlot[]{EquipmentSlot.CHEST};
+                case LEGS -> new EquipmentSlot[]{EquipmentSlot.LEGS};
+                case BOOTS -> new EquipmentSlot[]{EquipmentSlot.FEET};
+                case ARMOR -> new EquipmentSlot[]{
+                        EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
+                };
+                case SHIELD -> new EquipmentSlot[]{EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
+                default -> new EquipmentSlot[]{EquipmentSlot.MAINHAND};
+            };
         }
     }
 }
