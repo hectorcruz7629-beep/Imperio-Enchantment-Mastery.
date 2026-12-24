@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
+import io.github.hectorcruz7629beep.imperio.enchantment.ApotheosisSupport;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -84,11 +85,6 @@ public final class AutomaticEnchantmentCatalog {
             }
 
             JsonObject document = tree.document();
-            boolean apotheosisChanged = applyApotheosisOvercapCosts(document);
-            if (apotheosisChanged) {
-                apotheosisLevelsExtended++;
-            }
-
             JsonArray nodes = getOrCreateArray(document, "nodes");
             Set<ResourceLocation> alreadyPresent = collectEnchantmentIds(nodes);
             List<Enchantment> discovered = discoverEnchantments(
@@ -113,7 +109,8 @@ public final class AutomaticEnchantmentCatalog {
             }
 
             if (byBranch.isEmpty()) {
-                if (apotheosisChanged) {
+                if (applyApotheosisOvercapCosts(document)) {
+                    apotheosisLevelsExtended++;
                     try {
                         enriched.put(treeId, SkillTreeReloadListener.parseTree(treeId, document));
                     } catch (RuntimeException exception) {
@@ -175,6 +172,9 @@ public final class AutomaticEnchantmentCatalog {
             }
 
             int addedForTree = branchNodesCount(byBranch);
+            if (applyApotheosisOvercapCosts(document)) {
+                apotheosisLevelsExtended++;
+            }
             try {
                 SkillTreeDefinition rebuilt = SkillTreeReloadListener.parseTree(treeId, document);
                 enriched.put(treeId, rebuilt);
@@ -234,7 +234,7 @@ public final class AutomaticEnchantmentCatalog {
                 continue;
             }
             ResourceLocation id = ResourceLocation.tryParse(node.get("enchantment").getAsString());
-            if (id == null || !"minecraft".equals(id.getNamespace())) {
+            if (id == null) {
                 continue;
             }
 
@@ -244,9 +244,11 @@ public final class AutomaticEnchantmentCatalog {
             }
 
             int declaredMaximum = Math.max(1, node.get("max_level").getAsInt());
-            int vanillaMaximum = vanillaMaximum(id.getPath(), declaredMaximum);
-            int effectiveMaximum = Math.max(declaredMaximum, enchantment.getMaxLevel());
-            if (effectiveMaximum <= vanillaMaximum) {
+            int originalMaximum = "minecraft".equals(id.getNamespace())
+                    ? vanillaMaximum(id.getPath(), declaredMaximum)
+                    : declaredMaximum;
+            int effectiveMaximum = Math.max(declaredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
+            if (effectiveMaximum <= originalMaximum) {
                 continue;
             }
 
@@ -255,8 +257,8 @@ public final class AutomaticEnchantmentCatalog {
                 changed = true;
             }
 
-            replaceOvercapRankCosts(node, "upgrade_costs", vanillaMaximum, effectiveMaximum);
-            replaceOvercapRankCosts(node, "application_costs", vanillaMaximum, effectiveMaximum);
+            replaceOvercapRankCosts(node, "upgrade_costs", originalMaximum, effectiveMaximum);
+            replaceOvercapRankCosts(node, "application_costs", originalMaximum, effectiveMaximum);
             changed = true;
         }
         return changed;
@@ -269,7 +271,7 @@ public final class AutomaticEnchantmentCatalog {
                     "feather_falling" -> 4;
             case "respiration", "thorns", "depth_strider", "soul_speed", "swift_sneak",
                     "looting", "sweeping_edge", "fortune", "unbreaking", "luck_of_the_sea",
-                    "lure", "loyalty", "impaling" -> 3;
+                    "lure", "loyalty" -> 3;
             case "knockback", "fire_aspect", "punch", "frost_walker" -> 2;
             case "quick_charge", "riptide" -> 3;
             case "aqua_affinity", "silk_touch", "binding_curse", "vanishing_curse",
@@ -450,14 +452,16 @@ public final class AutomaticEnchantmentCatalog {
             case "sword", "axe" -> {
                 if ("axe".equals(category) && hasAny(path, "lumber", "wood", "tree", "felling", "chainsaw", "saw", "carpenter")) return "logging";
                 if (hasAny(path, "blood", "lifesteal", "life_steal", "leech", "drain", "sacrifice",
-                        "pain_cycle", "bloodthirst", "hunger", "soul_steal")) return "blood";
+                        "pain_cycle", "bloodthirst", "hunger", "soul_steal", "harming")) return "blood";
                 if (hasAny(path, "stun", "paraly", "slow", "snare", "root", "bind", "trap", "shackle",
                         "silence", "stagger", "knockback", "floating", "levitat", "disarm", "discord",
                         "transposition", "anchor")) return "rupture";
                 if (hasAny(path, "hunter", "reaper", "death", "kill", "execute", "dungeon", "scaveng",
-                        "revenant", "undead", "looting", "dungeoneer", "guard", "slayer")) return "hunt";
+                        "revenant", "undead", "looting", "dungeoneer", "guard", "slayer",
+                        "shadow", "persistent")) return "hunt";
                 if (hasAny(path, "swift", "speed", "critical", "crit", "quick", "rapid", "reach",
-                        "first_strike", "attack_speed", "combo", "patient")) return "rhythm";
+                        "first_strike", "attack_speed", "combo", "patient", "fatigue", "weariness",
+                        "exhaust")) return "rhythm";
                 if (hasAny(path, "flame", "fire", "frost", "ice", "venom", "poison", "lightning",
                         "thunder", "aqua", "water", "chaos", "element")) return "elemental";
                 if ("offense".equals(generic)) return "hunt";
@@ -468,7 +472,8 @@ public final class AutomaticEnchantmentCatalog {
                 if (hasAny(path, "vision", "night", "insomnia", "stealth", "eye", "sentinel", "detect", "sight")) return "perception";
                 if (hasAny(path, "thorn", "reflect", "retaliat", "revenge", "zeus", "scorch", "electric", "electrified")) return "reprisal";
                 if (hasAny(path, "heal", "regen", "vital", "bless", "antidote", "cure", "restore",
-                        "mending", "heart", "panic", "solar", "aquaphobia", "boiling", "frostbite")) return "resistance";
+                        "mending", "heart", "panic", "solar", "aquaphobia", "boiling", "frostbite",
+                        "fireproof")) return "resistance";
                 if ("defense".equals(generic)) return "fortress";
             }
             case "bow" -> {
