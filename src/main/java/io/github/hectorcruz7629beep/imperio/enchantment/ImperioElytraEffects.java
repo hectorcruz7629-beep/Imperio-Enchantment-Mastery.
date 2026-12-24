@@ -18,6 +18,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -128,6 +129,16 @@ public final class ImperioElytraEffects {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 25, Math.min(1, stormTail - 1), true, false));
             }
 
+            int tightTurn = level(wings, "tight_turn");
+            if (tightTurn > 0 && now % 5L == 0L) {
+                Vec3 velocity = player.getDeltaMovement();
+                Vec3 desired = player.getLookAngle().multiply(velocity.horizontalDistance(), 0.0D,
+                        velocity.horizontalDistance());
+                Vec3 steered = velocity.add(desired.subtract(velocity).scale(0.025D * tightTurn));
+                player.setDeltaMovement(steered);
+                player.hurtMarked = true;
+            }
+
             int nightChild = level(wings, "night_child");
             long dayTime = player.level().getDayTime() % 24000L;
             boolean night = dayTime >= 13000L && dayTime <= 23000L;
@@ -221,6 +232,22 @@ public final class ImperioElytraEffects {
 
     private static void saveState(Player player, CompoundTag state) {
         player.getPersistentData().put(STATE, state);
+    }
+
+    @SubscribeEvent
+    public static void onElytraFall(LivingFallEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof Player player)) return;
+        ItemStack wings = elytra(player);
+        if (wings.isEmpty()) return;
+        int impact = level(wings, "falling_impact");
+        if (impact <= 0 || event.getDistance() < 5.0F) return;
+        float damage = Math.min(10.0F, event.getDistance() * (0.35F * impact));
+        for (LivingEntity target : player.level().getEntitiesOfClass(
+                LivingEntity.class, player.getBoundingBox().inflate(3.0D + impact),
+                entity -> entity != player && entity.isAlive())) {
+            target.hurt(player.damageSources().magic(), damage);
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25 + impact * 8, 0));
+        }
     }
 
     @SubscribeEvent
