@@ -324,6 +324,7 @@ public final class ImperioToolEffects {
                 || player.getPersistentData().getBoolean(MULTI_BREAK_GUARD)) return;
 
         ItemStack tool = player.getMainHandItem();
+        int prospector = level(tool, "convergence_igneous_prospector");
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
         CompoundTag persistent = player.getPersistentData();
