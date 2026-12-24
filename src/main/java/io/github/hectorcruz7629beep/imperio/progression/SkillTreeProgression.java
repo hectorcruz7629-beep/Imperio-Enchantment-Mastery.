@@ -31,8 +31,8 @@ public final class SkillTreeProgression {
             return "message.imperio_enchantment_mastery.unlock.invalid_item";
         }
 
-        String category = EquipmentTags.getTreeCategory(stack);
-        if (category == null || !treeId.equals(new ResourceLocation("imperio_enchantment_mastery", category))) {
+        ResourceLocation selectedTree = SkillTreeReloadListener.ItemProfiles.getTreeId(stack);
+        if (selectedTree == null || !treeId.equals(selectedTree)) {
             return "message.imperio_enchantment_mastery.unlock.wrong_tree";
         }
 
