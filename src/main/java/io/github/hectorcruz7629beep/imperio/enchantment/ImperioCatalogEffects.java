@@ -12,6 +12,8 @@ import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -416,6 +418,37 @@ public final class ImperioCatalogEffects {
             damage *= 1.0F - 0.10F * steadfast;
         }
 
+        int bulwark = armorLevel(player, "bulwark");
+        if (bulwark > 0 && player.getDeltaMovement().horizontalDistanceSqr() <= 0.0025D) {
+            damage *= 1.0F - 0.04F * bulwark;
+        }
+
+        int colossus = armorLevel(player, "colossus_cuirass");
+        if (colossus > 0) damage *= 1.0F - 0.045F * colossus;
+
+        int crimsonOath = armorLevel(player, "crimson_oath");
+        if (crimsonOath > 0 && player.getHealth() <= player.getMaxHealth() * 0.30F) {
+            damage *= 1.0F - 0.04F * crimsonOath;
+        }
+
+        int anchorGreaves = armorLevel(player, "anchor_greaves");
+        if (anchorGreaves > 0 && (event.getSource().is(DamageTypeTags.IS_EXPLOSION)
+                || event.getSource().is(DamageTypeTags.IS_PROJECTILE))) {
+            damage *= 1.0F - 0.035F * anchorGreaves;
+        }
+
+        int meteorFall = armorLevel(player, "meteor_fall");
+        if (meteorFall > 0 && event.getSource().is(DamageTypeTags.IS_FALL)
+                && player.fallDistance >= 5.0F && now - state.getLong("meteor_fall_tick") >= 60L) {
+            state.putLong("meteor_fall_tick", now);
+            float splash = Math.min(8.0F, player.fallDistance * (0.35F * meteorFall));
+            for (LivingEntity target : player.level().getEntitiesOfClass(
+                    LivingEntity.class, player.getBoundingBox().inflate(3.0D + meteorFall),
+                    entity -> entity != player && entity.isAlive())) {
+                target.hurt(player.damageSources().magic(), splash);
+            }
+        }
+
         int bloodThorns = armorLevel(player, "blood_thorns");
         if (bloodThorns > 0 && event.getSource().getEntity() instanceof LivingEntity attacker
                 && attacker != player) {
@@ -461,6 +494,15 @@ public final class ImperioCatalogEffects {
         state.putFloat("blood_debt_damage", Math.min(100.0F, event.getAmount()));
         save(player, state);
         event.setAmount(Math.max(0.0F, damage));
+    }
+
+    private static boolean nearWarmBlock(BlockPos origin, net.minecraft.world.level.Level level) {
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-3, -2, -3), origin.offset(3, 2, 3))) {
+            if (level.getBlockState(pos).is(Blocks.FIRE) || level.getBlockState(pos).is(Blocks.SOUL_FIRE)
+                    || level.getBlockState(pos).is(Blocks.LAVA) || level.getBlockState(pos).is(Blocks.CAMPFIRE)
+                    || level.getBlockState(pos).is(Blocks.SOUL_CAMPFIRE)) return true;
+        }
+        return false;
     }
 
     @SubscribeEvent
@@ -551,6 +593,52 @@ public final class ImperioCatalogEffects {
         if (hungryArmor > 0) player.getFoodData().addExhaustion(0.10F * hungryArmor);
         if (oathWeight > 0) player.getFoodData().addExhaustion(0.05F * oathWeight);
         if (pilgrimShackles > 0) player.getFoodData().addExhaustion(0.03F * pilgrimShackles);
+
+        int bonfireHeart = armorLevel(player, "bonfire_heart");
+        if (bonfireHeart > 0 && nearWarmBlock(player.blockPosition(), player.level())) {
+            if (now % 40L == 0L) player.heal(0.20F * bonfireHeart);
+        }
+
+        int wandererMantle = armorLevel(player, "wanderer_mantle");
+        if (wandererMantle > 0 && now - state.getLong("last_combat_tick") > 100L
+                && nearbyEnemies(player, 8.0D) == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0, true, false));
+        }
+
+        int augurHelm = armorLevel(player, "augur_helm");
+        int watchfulEye = armorLevel(player, "watchful_eye");
+        int sentinelYoke = armorLevel(player, "sentinel_yoke");
+        if ((augurHelm > 0 || watchfulEye > 0 || sentinelYoke > 0) && now % 10L == 0L) {
+            double radius = 8.0D + 2.0D * Math.max(augurHelm, Math.max(watchfulEye, sentinelYoke));
+            for (LivingEntity target : player.level().getEntitiesOfClass(
+                    LivingEntity.class, player.getBoundingBox().inflate(radius),
+                    entity -> entity != player && entity instanceof Enemy && entity.isAlive())) {
+                if (sentinelYoke > 0 || augurHelm > 0 || target.getLastHurtByMob() == player) {
+                    target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 25, 0, true, false));
+                }
+            }
+        }
+
+        int coldBlood = armorLevel(player, "cold_blood");
+        int livingAntidote = armorLevel(player, "living_antidote");
+        int cauterized = armorLevel(player, "cauterized_flesh");
+        int calmMind = armorLevel(player, "calm_mind");
+        int unbreakableKnee = armorLevel(player, "unbreakable_knee");
+        if (coldBlood > 0 && player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && now % 20L == 0L) {
+            player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        }
+        if (livingAntidote > 0 && player.hasEffect(MobEffects.POISON) && now % 20L == 0L) {
+            player.removeEffect(MobEffects.POISON);
+        }
+        if (cauterized > 0 && player.isOnFire()) player.clearFire();
+        if (calmMind > 0 && now % 20L == 0L) {
+            player.removeEffect(MobEffects.WEAKNESS);
+            if (calmMind >= 2) player.removeEffect(MobEffects.DIG_SLOWDOWN);
+            if (calmMind >= 3) player.removeEffect(MobEffects.CONFUSION);
+        }
+        if (unbreakableKnee > 0 && player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+            player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        }
 
         int penance = armorLevel(player, "penance_aura");
         if (penance > 0) {
