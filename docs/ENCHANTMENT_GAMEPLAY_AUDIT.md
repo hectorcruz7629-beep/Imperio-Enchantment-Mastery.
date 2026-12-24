@@ -35,3 +35,23 @@ La presencia de una referencia en código no garantiza que el comportamiento coi
 6. Infinidad: poner Reparación en el arco, seleccionar Infinidad y comprobar que se indica Reparación como conflicto y que el enlace lleva a su nodo.
 
 La compilación de Forge no sustituye estas pruebas de combate. Los valores son una primera configuración de balance y podrán ajustarse con los resultados dentro del juego.
+
+
+## Segunda revisión estática: contrapartidas y escalados cuantificados
+
+Se contrastaron directamente con los manejadores los siguientes efectos y se reflejan ahora en la interfaz:
+
+- **Deudor de Acero:** +2.5% por rango y por golpe de una cadena de hasta 8 impactos; cada tercer impacto añade agotamiento de 0.12 por rango; la cadena se reinicia al cambiar de objetivo o superar 3 s.
+- **Juramento del Carnicero:** +8% por rango contra el objetivo marcado durante 6 s; el primer impacto contra un objetivo nuevo sufre −10%.
+- **Acero Quebradizo:** daño adicional basado en la armadura, limitado a +20%; −1 punto de durabilidad por segundo al golpear objetivos con armadura.
+- **Cazador de Titanes:** contra criaturas con al menos 80 puntos de salud máxima, el bono crece de +5% en I hasta +45% en V.
+- **Verdugo Solitario / Segador de Hordas:** el primero aporta +5% por rango cuando el objetivo no tiene otros enemigos a 8 bloques; el segundo suma +2.5% por rango y enemigo cercano, hasta 6 enemigos.
+- **Luz del Penitente / Umbral Sombrío / Puñalada del Olvido:** +8% por rango contra no muertos, +5% por rango con luz local 4 o inferior y +12% por rango en un golpe por la espalda, respectivamente.
+- **Rompecorazas / Sentencia:** Rompecorazas usa la armadura del objetivo y limita su bono a +24%; Sentencia añade +15% por rango contra no jefes con 15% de salud o menos.
+- **Danza de Cuervos:** cadena de hasta 5 impactos al mismo objetivo con ventana de 2 s; el daño sube +2% por rango y etapa, y la velocidad de ataque escala hasta +60% en rango III.
+- **Ojo Maldito:** a 24 bloques o más alcanza +18% de daño por rango; a corta distancia aplica una penalización que puede rondar −21% en rango III.
+- **Ofrenda del Arquero:** +12% de daño por rango a cambio de 0.5 puntos de salud por rango, sin bajar de 1 punto de salud.
+- **Primer Virote / Virote Final / Cazajefes:** +8% por rango contra objetivos casi intactos o por debajo de 35% de salud; Cazajefes acumula hasta 5 impactos contra objetivos de 80 o más puntos de salud máxima.
+- **Fragmentación / Virote Explosivo / Cámara de Azufre:** sus radios, porcentajes de daño de área y duración de fuego se muestran por rango, sin afirmar que rompen bloques.
+
+Estas cifras son lectura estática del código de esta revisión. El balance final sigue sujeto a pruebas en Minecraft, especialmente por armaduras, jefes y mods que alteran salud/armadura de entidades.

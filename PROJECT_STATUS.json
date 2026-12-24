@@ -53,7 +53,8 @@
     "State legend and matching status colors for node action buttons",
     "Modded sword, axe, pickaxe, shovel, hoe and shears classification through common Forge item tags, with datapack profiles remaining the higher-priority override",
     "Source-audited Spanish and English effect descriptions for Blood Debt, Hollow Oath, Stancebreaker, Phantom Step, Hawkeye, Decoy, Distant Stagger and Rain of Judgment",
-    "Removed provisional per-rank filler from remaining effect descriptions instead of presenting undefined statistics as facts"
+    "Removed provisional per-rank filler from remaining effect descriptions instead of presenting undefined statistics as facts",
+    "Detailed, code-derived benefit and drawback descriptions for 20 additional melee, bow and crossbow effects"
   ],
   "planned_not_implemented": [
     "Runtime resource-pack icon rendering",
@@ -91,6 +92,7 @@
     "phantom_step_build_commit": "a53a4a9381cf3ce126fd85689052cef19e9d76f7",
     "new_state_ui_build": "pending",
     "modded_equipment_tag_build": "pending",
-    "effect_description_audit": "static-source verified for 8 detailed enchantments; in-game balance pending"
+    "effect_description_audit": "static-source verified for 8 detailed enchantments; in-game balance pending",
+    "detailed_effect_descriptions": "static-source verified for 28 named effects; in-game damage and balance testing pending"
   }
 }
