@@ -2627,7 +2627,11 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:armor/catalog_unbreakable_knee"
+          "node": "imperio_enchantment_mastery:armor/catalog_bulwark"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/catalog_hungry_armor"
         }
       ],
       "enchantment": "imperio_enchantment_mastery:colossus_cuirass",
@@ -4213,7 +4217,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:armor/catalog_pilgrim",
-      "kind": "normal",
+      "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
         "x": 8,
@@ -4324,7 +4328,8 @@
             }
           ]
         }
-      ]
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/weight_or_mobility"
     },
     {
       "id": "imperio_enchantment_mastery:armor/catalog_stalker_boots",
@@ -5474,7 +5479,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:armor/catalog_oath_weight",
-      "kind": "normal",
+      "kind": "exclusive",
       "rarity": "epic",
       "position": {
         "x": 13,
@@ -5585,7 +5590,8 @@
             }
           ]
         }
-      ]
+      ],
+      "choice_group": "imperio_enchantment_mastery:armor/weight_or_mobility"
     },
     {
       "id": "imperio_enchantment_mastery:armor/catalog_wanderer_mantle",
@@ -6152,10 +6158,6 @@
     },
     {
       "from": "imperio_enchantment_mastery:armor/catalog_unbreakable_knee",
-      "to": "imperio_enchantment_mastery:armor/catalog_colossus_cuirass"
-    },
-    {
-      "from": "imperio_enchantment_mastery:armor/catalog_unbreakable_knee",
       "to": "imperio_enchantment_mastery:armor/catalog_perfect_guard"
     },
     {
@@ -6269,6 +6271,14 @@
     {
       "from": "imperio_enchantment_mastery:armor/catalog_contained_rage",
       "to": "imperio_enchantment_mastery:armor/catalog_convergence_phantom_counter"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/catalog_bulwark",
+      "to": "imperio_enchantment_mastery:armor/catalog_colossus_cuirass"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/catalog_hungry_armor",
+      "to": "imperio_enchantment_mastery:armor/catalog_colossus_cuirass"
     }
   ],
   "branches": [
