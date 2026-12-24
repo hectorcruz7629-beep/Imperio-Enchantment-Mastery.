@@ -576,8 +576,8 @@ public final class ImperioEnchantmentScreen extends Screen {
         int direction = Integer.compare(y1, y0);
         if (direction == 0) return;
 
-        int sourceEdgeY = y0 + direction * (NODE_RADIUS + 2);
-        int targetTipY = y1 - direction * (NODE_RADIUS + 2);
+        int sourceEdgeY = y0 + direction * NODE_RADIUS;
+        int targetTipY = y1 - direction * NODE_RADIUS;
         int arrowBaseY = targetTipY - direction * 5;
         if (direction * (arrowBaseY - sourceEdgeY) <= 1) return;
 
@@ -669,13 +669,13 @@ public final class ImperioEnchantmentScreen extends Screen {
         int bestYCollisions = Integer.MAX_VALUE;
         int bestDistance = Integer.MAX_VALUE;
         int targetDirection = 1;
-        int targetTipY = y1 - (NODE_RADIUS + 2);
+        int targetTipY = y1 - NODE_RADIUS;
         int arrowBaseY = targetTipY - 5;
         for (int offset : new int[]{-56, -44, -32, 32, 44, 56}) {
             int candidateY = middleY + offset;
             if (candidateY < graphY + 8 || candidateY > graphY + graphHeight - 8) continue;
             int direction = candidateY < y1 ? 1 : -1;
-            int candidateTipY = y1 - direction * (NODE_RADIUS + 2);
+            int candidateTipY = y1 - direction * NODE_RADIUS;
             int candidateBaseY = candidateTipY - direction * 5;
             // The route must approach the arrowhead from its base side. A
             // lane inside the arrowhead would make the line look misdirected.
