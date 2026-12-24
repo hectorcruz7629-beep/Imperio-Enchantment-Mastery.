@@ -243,6 +243,11 @@
       "id": "elytra_durability",
       "root": "imperio_enchantment_mastery:elytra/ench_unbreaking",
       "title": "branch.imperio_enchantment_mastery.elytra.wing_integrity"
+    },
+    {
+      "id": "elytra_curse_branch",
+      "root": "imperio_enchantment_mastery:elytra/ench_vanishing_curse",
+      "title": "branch.imperio_enchantment_mastery.elytra.curses"
     }
   ]
 }
