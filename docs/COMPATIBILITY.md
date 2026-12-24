@@ -18,9 +18,15 @@ Los tags clasifican equipo externo sin una dependencia Java del mod que lo añad
 
 **Límite:** clasificar un objeto no significa que todas sus acciones especiales ya generen XP. Los tridentes lanzados, el bloqueo con escudo y algunas habilidades de equipo necesitan eventos o pruebas específicas.
 
-### Fase 3 — Adaptadores para encantamientos de otros mods
+### Fase 3 — Descubrimiento e incorporación de encantamientos externos
 
-Una vez finalizada la fase vanilla, el catálogo podrá descubrir encantamientos de cualquier namespace. Un encantamiento externo con registro normal y reglas compatibles podrá usar la ruta genérica. Si el mod implementa un efecto propio, restricciones especiales o eventos particulares, se añadirá un adaptador opcional.
+El catálogo ya recorre los encantamientos registrados de todos los namespaces externos. Para cada árbol de equipo comprueba `Enchantment#canEnchant` y `ItemStack#canApplyAtEnchantingTable`; no inventa efectos ni reemplaza el comportamiento del mod que registró el encantamiento.
+
+Los encantamientos conocidos se distribuyen en las ramas semánticas disponibles de cada familia. Los IDs que no se puedan clasificar con seguridad van a una rama general, y los metadatos detallados pueden corregirse mediante datapacks.
+
+### Fase 4 — Adaptadores y reglas específicas
+
+Las incompatibilidades nativas se consultan en ambos sentidos. Para conflictos documentados que no queden expuestos por la API estándar, Imperio mantiene una tabla explícita de pares de IDs. Los adaptadores específicos se limitan a integrar reglas de progresión, equipo o compatibilidad; no reimplementan los efectos ajenos.
 
 ## Niveles de compatibilidad
 
@@ -76,3 +82,30 @@ Ejemplo de perfil:
 ```
 
 La clasificación no anula las reglas de compatibilidad: la aplicación del encantamiento sigue validando la categoría del encantamiento y el hook de la mesa del propio objeto. Mods con armas especiales o sistemas de combate propios todavía pueden necesitar un adaptador opcional.
+
+
+## Integraciones activas: encantamientos externos
+
+### Descubrimiento y clasificación
+
+- Se examinan los encantamientos registrados por Forge en cada recarga de recursos.
+- La compatibilidad de equipo se comprueba por objeto real; la rama principal se determina por familia y función estimada a partir del ID registrado.
+- El mismo encantamiento puede tener nodos separados en distintos árboles únicamente cuando el mod realmente permite aplicarlo a objetos de esas familias.
+- `Random Enchants 2`: `instant_death` queda excluido explícitamente y no se incorpora al árbol.
+- Los efectos de los encantamientos externos permanecen bajo control del mod de origen.
+
+### Reglas de compatibilidad
+
+Se conservan las incompatibilidades declaradas por cada encantamiento. Además, la tabla de respaldo registra los conflictos verificados de Mo' Enchants y el conflicto entre Curse of Zeus y Electrified de Extra Enchantments and Curses. Antes de añadir otro par fijo debe comprobarse el ID exacto de la versión soportada.
+
+### Apotheosis
+
+Imperio no reemplaza ni adapta los módulos de Apotheosis. Consulta su máximo efectivo mediante el puente opcional de niveles y conserva la compatibilidad nativa. Cuando Apotheosis eleva el límite de un encantamiento por encima de su máximo original, cada rango adicional recibe costes exponenciales de materiales y experiencia; los rangos normales mantienen sus costes existentes.
+
+### Extra Enchantments and Curses y Enigmatic Legacy
+
+Los encantamientos y maldiciones de Extra Enchantments and Curses pasan por la detección genérica y se colocan según su equipo y función. La integración de Enigmatic Legacy incluye una ruta separada para accesorios Curios: solo se incorporan ahí maldiciones que el propio encantamiento permita aplicar al objeto Curios. Esto conserva la compatibilidad especial de Curse of Eternal Binding en lugar de convertir los accesorios en armaduras o armas convencionales.
+
+La detección de Curios utiliza tags, sin referencias obligatorias a clases de Curios, de modo que Imperio puede cargar aunque Curios no esté instalado.
+
+**Alcance de verificación:** la compilación automatizada valida el código y los recursos del proyecto; el comportamiento final de cada encantamiento debe probarse en una instancia Forge 1.20.1 con las versiones exactas de los mods. No se considera validado en juego solo por aparecer en el registro.
