@@ -28,13 +28,21 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -262,6 +270,25 @@ public final class ImperioToolEffects {
 
         int minersVein = level(tool, "miners_vein");
         if (minersVein > 0 && event.getState().is(ORES)) speed *= 1.0F + 0.05F * minersVein;
+
+        int abyssWarning = level(tool, "abyss_warning");
+        if (abyssWarning > 0 && event.getPosition().isPresent()) {
+            BlockPos target = event.getPosition().get();
+            Direction forward = player.getDirection();
+            boolean lavaAhead = false;
+            for (int step = 1; step <= abyssWarning + 1; step++) {
+                BlockPos probe = target.relative(forward, step);
+                if (player.level().getBlockState(probe).getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) {
+                    lavaAhead = true;
+                    break;
+                }
+            }
+            long lastAlert = player.getPersistentData().getLong("imperio_abyss_warning_tick");
+            if (lavaAhead && player.level().getGameTime() - lastAlert >= 60L) {
+                player.displayClientMessage(Component.literal("¡Cuidado! Se detectó lava detrás del bloque."), true);
+                player.getPersistentData().putLong("imperio_abyss_warning_tick", player.level().getGameTime());
+            }
+        }
 
         event.setNewSpeed(speed);
     }
@@ -533,6 +560,78 @@ public final class ImperioToolEffects {
             event.setCanceled(true);
         } else {
             event.getItem().setItem(copy);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerUtilityTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        Player player = event.player;
+        ItemStack tool = player.getMainHandItem();
+        int stoneHearing = level(tool, "stone_hearing");
+        if (stoneHearing <= 0 || !player.isShiftKeyDown()
+                || !(tool.getItem() instanceof net.minecraft.world.item.PickaxeItem)) return;
+        long now = player.level().getGameTime();
+        long last = player.getPersistentData().getLong("imperio_stone_hearing_tick");
+        if (now - last < 40L || !(player.level() instanceof ServerLevel serverLevel)) return;
+        player.getPersistentData().putLong("imperio_stone_hearing_tick", now);
+
+        int shown = 0;
+        BlockPos origin = player.blockPosition();
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-5, -3, -5), origin.offset(5, 3, 5))) {
+            if (!serverLevel.getBlockState(pos).is(ORES)) continue;
+            serverLevel.sendParticles(ParticleTypes.END_ROD,
+                    pos.getX() + 0.5D, pos.getY() + 0.7D, pos.getZ() + 0.5D,
+                    3, 0.15D, 0.15D, 0.15D, 0.0D);
+            shown++;
+            if (shown >= 8) break;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onFishingHookTick(LivingEvent.LivingTickEvent event) {
+        LivingEntity hookedEntity = event.getEntity();
+        if (hookedEntity.level().isClientSide || hookedEntity.tickCount % 5 != 0
+                || !(hookedEntity.level() instanceof ServerLevel serverLevel)) return;
+        for (FishingHook hook : serverLevel.getEntitiesOfClass(
+                FishingHook.class, hookedEntity.getBoundingBox().inflate(6.0D),
+                candidate -> candidate.getHookedIn() == hookedEntity)) {
+            Player owner = hook.getPlayerOwner();
+            if (owner == null || !owner.isAlive()) continue;
+            ItemStack rod = owner.getMainHandItem();
+            if (!EquipmentTags.isFishingRod(rod)) rod = owner.getOffhandItem();
+            int rank = level(rod, "hunter_hook");
+            if (rank <= 0 || hookedEntity.getBbHeight() > 2.0F || hookedEntity.getMaxHealth() >= 100.0F) continue;
+            Vec3 towardOwner = owner.position().subtract(hookedEntity.position()).normalize();
+            hookedEntity.setDeltaMovement(hookedEntity.getDeltaMovement().add(towardOwner.scale(0.08D * rank)));
+            hookedEntity.hurtMarked = true;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPilgrimPath(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide || !(player.level() instanceof ServerLevel serverLevel)) return;
+        ItemStack shovel = event.getItemStack();
+        int rank = level(shovel, "pilgrim_path");
+        if (rank <= 0 || !(shovel.getItem() instanceof net.minecraft.world.item.ShovelItem)
+                || event.getLevel().getBlockState(event.getPos()).isAir()) return;
+
+        BlockPos center = event.getPos();
+        int changed = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos pos = center.offset(dx, 0, dz);
+                BlockState state = serverLevel.getBlockState(pos);
+                if (!(state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT)
+                        || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.PODZOL))) continue;
+                BlockState pathState = Blocks.DIRT_PATH.defaultBlockState();
+                if (pathState.canSurvive(serverLevel, pos) && serverLevel.setBlock(pos, pathState, 3)) changed++;
+            }
+        }
+        if (changed > 0) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
         }
     }
 
