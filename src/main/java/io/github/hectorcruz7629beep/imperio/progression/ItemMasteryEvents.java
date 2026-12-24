@@ -49,7 +49,7 @@ public final class ItemMasteryEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onTotemUsed(LivingUseTotemEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer)
+        if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer)
                 || event.getTotem().isEmpty()) return;
         ItemMasteryData.addExperience(
                 event.getTotem(),
