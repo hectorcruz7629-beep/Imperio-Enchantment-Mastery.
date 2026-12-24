@@ -1834,5 +1834,14 @@
   "node.imperio_enchantment_mastery.bow.catalog_convergence_execution_point.effect_description": "Requiere Tiro del Vigía y Ojo de Halcón. Los objetivos marcados reciben una bonificación adicional cuando el disparo se realiza desde larga distancia.",
   "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.title": "Prisión de Espinas",
   "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.description": "Combina la ralentización y la inmovilización breve del objetivo.",
-  "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.effect_description": "Requiere Flecha Ancla y Enredadera. Una flecha que impacta puede ralentizar al objetivo y fijarlo brevemente al suelo."
+  "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.effect_description": "Requiere Flecha Ancla y Enredadera. Una flecha que impacta puede ralentizar al objetivo y fijarlo brevemente al suelo.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.title": "Cosechador Carmesí",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.description": "Los enemigos afectados por hemorragia reciben daño adicional al ser ejecutados.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.effect_description": "Requiere Hemorragia Carmesí y Sentencia. El daño de remate aumenta contra un objetivo con hemorragia activa.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.title": "Cazador de Colosos",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.description": "La marca potencia el daño contra enemigos con mucha salud máxima.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.effect_description": "Requiere Marca del Cazador y Cazador de Titanes. Marcar a un enemigo resistente prepara una bonificación de daño adicional.",
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.title": "Ruptura Resonante",
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.description": "El tercer golpe contra un objetivo con la postura rota repite parte del daño.",
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.effect_description": "Requiere Quiebraposturas y Eco del Verdugo. Cuando el objetivo acumula suficiente presión, el tercer golpe repite una parte del daño."
 }
