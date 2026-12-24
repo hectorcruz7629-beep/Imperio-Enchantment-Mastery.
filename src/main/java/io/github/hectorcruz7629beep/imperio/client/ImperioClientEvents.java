@@ -2,12 +2,12 @@ package io.github.hectorcruz7629beep.imperio.client;
 
 import io.github.hectorcruz7629beep.imperio.ImperioEnchantmentMastery;
 import io.github.hectorcruz7629beep.imperio.network.ImperioNetwork;
-import io.github.hectorcruz7629beep.imperio.progression.EquipmentTags;
 import io.github.hectorcruz7629beep.imperio.progression.SkillTreeClientCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -38,7 +38,7 @@ public final class ImperioClientEvents {
         // Do not replace the vanilla table for an empty hand or a non-equipment
         // item (for example the table block itself). Imperio's tree is for the
         // actual compatible item held by the player.
-        if (heldItem.isEmpty() || !EquipmentTags.isMasteryEligible(heldItem)) {
+        if (heldItem.isEmpty() || heldItem.is(Items.ENCHANTING_TABLE)) {
             return;
         }
 
