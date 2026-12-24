@@ -3491,6 +3491,121 @@
           ]
         }
       ]
+    },
+    {
+      "id": "imperio_enchantment_mastery:elytra/catalog_blood_flight",
+      "kind": "normal",
+      "rarity": "epic",
+      "position": {
+        "x": 15,
+        "y": 3
+      },
+      "icon": "minecraft:textures/item/enchanted_book.png",
+      "title": "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.title",
+      "description": "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.description",
+      "effect_description": "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.effect_description",
+      "cost": {
+        "materials": [
+          {
+            "item": "minecraft:lapis_lazuli",
+            "count": 2
+          },
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "type": "item_tag",
+          "tag": "imperio_enchantment_mastery:armor/elytra"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:elytra/catalog_updraft"
+        }
+      ],
+      "enchantment": "imperio_enchantment_mastery:blood_flight",
+      "initial_level": 1,
+      "max_level": 3,
+      "upgrade_costs": [
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:blaze_powder",
+              "count": 1
+            }
+          ]
+        }
+      ]
     }
   ],
   "connections": [
@@ -3597,6 +3712,10 @@
     {
       "from": "imperio_enchantment_mastery:elytra/catalog_endless_glide",
       "to": "imperio_enchantment_mastery:elytra/catalog_convergence_current_mastery"
+    },
+    {
+      "from": "imperio_enchantment_mastery:elytra/catalog_updraft",
+      "to": "imperio_enchantment_mastery:elytra/catalog_blood_flight"
     }
   ],
   "branches": [
