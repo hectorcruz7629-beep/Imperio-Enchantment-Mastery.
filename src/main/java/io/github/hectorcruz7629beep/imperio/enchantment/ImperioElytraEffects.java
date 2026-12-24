@@ -77,6 +77,7 @@ public final class ImperioElytraEffects {
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
         Player player = event.player;
+        if (player.onGround()) player.getPersistentData().putBoolean("imperio_second_jump_used", false);
         ItemStack wings = elytra(player);
         if (wings.isEmpty()) return;
 
