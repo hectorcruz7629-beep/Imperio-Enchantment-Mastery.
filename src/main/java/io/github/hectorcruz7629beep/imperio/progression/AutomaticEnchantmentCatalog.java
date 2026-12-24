@@ -452,16 +452,17 @@ public final class AutomaticEnchantmentCatalog {
             case "sword", "axe" -> {
                 if ("axe".equals(category) && hasAny(path, "lumber", "wood", "tree", "felling", "chainsaw", "saw", "carpenter")) return "logging";
                 if (hasAny(path, "blood", "lifesteal", "life_steal", "leech", "drain", "sacrifice",
-                        "pain_cycle", "bloodthirst", "hunger", "soul_steal", "harming")) return "blood";
+                        "pain_cycle", "bloodthirst", "hunger", "soul_steal", "harming",
+                        "true_life_steal")) return "blood";
                 if (hasAny(path, "stun", "paraly", "slow", "snare", "root", "bind", "trap", "shackle",
                         "silence", "stagger", "knockback", "floating", "levitat", "disarm", "discord",
                         "transposition", "anchor")) return "rupture";
                 if (hasAny(path, "hunter", "reaper", "death", "kill", "execute", "dungeon", "scaveng",
                         "revenant", "undead", "looting", "dungeoneer", "guard", "slayer",
-                        "shadow", "persistent")) return "hunt";
+                        "shadow", "persistent", "scavenger")) return "hunt";
                 if (hasAny(path, "swift", "speed", "critical", "crit", "quick", "rapid", "reach",
                         "first_strike", "attack_speed", "combo", "patient", "fatigue", "weariness",
-                        "exhaust")) return "rhythm";
+                        "exhaust", "reach")) return "rhythm";
                 if (hasAny(path, "flame", "fire", "frost", "ice", "venom", "poison", "lightning",
                         "thunder", "aqua", "water", "chaos", "element")) return "elemental";
                 if ("offense".equals(generic)) return "hunt";
@@ -486,18 +487,18 @@ public final class AutomaticEnchantmentCatalog {
                 if (hasAny(path, "quick_draw", "swift", "rapid", "reload", "chamber", "infinity",
                         "quiver", "loyal", "return", "tempo")) return "tempo";
                 if (hasAny(path, "conduction", "lightning", "torch", "flame", "fire", "ice", "frost",
-                        "venom", "poison", "electric", "element", "arrow")) return "elemental";
+                        "venom", "poison", "electric", "element", "arrow", "chaos")) return "elemental";
                 if ("offense".equals(generic)) return "aim";
             }
             case "crossbow" -> {
                 if (hasAny(path, "pierce", "perfor", "armor_break", "hunter", "first_bolt",
                         "final_bolt", "true_shot", "penetr")) return "penetration";
-                if (hasAny(path, "explode", "shrapnel", "burst", "charge", "rune", "galvan",
-                        "chamber", "ammo", "incandescent", "crescendo")) return "ammo";
+                if (hasAny(path, "explode", "shatter", "shrapnel", "burst", "charge", "rune", "galvan",
+                        "chamber", "ammo", "incandescent", "crescendo", "back_to_chamber")) return "ammo";
                 if (hasAny(path, "chain", "silence", "shackle", "soporific", "levitat",
                         "transposition", "paraly", "grapple")) return "control";
                 if (hasAny(path, "quick", "reload", "teleport", "reposition", "tactical",
-                        "return", "recamber")) return "reload";
+                        "return", "recamber", "back_to_chamber")) return "reload";
                 if (hasAny(path, "banner", "parapet", "roulette", "support", "saving", "defense")) return "support";
                 if ("offense".equals(generic)) return "penetration";
             }
@@ -522,7 +523,7 @@ public final class AutomaticEnchantmentCatalog {
             }
             case "pickaxe" -> {
                 if (hasAny(path, "mine", "ore", "vein", "stone", "obsidian", "fervor", "smelt", "rock",
-                        "breaker", "mining", "excavat", "reach")) return "mining";
+                        "breaker", "mining", "excavat", "reach", "stone_lover", "obsidian_buster")) return "mining";
                 return "utility";
             }
             case "shovel" -> {
@@ -538,7 +539,8 @@ public final class AutomaticEnchantmentCatalog {
                 return "utility";
             }
             case "fishing_rod" -> {
-                if (hasAny(path, "fish", "hook", "lure", "catch", "angler", "fisher", "harpoon")) return "fishing";
+                if (hasAny(path, "fish", "hook", "lure", "catch", "angler", "fisher", "harpoon",
+                        "fishing", "aberrant", "chromatic")) return "fishing";
                 return "utility";
             }
         }
