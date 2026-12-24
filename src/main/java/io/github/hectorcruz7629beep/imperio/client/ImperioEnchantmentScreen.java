@@ -472,30 +472,6 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
     }
 
-    private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
-        if (!tree.has("branches") || !tree.get("branches").isJsonArray()) return;
-
-        Map<ResourceLocation, int[]> positions = buildPositions(nodes);
-        for (JsonElement element : tree.getAsJsonArray("branches")) {
-            if (!element.isJsonObject()) continue;
-            JsonObject branch = element.getAsJsonObject();
-            if (!branch.has("root") || !branch.has("title")) continue;
-            ResourceLocation root = ResourceLocation.tryParse(branch.get("root").getAsString());
-            int[] point = positions.get(root);
-            if (point == null) continue;
-
-            Component label = Component.translatable(branch.get("title").getAsString());
-            int labelWidth = Math.min(graphWidth - 16, Math.max(64, font.width(label) + 12));
-            int x = Math.max(graphX + 5, Math.min(graphX + graphWidth - labelWidth - 5,
-                    point[0] - labelWidth / 2));
-            int y = Math.max(graphY + 4, point[1] - NODE_SIZE / 2 - 17);
-            graphics.fill(x, y, x + labelWidth, y + 14, 0xE52A241C);
-            graphics.fill(x, y, x + labelWidth, y + 1, 0xFF8A704A);
-            graphics.fill(x, y + 13, x + labelWidth, y + 14, 0xFF5B4A34);
-            graphics.drawCenteredString(font, label, x + labelWidth / 2, y + 3, 0xFFE0C99E);
-        }
-    }
-
     private boolean rectanglesIntersect(int ax, int ay, int aw, int ah,
                                         int bx, int by, int bw, int bh) {
         return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
