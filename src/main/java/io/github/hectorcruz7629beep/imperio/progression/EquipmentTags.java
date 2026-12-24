@@ -122,18 +122,35 @@ public final class EquipmentTags {
             return "trident";
         }
 
-        if (tagsEnabled() && (stack.is(SWORDS) || stack.is(HEAVY_WEAPONS))) {
-            return "sword";
-        }
-        if (stack.getItem() instanceof SwordItem) {
-            return "sword";
-        }
-
+        // Specific equipment families are resolved before generic weapon/tool tags.
+        // This prevents a vanilla axe from inheriting the sword or fishing-rod tree.
         if ((tagsEnabled() && stack.is(CROSSBOWS)) || stack.getItem() instanceof CrossbowItem) {
             return "crossbow";
         }
         if ((tagsEnabled() && stack.is(BOWS)) || stack.getItem() instanceof BowItem) {
             return "bow";
+        }
+        if ((tagsEnabled() && stack.is(AXES)) || stack.getItem() instanceof AxeItem) {
+            return "axe";
+        }
+        if ((tagsEnabled() && stack.is(SWORDS)) || stack.getItem() instanceof SwordItem) {
+            return "sword";
+        }
+
+        if ((tagsEnabled() && stack.is(PICKAXES)) || stack.getItem() instanceof PickaxeItem) {
+            return "pickaxe";
+        }
+        if ((tagsEnabled() && stack.is(SHOVELS)) || stack.getItem() instanceof ShovelItem) {
+            return "shovel";
+        }
+        if ((tagsEnabled() && stack.is(HOES)) || stack.getItem() instanceof HoeItem) {
+            return "hoe";
+        }
+        if ((tagsEnabled() && stack.is(SHEARS)) || stack.getItem() instanceof ShearsItem) {
+            return "shears";
+        }
+        if ((tagsEnabled() && stack.is(FISHING_RODS)) || stack.getItem() instanceof FishingRodItem) {
+            return "fishing_rod";
         }
 
         if ((tagsEnabled() && stack.is(ELYTRA)) || stack.getItem() instanceof ElytraItem) {
@@ -147,14 +164,10 @@ public final class EquipmentTags {
             return "armor";
         }
 
-        if (tagsEnabled() && (stack.is(PICKAXES) || stack.is(AXES) || stack.is(SHOVELS)
-                || stack.is(HOES) || stack.is(SHEARS) || stack.is(FISHING_RODS))) {
-            return "tool";
-        }
-        if (stack.getItem() instanceof PickaxeItem || stack.getItem() instanceof AxeItem
-                || stack.getItem() instanceof ShovelItem || stack.getItem() instanceof HoeItem
-                || stack.getItem() instanceof ShearsItem || stack.getItem() instanceof FishingRodItem) {
-            return "tool";
+        // Backward-compatible catch-all for modded heavy tools that have not
+        // declared a more specific datapack item profile or tag.
+        if (tagsEnabled() && stack.is(HEAVY_WEAPONS)) {
+            return "sword";
         }
         return null;
     }
