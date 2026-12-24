@@ -511,20 +511,27 @@ public final class ImperioEnchantmentScreen extends Screen {
                 graphics.fill(x + NODE_SIZE - 8, y + 3, x + NODE_SIZE - 3, y + 8, 0xFFFFD56A);
             }
 
-            Component titleText = Component.translatable(node.get("title").getAsString());
-            var titleLines = font.split(titleText, labelWidth - 6);
-            int visibleLines = Math.min(2, titleLines.size());
-            int labelY = point[1] + NODE_SIZE / 2 + 3;
-            int labelHeight = Math.max(10, visibleLines * 8 + 2);
             if (selected || hovered) {
-                graphics.fill(point[0] - labelWidth / 2 - 2, labelY - 1,
-                        point[0] + labelWidth / 2 + 2, labelY + labelHeight, 0xE51A1814);
-                graphics.fill(point[0] - labelWidth / 2 - 2, labelY - 1,
-                        point[0] + labelWidth / 2 + 2, labelY, frameColor);
-            }
-            for (int line = 0; line < visibleLines; line++) {
-                graphics.drawCenteredString(font, titleLines.get(line), point[0],
-                        labelY + line * 8, selected || hovered ? MAIN_TEXT : 0xFFC8BEAA);
+                Component titleText = Component.translatable(node.get("title").getAsString());
+                var titleLines = font.split(titleText, labelWidth - 6);
+                int visibleLines = Math.min(2, titleLines.size());
+                int labelHeight = Math.max(10, visibleLines * 8 + 2);
+                int labelY = point[1] - NODE_SIZE / 2 - labelHeight - 5;
+                if (labelY < graphY + 3) {
+                    labelY = point[1] + NODE_SIZE / 2 + 4;
+                }
+                int labelX = point[0] - labelWidth / 2;
+                labelX = Math.max(graphX + 3, Math.min(graphX + graphWidth - labelWidth - 3, labelX));
+                graphics.fill(labelX - 3, labelY - 2, labelX + labelWidth + 3,
+                        labelY + labelHeight + 2, 0xF01A1814);
+                graphics.fill(labelX - 3, labelY - 2, labelX + labelWidth + 3,
+                        labelY - 1, frameColor);
+                graphics.fill(labelX - 3, labelY + labelHeight + 1, labelX + labelWidth + 3,
+                        labelY + labelHeight + 2, 0xFF514638);
+                for (int line = 0; line < visibleLines; line++) {
+                    graphics.drawCenteredString(font, titleLines.get(line), labelX + labelWidth / 2,
+                            labelY + line * 8, MAIN_TEXT);
+                }
             }
 
             if (unlocked && node.has("enchantment")) {
