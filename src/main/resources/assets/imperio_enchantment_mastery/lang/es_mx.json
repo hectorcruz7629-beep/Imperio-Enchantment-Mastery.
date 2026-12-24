@@ -1703,5 +1703,14 @@
   "enchantment.imperio_enchantment_mastery.convergence_execution_point": "Punto de Ejecución",
   "enchantment.imperio_enchantment_mastery.convergence_thorn_prison": "Prisión de Espinas",
   "enchantment.imperio_enchantment_mastery.convergence_igneous_prospector": "Prospector Ígneo",
-  "enchantment.imperio_enchantment_mastery.convergence_forest_keeper": "Guardabosques"
+  "enchantment.imperio_enchantment_mastery.convergence_forest_keeper": "Guardabosques",
+  "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.title": "Vuelo de Sangre",
+  "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.description": "Permite impulsos aéreos a cambio de salud.",
+  "node.imperio_enchantment_mastery.elytra.catalog_blood_flight.effect_description": "Cada impulso consume una pequeña cantidad de salud y activa un enfriamiento. El coste y la fuerza del impulso mejoran con el rango; el coste nunca puede matar directamente al portador.",
+  "enchantment.imperio_enchantment_mastery.blood_flight": "Vuelo de Sangre",
+  "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.title": "Prospector Ígneo",
+  "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.description": "Los minerales conectados se extraen y funden sin duplicar sus drops.",
+  "node.imperio_enchantment_mastery.pickaxe.catalog_convergence_igneous_prospector.effect_description": "Requiere Veta del Minero y Fragua Interior. Los minerales conectados se extraen como una veta y sus resultados se funden una sola vez.",
+  "branch.imperio_enchantment_mastery.elytra.catalog_blood_flight": "Pacto de sangre",
+  "branch.imperio_enchantment_mastery.pickaxe.catalog_convergences": "Convergencias"
 }
