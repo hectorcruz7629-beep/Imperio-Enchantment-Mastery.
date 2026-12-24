@@ -56,6 +56,7 @@
     "custom_item_profiles_build": "success",
     "repaired_tool_families": "success",
     "sequential_branch_validation": "success",
-    "latest_repair_build": "pending"
+    "latest_repair_build": "success",
+    "latest_repair_artifact_sha256": "d95b54d82085e45bceb39788a958ad78987fec319b735ae289468eaee872929b"
   }
 }
