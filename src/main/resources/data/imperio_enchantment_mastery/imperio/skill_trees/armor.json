@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:armor/ench_mending"
+          "node": "imperio_enchantment_mastery:armor/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -1699,6 +1699,10 @@
         {
           "type": "item_tag",
           "tag": "imperio_enchantment_mastery:armor/standard_armor"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:armor/ench_unbreaking"
         }
       ],
       "enchantment": "minecraft:binding_curse",
@@ -1728,10 +1732,6 @@
       "to": "imperio_enchantment_mastery:armor/ench_mending"
     },
     {
-      "from": "imperio_enchantment_mastery:armor/ench_mending",
-      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
-    },
-    {
       "from": "imperio_enchantment_mastery:armor/ench_respiration",
       "to": "imperio_enchantment_mastery:armor/ench_aqua_affinity"
     },
@@ -1746,6 +1746,14 @@
     {
       "from": "imperio_enchantment_mastery:armor/ench_feather_falling",
       "to": "imperio_enchantment_mastery:armor/ench_soul_speed"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:armor/ench_binding_curse"
     }
   ],
   "branches": [
