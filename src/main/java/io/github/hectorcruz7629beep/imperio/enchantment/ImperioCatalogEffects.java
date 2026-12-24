@@ -635,6 +635,7 @@ public final class ImperioCatalogEffects {
             if (now % 40L == 0L) player.heal(0.20F * bonfireHeart);
         }
 
+        CompoundTag state = data(player);
         int wandererMantle = armorLevel(player, "wanderer_mantle");
         if (wandererMantle > 0 && now - state.getLong("last_combat_tick") > 100L
                 && nearbyEnemies(player, 8.0D) == 0) {
