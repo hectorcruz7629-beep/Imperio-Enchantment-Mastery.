@@ -4972,94 +4972,6 @@
           "experience_levels": 4
         }
       ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:trident/catalog_convergence_abyssal_vortex",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 10,
-        "y": -1.5
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.trident.catalog_convergence_abyssal_vortex.title",
-      "description": "node.imperio_enchantment_mastery.trident.catalog_convergence_abyssal_vortex.description",
-      "effect_description": "node.imperio_enchantment_mastery.trident.catalog_convergence_abyssal_vortex.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:prismarine_shard",
-            "count": 11
-          },
-          {
-            "item": "minecraft:ink_sac",
-            "count": 8
-          },
-          {
-            "item": "minecraft:nautilus_shell",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:weapons/tridents"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/catalog_black_tide"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/catalog_abyssal_whirlpool"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_abyssal_vortex",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 7
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 4
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
     }
   ],
   "connections": [
@@ -5194,14 +5106,6 @@
     {
       "from": "imperio_enchantment_mastery:trident/catalog_pit_frost",
       "to": "imperio_enchantment_mastery:trident/catalog_siren_song"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/catalog_black_tide",
-      "to": "imperio_enchantment_mastery:trident/catalog_convergence_abyssal_vortex"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/catalog_abyssal_whirlpool",
-      "to": "imperio_enchantment_mastery:trident/catalog_convergence_abyssal_vortex"
     }
   ],
   "branches": [
@@ -5244,11 +5148,6 @@
       "id": "catalog_storm",
       "root": "imperio_enchantment_mastery:trident/catalog_storm_eye",
       "title": "branch.imperio_enchantment_mastery.trident.catalog_storm"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:trident/catalog_convergence_abyssal_vortex",
-      "title": "branch.imperio_enchantment_mastery.trident.catalog_convergences"
     }
   ]
 }
