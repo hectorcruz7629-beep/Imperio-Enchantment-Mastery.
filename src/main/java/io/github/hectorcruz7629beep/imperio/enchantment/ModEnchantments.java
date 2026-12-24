@@ -352,6 +352,7 @@ public final class ModEnchantments {
         TOOLS
     }
 
+
     private static final Map<String, java.util.Set<String>> EXCLUSIVE_PARTNERS = Map.ofEntries(
             Map.entry("lone_executioner", java.util.Set.of("horde_reaper")),
             Map.entry("horde_reaper", java.util.Set.of("lone_executioner")),
@@ -372,6 +373,23 @@ public final class ModEnchantments {
             Map.entry("aerial_dodge", java.util.Set.of("gargoyle_pact")),
             Map.entry("gargoyle_pact", java.util.Set.of("aerial_dodge"))
     );
+
+    /**
+     * Applies Imperio's mutually exclusive specialization rules in addition
+     * to Minecraft's native enchantment compatibility checks.
+     */
+    public static boolean areCompatible(Enchantment left, Enchantment right) {
+        if (left == right) return true;
+        net.minecraft.resources.ResourceLocation leftId = ForgeRegistries.ENCHANTMENTS.getKey(left);
+        net.minecraft.resources.ResourceLocation rightId = ForgeRegistries.ENCHANTMENTS.getKey(right);
+        if (leftId != null && rightId != null
+                && ImperioEnchantmentMastery.MOD_ID.equals(leftId.getNamespace())
+                && EXCLUSIVE_PARTNERS.getOrDefault(leftId.getPath(), java.util.Set.of())
+                        .contains(rightId.getPath())) {
+            return false;
+        }
+        return left.isCompatibleWith(right) && right.isCompatibleWith(left);
+    }
 
     private static final class ImperioCatalogEnchantment extends Enchantment {
         private final String id;
@@ -426,16 +444,6 @@ public final class ModEnchantments {
                 case SHEARS -> stack.is(EquipmentTags.SHEARS) || stack.getItem() instanceof ShearsItem;
                 case TOOLS -> EquipmentTags.isTool(stack);
             };
-        }
-
-        @Override
-        public boolean isCompatibleWith(Enchantment other) {
-            net.minecraft.resources.ResourceLocation otherId = ForgeRegistries.ENCHANTMENTS.getKey(other);
-            if (otherId != null && EXCLUSIVE_PARTNERS.getOrDefault(id, java.util.Set.of())
-                    .contains(otherId.getPath())) {
-                return false;
-            }
-            return super.isCompatibleWith(other);
         }
 
         @Override
