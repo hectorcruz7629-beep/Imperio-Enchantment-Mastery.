@@ -1121,7 +1121,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_gargoyle_pact",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "epic",
       "position": {
         "x": 13,
@@ -1250,8 +1250,7 @@
           ],
           "experience_levels": 4
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:elytra/flight_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_updraft",
@@ -1501,7 +1500,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_aerial_dodge",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 8,
@@ -1622,8 +1621,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:elytra/flight_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_storm_tail",
@@ -3045,7 +3043,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_burning_trail",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 6,
@@ -3162,12 +3160,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:elytra/trail_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_frozen_trail",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 7,
@@ -3284,12 +3281,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:elytra/trail_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_toxic_trail",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 8,
@@ -3406,8 +3402,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:elytra/trail_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:elytra/catalog_icarus",
@@ -4023,90 +4018,6 @@
       ]
     },
     {
-      "id": "imperio_enchantment_mastery:elytra/catalog_convergence_current_mastery",
-      "kind": "normal",
-      "rarity": "epic",
-      "position": {
-        "x": 10,
-        "y": -1.5
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.elytra.catalog_convergence_current_mastery.title",
-      "description": "node.imperio_enchantment_mastery.elytra.catalog_convergence_current_mastery.description",
-      "effect_description": "node.imperio_enchantment_mastery.elytra.catalog_convergence_current_mastery.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 8
-          },
-          {
-            "item": "minecraft:copper_ingot",
-            "count": 5
-          },
-          {
-            "item": "minecraft:redstone",
-            "count": 3
-          },
-          {
-            "item": "minecraft:prismarine_crystals",
-            "count": 1
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 2
-          }
-        ],
-        "experience_levels": 3
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:armor/elytra"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:elytra/catalog_updraft"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:elytra/catalog_endless_glide"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_current_mastery",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:copper_ingot",
-              "count": 3
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 2
-            },
-            {
-              "item": "minecraft:prismarine_crystals",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        }
-      ]
-    },
-    {
       "id": "imperio_enchantment_mastery:elytra/catalog_blood_flight",
       "kind": "normal",
       "rarity": "epic",
@@ -4391,14 +4302,6 @@
     },
     {
       "from": "imperio_enchantment_mastery:elytra/catalog_updraft",
-      "to": "imperio_enchantment_mastery:elytra/catalog_convergence_current_mastery"
-    },
-    {
-      "from": "imperio_enchantment_mastery:elytra/catalog_endless_glide",
-      "to": "imperio_enchantment_mastery:elytra/catalog_convergence_current_mastery"
-    },
-    {
-      "from": "imperio_enchantment_mastery:elytra/catalog_updraft",
       "to": "imperio_enchantment_mastery:elytra/catalog_blood_flight"
     }
   ],
@@ -4437,11 +4340,6 @@
       "id": "catalog_perception",
       "root": "imperio_enchantment_mastery:elytra/catalog_silent_flight",
       "title": "branch.imperio_enchantment_mastery.elytra.catalog_perception"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:elytra/catalog_convergence_current_mastery",
-      "title": "branch.imperio_enchantment_mastery.elytra.catalog_convergences"
     }
   ]
 }
