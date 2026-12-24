@@ -768,6 +768,19 @@ public final class ImperioEnchantmentScreen extends Screen {
                     if (required == null || !ItemMasteryData.hasUnlockedNode(stack, required)) {
                         return "requirement";
                     }
+                } else if ("node_unlocked_any".equals(type)) {
+                    JsonArray alternatives = requirement.getAsJsonArray("nodes");
+                    boolean anyUnlocked = false;
+                    for (JsonElement alternative : alternatives) {
+                        ResourceLocation required = ResourceLocation.tryParse(alternative.getAsString());
+                        if (required != null && ItemMasteryData.hasUnlockedNode(stack, required)) {
+                            anyUnlocked = true;
+                            break;
+                        }
+                    }
+                    if (!anyUnlocked) {
+                        return "requirement";
+                    }
                 } else if ("player_level".equals(type)) {
                     Minecraft minecraft = Minecraft.getInstance();
                     int requiredLevel = requirement.has("level") ? requirement.get("level").getAsInt() : 0;
