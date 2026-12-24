@@ -146,6 +146,12 @@ public final class ImperioCatalogEffects {
         if (titanHunter > 0 && target.getMaxHealth() >= 80.0F) {
             damage *= 1.0F + 0.035F * titanHunter;
         }
+        int colossusHunter = level(weapon, "convergence_colossus_hunter");
+        if (colossusHunter > 0 && target.getMaxHealth() >= 80.0F
+                && targetId.equals(state.getString("hunter_mark_target"))
+                && now <= state.getLong("hunter_mark_expires")) {
+            damage *= 1.0F + 0.10F * colossusHunter;
+        }
 
         int loneExecutioner = level(weapon, "lone_executioner");
         if (loneExecutioner > 0 && nearbyEnemies(target, 8.0D) == 0) {
@@ -190,6 +196,12 @@ public final class ImperioCatalogEffects {
                 && target.getHealth() <= target.getMaxHealth() * 0.15F) {
             damage *= 1.0F + 0.15F * sentence;
         }
+        int crimsonHarvester = level(weapon, "convergence_crimson_harvester");
+        if (crimsonHarvester > 0 && !isBossLike(target)
+                && target.getHealth() <= target.getMaxHealth() * 0.15F
+                && state.getInt("crimson_bleed_" + targetId) > 0) {
+            damage *= 1.0F + 0.12F * crimsonHarvester;
+        }
 
         int patientEdge = level(weapon, "patient_edge");
         if (patientEdge > 0) {
@@ -224,8 +236,9 @@ public final class ImperioCatalogEffects {
         }
 
         int duelistStep = level(weapon, "duelist_step");
-        if (duelistStep > 0 && state.getLong("phantom_ready_until") >= now) {
-            damage *= 1.0F + 0.10F * duelistStep;
+        int phantomCounter = level(weapon, "convergence_phantom_counter");
+        if ((duelistStep > 0 || phantomCounter > 0) && state.getLong("phantom_ready_until") >= now) {
+            damage *= 1.0F + 0.10F * duelistStep + 0.08F * phantomCounter;
             state.remove("phantom_ready_until");
         }
 
@@ -233,6 +246,16 @@ public final class ImperioCatalogEffects {
         if (counteredge > 0 && state.getLong("counteredge_ready_until") >= now) {
             damage *= 1.0F + 0.12F * counteredge;
             state.remove("counteredge_ready_until");
+        }
+        if (state.getLong("contained_rage_ready_until") >= now) {
+            int rageLevel = armorLevel(attacker, "contained_rage");
+            damage *= 1.0F + 0.06F * rageLevel;
+            state.remove("contained_rage_ready_until");
+        }
+        if (state.getLong("phantom_counter_ready_until") >= now) {
+            int phantomCounterLevel = armorLevel(attacker, "convergence_phantom_counter");
+            damage *= 1.0F + 0.08F * phantomCounterLevel;
+            state.remove("phantom_counter_ready_until");
         }
 
         int giantWeight = level(weapon, "giant_weight");
@@ -290,6 +313,10 @@ public final class ImperioCatalogEffects {
             hits++;
             if (hits >= 3 && !state.getBoolean(RECUSION_GUARD)) {
                 float echoDamage = damage * (0.15F * executionersEcho);
+                int resonantBreak = level(weapon, "convergence_resonant_break");
+                if (resonantBreak > 0 && state.getInt("stancebreaker_hits") >= 2) {
+                    echoDamage += damage * 0.10F * resonantBreak;
+                }
                 state.putBoolean(RECUSION_GUARD, true);
                 save(attacker, state);
                 addMagicDamage(attacker, target, echoDamage);
@@ -426,6 +453,11 @@ public final class ImperioCatalogEffects {
         int colossus = armorLevel(player, "colossus_cuirass");
         if (colossus > 0) damage *= 1.0F - 0.045F * colossus;
 
+        int livingBastion = armorLevel(player, "convergence_living_bastion");
+        if (livingBastion > 0 && player.getDeltaMovement().horizontalDistanceSqr() <= 0.0025D) {
+            damage *= 1.0F - 0.035F * livingBastion;
+        }
+
         int crimsonOath = armorLevel(player, "crimson_oath");
         if (crimsonOath > 0 && player.getHealth() <= player.getMaxHealth() * 0.30F) {
             damage *= 1.0F - 0.04F * crimsonOath;
@@ -468,6 +500,10 @@ public final class ImperioCatalogEffects {
         int containedRage = armorLevel(player, "contained_rage");
         if (containedRage > 0) {
             state.putLong("contained_rage_ready_until", now + 60L);
+        }
+        int phantomCounter = armorLevel(player, "convergence_phantom_counter");
+        if (phantomCounter > 0 && state.getLong("phantom_ready_until") >= now) {
+            state.putLong("phantom_counter_ready_until", now + 60L);
         }
 
         int martyrBurden = armorLevel(player, "martyr_burden");
