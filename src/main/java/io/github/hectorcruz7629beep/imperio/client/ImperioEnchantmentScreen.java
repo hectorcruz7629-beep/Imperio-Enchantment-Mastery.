@@ -201,6 +201,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         drawInfoPanel(graphics, nodes);
 
         graphics.enableScissor(graphX + 1, graphY + 1, graphX + graphWidth - 1, graphY + graphHeight - 1);
+        drawChoiceGroupFrames(graphics, nodes);
         drawConnections(graphics, tree, nodes);
         drawBranchLabels(graphics, tree, nodes);
         drawNodes(graphics, nodes, mouseX, mouseY);
@@ -273,6 +274,63 @@ public final class ImperioEnchantmentScreen extends Screen {
             positions.put(id, new int[]{graphCenterX + x * scaleX, graphCenterY + y * scaleY});
         }
         return positions;
+    }
+
+    private void drawChoiceGroupFrames(GuiGraphics graphics, JsonArray nodes) {
+        Map<String, List<int[]>> groups = new HashMap<>();
+        Map<String, Boolean> specialGroups = new HashMap<>();
+        Map<ResourceLocation, int[]> positions = buildPositions(nodes);
+
+        for (JsonElement element : nodes) {
+            if (!element.isJsonObject()) continue;
+            JsonObject node = element.getAsJsonObject();
+            if (!node.has("choice_group")) continue;
+            String kind = node.has("kind") ? node.get("kind").getAsString() : "normal";
+            if (!"exclusive".equals(kind) && !"special".equals(kind)) continue;
+            ResourceLocation id = nodeId(node);
+            int[] point = positions.get(id);
+            if (point == null) continue;
+            String group = node.get("choice_group").getAsString();
+            groups.computeIfAbsent(group, ignored -> new ArrayList<>()).add(point);
+            specialGroups.merge(group, "special".equals(kind), (left, right) -> left || right);
+        }
+
+        for (Map.Entry<String, List<int[]>> entry : groups.entrySet()) {
+            List<int[]> points = entry.getValue();
+            if (points.size() < 2) continue;
+
+            int minX = Integer.MAX_VALUE;
+            int minY = Integer.MAX_VALUE;
+            int maxX = Integer.MIN_VALUE;
+            int maxY = Integer.MIN_VALUE;
+            for (int[] point : points) {
+                minX = Math.min(minX, point[0]);
+                minY = Math.min(minY, point[1]);
+                maxX = Math.max(maxX, point[0]);
+                maxY = Math.max(maxY, point[1]);
+            }
+
+            int paddingX = Math.max(11, NODE_SIZE / 2 + 5);
+            int paddingY = Math.max(10, NODE_SIZE / 2 + 5);
+            int left = Math.max(graphX + 4, minX - paddingX);
+            int top = Math.max(graphY + 4, minY - paddingY);
+            int right = Math.min(graphX + graphWidth - 4, maxX + paddingX);
+            int bottom = Math.min(graphY + graphHeight - 4, maxY + paddingY);
+            boolean special = specialGroups.getOrDefault(entry.getKey(), false);
+            int accent = special ? 0xFF9A7A42 : 0xFF76664B;
+            graphics.fill(left, top, right, bottom, special ? 0x302D2414 : 0x242D2921);
+            graphics.fill(left, top, right, top + 1, accent);
+            graphics.fill(left, bottom - 1, right, bottom, accent);
+            graphics.fill(left, top, left + 1, bottom, accent);
+            graphics.fill(right - 1, top, right, bottom, accent);
+
+            Component label = Component.translatable("screen.imperio_enchantment_mastery.choice_group");
+            int labelWidth = font.width(label) + 10;
+            int labelX = Math.max(graphX + 4, Math.min(graphX + graphWidth - labelWidth - 4, left + 6));
+            int labelY = Math.max(graphY + 2, top - 12);
+            graphics.fill(labelX, labelY, labelX + labelWidth, labelY + 11, 0xE51B1812);
+            graphics.drawString(font, label, labelX + 5, labelY + 2, special ? 0xFFE7C987 : 0xFFD7C7A8, false);
+        }
     }
 
     private void drawConnections(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
