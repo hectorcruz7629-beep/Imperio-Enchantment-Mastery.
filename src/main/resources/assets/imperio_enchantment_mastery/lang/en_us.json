@@ -1756,5 +1756,10 @@
   "message.imperio_enchantment_mastery.table.materials": "You do not have the required materials to apply this enchantment.",
   "screen.imperio_enchantment_mastery.block.choice_locked_named": "You already chose %s in this exclusive branch. Remove that enchantment to choose this option.",
   "screen.imperio_enchantment_mastery.block.incompatible_existing_named": "This enchantment is incompatible with %s. Remove it from the item to continue.",
-  "screen.imperio_enchantment_mastery.req_one_of": "Unlock at least one of these nodes:"
+  "screen.imperio_enchantment_mastery.req_one_of": "Unlock at least one of these nodes:",
+  "screen.imperio_enchantment_mastery.node_applied": "ENCHANTMENT APPLIED TO ITEM",
+  "screen.imperio_enchantment_mastery.legend.acquired": "Acquired",
+  "screen.imperio_enchantment_mastery.legend.available": "Available",
+  "screen.imperio_enchantment_mastery.legend.locked": "Locked",
+  "screen.imperio_enchantment_mastery.legend.incompatible": "Incompatible"
 }

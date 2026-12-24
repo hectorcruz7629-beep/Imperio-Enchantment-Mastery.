@@ -890,7 +890,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
 
         String reason = getUnlockBlockReason(node);
-        String visualState = getNodeVisualState(node);
+        String visualState = getNodeVisualState(node, reason);
         if (reason == null) {
             String stateKey = unlocked
                     ? (hasSelectedEnchantmentApplied(node)
@@ -1350,11 +1350,13 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private String getNodeVisualState(JsonObject node) {
+        return getNodeVisualState(node, getUnlockBlockReason(node));
+    }
+
+    private String getNodeVisualState(JsonObject node, String reason) {
         if (node == null) return "locked";
         ResourceLocation id = nodeId(node);
         if (id != null && ItemMasteryData.hasUnlockedNode(getHeldItem(), id)) return "acquired";
-
-        String reason = getUnlockBlockReason(node);
         if (reason == null) return "available";
         return switch (reason) {
             case "incompatible_item", "incompatible_existing", "choice_locked" -> "incompatible";

@@ -1857,5 +1857,10 @@
   "message.imperio_enchantment_mastery.table.materials": "No tienes los materiales necesarios para aplicar este encantamiento.",
   "screen.imperio_enchantment_mastery.block.choice_locked_named": "Ya elegiste %s en esta rama exclusiva. Retira ese encantamiento para elegir esta opción.",
   "screen.imperio_enchantment_mastery.block.incompatible_existing_named": "Este encantamiento es incompatible con %s. Retíralo del objeto para continuar.",
-  "screen.imperio_enchantment_mastery.req_one_of": "Desbloquea al menos uno de estos nodos:"
+  "screen.imperio_enchantment_mastery.req_one_of": "Desbloquea al menos uno de estos nodos:",
+  "screen.imperio_enchantment_mastery.node_applied": "ENCANTAMIENTO APLICADO AL OBJETO",
+  "screen.imperio_enchantment_mastery.legend.acquired": "Adquirido",
+  "screen.imperio_enchantment_mastery.legend.available": "Disponible",
+  "screen.imperio_enchantment_mastery.legend.locked": "Bloqueado",
+  "screen.imperio_enchantment_mastery.legend.incompatible": "Incompatible"
 }
