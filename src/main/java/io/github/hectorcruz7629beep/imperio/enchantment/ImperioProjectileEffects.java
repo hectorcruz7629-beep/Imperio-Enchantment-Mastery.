@@ -733,13 +733,14 @@ public final class ImperioProjectileEffects {
             ).stream().findFirst().orElse(null);
         }
 
+        final LivingEntity decoyFocusTarget = focusTarget;
         java.util.List<Mob> hostiles = owner.level().getEntitiesOfClass(
                 Mob.class, area,
                 mob -> mob.isAlive() && mob instanceof Enemy
         );
 
         for (Mob mob : hostiles) {
-            if (mob == focusTarget) continue;
+            if (mob == decoyFocusTarget) continue;
 
             CompoundTag lure = mob.getPersistentData().getCompound(DECOY_LURE);
             lure.putUUID("owner", owner.getUUID());
@@ -768,7 +769,7 @@ public final class ImperioProjectileEffects {
             // fight each other when they meet there.
             Mob rival = hostiles.stream()
                     .filter(other -> other != mob
-                            && other != focusTarget
+                            && other != decoyFocusTarget
                             && other.getType() != mob.getType()
                             && mob.canAttack(other))
                     .min((a, b) -> Double.compare(mob.distanceToSqr(a), mob.distanceToSqr(b)))
