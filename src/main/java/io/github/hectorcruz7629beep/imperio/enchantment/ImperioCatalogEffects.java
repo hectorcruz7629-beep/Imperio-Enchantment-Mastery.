@@ -116,6 +116,25 @@ public final class ImperioCatalogEffects {
         String targetId = target.getStringUUID();
         float damage = event.getAmount();
 
+        int voidEcho = level(weapon, "void_echo");
+        if (voidEcho > 0) {
+            boolean sameSequence = targetId.equals(state.getString("void_echo_target"))
+                    && now - state.getLong("void_echo_tick") <= 80L;
+            int hits = sameSequence ? state.getInt("void_echo_hits") + 1 : 1;
+            if (hits >= 3) {
+                damage *= 1.25F;
+                hits = 0;
+            }
+            state.putString("void_echo_target", targetId);
+            state.putInt("void_echo_hits", hits);
+            state.putLong("void_echo_tick", now);
+        }
+
+        int executionersMark = level(weapon, "executioners_mark");
+        if (executionersMark > 0 && target.getHealth() <= target.getMaxHealth() * 0.25F) {
+            damage *= 1.25F;
+        }
+
         int debtorEdge = level(weapon, "debtor_edge");
         if (debtorEdge > 0) {
             boolean sameTarget = targetId.equals(state.getString("debtor_edge_target"))
