@@ -490,8 +490,8 @@
       "kind": "exclusive",
       "rarity": "rare",
       "position": {
-        "x": -1,
-        "y": -4
+        "x": 3,
+        "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.bow.ench_infinity.title",
@@ -520,6 +520,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:bow/ench_unbreaking"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:bow/ench_vanishing_curse"
         }
       ],
       "enchantment": "minecraft:infinity",
@@ -621,6 +625,10 @@
     },
     {
       "from": "imperio_enchantment_mastery:bow/ench_unbreaking",
+      "to": "imperio_enchantment_mastery:bow/ench_infinity"
+    },
+    {
+      "from": "imperio_enchantment_mastery:bow/ench_vanishing_curse",
       "to": "imperio_enchantment_mastery:bow/ench_infinity"
     }
   ],
