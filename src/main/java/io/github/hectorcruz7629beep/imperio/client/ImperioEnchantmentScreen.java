@@ -553,34 +553,43 @@ case "Maldición del reino oscuro †" -> 35;
                 }
                 if(!change)break;
             }
-            range=2;int sector=0;
-            double arc=Math.PI*2/Math.max(1,groups.size());
+            double total=0;
+            for(var list:groups.values())total+=Math.sqrt(list.size()+3);
+            double edge=-Math.PI-.27;
             for(var entry:groups.entrySet()){
                 var list=entry.getValue();
                 list.sort(java.util.Comparator.comparingInt(depths::get));
-                double axis=-Math.PI/2+sector++*arc;
+                double arc=(Math.PI+.54)*Math.sqrt(list.size()+3)/total;
+                double axis=edge+arc/2;
+                edge+=arc;
                 angles.put(entry.getKey(),axis);
                 int start=0,last=0,count=0;
+                int rows=1;
+                while(rows*(rows+1)/2<list.size())rows++;
                 for(int row=0;start<list.size();row++){
-                    double radius=Math.max(1.56,1.14/arc)+row*1.25;
-                    range=Math.max(range,radius);
-                    int size=Math.min(list.size()-start,row==0?1:Math.min(row+1,Math.max(1,(int)(radius*arc*.79))));
+                    int size=Math.min(list.size()-start,row+1);
                     for(int i=0;i<size;i++){
-                        double a=axis+((i+.5)/size-.5)*Math.min(arc*.82,2.1);
                         var id=list.get(start+i);
-                        chart.put(id,new double[]{radius*Math.cos(a),radius*Math.sin(a)});
+                        int seed=id.toString().hashCode();
+                        double a=axis+arc*((i+.5)/size-.5)*.94+arc*.025*Math.sin(row*1.8+axis);
+                        double radius=.265+.725*row/Math.max(1,rows-1)+.022*Math.sin(seed);
+                        if(rows==1)radius=.34;
+                        chart.put(id,new double[]{radius*Math.cos(a),.45+1.37*radius*Math.sin(a)});
                         if(row>0)parentOf.put(id,list.get(last+(int)((i+.5)*count/size)));
                     }
                     last=start;count=size;start+=size;
                 }
             }
+            range=1;
+            for(var a:chart.values())for(var b:chart.values())if(a!=b)
+                range=Math.min(range,Math.hypot(a[0]-b[0],a[1]-b[1]));
             treePanX=treePanY=0;treeZoom=1;
         }
         var out=new java.util.LinkedHashMap<ResourceLocation,int[]>();
-        yScale=Math.max(1,graphHeight/2-24)*treeZoom/range;
-        xScale=Math.min(yScale*1.42,Math.max(1,graphWidth/2-45)*treeZoom/range);
-        unit=yScale=Math.min(xScale,yScale);
-        dot=Math.max(2,Math.min(17,(int)(unit*.37)));
+        yScale=Math.max(1,graphHeight/2-23)*treeZoom;
+        xScale=Math.max(1,graphWidth/2-42)*treeZoom;
+        unit=range*Math.min(xScale,yScale);
+        dot=Math.max(2,Math.min(17,(int)(unit*.38)));
         for(var e:chart.entrySet()){
             var v=e.getValue();
             out.put(e.getKey(),new int[]{graphCenterX+Math.round(treePanX)+(int)Math.round(v[0]*xScale),graphCenterY+Math.round(treePanY)+(int)Math.round(v[1]*yScale)});
@@ -599,32 +608,59 @@ case "Maldición del reino oscuro †" -> 35;
         var path=new HashSet<ResourceLocation>();
         for(var k=selectedNodeId;k!=null;k=parentOf.get(k))path.add(k);
         int cx=graphCenterX+Math.round(treePanX),cy=graphCenterY+Math.round(treePanY);
-        int[] core={cx,cy};int i=0;
+        int base=cy+(int)Math.round(yScale),fork=cy+(int)Math.round(.45*yScale);
+        int[] core={cx,fork};int i=0;
+        int width=Math.max(2,Math.min(10,(base-fork)/9));
+        int tx=cx,ty=base;
+        for(int j=1;j<=5;j++){
+            int xx=cx+(int)(width*(j==5?0:Math.sin(j*1.8)*.8)),yy=base-(base-fork)*j/5;
+            int w=Math.max(1,width*(7-j)/6);
+            for(int h=-w;h<=w;h++)drawLine(g,tx+h,ty,xx+h,yy,h==0?0xffedc789:h==-w?0xff799aba:0xff334e70);
+            tx=xx;ty=yy;
+        }
+        for(int side:new int[]{-1,1}){
+            drawLine(g,cx,base-10,cx+side*19,base+3,0xff927957);
+            drawLine(g,cx+side*19,base+3,cx+side*30,base+6,0xff927957);
+        }
         for(var e:map.entrySet()){
             var id=e.getKey();var parent=parentOf.get(id);
             int[] p=map.getOrDefault(parent,core),q=e.getValue();
             if(needs.contains(id))fillCircle(g,q[0],q[1],dot+2,0xff77f5ee);
             boolean lit=path.contains(id);
             int color=lit?0xffffd46e:ink(themeIds.get(id));
-            double angle=angles.get(themeIds.get(id));
-            double bend=parent==null?0:unit*.38;
+            double dx=q[0]-p[0],dy=q[1]-p[1],len=Math.max(1,Math.hypot(dx,dy));
+            double sign=(id.hashCode()&1)==0?1:-1;
             int x=p[0],y=p[1];
-            int spark=(int)((System.currentTimeMillis()+397L*i)%2160/180)+1;
-            for(int j=1;j<=12;j++){
-                double t=j/12.0,u=1-t,h=t*t*(3-2*t),f=3*t*u*(u-t)*bend;
-                int xx=(int)Math.round(p[0]+h*(q[0]-p[0])+f*Math.cos(angle));
-                int yy=(int)Math.round(p[1]+h*(q[1]-p[1])+f*Math.sin(angle));
-                drawLine(g,x,y,xx,yy,color);
-                if(j==spark&&(lit||i%9==0))fillCircle(g,xx,yy,lit?2:1,lit?0xffffefab:0xffacf1ff);
+            int spark=(int)((System.currentTimeMillis()+397L*i)%2400);
+            for(int j=1;j<=4;j++){
+                double t=j*.25;
+                double bend=sign*(j==1?.09:j==2?-.045:j==3?.062:0);
+                int xx=(int)Math.round(p[0]+t*dx-dy*bend);
+                int yy=(int)Math.round(p[1]+t*dy+dx*bend);
+                int w=parent==null?Math.max(1,width*(5-j)/6):lit?1:0;
+                for(int h=-w;h<=w;h++){
+                    int ox=Math.abs(dy)>Math.abs(dx)?h:0,oy=ox==0?h:0;
+                    drawLine(g,x+ox,y+oy,xx+ox,yy+oy,h==0?color:lit?0xffae803f:0xff415876);
+                }
+                if(j==2 && len>28 && i%3==0){
+                    int sx=xx+(int)((dx*.11-dy*.13*sign)),sy=yy+(int)((dy*.11+dx*.13*sign));
+                    drawLine(g,xx,yy,sx,sy,0xff7190ac);
+                    drawLine(g,sx,sy,sx+(int)(dx*.09),sy+(int)(dy*.09),0xff7190ac);
+                }
+                if((lit||i%8==0)&&spark/600==j-1){
+                    double f=(spark%600)/600.0;
+                    fillCircle(g,x+(int)((xx-x)*f),y+(int)((yy-y)*f),lit?2:1,lit?0xffffefab:0xffacf1ff);
+                }
                 x=xx;y=yy;
             }
             i++;
         }
         for(var e:angles.entrySet()){
-            int x=cx+(int)Math.round((range*xScale+22)*Math.cos(e.getValue()));
-            int y=cy+(int)Math.round((range*yScale+14)*Math.sin(e.getValue()));
+            int x=cx+(int)Math.round((xScale+16)*Math.cos(e.getValue()));
+            int y=cy+(int)Math.round(yScale*.45+(1.37*yScale+16)*Math.sin(e.getValue()));
             String label=TITLES[e.getKey()];
             int w=font.width(label)/2+4;
+            if(treeZoom<=1)x=Math.max(graphX+w+2,Math.min(graphX+graphWidth-w-12,x));
             g.fill(x-w,y-6,x+w,y+6,0xee0a1829);
             g.drawCenteredString(font,label,x,y-4,ink(e.getKey()));
         }
@@ -1135,8 +1171,7 @@ case "Maldición del reino oscuro †" -> 35;
 
     private void drawCentralItem(GuiGraphics graphics) {
         int centerX = graphCenterX+Math.round(treePanX);
-        int centerY = graphCenterY+Math.round(treePanY);
-        if(unit<20){fillCircle(graphics,centerX,centerY,7,0xffffce71);return;}
+        int centerY = graphCenterY+Math.round(treePanY)+(int)Math.round(yScale);
         fillCircle(graphics, centerX, centerY, 16, 0xFF0D0C0A);
         fillCircle(graphics, centerX, centerY, 14, 0xFFB18A52);
         fillCircle(graphics, centerX, centerY, 11, 0xFF29251F);
