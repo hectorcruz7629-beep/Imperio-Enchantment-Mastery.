@@ -1870,5 +1870,6 @@
   "branch.imperio_enchantment_mastery.automatic.mobility": "Movilidad — detección automática",
   "branch.imperio_enchantment_mastery.automatic.utility": "Utilidad — detección automática",
   "branch.imperio_enchantment_mastery.automatic.curses": "Maldiciones — detección automática",
-  "branch.imperio_enchantment_mastery.automatic.general": "Otros encantamientos — detección automática"
+  "branch.imperio_enchantment_mastery.automatic.general": "Otros encantamientos — detección automática",
+  "tree.imperio_enchantment_mastery.curios.title": "Curios — Accesorios malditos"
 }
