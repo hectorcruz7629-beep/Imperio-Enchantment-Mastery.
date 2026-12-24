@@ -715,16 +715,12 @@
       "to": "imperio_enchantment_mastery:trident/ench_riptide"
     },
     {
-      "from": "imperio_enchantment_mastery:trident/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
+      "from": "imperio_enchantment_mastery:trident/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:trident/ench_channeling"
     },
     {
       "from": "imperio_enchantment_mastery:trident/ench_mending",
       "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
-    },
-    {
-      "from": "imperio_enchantment_mastery:trident/ench_vanishing_curse",
-      "to": "imperio_enchantment_mastery:trident/ench_channeling"
     }
   ],
   "branches": [
