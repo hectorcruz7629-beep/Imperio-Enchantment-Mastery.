@@ -1061,6 +1061,9 @@ public final class ImperioEnchantmentScreen extends Screen {
             Enchantment selected = enchantmentId == null
                     ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
             if (selected != null) {
+                if (!selected.canEnchant(stack) && !stack.canApplyAtEnchantingTable(selected)) {
+                    return "incompatible_item";
+                }
                 for (Enchantment existing : EnchantmentHelper.getEnchantments(stack).keySet()) {
                     if (existing != selected
                             && (!selected.isCompatibleWith(existing) || !existing.isCompatibleWith(selected))) {
