@@ -15,6 +15,22 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Server-authoritative, material-based skill-tree unlock and enchantment-rank progression. */
 public final class SkillTreeProgression {
+    public static int shards(ItemStack stack) {
+        return stack.hasTag() ? stack.getTag().getInt("ImperioArcaneShards") : 0;
+    }
+
+    public static int yieldFor(JsonObject node) {
+        return switch(node.has("rarity") ? node.get("rarity").getAsString() : "") {
+            case "legendary","special" -> 6;
+            case "mythic" -> 8;
+            case "epic" -> 4;
+            case "rare","uncommon" -> 3;
+            default -> 2;
+        };
+    }
+
+    private static String receipt(ResourceLocation id) { return "ImperioPaid/" + id; }
+
     private SkillTreeProgression() {
     }
 
@@ -149,13 +165,19 @@ public final class SkillTreeProgression {
         if (!MaterialCosts.hasExperienceLevels(player, upgradeExperienceCost)) {
             return "message.imperio_enchantment_mastery.unlock.experience";
         }
-        if (!MaterialCosts.hasMaterials(player, upgradeCost)) {
+        int price = 4 * yieldFor(node);
+        boolean recycle = !MaterialCosts.hasMaterials(player, upgradeCost);
+        if (recycle && shards(stack) < price) {
             return "message.imperio_enchantment_mastery.unlock.materials";
         }
-        if (!MaterialCosts.consumeMaterials(player, upgradeCost)) {
+        if (!recycle && !MaterialCosts.consumeMaterials(player, upgradeCost)) {
             return "message.imperio_enchantment_mastery.unlock.materials";
         }
         MaterialCosts.consumeExperienceLevels(player, upgradeExperienceCost);
+        if (recycle) stack.getOrCreateTag().putInt("ImperioArcaneShards", shards(stack) - price);
+        if (player.isCreative() || stack.getOrCreateTag().getInt(receipt(enchantmentId)) != currentRank)
+            stack.getOrCreateTag().remove(receipt(enchantmentId));
+        else stack.getOrCreateTag().putInt(receipt(enchantmentId), nextRank);
 
         // The tree upgrade is the actual upgrade: keep the mastery cap and
         // Minecraft's applied enchantment level in sync on the server.
@@ -270,6 +292,9 @@ public final class SkillTreeProgression {
             return "message.imperio_enchantment_mastery.table.materials";
         }
         MaterialCosts.consumeExperienceLevels(player, tableExperienceCost);
+        stack.getOrCreateTag().remove(receipt(enchantmentId));
+        if (!player.isCreative() && (tableCost.size() > 0 || tableExperienceCost > 0))
+            stack.getOrCreateTag().putInt(receipt(enchantmentId), initialLevel);
 
         player.getInventory().setChanged();
         return "message.imperio_enchantment_mastery.table.success";
@@ -324,6 +349,14 @@ public final class SkillTreeProgression {
             return "message.imperio_enchantment_mastery.remove.not_applied";
         }
 
+        int cap = Math.min(node.has("max_level") ? node.get("max_level").getAsInt() : enchantment.getMaxLevel(),
+                ApotheosisSupport.getMaxLevel(enchantment));
+        if (!player.isCreative() && cap > 0 && enchantments.get(enchantment) == cap
+                && stack.getOrCreateTag().getInt(receipt(enchantmentId)) == cap) {
+            stack.getOrCreateTag().putInt("ImperioArcaneShards", shards(stack) + yieldFor(node));
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal("+" + yieldFor(node) + " fragmentos arcanos"), false);
+        }
+        stack.getOrCreateTag().remove(receipt(enchantmentId));
         enchantments.remove(enchantment);
         net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(enchantments, stack);
 
@@ -453,3 +486,4 @@ public final class SkillTreeProgression {
         return null;
     }
 }
+

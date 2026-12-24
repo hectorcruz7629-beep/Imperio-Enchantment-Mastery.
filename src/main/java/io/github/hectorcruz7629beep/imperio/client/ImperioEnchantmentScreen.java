@@ -25,6 +25,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
+import io.github.hectorcruz7629beep.imperio.progression.SkillTreeProgression;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -164,18 +165,12 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void focusNode(ResourceLocation target, JsonArray nodes) {
-        JsonObject node = findNode(nodes, target);
-        if (node == null || !node.has("position") || !node.get("position").isJsonObject()) {
-            return;
+        int[] p = buildPositions(nodes).get(target);
+        if (p != null) {
+            treePanX += graphCenterX - p[0];
+            treePanY += graphCenterY - p[1];
+            clampTreePan();
         }
-        JsonObject position = node.getAsJsonObject("position");
-        float gridX = position.get("x").getAsFloat();
-        float gridY = position.get("y").getAsFloat();
-        float unpannedX = graphX + 58.0F
-                + (gridX - minGridX) * scaleX * treeZoom;
-        treePanX = Math.min(0.0F, graphCenterX - unpannedX);
-        treePanY = -gridY * scaleY * treeZoom;
-        clampTreePan();
     }
 
     private ResourceLocation nodeId(JsonObject node) {
@@ -260,9 +255,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         drawInfoPanel(graphics, nodes);
 
         graphics.enableScissor(graphX + 1, graphY + 1, graphX + graphWidth - 10, graphY + graphHeight - 1);
-        drawRootConnections(graphics, tree, nodes);
-        drawConnections(graphics, tree, nodes);
-        drawBranchLabels(graphics, tree, nodes);
+        constellation(graphics,nodes);
         drawNodes(graphics, nodes, mouseX, mouseY);
         drawCentralItem(graphics);
         graphics.disableScissor();
@@ -330,32 +323,93 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void drawMapGrid(GuiGraphics graphics) {
-        int spacing = Math.max(22, scaleX);
-        for (int x = graphX + spacing; x < graphX + graphWidth; x += spacing) {
-            graphics.fill(x, graphY + 2, x + 1, graphY + graphHeight - 2, 0xFF24221E);
-        }
-        for (int y = graphY + spacing; y < graphY + graphHeight; y += spacing) {
-            graphics.fill(graphX + 2, y, graphX + graphWidth - 2, y + 1, 0xFF24221E);
+        graphics.fill(graphX+1,graphY+1,graphX+graphWidth-1,graphY+graphHeight-1,0xff091525);
+        java.util.Random rng = new java.util.Random(731);
+        for(int i=0;i<110;i++){
+            int x=graphX+2+rng.nextInt(Math.max(1,graphWidth-5)), y=graphY+2+rng.nextInt(Math.max(1,graphHeight-5));
+            graphics.fill(x,y,x+1,y+1,i%7==0?0xff8daec9:0xff314865);
         }
     }
 
-    private Map<ResourceLocation, int[]> buildPositions(JsonArray nodes) {
-        Map<ResourceLocation, int[]> positions = new HashMap<>();
-        for (JsonElement element : nodes) {
-            if (!element.isJsonObject()) continue;
-            JsonObject node = element.getAsJsonObject();
-            ResourceLocation id = nodeId(node);
-            if (id == null || !node.has("position") || !node.get("position").isJsonObject()) continue;
-            JsonObject position = node.getAsJsonObject("position");
-            float x = position.get("x").getAsFloat();
-            float y = position.get("y").getAsFloat();
-            int screenX = graphX + 58
-                    + Math.round((x - minGridX) * scaleX * treeZoom + treePanX);
-            int screenY = graphCenterY
-                    + Math.round(y * scaleY * treeZoom + treePanY);
-            positions.put(id, new int[]{screenX, screenY});
+    private final Map<ResourceLocation,double[]> chart=new java.util.LinkedHashMap<>();
+    private final Map<ResourceLocation,ResourceLocation> parentOf=new java.util.HashMap<>();
+    private String signature="";
+    private int dot=6, preview=1, limit=1, browseY=-100;
+    private ResourceLocation browsing;
+    private double unit;
+    private int mass(ResourceLocation k, Map<ResourceLocation,List<ResourceLocation>> kids){
+        int n=0;
+        for(var child:kids.get(k)) n+=mass(child,kids);
+        return Math.max(1,n);
+    }
+    private void spread(ResourceLocation k,Map<ResourceLocation,List<ResourceLocation>> kids,double a,double b,int depth){
+        double angle=(a+b)/2+0.055*depth;
+        if(depth>0) chart.put(k,new double[]{depth*Math.cos(angle),depth*Math.sin(angle)});
+        double step=(b-a)/mass(k,kids);
+        for(var child:kids.get(k)){
+            double end=a+step*mass(child,kids);
+            spread(child,kids,a,end,depth+1);
+            a=end;
         }
-        return positions;
+    }
+
+    private Map<ResourceLocation,int[]> buildPositions(JsonArray nodes){
+        StringBuilder key=new StringBuilder();
+        for(var e:nodes) key.append(nodeId(e.getAsJsonObject())).append(';');
+        if(!signature.contentEquals(key)){
+            signature=key.toString();
+            chart.clear(); parentOf.clear();
+            Map<ResourceLocation,List<ResourceLocation>> kids=new java.util.LinkedHashMap<>();
+            kids.put(null,new ArrayList<>());
+            for(var e:nodes) kids.put(nodeId(e.getAsJsonObject()),new ArrayList<>());
+            var doc=getTreeDocument();
+            if(doc!=null && doc.has("connections")) for(var e:doc.getAsJsonArray("connections")){
+                var c=e.getAsJsonObject();
+                var p=ResourceLocation.tryParse(c.get("from").getAsString());
+                var q=ResourceLocation.tryParse(c.get("to").getAsString());
+                if(p==null||q==null||!kids.containsKey(p)||!kids.containsKey(q)||parentOf.containsKey(q)) continue;
+                var test=p;
+                while(test!=null&&!test.equals(q)) test=parentOf.get(test);
+                if(test==null) parentOf.put(q,p);
+            }
+            for(var k:kids.keySet()) if(k!=null) kids.get(parentOf.get(k)).add(k);
+            spread(null,kids,-Math.PI,Math.PI,0);
+            treePanX=treePanY=0; treeZoom=1;
+        }
+        double mx=1,my=1;
+        for(var v:chart.values()){mx=Math.max(mx,Math.abs(v[0]));my=Math.max(my,Math.abs(v[1]));}
+        double sx=Math.max(1,graphWidth/2-24)*treeZoom/mx, sy=Math.max(1,graphHeight/2-23)*treeZoom/my;
+        var out=new java.util.LinkedHashMap<ResourceLocation,int[]>();
+        unit=Math.min(sx,sy);
+        for(var entry:chart.entrySet()){
+            var v=entry.getValue();
+            int x=graphCenterX+Math.round(treePanX)+(int)Math.round(v[0]*sx);
+            int y=graphCenterY+Math.round(treePanY)+(int)Math.round(v[1]*sy);
+            for(var p:out.values()) unit=Math.min(unit,Math.hypot(x-p[0],y-p[1]));
+            out.put(entry.getKey(),new int[]{x,y});
+        }
+        dot=Math.max(2,Math.min(17,(int)(unit*.41)));
+        return out;
+    }
+
+    private void constellation(GuiGraphics g,JsonArray nodes){
+        var map=buildPositions(nodes);
+        var path=new java.util.HashSet<ResourceLocation>();
+        for(var k=selectedNodeId;k!=null;k=parentOf.get(k)) path.add(k);
+        int[] core={graphCenterX+Math.round(treePanX),graphCenterY+Math.round(treePanY)};
+        int i=0;
+        for(var e:map.entrySet()){
+            int[] p=map.getOrDefault(parentOf.get(e.getKey()),core), q=e.getValue();
+            boolean lit=path.contains(e.getKey());
+            drawLine(g,p[0],p[1],q[0],q[1],lit?0xffffd282:0xff557ba7);
+            if(lit || i%5==0){
+                double t=((System.currentTimeMillis()+i*397L)%3000)/3000.0;
+                int x=(int)Math.round(p[0]+t*(q[0]-p[0])),y=(int)Math.round(p[1]+t*(q[1]-p[1]));
+                fillCircle(g,x,y,3,0x334dcfff);
+                fillCircle(g,x,y,1,lit?0xffffefbd:0xffc4efff);
+            }
+            i++;
+        }
     }
 
     private void drawRootConnections(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {
@@ -741,7 +795,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private boolean isPointOnNode(double mouseX, double mouseY, int centerX, int centerY) {
         double dx = mouseX - centerX;
         double dy = mouseY - centerY;
-        int radius = NODE_SIZE / 2 + 3;
+        int radius = dot;
         return dx * dx + dy * dy <= radius * radius;
     }
 
@@ -767,6 +821,16 @@ public final class ImperioEnchantmentScreen extends Screen {
             int frameColor = nodeStateColor(visualState);
             int fillColor = nodeStateFill(visualState);
 
+            int tint=rarityColor(node);
+            boolean gold=tint==0xFFE0B75D;
+            if(gold || selected || hovered) fillCircle(graphics,point[0],point[1],dot+3,gold?0x66ffbf43:0x5579cdff);
+            if(dot<17){
+                fillCircle(graphics,point[0],point[1],dot,selected||hovered?0xffffffff:gold?tint:frameColor);
+                fillCircle(graphics,point[0],point[1],Math.max(1,dot-2),0xff122339);
+                if(dot>=11) graphics.renderItem(new ItemStack(Items.ENCHANTED_BOOK),point[0]-8,point[1]-8);
+                else fillCircle(graphics,point[0],point[1],Math.max(1,dot/3),tint);
+                continue;
+            }
             if (selected || hovered) {
                 fillCircle(graphics, point[0], point[1], NODE_SIZE / 2 + 5, 0xFFE8D9B8);
             }
@@ -778,7 +842,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             boolean iconDrawn = false;
             if (node.has("icon")) {
                 ResourceLocation icon = ResourceLocation.tryParse(node.get("icon").getAsString());
-                if (icon != null) {
+                if (icon != null && Minecraft.getInstance().getResourceManager().getResource(icon).isPresent()) {
                     blitTexture(graphics, icon, point[0] - 8, point[1] - 8, 16, 16, 16, 16);
                     iconDrawn = true;
                 }
@@ -847,14 +911,37 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void drawCentralItem(GuiGraphics graphics) {
-        int centerX = graphX + 18;
-        int centerY = graphCenterY;
+        int centerX = graphCenterX+Math.round(treePanX);
+        int centerY = graphCenterY+Math.round(treePanY);
+        if(Math.min(graphWidth,graphHeight)*treeZoom<260){fillCircle(graphics,centerX,centerY,7,0xffffce71);return;}
         fillCircle(graphics, centerX, centerY, 16, 0xFF0D0C0A);
         fillCircle(graphics, centerX, centerY, 14, 0xFFB18A52);
         fillCircle(graphics, centerX, centerY, 11, 0xFF29251F);
         ItemStack display = getHeldItem().isEmpty() ? new ItemStack(Items.BOOK) : getHeldItem();
         graphics.renderItem(display, centerX - 8, centerY - 8);
         graphics.renderItemDecorations(font, display, centerX - 8, centerY - 8);
+    }
+
+    private String rankEffect(ResourceLocation id,int n,JsonObject node){
+        String key="imperio.rank."+id.getNamespace()+"."+id.getPath()+"."+n;
+        if(I18n.exists(key)) return I18n.get(key);
+        return switch(id.toString()){
+            case "minecraft:sharpness" -> "Daño adicional: +"+(0.5+n*0.5);
+            case "minecraft:smite","minecraft:bane_of_arthropods","minecraft:impaling" -> "Daño contra objetivos válidos: +"+(2.5*n);
+            case "minecraft:efficiency" -> "Velocidad adicional en bloques adecuados: +"+(n*n+1);
+            case "minecraft:power" -> "Bonificación base: +"+(25*(1+n))+" %";
+            case "minecraft:respiration" -> "Aire adicional medio: "+(15*n)+" s";
+            case "minecraft:fire_aspect" -> "Duración del fuego: "+(4*n)+" s";
+            case "minecraft:quick_charge" -> "Reducción de carga: "+(0.25*n)+" s";
+            case "minecraft:feather_falling" -> "Reducción de caída: "+Math.min(80,12*n)+" % antes de combinar protecciones";
+            case "minecraft:protection" -> "Reducción aplicable: "+Math.min(80,4*n)+" % antes de combinar protecciones";
+            case "imperio_enchantment_mastery:phantom_step" -> "Evasión base: "+(5*Math.min(n,3))+" % · Límite: "+(n==1?25:n==2?40:55)+" %";
+            case "imperio_enchantment_mastery:debtor_edge" -> "Daño por impacto consecutivo: +"+(2.5*n)+" % · Máximo: +"+(20*n)+" %";
+            case "imperio_enchantment_mastery:titan_hunter" -> "Daño condicional: +"+(5*n+n*(n-1))+" %";
+            case "imperio_enchantment_mastery:colossus_hunter" -> "Daño condicional: +"+25*n+" %";
+            case "imperio_enchantment_mastery:backstab","imperio_enchantment_mastery:patient_edge" -> "Daño condicional: +"+12*n+" %";
+            default -> limit==1?"Efecto de nivel único": "Sin cifra verificada para este nivel.";
+        };
     }
 
     private void drawInfoPanel(GuiGraphics graphics, JsonArray nodes) {
@@ -869,6 +956,7 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.details"),
                 x, top + 9, MAIN_TEXT, false);
 
+        browseY=-100;
         requirementLinks.clear();
         blockingNodeId = null;
         blockingEnchantmentName = null;
@@ -920,7 +1008,21 @@ public final class ImperioEnchantmentScreen extends Screen {
                 y += 13;
                 graphics.drawString(font, Component.translatable(
                         "screen.imperio_enchantment_mastery.applied_rank", actualLevel), x, y, MUTED_TEXT, false);
-                y += 17;
+                y += 15;
+                if(!nodeId(node).equals(browsing)){
+                    browsing=nodeId(node);
+                    preview=Math.max(1,actualLevel);
+                }
+                limit=Math.max(1,maximum);
+                preview=Math.min(limit,preview);
+                if(y>=contentTop && y+16<contentBottom) browseY=y;
+                graphics.fill(x,y,x+textWidth,y+16,0xff162f47);
+                graphics.drawCenteredString(font,"<   Nivel "+preview+" / "+limit+"   >",x+textWidth/2,y+4,rarityColor(node));
+                y+=20;
+                y=drawWrapped(graphics,Component.literal(rankEffect(enchantmentId,preview,node)),x,y,textWidth,0xffacdfff)+6;
+                int price=SkillTreeProgression.yieldFor(node)*4;
+                y=drawWrapped(graphics,Component.literal("Fragmentos del equipo: "+SkillTreeProgression.shards(getHeldItem())+
+                    " · Si faltan materiales al mejorar, se gastan "+price+" automáticamente. Se requieren niveles de XP."),x,y,textWidth,0xffeaca87)+6;
             }
         } else {
             graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.milestone"),
@@ -1411,7 +1513,9 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
 
         JsonArray cost = getCurrentMaterialCost(node);
-        if (!MaterialCosts.hasMaterials(Minecraft.getInstance().player, cost)) {
+        if (!MaterialCosts.hasMaterials(Minecraft.getInstance().player, cost)
+                && !(ItemMasteryData.hasUnlockedNode(stack,nodeId(node)) && hasSelectedEnchantmentApplied(node)
+                && SkillTreeProgression.shards(stack)>=4*SkillTreeProgression.yieldFor(node))) {
             return "materials";
         }
         if (!MaterialCosts.hasExperienceLevels(
@@ -1520,36 +1624,23 @@ public final class ImperioEnchantmentScreen extends Screen {
         }
     }
 
-    private int getTreeMaxPanY() {
-        // Reserve an extra third of the viewport beyond the last node. This
-        // lets players move end nodes away from the bottom edge and leaves
-        // room for datapacks that add more rows later.
-        int halfContent = Math.round(maxGridY * scaleY * treeZoom) + NODE_RADIUS + 12;
-        int extraTravel = Math.max(48, graphHeight / 3);
-        return Math.max(0, halfContent - graphHeight / 2 + extraTravel);
-    }
-
-    private int getTreeMaxPanX() {
-        int rightMost = graphX + 58
-                + Math.round((maxGridX - minGridX) * scaleX * treeZoom)
-                + NODE_RADIUS + 8;
-        return Math.max(0, rightMost - (graphX + graphWidth - 12));
-    }
+    private int getTreeMaxPanY(){return Math.round(graphHeight*treeZoom/2);}
+    private int getTreeMaxPanX(){return Math.round(graphWidth*treeZoom/2);}
 
     private void clampTreePan() {
         int maxY = getTreeMaxPanY();
         int maxX = getTreeMaxPanX();
         treePanY = Math.max(-maxY, Math.min(maxY, treePanY));
-        treePanX = Math.max(-maxX, Math.min(0.0F, treePanX));
+        treePanX = Math.max(-maxX, Math.min(maxX, treePanX));
     }
 
     private void zoomTreeAt(float factor, double anchorX, double anchorY) {
         float oldZoom = treeZoom;
-        float newZoom = Math.max(0.55F, Math.min(2.25F, oldZoom * factor));
+        float newZoom = Math.max(0.55F, Math.min(6F, oldZoom * factor));
         if (Math.abs(newZoom - oldZoom) < 0.001F) return;
 
         float ratio = newZoom / oldZoom;
-        float originX = graphX + 58.0F;
+        float originX = graphCenterX;
         treePanX = (float) (anchorX - originX
                 - (anchorX - originX - treePanX) * ratio);
         treePanY = (float) (anchorY - graphCenterY
@@ -1705,6 +1796,10 @@ public final class ImperioEnchantmentScreen extends Screen {
 
         calculateLayout();
 
+        if(mouseY>=browseY && mouseY<browseY+16 && mouseX>=infoX+12 && mouseX<infoX+infoWidth-12){
+            preview=Math.max(1,Math.min(limit,preview+(mouseX<infoX+infoWidth/2?-1:1)));
+            return true;
+        }
         int zoomX = treeZoomControlsX();
         int zoomY = treeZoomControlsY();
         if (mouseY >= zoomY && mouseY <= zoomY + 15
@@ -1714,7 +1809,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             } else if (mouseX >= zoomX + 52) {
                 zoomTreeAt(1.14F, graphCenterX, graphCenterY);
             } else {
-                treeZoom = 1.5F;
+                treeZoom = 1F;
                 treePanX = 0.0F;
                 treePanY = 0.0F;
                 clampTreePan();
@@ -1881,3 +1976,4 @@ public final class ImperioEnchantmentScreen extends Screen {
         return false;
     }
 }
+
