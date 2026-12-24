@@ -4327,7 +4327,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_lone_executioner",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 10,
@@ -4448,12 +4448,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:axe/target_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_horde_reaper",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 11,
@@ -4574,8 +4573,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:axe/target_style"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_penitent_light",
@@ -5321,7 +5319,7 @@
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_latent_ember",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 6,
@@ -5438,12 +5436,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:axe/elemental_oath"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_grave_frost",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 7,
@@ -5560,12 +5557,11 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:axe/elemental_oath"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_crypt_venom",
-      "kind": "exclusive",
+      "kind": "normal",
       "rarity": "uncommon",
       "position": {
         "x": 8,
@@ -5682,8 +5678,7 @@
           ],
           "experience_levels": 3
         }
-      ],
-      "choice_group": "imperio_enchantment_mastery:axe/elemental_oath"
+      ]
     },
     {
       "id": "imperio_enchantment_mastery:axe/catalog_ancient_felling",
@@ -6949,270 +6944,6 @@
           "experience_levels": 5
         }
       ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:axe/catalog_convergence_crimson_harvester",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 10,
-        "y": 6
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.title",
-      "description": "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.description",
-      "effect_description": "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:rotten_flesh",
-            "count": 11
-          },
-          {
-            "item": "minecraft:redstone",
-            "count": 8
-          },
-          {
-            "item": "minecraft:ghast_tear",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/axes"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:axe/catalog_crimson_bleed"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:axe/catalog_sentence"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_crimson_harvester",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:rotten_flesh",
-              "count": 7
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ghast_tear",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:axe/catalog_convergence_colossus_hunter",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 11,
-        "y": 7.2
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.title",
-      "description": "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.description",
-      "effect_description": "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:oak_sapling",
-            "count": 11
-          },
-          {
-            "item": "minecraft:stick",
-            "count": 8
-          },
-          {
-            "item": "minecraft:honeycomb",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/axes"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:axe/catalog_hunter_mark"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:axe/catalog_titan_hunter"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_colossus_hunter",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:oak_sapling",
-              "count": 7
-            },
-            {
-              "item": "minecraft:stick",
-              "count": 4
-            },
-            {
-              "item": "minecraft:honeycomb",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
-    },
-    {
-      "id": "imperio_enchantment_mastery:axe/catalog_convergence_forest_keeper",
-      "kind": "normal",
-      "rarity": "legendary",
-      "position": {
-        "x": 12,
-        "y": 8.4
-      },
-      "icon": "minecraft:textures/item/enchanted_book.png",
-      "title": "node.imperio_enchantment_mastery.axe.catalog_convergence_forest_keeper.title",
-      "description": "node.imperio_enchantment_mastery.axe.catalog_convergence_forest_keeper.description",
-      "effect_description": "node.imperio_enchantment_mastery.axe.catalog_convergence_forest_keeper.effect_description",
-      "cost": {
-        "materials": [
-          {
-            "item": "minecraft:lapis_lazuli",
-            "count": 17
-          },
-          {
-            "item": "minecraft:wheat_seeds",
-            "count": 11
-          },
-          {
-            "item": "minecraft:bone_meal",
-            "count": 8
-          },
-          {
-            "item": "minecraft:honeycomb",
-            "count": 3
-          },
-          {
-            "item": "minecraft:amethyst_shard",
-            "count": 5
-          },
-          {
-            "item": "minecraft:echo_shard",
-            "count": 1
-          }
-        ],
-        "experience_levels": 6
-      },
-      "requirements": [
-        {
-          "type": "item_tag",
-          "tag": "imperio_enchantment_mastery:tools/axes"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:axe/catalog_ancient_felling"
-        },
-        {
-          "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:axe/catalog_faithful_sapling"
-        }
-      ],
-      "enchantment": "imperio_enchantment_mastery:convergence_forest_keeper",
-      "initial_level": 1,
-      "max_level": 1,
-      "upgrade_costs": [],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 8
-            },
-            {
-              "item": "minecraft:wheat_seeds",
-              "count": 7
-            },
-            {
-              "item": "minecraft:bone_meal",
-              "count": 4
-            },
-            {
-              "item": "minecraft:honeycomb",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 3
-            }
-          ],
-          "experience_levels": 5
-        }
-      ]
     }
   ],
   "connections": [
@@ -7351,30 +7082,6 @@
     {
       "from": "imperio_enchantment_mastery:axe/catalog_soul_pocket",
       "to": "imperio_enchantment_mastery:axe/catalog_cursed_greed"
-    },
-    {
-      "from": "imperio_enchantment_mastery:axe/catalog_crimson_bleed",
-      "to": "imperio_enchantment_mastery:axe/catalog_convergence_crimson_harvester"
-    },
-    {
-      "from": "imperio_enchantment_mastery:axe/catalog_sentence",
-      "to": "imperio_enchantment_mastery:axe/catalog_convergence_crimson_harvester"
-    },
-    {
-      "from": "imperio_enchantment_mastery:axe/catalog_hunter_mark",
-      "to": "imperio_enchantment_mastery:axe/catalog_convergence_colossus_hunter"
-    },
-    {
-      "from": "imperio_enchantment_mastery:axe/catalog_titan_hunter",
-      "to": "imperio_enchantment_mastery:axe/catalog_convergence_colossus_hunter"
-    },
-    {
-      "from": "imperio_enchantment_mastery:axe/catalog_ancient_felling",
-      "to": "imperio_enchantment_mastery:axe/catalog_convergence_forest_keeper"
-    },
-    {
-      "from": "imperio_enchantment_mastery:axe/catalog_faithful_sapling",
-      "to": "imperio_enchantment_mastery:axe/catalog_convergence_forest_keeper"
     }
   ],
   "branches": [
@@ -7432,11 +7139,6 @@
       "id": "catalog_utility",
       "root": "imperio_enchantment_mastery:axe/catalog_grateful_steel",
       "title": "branch.imperio_enchantment_mastery.axe.catalog_utility"
-    },
-    {
-      "id": "catalog_convergences",
-      "root": "imperio_enchantment_mastery:axe/catalog_convergence_crimson_harvester",
-      "title": "branch.imperio_enchantment_mastery.axe.catalog_convergences"
     }
   ]
 }
