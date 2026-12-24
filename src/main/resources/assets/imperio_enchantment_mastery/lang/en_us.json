@@ -1506,7 +1506,7 @@
   "branch.imperio_enchantment_mastery.bow.catalog_convergences": "Convergencias",
   "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.title": "Tiro del Vigía",
   "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.description": "Aumenta el daño cuanto mayor sea la distancia al objetivo.",
-  "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.effect_description": "Aumenta el daño cuanto mayor sea la distancia al objetivo. Its strength, duration or chance improves with each rank; limits will be tuned during testing.",
+  "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.effect_description": "Adds 1 percentage point of damage per block of distance and rank, up to a 45% cap. The cap is reached at about 45 blocks at rank I, 23 at II, 15 at III, 12 at IV and 9 at V.",
   "node.imperio_enchantment_mastery.bow.catalog_held_breath.title": "Aliento Contenido",
   "node.imperio_enchantment_mastery.bow.catalog_held_breath.description": "Disparar agachado mejora la estabilidad y la trayectoria.",
   "node.imperio_enchantment_mastery.bow.catalog_held_breath.effect_description": "Disparar agachado mejora la estabilidad y la trayectoria. Its strength, duration or chance improves with each rank; limits will be tuned during testing.",

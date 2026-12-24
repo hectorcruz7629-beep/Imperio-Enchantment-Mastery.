@@ -382,6 +382,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             drawWireHorizontal(graphics, startX, laneX, hubY, color);
             drawWireVertical(graphics, laneX, hubY, point[1], color);
             drawWireHorizontal(graphics, laneX, endX, point[1], color);
+            drawArrowHead(graphics, endX, point[1], color);
             drawJunction(graphics, laneX, hubY, color);
             drawJunction(graphics, laneX, point[1], color);
             drawJunction(graphics, endX, point[1], color);
@@ -564,17 +565,19 @@ public final class ImperioEnchantmentScreen extends Screen {
         int endX = x1 - NODE_SIZE / 2 - 5;
         if (endX <= startX + 4) return;
 
-        // Prefer a short orthogonal elbow when it is clear of every other
-        // node. Otherwise find an open horizontal corridor and enter the
-        // target vertically, with the arrow aligned to that final segment.
-        int bestLaneX = startX + (endX - startX) / 2;
+        // Cable-like routing: keep the elbows near the direct path and use
+        // only small lateral adjustments when a nearby node blocks the wire.
+        int centerLaneX = startX + (endX - startX) / 2;
+        int bestLaneX = centerLaneX;
         int bestXCollisions = Integer.MAX_VALUE;
-        for (double fraction : new double[]{0.30, 0.50, 0.70}) {
-            int laneX = startX + (int) Math.round((endX - startX) * fraction);
+        for (int offset : new int[]{0, -8, 8}) {
+            int laneX = Math.max(startX + 3, Math.min(endX - 3, centerLaneX + offset));
             int collisions = countPathIntersections(startX, y0, laneX, y0, positions, fromId, toId)
                     + countPathIntersections(laneX, y0, laneX, y1, positions, fromId, toId)
                     + countPathIntersections(laneX, y1, endX, y1, positions, fromId, toId);
-            if (collisions < bestXCollisions) {
+            if (collisions < bestXCollisions
+                    || (collisions == bestXCollisions
+                    && Math.abs(laneX - centerLaneX) < Math.abs(bestLaneX - centerLaneX))) {
                 bestXCollisions = collisions;
                 bestLaneX = laneX;
             }
@@ -587,24 +590,30 @@ public final class ImperioEnchantmentScreen extends Screen {
             drawJunction(graphics, bestLaneX, y0, color);
             drawJunction(graphics, bestLaneX, y1, color);
             drawJunction(graphics, endX, y1, color);
+            drawArrowHead(graphics, endX, y1, color);
             return;
         }
 
-        int bestY = graphCenterY;
+        int midY = (y0 + y1) / 2;
+        int bestY = midY;
         int bestYCollisions = Integer.MAX_VALUE;
         int bestDistance = Integer.MAX_VALUE;
         int targetDirection = 0;
         int targetEdgeY = y1;
-        for (int candidateY = graphY + 8; candidateY <= graphY + graphHeight - 8; candidateY += 4) {
+        // Never send a wire to the opposite side of the panel to dodge a node.
+        // A narrow 8 px corridor keeps sibling lines visually parallel.
+        for (int offset = -24; offset <= 24; offset += 8) {
+            int candidateY = midY + offset;
+            if (candidateY < graphY + 8 || candidateY > graphY + graphHeight - 8) continue;
             int direction = candidateY < y1 ? 1 : -1;
             int edgeY = y1 - direction * (NODE_SIZE / 2 + 5);
             int collisions = countPathIntersections(startX, y0, startX, candidateY,
                     positions, fromId, toId)
-                    + countPathIntersections(startX, candidateY, x1, candidateY,
+                    + countPathIntersections(startX, candidateY, endX, candidateY,
                     positions, fromId, toId)
-                    + countPathIntersections(x1, candidateY, x1, edgeY,
+                    + countPathIntersections(endX, candidateY, endX, edgeY,
                     positions, fromId, toId);
-            int distance = Math.abs(candidateY - (y0 + y1) / 2);
+            int distance = Math.abs(offset);
             if (collisions < bestYCollisions
                     || (collisions == bestYCollisions && distance < bestDistance)) {
                 bestYCollisions = collisions;
@@ -615,14 +624,13 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
         }
 
-        // If no completely clear corridor exists, the best-scoring corridor
-        // is still preferable to a line drawn directly through enchantment nodes.
         drawWireVertical(graphics, startX, y0, bestY, color);
-        drawWireHorizontal(graphics, startX, x1, bestY, color);
-        drawWireVertical(graphics, x1, bestY, targetEdgeY, color);
+        drawWireHorizontal(graphics, startX, endX, bestY, color);
+        drawWireVertical(graphics, endX, bestY, targetEdgeY, color);
         drawJunction(graphics, startX, bestY, color);
-        drawJunction(graphics, x1, bestY, color);
-        drawJunction(graphics, x1, targetEdgeY, color);
+        drawJunction(graphics, endX, bestY, color);
+        drawJunction(graphics, endX, targetEdgeY, color);
+        drawVerticalArrowHead(graphics, endX, targetEdgeY, targetDirection, color);
     }
 
     private void drawBranchLabels(GuiGraphics graphics, JsonObject tree, JsonArray nodes) {

@@ -126,22 +126,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 6
+            "count": 8
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 4
+            "count": 5
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 2
+            "count": 3
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
         ],
-        "experience_levels": 2
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -163,22 +163,22 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
+              "count": 4
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 2
+          "experience_levels": 3
         }
       ]
     },
@@ -197,26 +197,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -238,26 +238,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 3
+              "count": 5
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         }
       ]
     },
@@ -666,26 +666,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -711,26 +711,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 3
+              "count": 5
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         }
       ]
     },
@@ -1617,22 +1617,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 6
+            "count": 8
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 4
+            "count": 5
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 2
+            "count": 3
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
         ],
-        "experience_levels": 2
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -1653,70 +1653,70 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 5
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 3
+              "count": 4
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 2
+          "experience_levels": 3
         },
         {
           "level": 3,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
+              "count": 8
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 5
+              "count": 6
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         },
         {
           "level": 4,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 7
+              "count": 9
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 6
+              "count": 8
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:heart_of_the_sea",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 4
+          "experience_levels": 5
         }
       ],
       "application_costs": [
@@ -1725,28 +1725,6 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 3
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 2
-        },
-        {
-          "level": 2,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
               "count": 4
             },
             {
@@ -1759,13 +1737,13 @@
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 3
         },
         {
-          "level": 3,
+          "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
@@ -1777,11 +1755,33 @@
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
+            }
+          ],
+          "experience_levels": 3
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 5
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
             }
           ],
           "experience_levels": 4
@@ -1791,19 +1791,19 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
+              "count": 8
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 4
+              "count": 5
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 5
@@ -1826,22 +1826,22 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 6
+            "count": 8
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 4
+            "count": 5
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 2
+            "count": 3
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 1
+            "count": 2
           }
         ],
-        "experience_levels": 2
+        "experience_levels": 3
       },
       "requirements": [
         {
@@ -1862,6 +1862,104 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 4
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 3
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 8
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 6
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 4,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 9
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 8
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:heart_of_the_sea",
+              "count": 2
+            }
+          ],
+          "experience_levels": 5
+        },
+        {
+          "level": 5,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 11
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 9
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 4
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            },
+            {
+              "item": "minecraft:heart_of_the_sea",
+              "count": 2
+            }
+          ],
+          "experience_levels": 6
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
               "count": 4
             },
             {
@@ -1870,14 +1968,36 @@
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 2
+          "experience_levels": 3
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 5
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 4
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 3
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 3
         },
         {
           "level": 3,
@@ -1892,40 +2012,36 @@
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         },
         {
           "level": 4,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 7
+              "count": 8
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 6
+              "count": 5
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
-            },
-            {
-              "item": "minecraft:heart_of_the_sea",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 4
+          "experience_levels": 5
         },
         {
           "level": 5,
@@ -1936,131 +2052,15 @@
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 7
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            },
-            {
-              "item": "minecraft:heart_of_the_sea",
-              "count": 1
-            }
-          ],
-          "experience_levels": 5
-        }
-      ],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 3
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 2
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 2
-        },
-        {
-          "level": 2,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 3
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 2
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 3,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 5
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 2
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 4
-        },
-        {
-          "level": 4,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
               "count": 6
             },
             {
-              "item": "minecraft:prismarine_shard",
+              "item": "minecraft:ink_sac",
               "count": 4
             },
             {
-              "item": "minecraft:ink_sac",
+              "item": "minecraft:amethyst_shard",
               "count": 2
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 5
-        },
-        {
-          "level": 5,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 7
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 5
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 3
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
             }
           ],
           "experience_levels": 6
@@ -2083,26 +2083,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -2123,32 +2123,6 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 2
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 3,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
               "count": 9
             },
             {
@@ -2161,65 +2135,11 @@
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 4
-        }
-      ],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 3
-            },
-            {
-              "item": "minecraft:ink_sac",
               "count": 2
             },
             {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
               "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 2,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 3
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 4
@@ -2229,7 +2149,35 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 7
+              "count": 13
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 9
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 5
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 5
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
@@ -2237,15 +2185,67 @@
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 4
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 9
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 6
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 5
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 10
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 7
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 6
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
             }
           ],
           "experience_levels": 5
@@ -2268,26 +2268,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -2308,32 +2308,6 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 2
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 3,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
               "count": 9
             },
             {
@@ -2346,65 +2320,11 @@
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 4
-        }
-      ],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 3
-            },
-            {
-              "item": "minecraft:ink_sac",
               "count": 2
             },
             {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
               "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 2,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 3
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 4
@@ -2414,7 +2334,35 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 7
+              "count": 13
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 9
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 5
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 5
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
@@ -2422,15 +2370,67 @@
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 4
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 9
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 6
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 5
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 10
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 7
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 6
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
             }
           ],
           "experience_levels": 5
@@ -2453,26 +2453,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -2494,26 +2494,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 3
+              "count": 5
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         }
       ]
     },
@@ -2533,26 +2533,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -2573,32 +2573,6 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 2
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 3,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
               "count": 9
             },
             {
@@ -2611,65 +2585,11 @@
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 4
-        }
-      ],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 3
-            },
-            {
-              "item": "minecraft:ink_sac",
               "count": 2
             },
             {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
               "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 2,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:prismarine_shard",
-              "count": 4
-            },
-            {
-              "item": "minecraft:ink_sac",
-              "count": 3
-            },
-            {
-              "item": "minecraft:nautilus_shell",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 4
@@ -2679,7 +2599,35 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 7
+              "count": 13
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 9
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 5
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 5
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
@@ -2687,15 +2635,67 @@
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 4
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 9
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 6
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 5
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 10
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 7
+            },
+            {
+              "item": "minecraft:ink_sac",
+              "count": 6
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
             }
           ],
           "experience_levels": 5
@@ -3400,26 +3400,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:rotten_flesh",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:redstone",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:ghast_tear",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -3440,32 +3440,6 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:rotten_flesh",
-              "count": 4
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 2
-            },
-            {
-              "item": "minecraft:ghast_tear",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 3,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
               "count": 9
             },
             {
@@ -3478,65 +3452,11 @@
             },
             {
               "item": "minecraft:ghast_tear",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 4
-        }
-      ],
-      "application_costs": [
-        {
-          "level": 1,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 4
-            },
-            {
-              "item": "minecraft:rotten_flesh",
-              "count": 3
-            },
-            {
-              "item": "minecraft:redstone",
               "count": 2
             },
             {
-              "item": "minecraft:ghast_tear",
-              "count": 1
-            },
-            {
               "item": "minecraft:amethyst_shard",
-              "count": 1
-            }
-          ],
-          "experience_levels": 3
-        },
-        {
-          "level": 2,
-          "materials": [
-            {
-              "item": "minecraft:lapis_lazuli",
-              "count": 6
-            },
-            {
-              "item": "minecraft:rotten_flesh",
-              "count": 4
-            },
-            {
-              "item": "minecraft:redstone",
-              "count": 3
-            },
-            {
-              "item": "minecraft:ghast_tear",
-              "count": 1
-            },
-            {
-              "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 4
@@ -3546,7 +3466,35 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 7
+              "count": 13
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 9
+            },
+            {
+              "item": "minecraft:redstone",
+              "count": 5
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 5
+        }
+      ],
+      "application_costs": [
+        {
+          "level": 1,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 6
             },
             {
               "item": "minecraft:rotten_flesh",
@@ -3554,15 +3502,67 @@
             },
             {
               "item": "minecraft:redstone",
-              "count": 4
+              "count": 3
             },
             {
               "item": "minecraft:ghast_tear",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 2,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 9
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 6
+            },
+            {
+              "item": "minecraft:redstone",
+              "count": 5
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
+            }
+          ],
+          "experience_levels": 4
+        },
+        {
+          "level": 3,
+          "materials": [
+            {
+              "item": "minecraft:lapis_lazuli",
+              "count": 10
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "count": 7
+            },
+            {
+              "item": "minecraft:redstone",
+              "count": 6
+            },
+            {
+              "item": "minecraft:ghast_tear",
+              "count": 2
+            },
+            {
+              "item": "minecraft:amethyst_shard",
+              "count": 2
             }
           ],
           "experience_levels": 5
@@ -4856,26 +4856,26 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 11
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 7
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 5
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 2
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 3
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 4
       },
       "requirements": [
         {
@@ -4896,26 +4896,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
+              "count": 9
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 4
+              "count": 6
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         }
       ],
       "application_costs": [
@@ -4924,49 +4924,49 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 6
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 3
+              "count": 5
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 3
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 4
         },
         {
           "level": 2,
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 6
+              "count": 9
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 4
+              "count": 6
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 3
+              "count": 5
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 2
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 2
             }
           ],
           "experience_levels": 4
@@ -4976,7 +4976,7 @@
     {
       "id": "imperio_enchantment_mastery:trident/catalog_convergence_abyssal_vortex",
       "kind": "normal",
-      "rarity": "epic",
+      "rarity": "legendary",
       "position": {
         "x": 10,
         "y": -1.5
@@ -4989,26 +4989,30 @@
         "materials": [
           {
             "item": "minecraft:lapis_lazuli",
-            "count": 8
+            "count": 17
           },
           {
             "item": "minecraft:prismarine_shard",
-            "count": 5
+            "count": 11
           },
           {
             "item": "minecraft:ink_sac",
-            "count": 3
+            "count": 8
           },
           {
             "item": "minecraft:nautilus_shell",
-            "count": 1
+            "count": 3
           },
           {
             "item": "minecraft:amethyst_shard",
-            "count": 2
+            "count": 5
+          },
+          {
+            "item": "minecraft:echo_shard",
+            "count": 1
           }
         ],
-        "experience_levels": 3
+        "experience_levels": 6
       },
       "requirements": [
         {
@@ -5034,26 +5038,26 @@
           "materials": [
             {
               "item": "minecraft:lapis_lazuli",
-              "count": 4
+              "count": 8
             },
             {
               "item": "minecraft:prismarine_shard",
-              "count": 3
+              "count": 7
             },
             {
               "item": "minecraft:ink_sac",
-              "count": 2
+              "count": 4
             },
             {
               "item": "minecraft:nautilus_shell",
-              "count": 1
+              "count": 3
             },
             {
               "item": "minecraft:amethyst_shard",
-              "count": 1
+              "count": 3
             }
           ],
-          "experience_levels": 3
+          "experience_levels": 5
         }
       ]
     }

@@ -138,7 +138,7 @@ public final class ImperioTridentEffects {
 
         int seaHunter = level(snapshot, "sea_monster_hunter");
         if (seaHunter > 0 && (wetTarget || bossLike(target))) {
-            damage *= 1.0F + 0.06F * seaHunter;
+            damage *= 1.0F + 0.07F * seaHunter + 0.005F * seaHunter * (seaHunter - 1);
         }
 
         int stormEye = level(snapshot, "storm_eye");
@@ -165,7 +165,7 @@ public final class ImperioTridentEffects {
         int charged = level(snapshot, "charged_throw");
         if (charged > 0) {
             double speed = trident.getDeltaMovement().length();
-            damage *= 1.0F + (float) Math.min(0.15D, speed * 0.035D * charged);
+            damage *= 1.0F + (float) Math.min(0.35D, speed * 0.075D * charged);
         }
 
         int debt = level(snapshot, "abyssal_debt");
@@ -255,11 +255,11 @@ public final class ImperioTridentEffects {
 
         int abyssalVortex = level(snapshot, "convergence_abyssal_vortex");
         if (abyssalVortex > 0) {
-            pullNearby(attacker, target, 4.0D, 0.25D);
+            pullNearby(attacker, target, 6.0D, 0.38D);
             for (LivingEntity other : target.level().getEntitiesOfClass(
-                    LivingEntity.class, target.getBoundingBox().inflate(4.0D),
+                    LivingEntity.class, target.getBoundingBox().inflate(6.0D),
                     candidate -> candidate != target && candidate != attacker && candidate.isAlive())) {
-                other.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+                other.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));
             }
         }
 

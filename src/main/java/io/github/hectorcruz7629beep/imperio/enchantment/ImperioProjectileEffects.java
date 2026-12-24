@@ -221,7 +221,7 @@ public final class ImperioProjectileEffects {
         if (bow) {
             int watchman = level(shot, "watchman_shot");
             if (watchman > 0) {
-                damage *= 1.0F + (float) Math.min(0.35D, distance / 100.0D * watchman);
+                damage *= 1.0F + (float) Math.min(0.45D, distance / 100.0D * watchman);
             }
 
             int heldBreath = level(shot, "held_breath");
@@ -248,7 +248,7 @@ public final class ImperioProjectileEffects {
             }
             int executionPoint = level(shot, "convergence_execution_point");
             if (executionPoint > 0 && hawkeye > 0 && level(shot, "watchman_shot") > 0 && distance >= 12.0D) {
-                damage *= 1.0F + 0.12F * executionPoint;
+                damage *= 1.0F + 0.25F * executionPoint;
             }
 
             int anchor = level(shot, "anchor_arrow");
@@ -263,6 +263,7 @@ public final class ImperioProjectileEffects {
             }
             if (thornPrison > 0 && anchor > 0 && vineSnare > 0 && !isBossLike(target)) {
                 target.setDeltaMovement(target.getDeltaMovement().scale(0.15D));
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
                 target.hurtMarked = true;
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 3));
             }
@@ -407,7 +408,7 @@ public final class ImperioProjectileEffects {
             int cursedEye = level(shot, "cursed_eye");
             if (cursedEye > 0) {
                 double factor = Math.max(0.05D, Math.min(1.0D, distance / 24.0D));
-                damage *= 1.0F + (float) (factor * 0.25D * cursedEye) - (float) ((1.0D - factor) * 0.75D);
+                damage *= 1.0F + (float) (factor * 0.18D * cursedEye) - (float) ((1.0D - factor) * 0.25D);
             }
 
             int archerOffering = level(shot, "archer_offering");
@@ -443,7 +444,7 @@ public final class ImperioProjectileEffects {
             int titanDestroyer = level(shot, "convergence_titan_destroyer");
             if (titanDestroyer > 0 && level(shot, "boss_hunter") > 0
                     && level(shot, "armor_piercing_bolt") > 0 && target.getMaxHealth() >= 80.0F) {
-                damage *= 1.0F + 0.12F * titanDestroyer;
+                damage *= 1.0F + 0.25F * titanDestroyer;
             }
 
             int bossHunter = level(shot, "boss_hunter");

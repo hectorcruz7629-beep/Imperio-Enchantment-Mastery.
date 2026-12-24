@@ -306,13 +306,13 @@ public final class ImperioCatalogEffects {
 
         int titanHunter = level(weapon, "titan_hunter");
         if (titanHunter > 0 && target.getMaxHealth() >= 80.0F) {
-            damage *= 1.0F + 0.035F * titanHunter;
+            damage *= 1.0F + 0.05F * titanHunter + 0.01F * titanHunter * (titanHunter - 1);
         }
         int colossusHunter = level(weapon, "convergence_colossus_hunter");
         if (colossusHunter > 0 && target.getMaxHealth() >= 80.0F
                 && targetId.equals(state.getString("hunter_mark_target"))
                 && now <= state.getLong("hunter_mark_expires")) {
-            damage *= 1.0F + 0.10F * colossusHunter;
+            damage *= 1.0F + 0.25F * colossusHunter;
         }
 
         int loneExecutioner = level(weapon, "lone_executioner");
@@ -362,7 +362,7 @@ public final class ImperioCatalogEffects {
         if (crimsonHarvester > 0 && !isBossLike(target)
                 && target.getHealth() <= target.getMaxHealth() * 0.15F
                 && state.getInt("crimson_bleed_" + targetId) > 0) {
-            damage *= 1.0F + 0.12F * crimsonHarvester;
+            damage *= 1.0F + 0.25F * crimsonHarvester;
         }
 
         int patientEdge = level(weapon, "patient_edge");
@@ -446,7 +446,7 @@ public final class ImperioCatalogEffects {
         int weaponHunger = level(weapon, "weapon_hunger");
         if (weaponHunger > 0) {
             int kills = state.getInt("weapon_hunger_kills");
-            damage *= 1.0F + Math.min(0.25F, kills * 0.005F * weaponHunger);
+            damage *= 1.0F + Math.min(0.35F, kills * 0.0075F * weaponHunger);
         }
 
         int stancebreaker = level(weapon, "stancebreaker");
@@ -484,7 +484,7 @@ public final class ImperioCatalogEffects {
                 float echoDamage = damage * (0.15F * executionersEcho);
                 int resonantBreak = level(weapon, "convergence_resonant_break");
                 if (resonantBreak > 0 && state.getInt("stancebreaker_hits") >= 2) {
-                    echoDamage += damage * 0.10F * resonantBreak;
+                    echoDamage += damage * 0.25F * resonantBreak;
                 }
                 state.putBoolean(RECUSION_GUARD, true);
                 save(attacker, state);

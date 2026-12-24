@@ -1607,7 +1607,7 @@
   "branch.imperio_enchantment_mastery.bow.catalog_convergences": "Convergencias",
   "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.title": "Tiro del Vigía",
   "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.description": "Aumenta el daño cuanto mayor sea la distancia al objetivo.",
-  "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.effect_description": "Aumenta el daño cuanto mayor sea la distancia al objetivo. Su potencia, duración o probabilidad aumenta con cada rango; los límites se equilibrarán durante las pruebas.",
+  "node.imperio_enchantment_mastery.bow.catalog_watchman_shot.effect_description": "Añade 1 punto porcentual de daño por cada bloque de distancia y rango, hasta un máximo de 45%. El límite se alcanza aproximadamente a 45 bloques en rango I, 23 en II, 15 en III, 12 en IV y 9 en V.",
   "node.imperio_enchantment_mastery.bow.catalog_held_breath.title": "Aliento Contenido",
   "node.imperio_enchantment_mastery.bow.catalog_held_breath.description": "Disparar agachado mejora la estabilidad y la trayectoria.",
   "node.imperio_enchantment_mastery.bow.catalog_held_breath.effect_description": "Disparar agachado mejora la estabilidad y la trayectoria. Su potencia, duración o probabilidad aumenta con cada rango; los límites se equilibrarán durante las pruebas.",
