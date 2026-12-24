@@ -27,8 +27,10 @@ public final class SkillTreeReloadEvents {
         ImperioEnchantmentMastery.LOGGER.info(
                 "[Imperio] Registering server datapack listener for data/*/imperio/skill_trees/*.json."
         );
-        event.addListener(new SkillTreeReloadListener());
+        // Item profiles must be applied first; automatic enchantment discovery
+        // reads them to classify modded equipment during the same resource reload.
         event.addListener(new SkillTreeReloadListener.ItemProfiles());
+        event.addListener(new SkillTreeReloadListener());
         ImperioEnchantmentMastery.LOGGER.info(
                 "[Imperio] Registered datapack item profiles under data/*/imperio/item_profiles/*.json."
         );
