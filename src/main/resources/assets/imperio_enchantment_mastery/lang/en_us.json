@@ -299,9 +299,9 @@
   "node.imperio_enchantment_mastery.sword.ench_looting.title": "Looting",
   "node.imperio_enchantment_mastery.sword.ench_looting.description": "Increases the amount and chance of loot dropped by defeated creatures.",
   "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.title": "Void Echo",
-  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.description": "Unlock Void Echo for this item. Higher ranks must first be unlocked in the tree, then applied with an enchanted book at an anvil.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.description": "Every third consecutive hit against the same enemy deals 25% more damage.",
   "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.title": "Executioner's Mark",
-  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.description": "Unlock Executioner's Mark for this item. Higher ranks must first be unlocked in the tree, then applied with an enchanted book at an anvil.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.description": "Deals 25% more damage to enemies at 25% health or lower.",
   "node.imperio_enchantment_mastery.sword.ench_smite.title": "Smite",
   "node.imperio_enchantment_mastery.sword.ench_smite.description": "Increases damage against zombies, skeletons and other undead creatures.",
   "node.imperio_enchantment_mastery.sword.ench_bane_of_arthropods.title": "Bane of Arthropods",
@@ -499,5 +499,8 @@
   "message.imperio_enchantment_mastery.remove.dependents": "Remove the enchantments from later nodes that depend on this one first.",
   "message.imperio_enchantment_mastery.unlock.incompatible_existing": "This item already has an incompatible enchantment. Remove it first to unlock this branch.",
   "screen.imperio_enchantment_mastery.block.incompatible_existing": "Remove the incompatible enchantment from this item first.",
-  "screen.imperio_enchantment_mastery.block.incompatible_item": "This enchantment cannot be applied to this item."
+  "screen.imperio_enchantment_mastery.block.incompatible_item": "This enchantment cannot be applied to this item.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_void_echo.effect_description": "Consecutive hits with this weapon against the same target build a sequence. The third hit triggers a resonance that increases that strike's damage by 25%. Switching targets or going more than 4 seconds without a hit resets the sequence.",
+  "node.imperio_enchantment_mastery.sword.ench_imperio_enchantment_mastery_executioners_mark.effect_description": "When the target is at 25% or less of its maximum health before the hit, the attack deals 25% more damage. It only activates on a direct hit made with the weapon held in the main hand.",
+  "screen.imperio_enchantment_mastery.effect_description": "Enchantment effect"
 }
