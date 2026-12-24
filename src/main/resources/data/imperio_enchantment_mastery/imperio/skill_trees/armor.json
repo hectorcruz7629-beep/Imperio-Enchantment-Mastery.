@@ -1757,15 +1757,7 @@
     },
     {
       "from": "imperio_enchantment_mastery:armor/ench_unbreaking",
-      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
-    },
-    {
-      "from": "imperio_enchantment_mastery:armor/ench_unbreaking",
       "to": "imperio_enchantment_mastery:armor/ench_binding_curse"
-    },
-    {
-      "from": "imperio_enchantment_mastery:armor/ench_mending",
-      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
     },
     {
       "from": "imperio_enchantment_mastery:armor/ench_vanishing_curse",
@@ -1774,6 +1766,10 @@
     {
       "from": "imperio_enchantment_mastery:armor/ench_binding_curse",
       "to": "imperio_enchantment_mastery:armor/ench_thorns"
+    },
+    {
+      "from": "imperio_enchantment_mastery:armor/ench_mending",
+      "to": "imperio_enchantment_mastery:armor/ench_vanishing_curse"
     }
   ],
   "branches": [
