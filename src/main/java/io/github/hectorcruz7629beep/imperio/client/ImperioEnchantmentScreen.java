@@ -39,7 +39,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private static final int BORDER = 0xFF756B5B;
     private static final int MUTED_TEXT = 0xFFB7AC99;
     private static final int MAIN_TEXT = 0xFFE9E1D3;
-    private static final int NODE_SIZE = 30;
+    private static final int NODE_SIZE = 28;
     private static final ResourceLocation GUI_PANEL = new ResourceLocation("imperio", "textures/gui/enchantment_tree/tree_panel.png");
     private static final ResourceLocation GUI_MAP = new ResourceLocation("imperio", "textures/gui/enchantment_tree/map_background.png");
     private static final ResourceLocation GUI_HEADER = new ResourceLocation("imperio", "textures/gui/enchantment_tree/header.png");
@@ -261,8 +261,8 @@ public final class ImperioEnchantmentScreen extends Screen {
                 (graphWidth - 58 - NODE_SIZE / 2 - 24) / columns);
         int verticalFit = Math.max(30,
                 (graphHeight - NODE_SIZE - 30) / Math.max(1, maxY * 2));
-        scaleX = Math.max(32, Math.min(52, horizontalFit));
-        scaleY = Math.max(30, Math.min(38, verticalFit));
+        scaleX = Math.max(36, Math.min(52, horizontalFit));
+        scaleY = Math.max(36, Math.min(38, verticalFit));
     }
 
     private void drawMapGrid(GuiGraphics graphics) {
@@ -408,7 +408,8 @@ public final class ImperioEnchantmentScreen extends Screen {
             boolean fromUnlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), from);
             boolean toUnlocked = ItemMasteryData.hasUnlockedNode(getHeldItem(), to);
             String state = fromUnlocked && toUnlocked ? "active" : (fromUnlocked ? "copper" : "locked");
-            drawBranchConnection(graphics, start[0], start[1], end[0], end[1], state);
+            drawBranchConnection(graphics, start[0], start[1], end[0], end[1], state,
+                    positions, from, to);
         }
     }
 
@@ -444,23 +445,107 @@ public final class ImperioEnchantmentScreen extends Screen {
         graphics.fill(x + 1, y - 2, x + 3, y + 3, color);
     }
 
+    private int countPathIntersections(
+            int ax, int ay, int bx, int by,
+            Map<ResourceLocation, int[]> positions,
+            ResourceLocation fromId, ResourceLocation toId
+    ) {
+        int collisions = 0;
+        int clearance = NODE_SIZE / 2 + 4;
+        for (Map.Entry<ResourceLocation, int[]> entry : positions.entrySet()) {
+            if (entry.getKey().equals(fromId) || entry.getKey().equals(toId)) continue;
+            int px = entry.getValue()[0];
+            int py = entry.getValue()[1];
+            boolean intersects;
+            if (ay == by) {
+                int nearestX = Math.max(Math.min(ax, bx), Math.min(Math.max(ax, bx), px));
+                int dx = px - nearestX;
+                intersects = Math.abs(py - ay) < clearance && dx * dx
+                        + (py - ay) * (py - ay) < clearance * clearance;
+            } else if (ax == bx) {
+                int nearestY = Math.max(Math.min(ay, by), Math.min(Math.max(ay, by), py));
+                int dy = py - nearestY;
+                intersects = Math.abs(px - ax) < clearance && dy * dy
+                        + (px - ax) * (px - ax) < clearance * clearance;
+            } else {
+                intersects = false;
+            }
+            if (intersects) collisions++;
+        }
+        return collisions;
+    }
+
+    private void drawPathSegment(
+            GuiGraphics graphics, int x0, int y0, int x1, int y1, int color
+    ) {
+        if (y0 == y1) drawWireHorizontal(graphics, x0, x1, y0, color);
+        else if (x0 == x1) drawWireVertical(graphics, x0, y0, y1, color);
+    }
+
     private void drawBranchConnection(
-            GuiGraphics graphics, int x0, int y0, int x1, int y1, String state
+            GuiGraphics graphics, int x0, int y0, int x1, int y1, String state,
+            Map<ResourceLocation, int[]> positions, ResourceLocation fromId, ResourceLocation toId
     ) {
         int color = connectorColor(state);
-        if (x1 <= x0) return; // Every prerequisite route must advance toward the right.
+        if (x1 <= x0) return;
 
         int startX = x0 + NODE_SIZE / 2 + 2;
         int endX = x1 - NODE_SIZE / 2 - 5;
-        if (endX <= startX) return;
+        if (endX <= startX + 4) return;
 
-        // Route each dependency as a readable three-part path: out, turn, enter.
-        // This keeps the connector outside both circular nodes and makes its
-        // direction unmistakable even where several branches converge.
-        int laneX = startX + Math.max(8, (endX - startX) / 2);
-        drawWireHorizontal(graphics, startX, laneX, y0, color);
-        drawWireVertical(graphics, laneX, y0, y1, color);
-        drawWireHorizontal(graphics, laneX, endX, y1, color);
+        // First try a compact one-elbow route. Pick the lane with the fewest
+        // nodes in its path instead of drawing wires through other skills.
+        int bestLaneX = startX + (endX - startX) / 2;
+        int bestXCollisions = Integer.MAX_VALUE;
+        for (double fraction : new double[]{0.30, 0.50, 0.70}) {
+            int laneX = startX + (int) Math.round((endX - startX) * fraction);
+            int collisions = countPathIntersections(startX, y0, laneX, y0,
+                    positions, fromId, toId)
+                    + countPathIntersections(laneX, y0, laneX, y1, positions, fromId, toId)
+                    + countPathIntersections(laneX, y1, endX, y1, positions, fromId, toId);
+            if (collisions < bestXCollisions) {
+                bestXCollisions = collisions;
+                bestLaneX = laneX;
+            }
+        }
+
+        // If the direct elbow would cross another node, route through the
+        // clearest horizontal corridor and enter the target from its left.
+        boolean useHorizontalCorridor = bestXCollisions > 0;
+        int corridorY = graphCenterY;
+        int bestYCorrisions = Integer.MAX_VALUE;
+        if (useHorizontalCorridor) {
+            int approachX = endX - 8;
+            int midpointY = (y0 + y1) / 2;
+            for (int candidateY = graphY + 8; candidateY <= graphY + graphHeight - 8; candidateY += 4) {
+                int collisions = countPathIntersections(startX, y0, startX, candidateY,
+                        positions, fromId, toId)
+                        + countPathIntersections(startX, candidateY, approachX, candidateY,
+                        positions, fromId, toId)
+                        + countPathIntersections(approachX, candidateY, approachX, y1,
+                        positions, fromId, toId)
+                        + countPathIntersections(approachX, y1, endX, y1,
+                        positions, fromId, toId);
+                if (collisions < bestYCorrisions
+                        || (collisions == bestYCorrisions
+                        && Math.abs(candidateY - midpointY) < Math.abs(corridorY - midpointY))) {
+                    bestYCorrisions = collisions;
+                    corridorY = candidateY;
+                }
+            }
+        }
+
+        if (useHorizontalCorridor && bestYCorrisions < bestXCollisions) {
+            int approachX = endX - 8;
+            drawPathSegment(graphics, startX, y0, startX, corridorY, color);
+            drawPathSegment(graphics, startX, corridorY, approachX, corridorY, color);
+            drawPathSegment(graphics, approachX, corridorY, approachX, y1, color);
+            drawPathSegment(graphics, approachX, y1, endX, y1, color);
+        } else {
+            drawPathSegment(graphics, startX, y0, bestLaneX, y0, color);
+            drawPathSegment(graphics, bestLaneX, y0, bestLaneX, y1, color);
+            drawPathSegment(graphics, bestLaneX, y1, endX, y1, color);
+        }
         drawArrowHead(graphics, endX, y1, color);
     }
 
@@ -499,7 +584,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private boolean isPointOnNode(double mouseX, double mouseY, int centerX, int centerY) {
         double dx = mouseX - centerX;
         double dy = mouseY - centerY;
-        int radius = NODE_SIZE / 2 + 2;
+        int radius = NODE_SIZE / 2 + 3;
         return dx * dx + dy * dy <= radius * radius;
     }
 
