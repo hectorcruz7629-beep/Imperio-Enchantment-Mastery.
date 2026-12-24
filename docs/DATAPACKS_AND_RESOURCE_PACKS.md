@@ -8,14 +8,14 @@ Imperio separates game progression from presentation:
 
 ## 1. Player flow
 
-1. Interact with an enchanting table. Imperio replaces the vanilla enchanting screen with its skill-tree interface.
-2. Select an enchantment node and spend its unlock materials.
-3. Use the same node again to improve its permitted enchantment rank. Each improvement costs additional exploration materials.
-4. Find a real enchanted book for the required enchantment and rank.
-5. Combine the book and the target item in an anvil. Imperio allows it only when that exact enchantment node is unlocked on the item and the requested rank has been earned. The anvil does not consume exploration materials; it keeps vanilla's XP and anvil behavior.
-6. The enchantment itself is still stored by Minecraft in its normal enchantment data. Imperio does not make an item enchanted simply because a tree node was unlocked.
+1. Interact with an enchanting table while holding the compatible item in your main hand. Imperio opens its skill-tree interface for that item.
+2. Select a node and unlock it by paying its configured exploration materials. Prerequisites are checked by the server.
+3. After unlocking an enchantment node, use **Enchant at Table** to apply its first real rank to the held item. This table action consumes 1 lapis lazuli from the player's inventory and 1 experience level (creative mode is exempt).
+4. To earn a higher rank, use the same node again in the tree and pay its configured rank-up materials.
+5. Combine an enchanted book with the already-enchanted item in an anvil. Imperio allows the upgrade only if the item's exact node is unlocked and its earned rank covers the target book level. The anvil does not consume exploration materials; it uses vanilla anvil XP and repair-cost behavior.
+6. The anvil cannot apply the first copy of an enchantment. The enchanting-table action must apply that enchantment first.
 
-Enchanted books remain vanilla items. A book obtained from a librarian, structure chest, mob drop, fishing or another mod cannot bypass the mastery tree: the exact enchantment node and requested rank must already be unlocked on that item. The anvil itself charges no extra materials. Normal librarian enchanted-book trades are restricted to master level in the built-in setup. A Forge global loot modifier removes 70% of enchanted-book stacks rolled from loot tables by default, affecting chest and entity loot without replacing each mod's individual loot tables. Its `remove_chance` is configurable in `data/imperio_enchantment_mastery/loot_modifiers/enchanted_book_scarcity.json` or by a datapack override.
+Enchanted books remain vanilla items. A book obtained from a librarian, structure chest, mob drop, fishing or another mod cannot bypass the mastery tree or the table-first rule: the item must already contain the enchantment, its exact node must be unlocked, and the requested rank must have been earned. Normal librarian enchanted-book trades are restricted to master level in the built-in setup. A Forge global loot modifier removes 70% of enchanted-book stacks rolled from loot tables by default, affecting chest and entity loot without replacing each mod's individual loot tables. Its `remove_chance` is configurable in `data/imperio_enchantment_mastery/loot_modifiers/enchanted_book_scarcity.json` or by a datapack override.
 
 Weapon-use experience is no longer a requirement for node unlocks or upgrades. Per-item domain data may still be recorded as secondary information, but exploration materials control the progression loop.
 
@@ -92,7 +92,7 @@ Example:
 - `item_tags` lists item tag IDs (without a leading `#`).
 - `priority` is optional; higher values are checked first when several profiles match.
 
-The profile's tree is used consistently by the client display, server-side node unlocks and anvil book-application checks. Exact item matches and tag matches are evaluated in priority order. If no profile matches, Imperio falls back to its built-in vanilla equipment families.
+The profile's tree is used consistently by the client display, server-side node unlocks, enchanting-table application and anvil book-upgrade checks. Exact item matches and tag matches are evaluated in priority order. If no profile matches, Imperio falls back to its built-in vanilla equipment families.
 
 The linked tree still lives at `data/<tree_namespace>/imperio/skill_trees/<tree_path>.json`. Its top-level `category` is an arbitrary non-empty label used for organization; it is no longer limited to the built-in families.
 
@@ -154,7 +154,7 @@ Fields:
 - `max_level`: configured rank ceiling for this tree. Optional Apotheosis support can raise the effective ceiling when Apotheosis is installed and configured.
 - `cost.materials`: items consumed to unlock the node.
 - `upgrade_costs`: cost to raise the permitted rank to the listed level.
-- `application_costs`: legacy schema field accepted for compatibility but ignored. Anvil application never consumes mastery materials.
+- `application_costs`: legacy schema field accepted for compatibility but ignored. The table's first application uses 1 lapis lazuli and 1 experience level; anvil upgrades consume no mastery materials.
 - `requirements`: prerequisite nodes, item tags, exact items or player-level checks. `node_unlocked` requires one exact node; `node_unlocked_any` requires at least one node from its `nodes` array.
 
 Each material entry contains a registered item ID and a positive count. If an Apotheosis-configured rank has no explicit datapack cost, Imperio uses its fallback exploration-material cost. Datapacks should define explicit costs when an add-on needs a different economy.
@@ -171,7 +171,7 @@ The item-specific domain statistic does not block these unlocks. A player does n
 
 ## 5. Enchanted-book loot rarity
 
-The default global loot modifier is registered in `data/forge/loot_modifiers/global_loot_modifiers.json`. Its implementation uses Forge's Global Loot Modifier system so it can affect vanilla and modded loot tables together. The default 0.70 removal chance keeps 30% of enchanted-book stacks that a loot table generated; set `remove_chance` to a value from 0 to 1 in a datapack to tune the rarity. Librarian trades are separate from loot tables and are kept only at master level by the built-in trade rule. Other mods may add their own villager trades after this event, but every book applied to a supported Imperio item still goes through the mastery-node and rank check at the anvil.
+The default global loot modifier is registered in `data/forge/loot_modifiers/global_loot_modifiers.json`. Its implementation uses Forge's Global Loot Modifier system so it can affect vanilla and modded loot tables together. The default 0.70 removal chance keeps 30% of enchanted-book stacks that a loot table generated; set `remove_chance` to a value from 0 to 1 in a datapack to tune the rarity. Librarian trades are separate from loot tables and are kept only at master level by the built-in trade rule. Other mods may add their own villager trades after this event, but every book applied to a supported Imperio item still goes through the table-first, mastery-node and rank check at the anvil.
 
 ## 6. Optional Apotheosis support
 
