@@ -355,28 +355,10 @@ public final class ModEnchantments {
     }
 
 
-    private static final Map<String, java.util.Set<String>> EXCLUSIVE_PARTNERS = Map.ofEntries(
-            Map.entry("lone_executioner", java.util.Set.of("horde_reaper")),
-            Map.entry("horde_reaper", java.util.Set.of("lone_executioner")),
-            Map.entry("latent_ember", java.util.Set.of("grave_frost", "crypt_venom")),
-            Map.entry("grave_frost", java.util.Set.of("latent_ember", "crypt_venom")),
-            Map.entry("crypt_venom", java.util.Set.of("latent_ember", "grave_frost")),
-            Map.entry("patient_edge", java.util.Set.of("crow_dance")),
-            Map.entry("crow_dance", java.util.Set.of("patient_edge")),
-            Map.entry("colossus_cuirass", java.util.Set.of("phantom_step")),
-            Map.entry("phantom_step", java.util.Set.of("colossus_cuirass")),
-            Map.entry("deadly_patience", java.util.Set.of("light_string")),
-            Map.entry("light_string", java.util.Set.of("deadly_patience")),
-            Map.entry("overload", java.util.Set.of("tactical_reload")),
-            Map.entry("tactical_reload", java.util.Set.of("overload")),
-            Map.entry("burning_trail", java.util.Set.of("frozen_trail", "toxic_trail")),
-            Map.entry("frozen_trail", java.util.Set.of("burning_trail", "toxic_trail")),
-            Map.entry("toxic_trail", java.util.Set.of("burning_trail", "frozen_trail")),
-            Map.entry("aerial_dodge", java.util.Set.of("gargoyle_pact")),
-            Map.entry("gargoyle_pact", java.util.Set.of("aerial_dodge")),
-            Map.entry("pilgrim", java.util.Set.of("oath_weight")),
-            Map.entry("oath_weight", java.util.Set.of("pilgrim"))
-    );
+    // Proposed branch-opposition rules from the current design sheet are not
+    // enforced until approved. Native Minecraft and external-mod incompatibilities
+    // continue to be checked below.
+    private static final Map<String, java.util.Set<String>> EXCLUSIVE_PARTNERS = Map.of();
 
     /*
      * Fallback compatibility pairs documented by the supported mod versions.
