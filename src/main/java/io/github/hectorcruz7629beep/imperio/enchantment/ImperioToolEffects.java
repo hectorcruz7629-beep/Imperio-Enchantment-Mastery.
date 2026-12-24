@@ -277,7 +277,9 @@ public final class ImperioToolEffects {
         int condemned = level(tool, "condemned_pickaxe");
         if (condemned > 0) speed *= 1.0F + 0.15F * condemned;
         int devouring = level(tool, "devouring_pick");
+        int prospector = level(tool, "convergence_igneous_prospector");
         if (devouring > 0 && event.getState().is(ORES)) speed *= 1.0F + 0.12F * devouring;
+        if (prospector > 0 && event.getState().is(ORES)) speed *= 1.0F + 0.06F * prospector;
 
         int minersVein = level(tool, "miners_vein");
         if (minersVein > 0 && event.getState().is(ORES)) speed *= 1.0F + 0.05F * minersVein;
@@ -393,6 +395,11 @@ public final class ImperioToolEffects {
                         BlockState cropState = level.getBlockState(cropPos);
                         if (cropState.getBlock() instanceof CropBlock candidate) {
                             level.destroyBlock(cropPos, true, player);
+                            if (has(tool, "harvest_tithe")
+                                    && player.getRandom().nextFloat() < 0.10F * level(tool, "harvest_tithe")) {
+                                ItemStack extraCrop = cropYield(cropState);
+                                if (!extraCrop.isEmpty()) dropBonus(level, cropPos, extraCrop);
+                            }
                             tryReplantCrop(level, player, candidate, cropPos, cropState);
                         }
                     }
@@ -426,6 +433,7 @@ public final class ImperioToolEffects {
 
         int devouringPick = level(tool, "devouring_pick");
         if (devouringPick > 0 && state.is(ORES)) damageTool(player, tool, devouringPick);
+        if (prospector > 0 && state.is(ORES)) damageTool(player, tool, 1);
         if (has(tool, "harvest_tithe") && state.getBlock() instanceof CropBlock
                 && ((CropBlock) state.getBlock()).isMaxAge(state)
                 && player.getRandom().nextFloat() < 0.10F * level(tool, "harvest_tithe")) {
@@ -461,10 +469,11 @@ public final class ImperioToolEffects {
 
         if (has(tool, "cursed_greed")) {
             int greed = level(tool, "cursed_greed");
-            if (greed > 0 && player.getRandom().nextFloat() < 0.06F * greed) {
+            if (player.getRandom().nextFloat() < 0.06F + 0.04F * greed) {
                 dropBonus(level, pos, new ItemStack(state.getBlock().asItem()));
-                damageTool(player, tool, 2 * greed);
             }
+            // The pact triples wear: vanilla applies one durability point, Imperio adds two more.
+            damageTool(player, tool, 2);
         }
 
         if (has(tool, "bonfire_temper")) {
@@ -548,8 +557,9 @@ public final class ImperioToolEffects {
             if (recipe.isPresent()) {
                 ItemStack result = recipe.get().value().assemble(container, level.registryAccess());
                 if (!result.isEmpty()) {
+                    int countMultiplier = 1 + level(tool, "convergence_igneous_prospector");
                     result.setCount(Math.min(result.getMaxStackSize(),
-                            result.getCount() * itemEntity.getItem().getCount()));
+                            result.getCount() * itemEntity.getItem().getCount() * countMultiplier));
                     itemEntity.setItem(result);
                 }
             }
