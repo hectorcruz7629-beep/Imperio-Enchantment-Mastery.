@@ -19,7 +19,7 @@ public final class SkillTreeProgression {
 
     /**
      * The same node is used for both operations: the first click unlocks the enchantment;
-     * later clicks improve its permitted rank. Neither operation applies an enchantment.
+     * later clicks improve both the earned rank and the real enchantment on the held item.
      */
     public static String unlockNode(ServerPlayer player, ResourceLocation treeId, ResourceLocation nodeId) {
         if (player == null) {
@@ -151,7 +151,8 @@ public final class SkillTreeProgression {
     /**
      * Applies the first real enchantment rank through the custom enchanting-table
      * action. The player must already have unlocked this exact node in the tree.
-     * Later rank upgrades are handled separately by the anvil with enchanted books.
+     * Later rank upgrades are applied directly by the tree; enchanted books may also
+     * be used at an anvil when their requested rank has already been earned.
      */
     public static String enchantNodeAtTable(
             ServerPlayer player, ResourceLocation treeId, ResourceLocation nodeId
@@ -260,9 +261,9 @@ public final class SkillTreeProgression {
     }
 
     /**
-     * Removes only the enchantment represented by the selected node. Existing
-     * tree unlocks and earned ranks are intentionally preserved, so removing
-     * an enchantment never erases the player's progression.
+     * Removes the enchantment represented by the selected node and resets that
+     * node's earned rank, unlock, and exclusive choice. General item mastery and
+     * unrelated branches remain untouched.
      */
     public static String removeEnchantment(ServerPlayer player, ResourceLocation treeId, ResourceLocation nodeId) {
         if (player == null) {
