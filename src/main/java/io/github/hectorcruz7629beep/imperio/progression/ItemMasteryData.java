@@ -217,6 +217,44 @@ public final class ItemMasteryData {
                 : null;
     }
 
+    /** Removes one node's progression without touching the item's general mastery XP. */
+    public static void resetEnchantmentProgress(
+            ItemStack stack, ResourceLocation nodeId, ResourceLocation enchantmentId,
+            ResourceLocation choiceGroupId
+    ) {
+        if (stack.isEmpty() || nodeId == null) {
+            return;
+        }
+        CompoundTag data = stack.getTagElement(ROOT);
+        if (data == null) {
+            return;
+        }
+
+        ListTag nodes = data.getList("unlocked_nodes", Tag.TAG_STRING);
+        ListTag remaining = new ListTag();
+        for (int index = 0; index < nodes.size(); index++) {
+            String value = nodes.getString(index);
+            if (!nodeId.toString().equals(value)) {
+                remaining.add(StringTag.valueOf(value));
+            }
+        }
+        data.put("unlocked_nodes", remaining);
+
+        if (enchantmentId != null && data.contains("enchantment_caps", Tag.TAG_COMPOUND)) {
+            CompoundTag caps = data.getCompound("enchantment_caps");
+            caps.remove(enchantmentId.toString());
+            data.put("enchantment_caps", caps);
+        }
+
+        if (choiceGroupId != null && data.contains("choice_groups", Tag.TAG_COMPOUND)) {
+            CompoundTag choices = data.getCompound("choice_groups");
+            if (nodeId.toString().equals(choices.getString(choiceGroupId.toString()))) {
+                choices.remove(choiceGroupId.toString());
+                data.put("choice_groups", choices);
+            }
+        }
+    }
+
     public static void recordChoice(ItemStack stack, ResourceLocation groupId, ResourceLocation nodeId) {
         if (stack.isEmpty() || groupId == null || nodeId == null) {
             return;
