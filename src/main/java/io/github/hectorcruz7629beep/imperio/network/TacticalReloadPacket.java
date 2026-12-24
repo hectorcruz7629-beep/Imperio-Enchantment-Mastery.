@@ -1,4 +1,4 @@
-package io.github.cruz7629beep.imperio.network;
+package io.github.hectorcruz7629beep.imperio.network;
 
 import io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments;
 import net.minecraft.nbt.CompoundTag;
