@@ -378,20 +378,61 @@ public final class ModEnchantments {
             Map.entry("oath_weight", java.util.Set.of("pilgrim"))
     );
 
+    /*
+     * Fallback compatibility pairs documented by the supported mod versions.
+     * Native compatibility is still queried below; these pairs protect the
+     * progression/apply path when a mod exposes its conflict list through data
+     * or a hook that is not represented by Enchantment#isCompatibleWith.
+     */
+    private static final java.util.Set<String> DOCUMENTED_EXTERNAL_CONFLICTS = java.util.Set.of(
+            pair("mo_enchants:bloodthirst", "mo_enchants:revenant"),
+            pair("mo_enchants:conduction", "mo_enchants:frost"),
+            pair("mo_enchants:conduction", "mo_enchants:levitating"),
+            pair("mo_enchants:conduction", "mo_enchants:detonation"),
+            pair("mo_enchants:conduction", "minecraft:flame"),
+            pair("mo_enchants:ice_aspect", "mo_enchants:venomfang"),
+            pair("mo_enchants:ice_aspect", "mo_enchants:lifesteal"),
+            pair("mo_enchants:ice_aspect", "minecraft:fire_aspect"),
+            pair("mo_enchants:lifesteal", "mo_enchants:ultimate_finish"),
+            pair("mo_enchants:lifesteal", "mo_enchants:venomfang"),
+            pair("mo_enchants:lifesteal", "minecraft:fire_aspect"),
+            pair("mo_enchants:venomfang", "minecraft:fire_aspect"),
+            pair("mo_enchants:panic", "mo_enchants:swiftness"),
+            pair("mo_enchants:reach", "mo_enchants:smelting_touch"),
+            pair("mo_enchants:reach", "minecraft:fortune"),
+            pair("mo_enchants:reach", "minecraft:silk_touch"),
+            pair("mo_enchants:smelting_touch", "minecraft:silk_touch"),
+            pair("mo_enchants:magma_walker", "minecraft:frost_walker"),
+            pair("mo_enchants:weightless", "mo_enchants:density_curse"),
+            pair("mo_enchants:weightless", "minecraft:thorns"),
+            pair("mo_enchants:rock_mending", "minecraft:mending"),
+            pair("extra_enchantments:zeus_curse", "extra_enchantments:electrified")
+    );
+
+    private static String pair(String first, String second) {
+        return first.compareTo(second) <= 0 ? first + "|" + second : second + "|" + first;
+    }
+
     /**
      * Applies Imperio's mutually exclusive specialization rules in addition
      * to Minecraft's native enchantment compatibility checks.
      */
     public static boolean areCompatible(Enchantment left, Enchantment right) {
+        if (left == null || right == null) return false;
         if (left == right) return true;
         net.minecraft.resources.ResourceLocation leftId = ForgeRegistries.ENCHANTMENTS.getKey(left);
         net.minecraft.resources.ResourceLocation rightId = ForgeRegistries.ENCHANTMENTS.getKey(right);
-        if (leftId != null && rightId != null
-                && ImperioEnchantmentMastery.MOD_ID.equals(leftId.getNamespace())
-                && EXCLUSIVE_PARTNERS.getOrDefault(leftId.getPath(), java.util.Set.of())
-                        .contains(rightId.getPath())) {
-            return false;
+        if (leftId != null && rightId != null) {
+            if (ImperioEnchantmentMastery.MOD_ID.equals(leftId.getNamespace())
+                    && EXCLUSIVE_PARTNERS.getOrDefault(leftId.getPath(), java.util.Set.of())
+                            .contains(rightId.getPath())) {
+                return false;
+            }
+            if (DOCUMENTED_EXTERNAL_CONFLICTS.contains(pair(leftId.toString(), rightId.toString()))) {
+                return false;
+            }
         }
+        // The bilateral check lets either participating mod declare the conflict.
         return left.isCompatibleWith(right) && right.isCompatibleWith(left);
     }
 
