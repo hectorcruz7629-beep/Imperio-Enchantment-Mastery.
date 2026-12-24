@@ -83,7 +83,7 @@ public final class ImperioEnchantmentScreen extends Screen {
 
     // The skill-tree canvas has its own zoom and camera offset. The details
     // panel keeps its independent text scroll.
-    private float treeZoom = 1.5F;
+    private float treeZoom = 1.25F;
     private float treePanX;
     private float treePanY;
     private boolean draggingTree;
@@ -232,14 +232,14 @@ public final class ImperioEnchantmentScreen extends Screen {
     }
 
     private void calculateLayout() {
-        // Leave a little breathing room around the whole window instead of
-        // filling almost the entire game viewport.
-        panelWidth = Math.min(980, Math.max(320, width - 40));
-        panelHeight = Math.min(520, Math.max(230, height - 40));
+        // Grow with the available GUI viewport so large trees and longer
+        // enchantment descriptions have more room without overflowing smaller screens.
+        panelWidth = Math.min(1440, Math.max(320, width - 24));
+        panelHeight = Math.min(820, Math.max(230, height - 24));
         panelX = (width - panelWidth) / 2;
         panelY = (height - panelHeight) / 2;
 
-        infoWidth = Math.min(258, Math.max(176, panelWidth / 3));
+        infoWidth = Math.min(340, Math.max(220, panelWidth / 3));
         infoX = panelX + panelWidth - infoWidth - 10;
         graphX = panelX + 12;
         graphY = panelY + 46;
