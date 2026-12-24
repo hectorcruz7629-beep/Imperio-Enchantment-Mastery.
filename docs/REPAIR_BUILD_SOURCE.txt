@@ -1,0 +1,4 @@
+Build verification mirror for repair PR #3.
+Source branch: feature/restore-full-progression-tree-ui
+Source commit: 43746d4c21caa4d28c12724382ab73475d1061f4
+This file exists only to trigger a fresh CI run for the exact source tree above.
