@@ -181,6 +181,12 @@ public final class EquipmentTags {
             return "curios";
         }
 
+        // Curios accessories are a separate equipment family. Resolve them
+        // after ordinary equipment so armor-like items retain their armor tree.
+        if (isCuriosItem(stack)) {
+            return "curios";
+        }
+
         // Backward-compatible catch-all for modded heavy tools that have not
         // declared a more specific datapack item profile or tag.
         if (tagsEnabled() && stack.is(HEAVY_WEAPONS)) {
@@ -190,6 +196,12 @@ public final class EquipmentTags {
     }
 
     /** True for an item registered in any Curios equipment-slot item tag. */
+    public static boolean isCuriosItem(ItemStack stack) {
+        return stack != null && !stack.isEmpty()
+                && stack.getTags().anyMatch(tag -> "curios".equals(tag.location().getNamespace()));
+    }
+
+    /** Detects Curios-slot items without creating a hard dependency on Curios classes. */
     public static boolean isCuriosItem(ItemStack stack) {
         return stack != null && !stack.isEmpty()
                 && stack.getTags().anyMatch(tag -> "curios".equals(tag.location().getNamespace()));
