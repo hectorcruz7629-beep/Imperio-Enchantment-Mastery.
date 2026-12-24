@@ -28,5 +28,9 @@ public final class SkillTreeReloadEvents {
                 "[Imperio] Registering server datapack listener for data/*/imperio/skill_trees/*.json."
         );
         event.addListener(new SkillTreeReloadListener());
+        event.addListener(new SkillTreeReloadListener.ItemProfiles());
+        ImperioEnchantmentMastery.LOGGER.info(
+                "[Imperio] Registered datapack item profiles under data/*/imperio/item_profiles/*.json."
+        );
     }
 }
