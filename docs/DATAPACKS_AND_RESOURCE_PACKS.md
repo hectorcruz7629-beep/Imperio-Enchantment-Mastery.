@@ -62,6 +62,40 @@ Replace the example ID with the exact registry ID of the external item. `replace
 
 Guns, staffs, wands and other custom weapon families should be assigned with explicit tags or item profiles. Generic detection cannot infer every mod's custom firing or spell-casting behavior without an adapter.
 
+### Datapack-defined item profiles (custom categories)
+
+A datapack can map individual registered items or item tags to any tree ID. This is how add-ons create new families such as greatswords, firearms, spell staffs or relics without editing Java.
+
+File path:
+
+`data/<namespace>/imperio/item_profiles/<profile>.json`
+
+Example:
+
+```json
+{
+  "id": "my_addon:greatswords",
+  "tree": "my_addon:greatsword",
+  "items": [
+    "my_weapon_mod:ancient_greatsword"
+  ],
+  "item_tags": [
+    "my_weapon_mod:greatswords"
+  ],
+  "priority": 20
+}
+```
+
+- `id` must match the profile resource location.
+- `tree` points to a loaded skill tree, which may live in another namespace.
+- `items` lists exact item registry IDs.
+- `item_tags` lists item tag IDs (without a leading `#`).
+- `priority` is optional; higher values are checked first when several profiles match.
+
+The profile's tree is used consistently by the client display, server-side node unlocks and anvil book-application checks. Exact item matches and tag matches are evaluated in priority order. If no profile matches, Imperio falls back to its built-in vanilla equipment families.
+
+The linked tree still lives at `data/<tree_namespace>/imperio/skill_trees/<tree_path>.json`. Its top-level `category` is an arbitrary non-empty label used for organization; it is no longer limited to the seven built-in families.
+
 ## 3. Skill-tree schema version 2
 
 The server reload listener reads:
@@ -70,7 +104,7 @@ The server reload listener reads:
 
 For example, `data/imperio_addon/imperio/skill_trees/sword.json` is loaded as resource ID `imperio_addon:sword`; its JSON `id` must match.
 
-Schema version 2 supports one node per enchantment, named branches and explicit connections. Built-in categories are `sword`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and `tool`. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
+Schema version 2 supports one node per enchantment, named branches and explicit connections. The `category` field is a free-form non-empty label. Built-in trees use `sword`, `armor`, `bow`, `crossbow`, `trident`, `elytra` and `tool`, while add-ons can define any other category and map equipment to it with an item profile. A node defines the first permitted rank, the maximum rank, and material costs for unlocking, improving and applying a book.
 
 ```json
 {
