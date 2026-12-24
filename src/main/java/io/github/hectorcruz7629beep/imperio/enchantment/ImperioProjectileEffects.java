@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -78,6 +79,12 @@ public final class ImperioProjectileEffects {
 
     private static int level(CompoundTag snapshot, String id) {
         return snapshot.getCompound("levels").getInt(id);
+    }
+
+    private static int level(ItemStack stack, String id) {
+        Enchantment enchantment = ModEnchantments.get(id);
+        return enchantment == null || stack.isEmpty()
+                ? 0 : EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
