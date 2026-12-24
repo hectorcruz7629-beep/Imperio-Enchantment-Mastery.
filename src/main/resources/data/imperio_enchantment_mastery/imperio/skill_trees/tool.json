@@ -8,8 +8,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -3,
-        "y": -2
+        "x": -4,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_unbreaking.title",
@@ -118,8 +118,8 @@
       "kind": "normal",
       "rarity": "rare",
       "position": {
-        "x": -1,
-        "y": -2
+        "x": -2,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_mending.title",
@@ -175,8 +175,8 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": 1,
-        "y": -2
+        "x": 0,
+        "y": -3
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_vanishing_curse.title",
@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:tool/ench_unbreaking"
+          "node": "imperio_enchantment_mastery:tool/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -232,8 +232,8 @@
       "kind": "normal",
       "rarity": "common",
       "position": {
-        "x": -3,
-        "y": 2
+        "x": -4,
+        "y": 0
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_efficiency.title",
@@ -410,8 +410,8 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": -1,
-        "y": 1
+        "x": 2,
+        "y": -1
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_fortune.title",
@@ -436,6 +436,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:tool/ench_efficiency"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
         }
       ],
       "enchantment": "minecraft:fortune",
@@ -525,8 +529,8 @@
       "kind": "exclusive",
       "rarity": "uncommon",
       "position": {
-        "x": -1,
-        "y": 3
+        "x": -2,
+        "y": 2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
       "title": "node.imperio_enchantment_mastery.tool.ench_silk_touch.title",
@@ -591,6 +595,14 @@
     {
       "from": "imperio_enchantment_mastery:tool/ench_unbreaking",
       "to": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/ench_mending",
+      "to": "imperio_enchantment_mastery:tool/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:tool/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:tool/ench_fortune"
     }
   ],
   "branches": [
