@@ -491,5 +491,9 @@
   "screen.imperio_enchantment_mastery.enchant_at_table": "Encantar en mesa",
   "screen.imperio_enchantment_mastery.ready_for_table": "Nodo desbloqueado: ya puedes aplicar este encantamiento desde la mesa.",
   "screen.imperio_enchantment_mastery.table_cost": "Costo de la mesa: 1 lapislázuli y 1 nivel de experiencia.",
-  "screen.imperio_enchantment_mastery.block.rank_locked": "Primero debes desbloquear el rango inicial de este encantamiento."
+  "screen.imperio_enchantment_mastery.block.rank_locked": "Primero debes desbloquear el rango inicial de este encantamiento.",
+  "screen.imperio_enchantment_mastery.remove_enchantment": "Retirar encantamiento",
+  "message.imperio_enchantment_mastery.remove.success": "Encantamiento retirado. El progreso del árbol y los rangos desbloqueados se conservaron.",
+  "message.imperio_enchantment_mastery.remove.not_applied": "El objeto no tiene aplicado ese encantamiento.",
+  "message.imperio_enchantment_mastery.remove.failed": "No se pudo retirar ese encantamiento."
 }
