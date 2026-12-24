@@ -12,6 +12,7 @@ import io.github.hectorcruz7629beep.imperio.progression.SkillTreeClientCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
@@ -158,7 +159,14 @@ public final class ImperioEnchantmentScreen extends Screen {
         ResourceLocation currentTreeId = getTreeId();
         String categoryName = currentTreeId == null ? "—"
                 : currentTreeId.getPath().replace('_', ' ').toUpperCase();
-        graphics.drawString(font, categoryName, panelX + panelWidth - 174, panelY + 10,
+        Component categoryLabel = Component.literal(categoryName);
+        if (currentTreeId != null) {
+            String translationKey = "tree.imperio_enchantment_mastery." + currentTreeId.getPath() + ".title";
+            if (I18n.exists(translationKey)) {
+                categoryLabel = Component.translatable(translationKey);
+            }
+        }
+        graphics.drawString(font, categoryLabel, panelX + panelWidth - 174, panelY + 10,
                 0xFFE0C18B, false);
         ItemStack held = getHeldItem();
         if (!held.isEmpty()) {
