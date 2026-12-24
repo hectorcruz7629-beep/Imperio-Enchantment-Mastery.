@@ -68,6 +68,21 @@ public final class AnvilBookApplicationEvents {
 
         for (Map.Entry<Enchantment, Integer> entry : bookEnchantments.entrySet()) {
             Enchantment enchantment = entry.getKey();
+
+            for (Enchantment existing : EnchantmentHelper.getEnchantments(left).keySet()) {
+                if (existing != enchantment
+                        && !io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments
+                                .areCompatible(enchantment, existing)) {
+                    return "message.imperio_enchantment_mastery.table.incompatible";
+                }
+            }
+            for (Enchantment bookOther : bookEnchantments.keySet()) {
+                if (bookOther != enchantment
+                        && !io.github.hectorcruz7629beep.imperio.enchantment.ModEnchantments
+                                .areCompatible(enchantment, bookOther)) {
+                    return "message.imperio_enchantment_mastery.table.incompatible";
+                }
+            }
             ResourceLocation enchantmentId = ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
             if (enchantmentId == null) {
                 continue;
