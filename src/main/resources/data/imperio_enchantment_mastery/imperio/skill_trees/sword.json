@@ -1229,7 +1229,7 @@
       "requirements": [
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:sword/ench_unbreaking"
+          "node": "imperio_enchantment_mastery:sword/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -1295,6 +1295,10 @@
             "imperio_enchantment_mastery:sword/ench_smite",
             "imperio_enchantment_mastery:sword/ench_bane_of_arthropods"
           ]
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
         }
       ]
     }
@@ -1351,6 +1355,14 @@
     {
       "from": "imperio_enchantment_mastery:sword/ench_bane_of_arthropods",
       "to": "imperio_enchantment_mastery:sword/ench_sweeping"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ench_mending",
+      "to": "imperio_enchantment_mastery:sword/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:sword/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:sword/ascension"
     }
   ],
   "branches": [
