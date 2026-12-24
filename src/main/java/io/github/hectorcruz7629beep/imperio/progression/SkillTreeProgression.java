@@ -121,6 +121,115 @@ public final class SkillTreeProgression {
         return "message.imperio_enchantment_mastery.upgrade.success";
     }
 
+    /**
+     * Applies the first real enchantment rank through the custom enchanting-table
+     * action. The player must already have unlocked this exact node in the tree.
+     * Later rank upgrades are handled separately by the anvil with enchanted books.
+     */
+    public static String enchantNodeAtTable(
+            ServerPlayer player, ResourceLocation treeId, ResourceLocation nodeId
+    ) {
+        if (player == null) {
+            return "message.imperio_enchantment_mastery.table.failed";
+        }
+
+        ItemStack stack = player.getMainHandItem();
+        if (stack.isEmpty() || stack.getCount() != 1) {
+            return "message.imperio_enchantment_mastery.unlock.invalid_item";
+        }
+
+        ResourceLocation selectedTree = SkillTreeReloadListener.ItemProfiles.getTreeId(stack);
+        if (selectedTree == null || !treeId.equals(selectedTree)) {
+            return "message.imperio_enchantment_mastery.unlock.wrong_tree";
+        }
+
+        SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
+        if (tree == null) {
+            return "message.imperio_enchantment_mastery.unlock.tree_missing";
+        }
+
+        JsonObject node = tree.nodes().get(nodeId);
+        if (node == null || !node.has("enchantment")) {
+            return "message.imperio_enchantment_mastery.table.invalid_node";
+        }
+        if (!ItemMasteryData.hasUnlockedNode(stack, nodeId)) {
+            return "message.imperio_enchantment_mastery.book.node_locked";
+        }
+
+        ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
+        Enchantment enchantment = enchantmentId == null
+                ? null : ForgeRegistries.ENCHANTMENTS.getValue(enchantmentId);
+        if (enchantment == null) {
+            return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
+        }
+
+        int currentLevel = net.minecraft.world.item.enchantment.EnchantmentHelper
+                .getTagEnchantmentLevel(enchantment, stack);
+        if (currentLevel > 0) {
+            return "message.imperio_enchantment_mastery.table.already_applied";
+        }
+
+        int initialLevel = node.has("initial_level")
+                ? Math.max(1, node.get("initial_level").getAsInt()) : 1;
+        int earnedRank = ItemMasteryData.getEnchantmentCap(stack, enchantmentId);
+        if (earnedRank < initialLevel) {
+            return "message.imperio_enchantment_mastery.book.rank_locked";
+        }
+        int configuredMaximum = node.has("max_level")
+                ? node.get("max_level").getAsInt() : enchantment.getMaxLevel();
+        int maximum = Math.min(configuredMaximum, ApotheosisSupport.getMaxLevel(enchantment));
+        if (initialLevel > maximum) {
+            return "message.imperio_enchantment_mastery.unlock.enchantment_failed";
+        }
+
+        if (!enchantment.canEnchant(stack) || !enchantment.canApplyAtEnchantingTable(stack)
+                || !stack.canApplyAtEnchantingTable(enchantment)) {
+            return "message.imperio_enchantment_mastery.table.incompatible";
+        }
+
+        java.util.Map<Enchantment, Integer> currentEnchantments =
+                new java.util.HashMap<>(net.minecraft.world.item.enchantment.EnchantmentHelper
+                        .getEnchantments(stack));
+        for (Enchantment existing : currentEnchantments.keySet()) {
+            if (!enchantment.isCompatibleWith(existing)) {
+                return "message.imperio_enchantment_mastery.table.incompatible";
+            }
+        }
+
+        JsonArray tableCost = new JsonArray();
+        JsonObject lapis = new JsonObject();
+        lapis.addProperty("item", "minecraft:lapis_lazuli");
+        lapis.addProperty("count", 1);
+        tableCost.add(lapis);
+
+        boolean creative = player.getAbilities().instabuild;
+        if (!creative) {
+            if (player.experienceLevel < 1) {
+                return "message.imperio_enchantment_mastery.table.experience";
+            }
+            if (!MaterialCosts.hasMaterials(player, tableCost)) {
+                return "message.imperio_enchantment_mastery.table.lapis";
+            }
+        }
+
+        currentEnchantments.put(enchantment, initialLevel);
+        net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(currentEnchantments, stack);
+
+        if (!creative) {
+            if (!MaterialCosts.consumeMaterials(player, tableCost)) {
+                // This should not occur after the server-side inventory check,
+                // but do not silently consume XP if the lapis changed meanwhile.
+                currentEnchantments.remove(enchantment);
+                net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(currentEnchantments, stack);
+                return "message.imperio_enchantment_mastery.table.lapis";
+            }
+            player.giveExperienceLevels(-1);
+        }
+
+        player.getInventory().setChanged();
+        return "message.imperio_enchantment_mastery.table.success";
+    }
+
     public static JsonArray getUpgradeCost(JsonObject node, int targetLevel) {
         if (!node.has("upgrade_costs") || !node.get("upgrade_costs").isJsonArray()) {
             return null;
