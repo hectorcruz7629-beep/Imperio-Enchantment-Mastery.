@@ -1595,7 +1595,7 @@
   "node.imperio_enchantment_mastery.bow.catalog_thunderstring.description": "Un disparo completamente tensado invoca un rayo menor.",
   "node.imperio_enchantment_mastery.bow.catalog_thunderstring.effect_description": "Un disparo completamente tensado invoca un rayo menor. Its strength, duration or chance improves with each rank; limits will be tuned during testing.",
   "enchantment.imperio_enchantment_mastery.convergence_crimson_harvester": "Crimson Harvester",
-  "enchantment.imperio_enchantment_mastery.convergence_resonant_break": "Ruptura Resonante",
+  "enchantment.imperio_enchantment_mastery.convergence_resonant_break": "Resonant Break",
   "enchantment.imperio_enchantment_mastery.convergence_colossus_hunter": "Colossus Hunter",
   "enchantment.imperio_enchantment_mastery.convergence_living_bastion": "Living Bastion",
   "enchantment.imperio_enchantment_mastery.convergence_phantom_counter": "Phantom Counter",
@@ -1733,5 +1733,14 @@
   "node.imperio_enchantment_mastery.bow.catalog_convergence_execution_point.effect_description": "Requires Watchman's Shot and Hawkeye. Marked targets take additional damage when hit from long range.",
   "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.title": "Thorn Prison",
   "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.description": "Combines slowing and brief immobilization.",
-  "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.effect_description": "Requires Anchor Arrow and Vine Snare. An arrow hit can slow the target and briefly pin it to the ground."
+  "node.imperio_enchantment_mastery.bow.catalog_convergence_thorn_prison.effect_description": "Requires Anchor Arrow and Vine Snare. An arrow hit can slow the target and briefly pin it to the ground.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.title": "Crimson Harvester",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.description": "Bleeding enemies take extra damage when executed.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_crimson_harvester.effect_description": "Requires Crimson Bleed and Sentence. Finishing damage increases against a target with an active bleed.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.title": "Colossus Hunter",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.description": "The mark increases damage against enemies with high maximum health.",
+  "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.effect_description": "Requires Hunter's Mark and Titan Hunter. Marking a durable enemy prepares an additional damage bonus.",
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.title": "Resonant Break",
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.description": "The third hit against a target with broken posture repeats part of its damage.",
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.effect_description": "Requires Stancebreaker and Executioner's Echo. When the target builds enough pressure, the third hit repeats part of the damage."
 }
