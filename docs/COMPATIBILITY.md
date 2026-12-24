@@ -109,3 +109,13 @@ Los encantamientos y maldiciones de Extra Enchantments and Curses pasan por la d
 La detección de Curios utiliza tags, sin referencias obligatorias a clases de Curios, de modo que Imperio puede cargar aunque Curios no esté instalado.
 
 **Alcance de verificación:** la compilación automatizada valida el código y los recursos del proyecto; el comportamiento final de cada encantamiento debe probarse en una instancia Forge 1.20.1 con las versiones exactas de los mods. No se considera validado en juego solo por aparecer en el registro.
+
+
+## Propuestas aún no aprobadas
+
+Las convergencias híbridas y las exclusividades entre ramas que aparecen como propuestas en el catálogo no se consideran reglas activas:
+
+- Los nodos `convergence_*` se retiran de los árboles cargados; sus IDs de registro se conservan reservados para no reutilizar ni romper nombres de datos existentes.
+- Los nodos personalizados de las parejas propuestas permanecen como nodos normales, sin `choice_group`; por ahora no bloquean el desarrollo conjunto de esas ramas.
+- La tabla de exclusividades personalizadas permanece vacía hasta que el usuario apruebe reglas concretas.
+- Las incompatibilidades vanilla y las incompatibilidades declaradas por los mods se siguen aplicando. Esta espera no permite combinar encantamientos que el propio juego o el mod de origen marque como incompatibles.
