@@ -374,6 +374,21 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
             for(var k:kids.keySet()) if(k!=null) kids.get(parentOf.get(k)).add(k);
             spread(null,kids,-Math.PI,Math.PI,0);
+            var vertices=new ArrayList<>(chart.values());
+            for(int pass=0;pass<32;pass++){
+                for(int i=0;i<vertices.size();i++){
+                    double[] a=vertices.get(i);
+                    for(int j=0;j<i;j++){
+                        double[] b=vertices.get(j);
+                        double dx=a[0]-b[0],dy=a[1]-b[1],r=Math.hypot(dx,dy);
+                        if(r>=1 || r==0) continue;
+                        double f=(1-r)*.5/r;
+                        a[0]+=dx*f; a[1]+=dy*f; b[0]-=dx*f; b[1]-=dy*f;
+                    }
+                    double r=Math.hypot(a[0],a[1]);
+                    if(r<1.45 && r>0){a[0]*=1.45/r;a[1]*=1.45/r;}
+                }
+            }
             treePanX=treePanY=0; treeZoom=1;
         }
         double mx=1,my=1;
@@ -385,10 +400,10 @@ public final class ImperioEnchantmentScreen extends Screen {
             var v=entry.getValue();
             int x=graphCenterX+Math.round(treePanX)+(int)Math.round(v[0]*sx);
             int y=graphCenterY+Math.round(treePanY)+(int)Math.round(v[1]*sy);
-            for(var p:out.values()) unit=Math.min(unit,Math.hypot(x-p[0],y-p[1]));
+
             out.put(entry.getKey(),new int[]{x,y});
         }
-        dot=Math.max(2,Math.min(17,(int)(unit*.41)));
+        dot=Math.max(2,Math.min(17,(int)(unit*.39)));
         return out;
     }
 
@@ -397,6 +412,15 @@ public final class ImperioEnchantmentScreen extends Screen {
         var path=new java.util.HashSet<ResourceLocation>();
         for(var k=selectedNodeId;k!=null;k=parentOf.get(k)) path.add(k);
         int[] core={graphCenterX+Math.round(treePanX),graphCenterY+Math.round(treePanY)};
+        var doc=getTreeDocument();
+        if(doc!=null && doc.has("connections")) for(var elem:doc.getAsJsonArray("connections")){
+            var c=elem.getAsJsonObject();
+            var from=ResourceLocation.tryParse(c.get("from").getAsString());
+            var to=ResourceLocation.tryParse(c.get("to").getAsString());
+            if(from==null||from.equals(parentOf.get(to)))continue;
+            int[] p=map.get(from),q=map.get(to);
+            if(p!=null && q!=null)drawLine(g,p[0],p[1],q[0],q[1],path.contains(to)?0xffefb778:0xff37547b);
+        }
         int i=0;
         for(var e:map.entrySet()){
             int[] p=map.getOrDefault(parentOf.get(e.getKey()),core), q=e.getValue();
@@ -824,6 +848,11 @@ public final class ImperioEnchantmentScreen extends Screen {
             int tint=rarityColor(node);
             boolean gold=tint==0xFFE0B75D;
             if(gold || selected || hovered) fillCircle(graphics,point[0],point[1],dot+3,gold?0x66ffbf43:0x5579cdff);
+            if(gold){
+                int px=point[0],py=point[1]-dot-3;
+                fillCircle(graphics,px,py,2,0xffffdb75);
+                graphics.fill(px,py-4,px+1,py+4,0xffffefa1);
+            }
             if(dot<17){
                 fillCircle(graphics,point[0],point[1],dot,selected||hovered?0xffffffff:gold?tint:frameColor);
                 fillCircle(graphics,point[0],point[1],Math.max(1,dot-2),0xff122339);
@@ -913,7 +942,7 @@ public final class ImperioEnchantmentScreen extends Screen {
     private void drawCentralItem(GuiGraphics graphics) {
         int centerX = graphCenterX+Math.round(treePanX);
         int centerY = graphCenterY+Math.round(treePanY);
-        if(Math.min(graphWidth,graphHeight)*treeZoom<260){fillCircle(graphics,centerX,centerY,7,0xffffce71);return;}
+        if(unit<17){fillCircle(graphics,centerX,centerY,7,0xffffce71);return;}
         fillCircle(graphics, centerX, centerY, 16, 0xFF0D0C0A);
         fillCircle(graphics, centerX, centerY, 14, 0xFFB18A52);
         fillCircle(graphics, centerX, centerY, 11, 0xFF29251F);
@@ -935,11 +964,23 @@ public final class ImperioEnchantmentScreen extends Screen {
             case "minecraft:quick_charge" -> "Reducción de carga: "+(0.25*n)+" s";
             case "minecraft:feather_falling" -> "Reducción de caída: "+Math.min(80,12*n)+" % antes de combinar protecciones";
             case "minecraft:protection" -> "Reducción aplicable: "+Math.min(80,4*n)+" % antes de combinar protecciones";
+            case "imperio_enchantment_mastery:blood_debt" -> "Recupera "+(12*n)+" % del daño reciente (5 s). Máximo: "+(1.5*n)+" puntos de vida por golpe.";
+            case "imperio_enchantment_mastery:butcher_oath","imperio_enchantment_mastery:hollow_oath","imperio_enchantment_mastery:penitent_light","imperio_enchantment_mastery:giant_weight" -> "Daño condicional: +"+8*n+" %";
+            case "imperio_enchantment_mastery:hunter_mark" -> "Daño al objetivo marcado: +"+6*n+" %";
+            case "imperio_enchantment_mastery:lone_executioner","imperio_enchantment_mastery:shadow_threshold" -> "Daño condicional: +"+5*n+" %";
+            case "imperio_enchantment_mastery:horde_reaper" -> "Daño por enemigo válido: +"+2.5*n+" %";
+            case "imperio_enchantment_mastery:brittle_steel" -> "Daño por punto de armadura: +"+1.25*n+" % · Límite: 20 %";
+            case "imperio_enchantment_mastery:armor_breaker" -> "Daño por punto de armadura: +"+(4*n/10.0)+" % · Límite: 24 %";
+            case "imperio_enchantment_mastery:sentence" -> "Daño condicional: +"+15*n+" %";
+            case "imperio_enchantment_mastery:crystal_edge" -> "Daño condicional: +"+18*n+" %";
+            case "imperio_enchantment_mastery:convergence_crimson_harvester" -> "Daño condicional: +"+25*n+" %";
+            case "imperio_enchantment_mastery:duelist_step" -> "Daño condicional: +"+10*n+" %";
+            case "imperio_enchantment_mastery:counteredge","imperio_enchantment_mastery:vital_offering" -> "Daño condicional: +"+12*n+" %";
             case "imperio_enchantment_mastery:phantom_step" -> "Evasión base: "+(5*Math.min(n,3))+" % · Límite: "+(n==1?25:n==2?40:55)+" %";
             case "imperio_enchantment_mastery:debtor_edge" -> "Daño por impacto consecutivo: +"+(2.5*n)+" % · Máximo: +"+(20*n)+" %";
             case "imperio_enchantment_mastery:titan_hunter" -> "Daño condicional: +"+(5*n+n*(n-1))+" %";
-            case "imperio_enchantment_mastery:colossus_hunter" -> "Daño condicional: +"+25*n+" %";
-            case "imperio_enchantment_mastery:backstab","imperio_enchantment_mastery:patient_edge" -> "Daño condicional: +"+12*n+" %";
+            case "imperio_enchantment_mastery:convergence_colossus_hunter" -> "Daño condicional: +"+25*n+" %";
+            case "imperio_enchantment_mastery:oblivion_backstab","imperio_enchantment_mastery:patient_edge" -> "Daño condicional: +"+12*n+" %";
             default -> limit==1?"Efecto de nivel único": "Sin cifra verificada para este nivel.";
         };
     }
@@ -1893,7 +1934,7 @@ public final class ImperioEnchantmentScreen extends Screen {
             }
             for (Map.Entry<ResourceLocation, int[]> entry : buildPositions(currentNodes).entrySet()) {
                 int[] point = entry.getValue();
-                if (isPointOnNode(mouseX, mouseY, point[0], point[1])) {
+                if (isInsideTreeViewport(mouseX,mouseY) && isPointOnNode(mouseX, mouseY, point[0], point[1])) {
                     selectedNodeId = entry.getKey();
                     infoScrollOffset = 0;
                     return true;
