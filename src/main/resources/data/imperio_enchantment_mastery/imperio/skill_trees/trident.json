@@ -204,7 +204,7 @@
         },
         {
           "type": "node_unlocked",
-          "node": "imperio_enchantment_mastery:trident/ench_unbreaking"
+          "node": "imperio_enchantment_mastery:trident/ench_mending"
         }
       ],
       "enchantment": "minecraft:vanishing_curse",
@@ -640,7 +640,7 @@
       "kind": "normal",
       "rarity": "epic",
       "position": {
-        "x": 1,
+        "x": 3,
         "y": -2
       },
       "icon": "minecraft:textures/item/enchanted_book.png",
@@ -670,6 +670,10 @@
         {
           "type": "node_unlocked",
           "node": "imperio_enchantment_mastery:trident/ench_loyalty"
+        },
+        {
+          "type": "node_unlocked",
+          "node": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
         }
       ],
       "enchantment": "minecraft:channeling",
@@ -713,6 +717,14 @@
     {
       "from": "imperio_enchantment_mastery:trident/ench_unbreaking",
       "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/ench_mending",
+      "to": "imperio_enchantment_mastery:trident/ench_vanishing_curse"
+    },
+    {
+      "from": "imperio_enchantment_mastery:trident/ench_vanishing_curse",
+      "to": "imperio_enchantment_mastery:trident/ench_channeling"
     }
   ],
   "branches": [
