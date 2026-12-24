@@ -1329,10 +1329,6 @@
       "to": "imperio_enchantment_mastery:sword/ascension"
     },
     {
-      "from": "imperio_enchantment_mastery:sword/ench_vanishing_curse",
-      "to": "imperio_enchantment_mastery:sword/ascension"
-    },
-    {
       "from": "imperio_enchantment_mastery:sword/ascension",
       "to": "imperio_enchantment_mastery:sword/ench_imperio_enchantment_mastery_void_echo"
     },
