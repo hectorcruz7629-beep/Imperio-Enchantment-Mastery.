@@ -498,5 +498,6 @@
   "message.imperio_enchantment_mastery.remove.failed": "The enchantment could not be removed.",
   "message.imperio_enchantment_mastery.remove.dependents": "Remove the enchantments from later nodes that depend on this one first.",
   "message.imperio_enchantment_mastery.unlock.incompatible_existing": "This item already has an incompatible enchantment. Remove it first to unlock this branch.",
-  "screen.imperio_enchantment_mastery.block.incompatible_existing": "Remove the incompatible enchantment from this item first."
+  "screen.imperio_enchantment_mastery.block.incompatible_existing": "Remove the incompatible enchantment from this item first.",
+  "screen.imperio_enchantment_mastery.block.incompatible_item": "This enchantment cannot be applied to this item."
 }
