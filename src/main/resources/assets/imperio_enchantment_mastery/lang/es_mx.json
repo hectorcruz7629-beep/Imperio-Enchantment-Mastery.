@@ -1843,5 +1843,6 @@
   "node.imperio_enchantment_mastery.axe.catalog_convergence_colossus_hunter.effect_description": "Requiere Marca del Cazador y Cazador de Titanes. Marcar a un enemigo resistente prepara una bonificación de daño adicional.",
   "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.title": "Ruptura Resonante",
   "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.description": "El tercer golpe contra un objetivo con la postura rota repite parte del daño.",
-  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.effect_description": "Requiere Quiebraposturas y Eco del Verdugo. Cuando el objetivo acumula suficiente presión, el tercer golpe repite una parte del daño."
+  "node.imperio_enchantment_mastery.sword.catalog_convergence_resonant_break.effect_description": "Requiere Quiebraposturas y Eco del Verdugo. Cuando el objetivo acumula suficiente presión, el tercer golpe repite una parte del daño.",
+  "key.imperio_enchantment_mastery.second_jump": "Segundo salto de élitros"
 }
