@@ -654,6 +654,11 @@ public final class ImperioEnchantmentScreen extends Screen {
                 Component.translatable("screen.imperio_enchantment_mastery.rarity." + rarity),
                 x + 48, y, rarityColor(node), false);
         y += 16;
+        if (node.has("choice_group")) {
+            graphics.drawString(font, Component.translatable("screen.imperio_enchantment_mastery.choice_group"),
+                    x, y, 0xFFE0C18B, false);
+            y += 14;
+        }
 
         if (node.has("enchantment")) {
             ResourceLocation enchantmentId = ResourceLocation.tryParse(node.get("enchantment").getAsString());
