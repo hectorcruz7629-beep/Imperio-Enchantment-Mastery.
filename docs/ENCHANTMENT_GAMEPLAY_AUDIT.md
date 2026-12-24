@@ -55,3 +55,12 @@ Se contrastaron directamente con los manejadores los siguientes efectos y se ref
 - **Fragmentación / Virote Explosivo / Cámara de Azufre:** sus radios, porcentajes de daño de área y duración de fuego se muestran por rango, sin afirmar que rompen bloques.
 
 Estas cifras son lectura estática del código de esta revisión. El balance final sigue sujeto a pruebas en Minecraft, especialmente por armaduras, jefes y mods que alteran salud/armadura de entidades.
+
+
+### Otras condiciones de combate verificadas
+
+- **Eco del Verdugo:** cada tercer golpe al mismo objetivo dentro de 3 s añade daño mágico equivalente al 15% por rango (hasta 45%).
+- **Hambre del Arma:** cada muerte aporta +0.75% de daño por rango, con tope de +35%; morir reinicia el contador.
+- **Brasa Latente:** cada 5 impactos al mismo objetivo dentro de 4 s lo incendia durante 3–5 s según el rango.
+- **Escarcha del Sepulcro / Veneno de Cripta:** se muestran sus duraciones y niveles reales de Lentitud/Veneno por rango.
+- **Hemorragia Carmesí:** cada cuarto impacto acumulado inflige 1.5% de salud máxima por rango, limitado a 8% por activación.
