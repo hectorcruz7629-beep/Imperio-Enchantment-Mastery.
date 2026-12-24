@@ -95,6 +95,10 @@ public final class SkillTreeProgression {
         if (enchantmentId == null || enchantment == null) {
             return "message.imperio_enchantment_mastery.unlock.maxed";
         }
+        if (net.minecraft.world.item.enchantment.EnchantmentHelper
+                .getTagEnchantmentLevel(enchantment, stack) <= 0) {
+            return "message.imperio_enchantment_mastery.book.table_first";
+        }
         int currentRank = Math.max(
                 ItemMasteryData.getEnchantmentCap(stack, enchantmentId),
                 net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack)
