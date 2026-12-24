@@ -30,17 +30,17 @@ Consulta [la matriz de encantamientos vanilla](docs/VANILLA_ENCHANTMENT_SUPPORT.
 | Capa | Para qué sirve |
 |---|---|
 | Configuración Forge | Activar datos de dominio e XP de actividad opcionales; no son requisito para mejorar nodos. |
-| Datapack | Añadir objetos a categorías y definir árboles, nodos, costes y requisitos. |
+| Datapack | Asociar objetos/tags a cualquier árbol y definir ramas, nodos, costes, requisitos y progresión. |
 | Resource pack | Cambiar iconos, texturas de interfaz y traducciones. |
 | Adaptador opcional | Conectar mecánicas especiales de otros mods cuando sus APIs/eventos lo requieran. |
 
 ## Estado de implementación
 
-La rama de trabajo incorpora el esquema de árboles versión 2, nodos únicos por encantamiento, costes de exploración para desbloquear y mejorar rangos, y una comprobación de materiales al usar libros encantados en el yunque. La pantalla de la mesa de encantamientos se sustituye por la interfaz de Imperio y se ha retirado la tecla K.
+La rama de restauración recupera el sistema de progresión material por objeto, los siete árboles ramificados completos, nodos únicos por encantamiento, costes para desbloqueos y mejoras de rango, y comprobación de materiales al aplicar libros encantados en el yunque. La pantalla de la mesa de encantamientos se sustituye por el mapa de ramas de Imperio y no requiere tecla K. Los perfiles de objetos por datapack permiten crear familias personalizadas para equipo de otros mods.
 
 Los libros siguen siendo libros encantados vanilla: el árbol no aplica el encantamiento automáticamente. Los intercambios vanilla de libros encantados del bibliotecario se reservan al nivel maestro. Apotheosis es opcional y puede ampliar el límite efectivo de los rangos.
 
-La compilación de esta revisión y las pruebas dentro de un cliente/servidor real deben verificarse por separado; una ejecución exitosa de GitHub Actions no sustituye la prueba dentro del juego.
+La compilación de la rama de restauración y la validación de contenido pasan en GitHub Actions. Las pruebas dentro de un cliente/servidor real y el encuadre definitivo con Imperio UI Resource Pack v3 siguen pendientes; una compilación correcta no sustituye la prueba dentro del juego.
  
 ## Documentación y ejemplos
 
