@@ -84,11 +84,10 @@ public final class AnvilBookApplicationEvents {
     }
 
     private static ApplicationCheck checkBook(Player player, ItemStack left, ItemStack book, ItemStack output) {
-        String category = EquipmentTags.getTreeCategory(left);
-        if (category == null) {
+        ResourceLocation treeId = SkillTreeReloadListener.ItemProfiles.getTreeId(left);
+        if (treeId == null) {
             return null;
         }
-        ResourceLocation treeId = new ResourceLocation(ImperioEnchantmentMastery.MOD_ID, category);
         SkillTreeDefinition tree = SkillTreeReloadListener.getLoadedTrees().get(treeId);
         if (tree == null) {
             return new ApplicationCheck(new JsonArray(), "message.imperio_enchantment_mastery.book.tree_missing");
